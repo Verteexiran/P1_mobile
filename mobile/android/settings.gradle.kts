@@ -33,6 +33,10 @@ dependencyResolutionManagement {
         // artifacts io.flutter:* which are published to Google Maven only).
         maven("https://maven.aliyun.com/repository/google/")
         maven("https://maven.aliyun.com/repository/central/")
+        // F00-HOTFIX backup: aggregated Google Maven + Maven Central mirror
+        // (dependencyResolutionManagement uses PREFER_SETTINGS, so the mirror
+        // must live here to apply to :app dependencies).
+        maven("https://maven.aliyun.com/repository/public/")
         maven("https://storage.flutter-io.cn/download.flutter.io/")
         google()
         mavenCentral()
