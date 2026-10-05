@@ -12,8 +12,11 @@ Test-P1/
 │   ├── app/   # api, core, db, models, schemas, repositories, services, main.py
 │   ├── tests/ # pytest suite
 │   └── alembic/ # migration environment (A2 model + A4 auth + A5 profile + A6 source seed + A7 sync + A8 analytics revisions; A9 adds no migration)
-├── android/   # Mobile client placeholder (not implemented in Task A1)
-├── ios/       # Mobile client placeholder (not implemented in Task A1)
+├── mobile/    # Flutter client (Android + iOS, com.testp1/test_p1; see mobile/README.md)
+│   ├── lib/     # Dart source (untouched demo in F00)
+│   ├── android/ # Android host app
+│   ├── ios/     # iOS host app
+│   └── test/    # widget tests
 ├── docs/      # Engineering documentation (api, adr, domain, engineering, security)
 ├── tests/     # Repository-level tests placeholder
 ├── scripts/   # Helper scripts
