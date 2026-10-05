@@ -1,0 +1,55 @@
+# Python backend
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.db
+*.sqlite
+.env
+.env.*
+
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+build/
+
+# Android
+.gradle/
+local.properties
+key.properties
+*.jks
+*.keystore
+*.iml
+.idea/
+build/
+mobile/build/
+app/build/
+captures/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# iOS
+*.xcworkspace/
+*.xcuserstate
+DerivedData/
+build/
+mobile/ios/Pods/
+*.ipa
+*.dSYM.zip
+Pods/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+*.swp
+

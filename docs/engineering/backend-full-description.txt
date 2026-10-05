@@ -1,0 +1,1236 @@
+I have a complete, verified inventory. Here is the full text document — every file, folder by folder, plus the complete A00→A10 prompt history.
+
+---
+
+# TEST-P1 BACKEND — COMPLETE PROJECT DESCRIPTION
+### A self-contained document you can paste to any AI without uploading the repository
+
+---
+
+# PART 0 — HOW TO USE THIS DOCUMENT
+
+This text describes the **entire** `Test-P1` backend repository in enough detail that an AI with no access to the files can understand its structure, conventions, data model, and API surface, and could continue work on it.
+
+**Sections:**
+| Part | Contents |
+|---|---|
+| 1 | Project identity, scope, and non-negotiable rules |
+| 2 | Folder map |
+| 3 | **File-by-file description** (all 140 source/doc files) |
+| 4 | Architecture and data flow |
+| 5 | Domain model — all 16 tables |
+| 6 | API surface — all 34 operations |
+| 7 | **The development process: prompts A00 → A10 (full text) + how they were used** |
+| 8 | Quality gates and evidence |
+| 9 | Known limitations and technical debt |
+| 10 | Handoff instructions for the receiving AI |
+
+**Path of the project:** `C:\Users\Salar_vljd\Desktop\1\Test-P1`
+
+---
+
+# PART 1 — PROJECT IDENTITY, SCOPE, AND RULES
+
+## 1.1 What Test-P1 is
+
+Test-P1 is a **health-monitoring mobile application**. This repository contains **only the backend** (the Python API). The Android and iOS clients are **not built yet** — the backend was built first and frozen so the mobile teams have a stable contract to code against.
+
+## 1.2 Hard technology constraints
+
+| Constraint | Value |
+|---|---|
+| Language | **Python 3.13** (venv at `backend/.venv`) |
+| Web framework | **FastAPI** + Uvicorn (ASGI) |
+| Database | **SQLite** only (via SQLAlchemy 2.x + Alembic) |
+| Validation | **Pydantic v2** + pydantic-settings |
+| Tests | **pytest** + httpx (`TestClient`) |
+| Lint/format | **Ruff** (line length 100, rules E/F/I/UP, target py313) |
+| **Forbidden** | PostgreSQL, Redis, Docker, microservices, cloud AI, fine-tuning, model training, Node.js, Flutter, any specific LLM vendor |
+
+## 1.3 Language rule (absolute)
+
+Everything in this repository is in **English**: source code, class names, variable names, database/table/column names, API paths, JSON field names, log messages, tests, and all documentation. Farsi exists only in the future mobile UI and appears nowhere here.
+
+## 1.4 The five architectural rules the whole codebase obeys
+
+1. **Strict layering.** HTTP request → router (`app/api/`) → service (`app/services/`) → repository (`app/repositories/`) → SQLAlchemy model (`app/models/`) → SQLite. A layer may only call the layer directly below it. Routers never touch the database; repositories never import FastAPI.
+2. **SQLAlchemy models are never exposed.** Every public request/response has an explicit Pydantic schema in `app/schemas/`. ORM objects never leave the service layer.
+3. **Identity comes only from the authentication context.** The authenticated `user_id` is derived exclusively from the `Authorization: Bearer` token (see ADR-0002). No request body, query parameter, or path segment ever selects the user. Enforced by a negative test.
+4. **One error envelope for every failure.** `{"error": {"code", "message", "request_id", "details"}}` (ADR-0001). `request_id` always matches the `X-Request-ID` response header.
+5. **Local-first, not server-authoritative.** The mobile device owns the full raw health history. The backend performs only *explicitly defined* server operations (ADR-0003). The backend never becomes the only health-data source.
+
+## 1.5 Current state
+
+- **API version `v1`**, served under `/api/v1`. **Frozen** as of Task A10 (`docs/engineering/backend-freeze.md`).
+- **29 paths / 34 operations, all implemented.** The `501 not_implemented` placeholder has been fully retired — no operation declares or returns it.
+- **16 database tables** created by **6 Alembic revisions**, single head `a8b7c6d5e4f3`.
+- **614 tests, all passing.** Ruff clean.
+- **Git repository is initialized but has zero commits** — everything is untracked. There is no baseline commit yet.
+
+---
+
+# PART 2 — FOLDER MAP
+
+```
+Test-P1/
+├── .git/                        Git repository (empty history — no commits yet)
+├── .gitignore                   38 lines. Ignores .venv, *.db, caches, Android/iOS build output,
+│                                secrets (.env), IDE files, OS junk.
+├── README.md                    28 lines. Repo overview, layout, task status, quick start.
+│
+├── backend/                     ← THE ENTIRE BACKEND
+│   ├── .env.example             7 lines. Template for local env config.
+│   ├── .venv/                   Local Python 3.13 virtualenv (recreatable; never committed)
+│   ├── pyproject.toml           36 lines. Project metadata + pytest + Ruff configuration.
+│   ├── requirements.txt         6 lines. Exact runtime pins.
+│   ├── requirements-dev.txt     4 lines. Dev pins (references requirements.txt).
+│   ├── alembic.ini              30 lines. Alembic configuration.
+│   ├── testp1.db                SQLite database file (dev data; git-ignored)
+│   ├── README.md                31 lines. How to run/migrate/test the backend.
+│   │
+│   ├── alembic/                 Database migrations
+│   │   ├── env.py43 lines. Alembic runtime env; reads app config; enables SQLite FK pragma.
+│   │   ├── script.py.mako       15 lines. Template for new revisions.
+│   │   └── versions/            6 revision files (see Part 5.2)
+│   │
+│   ├── app/                     ← Application code (34 modules)
+│   │   ├── __init__.py          Package marker.
+│   │   ├── main.py              53 lines. Application factory, OpenAPI description, root route.
+│   │   ├── api/                 HTTP layer — 11 files
+│   │   ├── core/                Cross-cutting — 5 files
+│   │   ├── db/                  Engine/session/base — 3 files
+│   │   ├── models/              SQLAlchemy models — 4 files
+│   │   ├── schemas/             Pydantic contracts — 10 files
+│   │   ├── repositories/        Data access — 11 files
+│   │   └── services/            Business logic — 14 files
+│   │
+│   └── tests/                   ← Test suite (21 files, 614 tests)
+│
+├── docs/                        ← All documentation (33 files)
+│   ├── adr/                     9 Architecture Decision Records
+│   ├── api/                     9 API contract documents
+│   ├── domain/                  2 domain-model documents
+│   ├── engineering/             16 engineering/task documents
+│   └── security/                1 security design document
+│
+├── android/                     EMPTY placeholder — reserved for the future Android client
+├── ios/                         EMPTY placeholder — reserved for the future iOS client
+├── scripts/                     EMPTY placeholder — helper scripts
+└── tests/                       EMPTY placeholder — repository-level tests
+```
+
+**Not part of the project** (outside `Test-P1`, in `Desktop\1`): a `wheels/` folder (34 downloaded `.whl` files used once to work around PyPI timeouts), a stray `.ruff_cache/`, and a scratch file `a10collect.txt`.
+
+---
+
+# PART 3 — FILE-BY-FILE DESCRIPTION
+
+## 3.1 Root files
+
+| File | Lines | Description |
+|---|---|---|
+| `README.md` | 28 | Repository overview: what Test-P1 is, folder layout, current task status (A1–A10 complete), and the quick-start commands for the backend. |
+| `.gitignore` | 38 | Version-control exclusions: `__pycache__/`, `*.py[cod]`, `.venv/`, `venv/`, `*.db`, `*.sqlite`, `.env`, `.pytest_cache/`, `.ruff_cache/`; Android (`.gradle/`, `local.properties`, `build/`, `*.apk`, `*.aab`); iOS (`*.xcworkspace`, `DerivedData/`, `Pods/`, `*.ipa`); OS/editor junk (`.DS_Store`, `Thumbs.db`). Deliberately covers Android and iOS even though those folders are still empty. |
+
+## 3.2 `backend/` — configuration and metadata
+
+| File | Lines | Description |
+|---|---|---|
+| `pyproject.toml` | 36 | Project metadata (`name = test-p1-backend`, `requires-python >=3.13`) with **loose** lower-bound dependencies; `[project.optional-dependencies] dev` = pytest/httpx/ruff. Contains all tool config: `[tool.pytest.ini_options]` (`testpaths = ["tests"]`, `addopts = "-q"`), `[tool.ruff]` (`line-length = 100`, `target-version = "py313"`), `[tool.ruff.format] exclude = ["alembic/versions/*.py"]`, `[tool.ruff.lint] select = ["E","F","I","UP"]`, and `[tool.ruff.lint.per-file-ignores]` giving generated migration files `E501,E402,I001` and `alembic/env.py` `I001`. |
+| `requirements.txt` | 6 | **Exact pins** (the reproducible install list): `fastapi==0.116.2`, `uvicorn[standard]==0.34.3`, `pydantic==2.13.4`, `pydantic-settings==2.15.0`, `SQLAlchemy==2.0.54`, `alembic==1.15.2`. |
+| `requirements-dev.txt` | 4 | `-r requirements.txt` plus `pytest==8.4.2`, `httpx==0.28.1`, `ruff==0.8.6`. |
+| `.env.example` | 7 | Template copied to `.env`. Contains only `APP_NAME`, `APP_ENV`, `API_V1_PREFIX`, `DATABASE_URL`, `LOG_LEVEL`. Header comment states "Never commit real secrets." |
+| `alembic.ini` | 30 | Standard Alembic config; `script_location = alembic`. The URL is injected at runtime from application settings rather than hard-coded here. |
+| `README.md` | 31 | How to create the venv, install, run migrations, start the server, run tests and Ruff. |
+| `testp1.db` | — | SQLite database file, 397 lines when dumped. Local development data only; git-ignored. Tests use their own isolated in-memory databases, so deleting it is harmless. |
+
+## 3.3 `backend/app/` — entrypoint
+
+| File | Lines | Description |
+|---|---|---|
+| `main.py` | 53 | **The application factory.** `create_app()` builds the `FastAPI` instance with `title`/`version` from settings, a long `OPENAPI_DESCRIPTION` string documenting versioning/auth/error-envelope/implementation status, and `TAGS_METADATA`. It installs `RequestIdMiddleware`, calls `register_exception_handlers(app)`, and includes `api_router`. Module-level `app = create_app()` is the ASGI entrypoint (`uvicorn app.main:app`). A `GET /` route (excluded from the schema) returns the app name and the health path. |
+| `__init__.py` | 1 | Package marker. |
+
+## 3.4 `backend/app/api/` — HTTP layer (11 files)
+
+| File | Lines | Description |
+|---|---|---|
+| `v1.py` | 62 | **Router aggregation.** Defines `api_router = APIRouter(prefix="/api/v1")` and includes all nine routers. Holds the shared OpenAPI response dictionaries: `ERROR_RESPONSES` (401/422), `PUBLIC_RESPONSES` (422 only, for auth endpoints that need no credentials), `AUTH_RESPONSES`, `AUTH_PROTECTED_RESPONSES`, and per-domain `*_RESPONSES` imported from each router module. Defines `TAGS_METADATA` — the nine OpenAPI tags (`system, auth, profile, health, devices, sync, analytics, ai, reports`) with descriptions. |
+| `deps.py` | 46 | **The single authentication boundary.** Defines `HTTPBearer(auto_error=False, scheme_name="BearerToken")`, a `AuthContext` NamedTuple (`user_id`, `session_id`), `require_context()` which parses the bearer token via `app.core.security.parse_access_token` and raises the 401 contract on missing/malformed/forged/expired tokens, and `require_user()` which returns just the `user_id`. Docstring states identity never comes from body/query (ADR-0002). |
+| `health.py` | 25 | System probes. `GET /health` (liveness, always200) and `GET /ready` (readiness — executes a real `SELECT 1` against the database and reports the database status). Returns `HealthResponse`/`ReadyResponse`. |
+| `auth.py` | 126 | **Authentication routes**, split across two routers: `router` (public: `POST /signup`, `/verify`, `/verify/resend`, `/login`, `/social`, `/refresh`) and `router_protected` (requires a token: `POST /logout`, `/password/change`). Thin handlers — validation via Pydantic schemas, delegation to `auth_service`, refusal via `ApiException`. |
+| `profile.py` | 61 | `GET ""`, `PATCH ""`, `PUT ""` (all three mounted at `/api/v1/profile`). GET/PATCH/PUT use identical partial-update semantics. Declares `PROFILE_RESPONSES` (401/422). Depends on `require_user`. |
+| `records.py` | 124 | Health records: `GET /records` (filters `metric_type`, `source_key`, `device_id`, `start`, `end`; limit/offset paging), `POST /records` (create; idempotent replay returns 200 instead of 201), `GET /records/{record_id}` (404 if absent or owned by another user). Declares `HEALTH_RESPONSES`. |
+| `devices.py` | 111 | `POST ""` (register — idempotent: 201 first time, 200 on replay, 409 on conflicting re-registration), `GET ""` (list), `GET /sources` (health-source catalogue), `GET /{device_id}` (404 if foreign), `GET /{device_id}/status` (five-state sync status). Declares `DEVICE_RESPONSES` (401/422 + 404/409). |
+| `sync.py` | 83 | `GET /status` (per-source watermarks + batch limits), `POST /upload` (bounded batch, idempotent, structured per-row result), `GET /changes` (cursor-based incremental pull with `has_more`). Declares `SYNC_RESPONSES`. |
+| `analytics.py` | 108 | `GET /readiness/latest`, `GET /trends`, `GET /summary`. Each declares its window parameters and returns an explicit insufficient-data state rather than fabricating numbers. Declares `ANALYTICS_RESPONSES` (401/422, 404 on readiness). |
+| `ai.py` | 125 | `GET /status` (capability probe: is a model available, what limits apply), `POST /context` (returns the allow-listed structured health context the mobile model may see), `POST /analysis` (deterministic numeric analysis), `POST /messages` (chat request/response with daily quota → 429). Declares `AI_RESPONSES`. |
+| `reports.py` | 77 | `POST ""` (request a report by key), `GET ""` (metadata list), `GET /{report_id}` (full retrieval: Markdown `body` plus structured `payload`). Declares `REPORT_RESPONSES`. |
+| `__init__.py` | 1 | Package marker. |
+
+## 3.5 `backend/app/core/` — cross-cutting concerns (5 files)
+
+| File | Lines | Description |
+|---|---|---|
+| `config.py` | 42 | `Settings(BaseSettings)` reading a `.env` file with `extra="ignore"`. Fields: `app_name`, `app_env`, `app_version`, `api_v1_prefix`, `database_url` (`sqlite:///./testp1.db`), `log_level`; **auth**: `secret_key` (dev default, must be overridden in production), `access_token_ttl` (900 s = 15 min), `refresh_token_ttl` (2592 000 s = 30 days); **OTP**: `otp_delivery_backend` ("memory" in dev), `otp_ttl_seconds` (300 = 5 min), `otp_max_attempts` (5), `otp_resend_cooldown_seconds` (60), `otp_resend_max_per_hour` (5), `otp_verify_max_per_hour` (20); **rate limits**: `login_max_attempts` (10), `login_window_seconds` (900), `signup_max_per_hour` (5); **social**: `google_client_id/issuer/dev_token_secret`, `apple_client_id/issuer/dev_token_secret`. Exposed via `@lru_cache get_settings()` and the module-level singleton `settings`. |
+| `errors.py` | 137 | **The error system.** `ApiError` (the Pydantic response model) and `ApiException` (raised by services). `register_exception_handlers(app)` installs handlers producing the single envelope for `ApiException`, `RequestValidationError` (422), `StarletteHTTPException` (404/405/401 etc.), and a catch-all `Exception` (500, never leaking internals). Error codes are a fixed machine-readable vocabulary: `validation_error`, `unauthorized`, `forbidden`, `not_found`, `method_not_allowed`, `conflict`, `rate_limited`, `internal_error` (+ `not_implemented` reserved historically). Each envelope carries `code`, human-readable `message`, `request_id`, and optional `details[]`. |
+| `security.py` | 120 | **Cryptography, standard library only** (ADR-0006 — no passlib/bcrypt dependency). Provides: password hashing (salted, memory-hard `hashlib.scrypt`), constant-time comparison (`hmac.compare_digest`), OTP hashing (codes are never stored in plaintext), and access-token issue/parse — an HMAC-signed compact token `user.session_id.exp.sig` validated for signature and expiry. Also `parse_access_token`, which raises `ValueError` on any failure (mapped to 401 by `deps.py`). |
+| `rate_limit.py` | 43 | A dependency-free **in-process sliding-window rate limiter** (`rate_limiter` singleton with `allow(key, limit, window)` / `clear()`). Used for login attempts, signup caps, OTP verify and resend limits. Documented as the development implementation — the seam where Redis would go in production. |
+| `middleware.py` | 21 | `RequestIdMiddleware`: reads an inbound `X-Request-ID` or generates a UUID4, stores it on `request.state`, and sets the `X-Request-ID` response header so clients can correlate. |
+
+## 3.6 `backend/app/db/` — engine and session (3 files)
+
+| File | Lines | Description |
+|---|---|---|
+| `session.py` | 16 | `class Base(DeclarativeBase)`; the SQLAlchemy `engine` created from `settings.database_url` (with `check_same_thread=False` for SQLite); `SessionLocal` sessionmaker (`autoflush=False`, `expire_on_commit=False`); and `get_db()` — a generator dependency that yields a session and always closes it. **Note:** its docstring still says "No tables are defined yet", which is stale since Task A2. |
+| `base.py` | 3 | Re-exports `Base` from `session.py` so Alembic and other modules have one canonical import point. |
+| `__init__.py` | 1 | Package marker. |
+
+## 3.7 `backend/app/models/` — SQLAlchemy domain models (4 files, 16 tables)
+
+| File | Lines | Description |
+|---|---|---|
+| `common.py` | 22 | `TimestampMixin` providing `created_at` / `updated_at` as timezone-aware UTC (`datetime.now(UTC)`) columns, plus the `_utcnow()` default helper. |
+| `user.py` | 102 | Five account tables: **`User`** (id, `display_name`, `email`, `phone`, `password_hash`, status/timestamps, unique constraints on email and phone), **`UserProfile`** (one-to-one with User; `age`, `gender`, `height_value`/`height_unit`, `weight_value`/`weight_unit`, `locale`, `timezone` — deliberately kept **separate from credentials** per ADR-0009), **`Identity`** (social provider + provider subject, for Google/Apple), **`Session`** (refresh token hash + expiry + revocation), **`VerificationCode`** (hashed OTP, expiry, attempt counter, consumed flag). |
+| `health.py` | 143 | Six health/sync tables: **`HealthSource`** (stable `source_key` catalogue — seeded by migration, vendor-neutral), **`Device`** (per-user registered device with `external_id` for idempotent registration and a sync status), **`HealthRecord`** (the canonical measurement: `metric_type` free string, numeric/text value slots, `unit`, `measured_at`, `source_key`, `source_record_id`, `device_id`, `client_record_id`, timestamps, indexes on user+metric+time), **`HealthProvenance`** (original timestamp / ingestion metadata separate from the measurement), **`SyncState`** (per-user per-source watermark), **`SyncBatch`** (audit + replay store for idempotent upload retries). |
+| `derived.py` | 71 | Five derived-content tables: **`Insight`** (deterministic observation), **`ReadinessResult`** (score + `algorithm_version` + `fingerprint` for snapshot reuse, unique per user+fingerprint), **`Conversation`**, **`ChatMessage`**, **`Report`** (stored Markdown body + structured JSON payload + metadata + algorithm references). |
+| `__init__.py` | 44 | Imports and re-exports **every** model class. Importing this package registers all16 tables with `Base.metadata`, which is what makes Alembic autogenerate and `create_all` see them. Uses `noqa: F401` deliberately. |
+
+**All 16 tables:** `users`, `user_profiles`, `identities`, `sessions`, `verification_codes`, `health_sources`, `devices`, `health_records`, `health_provenance`, `sync_states`, `sync_batches`, `insights`, `readiness_results`, `conversations`, `chat_messages`, `reports`.
+
+## 3.8 `backend/app/schemas/` — Pydantic contracts (10 files, ~95 classes)
+
+Every public request and response has an explicit schema here. No ORM object is ever returned directly.
+
+| File | Lines | Description |
+|---|---|---|
+| `common.py` | 16 | `PageMeta` (the universal pagination block: `limit`, `offset`, `has_more`, `total`) and `OkResponse`. |
+| `health.py` | 11 | `HealthResponse` and `ReadyResponse` for the two system probes. |
+| `auth.py` | 81 | 12 classes: `SignupRequest`, `VerifyRequest`, `ResendCodeRequest`, `LoginRequest`, `SocialLoginRequest`, `RefreshRequest`, `PasswordChangeRequest`, `VerificationChallenge`, `SignupResponse`, `TokenResponse`, `UserPublic`, `SessionResponse`. Includes the email-or-phone XOR rule and E.164 phone validation. |
+| `profile.py` | 130 | `ProfileRead` and `ProfileUpdate`. `ProfileUpdate` enforces: at least one field; `name`/`display_name` must agree if both sent; height and weight must be sent as value+unit pairs; per-unit physical ranges; blank text rejected; **a body-supplied `user_id` is rejected outright**. All fields optional (partial update), `null` clears a value. |
+| `health_record.py` | 119 | `HealthRecordCreate` (canonical input), `HealthRecordCreateRequest` (wrapper), `HealthRecordRead` (output), `HealthRecordListResponse` (items + `page`). `StrictFloat` is used for values so `True` cannot be coerced to `1.0` and NaN/Infinity are rejected. |
+| `device.py` | 48 | `HealthSourceRef`, `HealthSourceListResponse`, `DeviceRegisterRequest`, `DeviceRead`, `DeviceStatusResponse`, `DeviceListResponse`. Encodes the five-state status enum. |
+| `sync.py` | 100 | `SyncSourceStatus`, `SyncStatusResponse`, `SyncRecordInput`, `SyncUploadRequest`, `SyncRejectedItem`, `SyncFailedItem`, `SyncUploadResponse`, `SyncChangeItem`, `SyncChangesResponse`. The upload response reports **accepted / duplicates / rejected / failed** counts plus per-item detail — nothing is silently discarded. |
+| `analytics.py` | 223 | 15 classes: `AlgorithmRef` (name + version provenance), `DataCoverage`, `TrendSummary`, `BaselineRead`, `ReadinessComponentRead`, `ReadinessConfidenceRead`, `ReadinessScoreRead`, `InsightRead`, `ReadinessResultRead`, `PeriodBounds`, `TrendPoint`, `TrendSeries`, `TrendsResponse`, `SummaryMetric`, `SummaryPeriod`, `SummaryResponse`. `ReadinessScoreRead` is the explicit insufficient-data design: `score` may be `null` while `insufficient_data`, `missing_components`, `confidence`, and `data_coverage` are all populated. |
+| `ai.py` | 323 | 24 classes — the model-independent AI contract. Includes `AiLimits`, `AIModelCapabilities`, `AIModelMetadata`, `AiStatusResponse`, `AIContextRange`, `AINumber`, `AITrendFact`, `AIBaselineFact`, `AIReadinessComponentFact`, `AIReadinessFact`, `AICoverageFact`, `AIProfileContext`, `AIAnalyticsContext`, `HealthContext` (the controlled context handed to any model), `AIGeneratedContent`, `AIContextRequest/Response`, `AIAnalysisRequest/Result`, `AiMessageRequest`, `AiMessage`, `AiMessageResponse`, `AIChatRequest/Response`. Note the deliberate aliases (`AIChatRequest`/`AiMessageRequest`) preserving the frozen A3 contract while allowing the clearer A9 names. |
+| `report.py` | 38 | `ReportParams`, `ReportRequest`, `ReportMetadata`, `ReportRead`, `ReportListResponse`. The four report kinds are `weekly`, `monthly`, `custom`, and `doctor_summary`. |
+
+## 3.9 `backend/app/repositories/` — data access (11 files)
+
+**All repositories are plain SQLAlchemy, contain no FastAPI imports, no business rules, and every query is scoped by `user_id`.** A row belonging to another user is indistinguishable from one that does not exist (returns `None`/`[]`, never an error that leaks existence).
+
+| File | Lines | Methods | Description |
+|---|---|---|---|
+| `user_repository.py` | 27 | `create`, `get`, `get_by_email`, `list`, `delete` | Account and profile rows. |
+| `health_source_repository.py` | 28 | `get_or_create`, `get_by_key` | Source catalogue; `get_or_create` implements the sync rule that a known seeded key may materialize on first use. |
+| `device_repository.py` | 26 | `create`, `list_for_user`, `get_for_user`, `get` | Device registry with ownership-scoped lookups. |
+| `health_record_repository.py` | 172 | `create`, `get_for_user`, `get`, `delete`, `count_for_user`, `list_for_user`, `find_duplicate`, `find_by_client_record_id`, `list_metric_samples`, `list_window` | **The canonical query surface.** `list_for_user` applies metric/source/device/date filters with limit/offset. `find_duplicate` implements the deterministic dedup tuple. `find_by_client_record_id` enforces sync idempotency. `list_metric_samples`/`list_window` feed the analytics engine with bounded result sets. |
+| `readiness_result_repository.py` | 38 | `latest_for_user`, `get_by_fingerprint`, `create` | Readiness snapshot storage; the fingerprint lookup makes repeated identical requests return the same stored row. |
+| `insight_repository.py` | 34 | `create`, `get_for_user`, `list_for_user` | Stored deterministic insights. |
+| `conversation_repository.py` | 67 | `create`, `get_for_user`, `add_message`, `count_messages`, `count_messages_since` | Conversation/message persistence with quota-supporting counts. Every read is user-scoped. |
+| `report_repository.py` | 61 | `upsert`, `get_for_user`, `get_by_key`, `count_for_user`, `list_for_user` | One row per `(user, key)`, regenerated on re-request so the same key always yields the same content. |
+| `sync_state_repository.py` | 45 | `get`, `list_for_user`, `upsert` | Per-source watermarks. |
+| `sync_batch_repository.py` | 22 | `create`, `get_for_user` | Stores each upload batch result keyed by `client_id` so a retry replays instead of duplicating. |
+| `__init__.py` | 21 | — | Re-exports all repository classes. |
+
+## 3.10 `backend/app/services/` — business logic (14 files)
+
+| File | Lines | Description |
+|---|---|---|
+| `auth_service.py` | 390 | The authentication engine: `issue_otp`, `signup`, `resend_code`, `verify_code`, `login`, `refresh_session`, `logout`, `change_password`, `social_login`, plus helpers (`identifier_of`, `find_user_by_identifier`, `_issue_session`, `_session_response`, `_dummy_hash` for timing-equalized login failures). Enforces duplicate-identity prevention, attempt limits, cooldown, and never reveals whether an account exists. |
+| `otp_providers.py` | 69 | The `OTPDeliveryProvider` interface — the **only** path a verification code takes out of the server. `SentOTP` record type; `InMemoryOTPProvider` (development — the code is readable for tests/Swagger); `EmailOTPProvider` and `SMSOTPProvider` (production **interfaces**, vendor injected via configuration, nothing hard-coded — ADR-0007); `get_otp_provider()` factory; `clear_dev_providers()` test helper. |
+| `social_providers.py` | 130 | The server-side social validation boundary (ADR-0008). `SocialIdentityProvider` interface; `SocialTokenError`; `VerifiedSocialIdentity`; `DevHmacSocialProvider` (development verifier using real HMAC-SHA256 signature checks so the full flow runs offline); `JwkSocialProvider` (production interface taking issuer/audience/JWKS URI); `sign_dev_social_token()` test helper; `get_social_provider()` factory. The client only ever sends a provider `id_token` string; the **server** validates signature, issuer, audience and expiry before believing any claim. |
+| `profile_service.py` | 110 | `read_profile` (lazily provisions an empty profile row on first read so audit timestamps exist), `update_profile` (partial semantics), and canonical unit helpers `canonical_height_cm`, `canonical_weight_kg`, `canonical_measurements` used by analytics, AI context, and reports. |
+| `health_record_service.py` | 243 | `HealthRecordService` class. Source-agnostic ingestion (Health Connect, HealthKit, manual, future integrations all reduce to the same tuple — the backend never branches on a vendor); technical-only validation; deterministic source-aware deduplication. |
+| `device_service.py` | 170 | `DeviceService` — idempotent registration, listing, ownership lookups, and the five-state sync status computation (`unknown`/`never_synced`/`synced`/`stale`/`error`). |
+| `sync_service.py` | 383 | `SyncService` implementing the backend half of the local-first boundary (ADR-0003) with **three layers of idempotency**: a retried `client_id` replays the stored batch result; a `client_record_id` is stored at most once per user; and the A6 dedup tuple catches equal measurements arriving under new client ids. Helpers `_change_cursor`, `_beyond`, `_parse_since`, `_invalid_record`, `_matches`. Per-record commits with metadata committed last, so an interruption never loses or corrupts state. |
+| `analytics_config.py` | 134 | **The single source of truth for analytics configuration and versioning.** Metric keys, canonical units, component weights, windows, thresholds, and the algorithm version references `pipeline_ref`, `trend_ref`, `baseline_ref`, `readiness_ref`, `insight_ref`. Weights exist here and nowhere else in the codebase. |
+| `analytics_math.py` | 321 | **Pure functions, no I/O.** `Sample`, `ResolvedRange`, `NormalizedSamples`; `round_value` (4-decimal engine-wide rounding), `clamp`, `mean`, `sample_stddev`, `window_ending`, `prior_baseline_window`, `month_start`, `next_month_start`, `bucket_of`, `bucket_labels` (ISO weeks and calendar months), `resolve_range`, `in_range`, `normalize_metric_samples` (unit normalization), `retain_window`, `days_with_records`, `canonical_unit`, `aggregate_samples`, `coverage`, `trend_summary` (ordinary-least-squares slope), `compute_baseline`. |
+| `readiness.py` | 546 | **The deterministic readiness engine — pure functions, no LLM, no I/O.** `ReadinessInputs` dataclass; `readiness_lookback_window`; six components — `_sleep_component`, `_baseline_component` (resting-HR trend), `_recovery_component` (self-reported), `_completeness_component` (data completeness), plus HRV and activity balance — each returning `available: false` with a `reason` when its input is missing or lacks history. `compute_readiness` combines them with the configured weights; `_confidence_level` derives confidence. `build_insights` produces deterministic observations (`_baseline_insights`, `_trend_insights`, `_missing_insights`, `_coverage_insight`). Missing data is **never invented**: unavailable components are excluded and if too little weight remains the score is withheld with `insufficient_data`. |
+| `ai_contract.py` | 285 | **Pure contract rules for AI, independent of any model.** `CONTRACT_VERSION`, `parse_version`, `is_compatible`, `require_compatible`, `require_capabilities`, `default_range`, `validate_range`, `select_metrics` (the allow-list), `extract_numbers`, `matches_published`, `unbacked_numbers`, `validate_content` (rejects replies containing numbers not backed by published analytics → error code `unbacked_number`), `reply_title`. |
+| `ai_service.py` | 671 | `AiService` — orchestrates the AI contract: builds the controlled `HealthContext` from A8 analytics output, enforces capabilities and version compatibility, applies daily quotas (429), validates incoming model replies against `ai_contract.validate_content`, and persists conversations/messages/insights. Logs counts and identifiers only — **never** health values, prompts, or replies. |
+| `report_service.py` | 379 | `report_ref` (algorithm provenance), `build_chart_series`, `build_metric_block`, `build_narrative`, `build_limitations`, `_window`, `_payload_sections`, `_doctor_profile`, `_window_sources`, `_metadata`, `_status_of`, and the `ReportService` class. Every number comes from the A8 engine; AI may contribute narrative text only. **No LLM anywhere in this module or its dependencies.** |
+| `__init__.py` | 13 | Re-exports the service classes. |
+
+## 3.11 `backend/alembic/` — migrations
+
+| File | Lines | Description |
+|---|---|---|
+| `env.py` | 43 | Alembic runtime. Imports `Base` and all models so autogenerate sees every table; reads the database URL from application settings; enables the SQLite `PRAGMA foreign_keys=ON` (SQLite disables FK enforcement by default — this makes the foreign-key tests real). |
+| `script.py.mako` | 15 | Mako template for generating new revision files. |
+| `versions/` | — | Six revisions (see Part 5.2). |
+
+## 3.12 `backend/tests/` — the test suite (21 files, 614 tests)
+
+| File | Test functions | Description |
+|---|---|---|
+| `conftest.py` | — | Shared fixtures. `db`: an **isolated in-memory SQLite** database per test with `StaticPool` (so the FastAPI worker thread and test thread share one connection) and FK enforcement enabled. `client`: a `TestClient` wired to that database via `app.dependency_overrides[get_db]`. `_auth_state` (autouse): clears the in-memory rate limiter and dev OTP providers between tests so tests cannot leak state into each other. |
+| `contract_examples.py` | — | **The canonical payload library —89 example entries.** One canonical example per public schema, shared by the documentation and the test suite so they cannot drift. Read-only reference material for the mobile developers. |
+| `test_health.py` | 3 | The A1 smoke tests: health, ready, root. |
+| `test_domain_a2_part1.py` | 9 | Domain model: database creation, migrations, CRUD, foreign keys, uniqueness, timestamps. |
+| `test_domain_a2_part2.py` | 5 | Repository queries and health-record persistence. |
+| `test_openapi_a3.py` | 9 | **The contract lock.** Asserts the exact frozen path inventory, which operations require bearer security, declared error responses, and resolvable `$ref`s. Also asserts no operation declares `501`. Deleting this file silently unfreezes v1. |
+| `test_contracts_a3.py` | 11 | Every schema has a canonical example whose key set matches the schema exactly — strict round-trip. Schema drift fails CI. |
+| `test_errors_a3.py` | 10 | Error envelope shape for 404/422/401/501/500/405, request-id echo/generation/truncation. |
+| `test_auth_a4.py` | 22 | Registration, duplicate email/phone, incorrect/correct password, logout, revoked session, unauthorized access. |
+| `test_auth_otp_a4.py` | 9 | Expired OTP, incorrect OTP, reused OTP, too many attempts, resend cooldown. |
+| `test_auth_social_a4.py` | 16 | Google/Apple happy paths; validation failures (bad signature, expired, wrong audience/issuer, malformed, missing subject → 401); unsafe-linking refusal (409); unverified email claim dropped; social throttling. |
+| `test_auth_ratelimit_a4.py` | 10 | Sliding-window math plus API 429s for login, signup, OTP verify, and OTP resend. |
+| `test_profile_a5.py` | 39 | Create, read, update, boundary values, partial-update behavior, cross-user access attempt, invalid data, persistence, audit timestamps, canonical unit helpers. |
+| `test_health_records_a6.py` | 36 | Creation, retrieval, date filtering, metric filtering, source filtering, pagination, duplicate handling, invalid data, unauthorized access. |
+| `test_sync_a7.py` | 24 | First sync, repeated sync, duplicate request, partial batch failure, malformed record, unauthorized sync, retry, interruption recovery. |
+| `test_analytics_math_a8.py` | 25 | Pure-math unit tests with fixed datasets and exact expected values. |
+| `test_readiness_a8.py` | 20 | Readiness engine: normal data, missing data, insufficient history, personal baseline. |
+| `test_analytics_api_a8.py` | 27 | Analytics API: date boundaries, duplicate records, cache/snapshot reuse, empty states. |
+| `test_ai_a9.py` | 61 (104 collected) | Valid request, invalid request, valid response, malformed AI response, missing data, version compatibility, plus model-independence guards including a repository scan asserting **no model or vendor name appears anywhere in the backend**. |
+| `test_devices_a10.py` | 19 | Auth boundary, idempotent registration replay, source allow-list, bounded lists, ownership 404, all five sync statuses. |
+| `test_reports_a10.py` | 24 | Report metadata/retrieval, **numbers identical to the A8 summary endpoint**, readiness withholding/embedding, doctor profile, truncation stated in limitations, window/key 422s, byte-identical determinism, user isolation. |
+| `__init__.py` | — | Package marker. |
+
+**Note on counts:** 379 `def test_` functions expand to **614 collected tests** because several are parametrized (e.g. the61 functions in `test_ai_a9.py` collect as 104 tests).
+
+## 3.13 `docs/` — 33 documents
+
+### `docs/api/` — the API contract (9 files)
+
+| File | Lines | Description |
+|---|---|---|
+| `mobile-contract.md` | 240 | **THE authoritative document for the Android/iOS developers.** Covers transport, authentication headers and flow, the error table, the local-first ownership matrix, the complete catalog of all 34 operations, enum definitions, canonical payload pointers, an acceptance checklist, and stability guarantees. |
+| `auth.md` | 223 | Authentication API walkthrough: email/phone XOR, 5-minute OTP, token formats, `/verify/resend` and `/social` sections, per-endpoint 401/409/429 behavior, security rules. |
+| `health.md` | 141 | Health records API: creation, idempotent replay, filtering by metric/source/device/date, pagination, technical validation, dedup semantics. |
+| `sync.md` | 200 | Synchronization API: status, upload, changes; batch limits; result semantics; retry/interruption behavior. |
+| `analytics.md` | 205 | Analytics API: readiness (including the explicit insufficient-data shape), trends, summary, window semantics. |
+| `ai.md` | 75 | AI API: the model-independent contract, `context.include` allow-list, reply validation, disclaimers. |
+| `reports.md` | 93 | Reports API: the four kinds, metadata, retrieval, structured payload, limitations. |
+| `profile.md` | 104 | Profile API: partial-update semantics, value+unit rules, validation. |
+| `openapi-notes.md` | 107 | How the OpenAPI document is generated and kept complete: security scheme, shared error responses, per-domain response declarations, path count. |
+
+### `docs/adr/` — Architecture Decision Records (9 files)
+
+| File | Lines | Decision |
+|---|---|---|
+| `ADR-0001-error-envelope.md` | 31 | One API error envelope with request IDs. |
+| `ADR-0002-auth-context.md` | 29 | Identity comes only from the authentication context. |
+| `ADR-0003-local-first-boundary.md` | 33 | Local-first boundary — explicit server operations only. |
+| `ADR-0004-contract-freeze.md` | 32 | Freeze contracts first, implement later (the 501-stub strategy used in A3). |
+| `ADR-0005-pagination.md` | 28 | Offset pagination for history, cursors for sync. |
+| `ADR-0006-stdlib-crypto.md` | 33 | Hash everything replayable with standard-library crypto (no passlib/bcrypt). |
+| `ADR-0007-otp-provider-seam.md` | 31 | OTP delivery behind a provider interface; no hard-coded vendor. |
+| `ADR-0008-social-identity-boundary.md` | 37 | Social sign-in is verified server-side and never auto-links. |
+| `ADR-0009-profile-name-and-separation.md` | 35 | Profile name lives in `users.display_name`; profile data stays out of credentials. |
+
+### `docs/domain/` (2 files)
+
+| File | Lines | Description |
+|---|---|---|
+| `overview.md` | 105 | The domain model: entity map for all 16 tables, the canonical HealthRecord design, key decisions. |
+| `health-data.md` | 98 | Canonical source-agnostic health records: value slots, provenance, the three source keys, mapping sketch for Health Connect/HealthKit/manual, technical-only data quality, dedup semantics, non-goals. |
+
+### `docs/engineering/` (16 files)
+
+| File | Lines | Description |
+|---|---|---|
+| `stack.md` | 25 | The chosen stack (Task A1). **Partially stale** — still says "No tables are defined yet" / "No revisions exist yet". |
+| `development.md` | 79 | Development guide: setup, run, migrate, test, lint. Documents the six revisions. |
+| `analytics.md` | 166 | Analytics engine design: determinism, versioning, components, baselines, insufficient-data policy. |
+| `synchronization.md` | 123 | Synchronization design: three idempotency layers, transaction/interruption model, cursor strategy. |
+| `ai-contract.md` | 86 | AI contract design: model independence, numerical truth, output validation, versioning. |
+| `backend-freeze.md` | 62 | **The freeze record**: what is frozen, the gate table, the implementation map, and the change policy for v1. |
+| `task-a1-report.md` | 105 | Phase report A1. |
+| `task-a2-report.md` | 99 | Phase report A2. |
+| `task-a3-report.md` | 151 | Phase report A3. |
+| `task-a4-report.md` | 202 | Phase report A4. |
+| `task-a5-report.md` | 87 | Phase report A5. |
+| `task-a6-report.md` | 170 | Phase report A6. |
+| `task-a7-report.md` | 206 | Phase report A7. |
+| `task-a8-report.md` | 152 | Phase report A8. |
+| `task-a9-report.md` | 147 | Phase report A9. |
+| `task-a10-final-report.md` | 175 | **Final report**: implemented functionality, tests passed, known limitations, technical debt, security findings, API version, database version, remaining integration work. |
+
+### `docs/security/` (1 file)
+
+| File | Lines | Description |
+|---|---|---|
+| `authentication.md` | 168 | Authentication security design and rationale: what is stored, password hashing, OTP lifecycle, sessions and rotation, rate limiting, the social validation boundary and anti-takeover decision table, configuration, limitations, test-coverage map. |
+
+---
+
+# PART 4 — ARCHITECTURE AND DATA FLOW
+
+## 4.1 The layer cake
+
+```
+   CLIENT (Android / iOS — not yet built)
+     │  HTTPS · JSON · Authorization: Bearer <token> · X-Request-ID
+     ▼
+┌──────────────────────────────────────────────────────────────────┐
+│ app/main.py — create_app(): FastAPI + middleware + handlers      │
+├──────────────────────────────────────────────────────────────────┤
+│ CROSS-CUTTING (app/core/)                                       │
+│   middleware.py  request-id tagging + X-Request-ID header        │
+│   errors.py      ApiError / ApiException → ONE envelope          │
+│   config.py      Settings from environment │
+│   security.py    scrypt hashing, HMAC tokens (stdlib only)       │
+│   rate_limit.py  in-process sliding window                       │
+├──────────────────────────────────────────────────────────────────┤
+│ HTTP (app/api/) │
+│   v1.py    /api/v1 prefix, tags, shared response declarations   │
+│   deps.py  require_context / require_user  ← ONLY identity source│
+│   health · auth · profile · records · devices · sync ·           │
+│   analytics · ai · reports │
+├──────────────────────────────────────────────────────────────────┤
+│ CONTRACT (app/schemas/)  ~95 Pydantic models, no logic          │
+├──────────────────────────────────────────────────────────────────┤
+│ LOGIC (app/services/)  14 modules │
+│   auth · otp_providers · social_providers · profile · │
+│   health_record · device · sync · analytics(_math/_config) ·     │
+│   readiness · ai(_contract) · report                             │
+├──────────────────────────────────────────────────────────────────┤
+│ DATA (app/repositories/)  10 modules, pure SQLAlchemy,          │
+│                            every query scoped by user_id         │
+├──────────────────────────────────────────────────────────────────┤
+│ PERSISTENCE (app/models/ 16 tables) + (app/db/ engine, session)  │
+│   alembic/versions/  6 migrations, head = a8b7c6d5e4f3           │
+│   SQLite file: backend/testp1.db                                 │
+└──────────────────────────────────────────────────────────────────┘
+```
+
+## 4.2 Request lifecycle
+
+```
+Client
+  → RequestIdMiddleware (tag request, echo X-Request-ID)
+  → require_user dependency (parse Bearer → user_id; else 401 envelope)
+  → router validates body/query against Pydantic schemas (else 422)
+  → service applies business rules (refuses via ApiException)
+  → repository runs a user-scoped SQL query
+  → SQLite
+  ← response serialized through the declared Pydantic response_model
+  ← X-Request-ID header on every response
+```
+
+## 4.3 Error flow
+
+Any layer refusing a request raises `ApiException(status, code, message, details)`. `core/errors.py` converts it — plus validation errors, HTTP errors, and unexpected exceptions — into the single envelope. **No endpoint can return a differently-shaped error.**
+
+## 4.4 Local-first data ownership (critical for the mobile teams)
+
+| Data | Source of truth | Sent to backend? | Backend table |
+|---|---|---|---|
+| Full raw measurement history | 📱 Device | Never in bulk | — |
+| Records the user chooses to upload | 📱 (copy kept) | Yes, via `POST /sync/upload` or `POST /health/records` | `health_records`, `health_provenance` |
+| Sync cursors / watermarks | 📱 | `since` / `next_cursor` values only | `sync_states`, `sync_batches` |
+| Account, profile, timezone | 📱 session copy | Yes | `users`, `user_profiles`, `sessions`, `identities` |
+| Device registry | 📱 generates `external_id` | Registration + status queries | `devices` |
+| Readiness / trends / summaries | Computed on demand | Read-only queries | `readiness_results` (+ cache) |
+| AI conversations | 📱 keeps a local echo | Only with explicit `context.include` | `conversations`, `chat_messages`, `insights` |
+| Reports | 📱 copy once fetched | Request + retrieval | `reports` |
+
+---
+
+# PART 5 — DOMAIN MODEL
+
+## 5.1 The 16 tables
+
+| Table | Purpose | Key constraints |
+|---|---|---|
+| `users` | Account + credentials | unique `email`, unique `phone`, `password_hash` |
+| `user_profiles` | Demographics/body metrics, kept separate from credentials | 1:1 with users |
+| `identities` | Social provider subjects (Google/Apple) | unique `(provider, subject)` |
+| `sessions` | Refresh tokens + revocation | FK → users |
+| `verification_codes` | Hashed OTPs with expiry/attempts | FK → users |
+| `health_sources` | Stable source-key catalogue | unique `source_key`, seeded by migration |
+| `devices` | Registered devices | unique `(user_id, external_id)` for idempotent registration |
+| `health_records` | **The canonical measurement** | indexes on `(user_id, metric_type, measured_at)`; unique dedup tuple; unique `(user_id, client_record_id)` |
+| `health_provenance` | Original vs ingestion timestamps, ingestion metadata | FK → health_records |
+| `sync_states` | Per-source watermarks | unique `(user_id, source_key)` |
+| `sync_batches` | Stored batch results for replay | unique `(user_id, client_id)` |
+| `insights` | Deterministic observations | FK → users |
+| `readiness_results` | Readiness snapshots with algorithm version + fingerprint | unique `(user_id, fingerprint)` |
+| `conversations` | AI conversation threads | FK → users |
+| `chat_messages` | Individual AI messages | FK → conversations |
+| `reports` | Stored report body + structured payload + metadata | unique `(user_id, key)` |
+
+## 5.2 The canonical HealthRecord
+
+One table serves **every** health metric — there is no per-metric table. `metric_type` is a free string, so new metrics (sleep, steps, HRV, temperature, oxygen saturation, blood pressure, weight, glucose, heart rate…) require **no schema change**.
+
+Fields: `id`, `user_id`, `metric_type`, numeric and text value slots, `unit`, `measured_at`, `source_key`, `source_record_id`, `device_id`, `client_record_id`, `created_at`, `updated_at`.
+
+**Source-agnostic by design:** Android Health Connect, iOS HealthKit, manual entry, and any future integration all reduce to the same tuple `(source_key, source_record_id, device_id, measured_at)`. The backend contains **no Android-specific and no iOS-specific logic anywhere.**
+
+**Deduplication (deterministic, source-aware):** duplicates are identified by the tuple `(user, metric, source, source_record_id, timestamp)` — **not** by equal values. Two genuinely separate measurements that happen to share a value are both stored.
+
+**Data quality:** validation is **technical only** (shape, finiteness, required value, physically impossible magnitudes). A technically valid but medically unusual measurement is stored as-is. **No medical interpretation is performed anywhere in this backend.**
+
+## 5.3 Migration chain (6 revisions, single head)
+
+| Order | Revision | Task | Content |
+|---|---|---|---|
+| 1 | `d67dc254f790` | A2 | Creates the15 domain tables with FKs, indexes, uniqueness, timestamps. |
+| 2 | `a41c9f3d5e67` | A4 | Auth behaviour columns/indexes. |
+| 3 | `b52d0e4f6a78` | A5 | Profile data columns (age, gender, height/weight value+unit). |
+| 4 | `c73afa41d209` | A6 | Seeds the health-source catalogue rows. |
+| 5 | `72ffbe210b19` | A7 | `sync_batches` table + `health_records.client_record_id`. |
+| 6 | `a8b7c6d5e4f3` | A8 | `readiness_results.algorithm_version` + `fingerprint`. **← current head** |
+
+A clean SQLite database can be built entirely by `alembic upgrade head`. The downgrade/upgrade round trip has been verified.
+
+---
+
+# PART 6 — API SURFACE
+
+Base path `/api/v1` ·29 paths · **34 operations · all implemented** · machine spec at `GET /openapi.json`, browsable at `GET /docs`.
+
+| # | Method | Path | Purpose |
+|---|---|---|---|
+| 1 | GET | `/health` | Liveness. Always 200. |
+| 2 | GET | `/ready` | Readiness incl. real database probe. |
+| 3 | POST | `/auth/signup` | Register with email **or** phone → issues OTP. |
+| 4 | POST | `/auth/verify` | Submit 6-digit OTP → returns session tokens. |
+| 5 | POST | `/auth/verify/resend` | Resend OTP (60 s cooldown; invalidates the previous code). |
+| 6 | POST | `/auth/login` | Password login (email or phone). |
+| 7 | POST | `/auth/social` | Google/Apple sign-in via provider `id_token`, verified server-side. |
+| 8 | POST | `/auth/refresh` | Refresh session with rotation. |
+| 9 | POST | `/auth/logout` | Revoke the current session. *(protected)* |
+| 10 | POST | `/auth/password/change` | Change password. *(protected)* |
+| 11 | GET | `/profile` | Read own profile (lazily provisioned). |
+| 12 | PATCH | `/profile` | Partial update. |
+| 13 | PUT | `/profile` | Partial update (identical semantics). |
+| 14 | GET | `/health/records` | List with metric/source/device/date filters + limit/offset paging. |
+| 15 | POST | `/health/records` | Create one record (idempotent replay → 200). |
+| 16 | GET | `/health/records/{record_id}` | Fetch one record (404 if foreign/absent). |
+| 17 | POST | `/devices` | Register device (idempotent 201/200; 409 on conflict). |
+| 18 | GET | `/devices` | List own devices. |
+| 19 | GET | `/devices/sources` | Health-source catalogue. |
+| 20 | GET | `/devices/{device_id}` | Fetch one device (404 if foreign). |
+| 21 | GET | `/devices/{device_id}/status` | Five-state sync status + `last_sync_at`. |
+| 22 | GET | `/sync/status` | Per-source watermarks + batch limits. |
+| 23 | POST | `/sync/upload` | Bounded, retry-safe batch upload; accepted/duplicates/rejected/failed. |
+| 24 | GET | `/sync/changes` | Cursor-based incremental pull with `has_more`. |
+| 25 | GET | `/analytics/readiness/latest` | Latest readiness (score **or** explicit insufficient-data). |
+| 26 | GET | `/analytics/trends` | Bucketed aggregates + coverage + trend + baseline. |
+| 27 | GET | `/analytics/summary` | Per-metric window summary. |
+| 28 | GET | `/ai/status` | AI capability/status + limits. |
+| 29 | POST | `/ai/context` | Controlled structured health context (allow-listed). |
+| 30 | POST | `/ai/analysis` | Deterministic numeric analysis. |
+| 31 | POST | `/ai/messages` | Chat request/response (+ daily quota 429). |
+| 32 | POST | `/reports` | Request a report by key (weekly / monthly / custom / doctor_summary). |
+| 33 | GET | `/reports` | Report metadata list. |
+| 34 | GET | `/reports/{report_id}` | Full retrieval: Markdown body + structured payload. |
+
+## 6.1 Error envelope
+
+```json
+{
+  "error": {
+    "code": "validation_error",
+    "message": "Human-readable description.",
+    "request_id": "5f2c...-...",
+    "details": [ { "field": "email", "message": "..." } ]
+  }
+}
+```
+`request_id` always equals the `X-Request-ID` response header. Error codes: `validation_error`, `unauthorized`, `forbidden`, `not_found`, `method_not_allowed`, `conflict`, `rate_limited`, `internal_error`.
+
+## 6.2 Enums the mobile app must honour
+
+- **DeviceStatus:** `unknown` · `never_synced` · `synced` · `stale` · `error`
+- **ReportStatus:** `pending` · `running` · `ready` · `failed`
+- **Sync result per item:** `accepted` · `duplicate` · `rejected` · `failed`
+- **AI:** `finish_reason`, `channel`, `provider` (`google` | `apple`), `intent`
+- **Error codes:** the eight listed above
+
+## 6.3 Frozen enums and versioning rules
+
+- `/api/v1` is **additive-only**: new optional fields may be added; nothing is renamed or removed.
+- Clients must **tolerate unknown keys** and have a default arm in every enum switch.
+- Pagination has two distinct styles that must not be mixed: **offset** (`page.limit/offset/has_more/total`) for history, **cursor** (`since`/`next_cursor` + `has_more`) for sync (ADR-0005).
+- Analytics windows are **start-inclusive, end-exclusive**.
+
+---
+
+# PART 7 — THE DEVELOPMENT PROCESS (PROMPTS A00 → A10)
+
+## 7.1 The methodThe backend was built in **eleven sequential phases**. The method was deliberately strict:
+
+1. **One phase = one fresh AI session = one prompt.** A fresh context per phase is what kept each step clean and auditable.
+2. **Every phase had a written specification** (below — the exact prompts used).
+3. **Every phase ended with a machine-checked gate:** run the test suite, run the linter/formatter, run the migration, and verify the running server. No gate output = phase not done.
+4. **Every phase produced a report** (`docs/engineering/task-aN-report.md`) recording files changed, decisions, problems encountered, and remaining warnings.
+5. **Contracts were frozen before implementation.** Task A3 wrote the entire API contract as schemas + documentation with `501 not_implemented` stubs — before any of the behaviour existed. Later tasks then implemented to that frozen contract, and a test (`test_openapi_a3.py`) enforces it permanently.
+6. **Hard prohibitions were respected in every prompt:** never start the next task; never modify unrelated parts; never invent endpoints; never commit to git unless told; stop after the final phase.
+7. **Discipline held throughout:** the repository was never modified outside `Test-P1`, no application code was written before its phase, and **no git commit was ever made** (the repo still has zero commits).
+
+**Phase dependency chain:**
+```
+A00 scaffold → A1 foundation → A2 domain+DB → A3 contracts (FROZEN) → A4 auth
+ → A5 profile → A6 health records → A7 sync → A8 analytics → A9 AI contract
+   → A10 reports + integration review + BACKEND FREEZE
+```
+
+---
+
+## PROMPT A00 — CREATE PROJECT FOLDER
+
+```
+TEST P1 — TASK 00
+CREATE PROJECT FOLDER
+
+OBJECTIVE
+Create the initial Test P1 project folder using the VS Code integrated terminal.
+
+IMPORTANT
+- Use the VS Code terminal. Do not create the folder manually through File Explorer.
+- Do not start implementing any application code yet.
+
+OPERATING SYSTEM: Windows 11
+PROJECT NAME: Test-P1
+LOCATION: Create the project in the current VS Code terminal working directory.
+
+STEPS
+1. Inspect the current terminal working directory.
+2. Confirm where the folder will be created.
+3. Create a folder named: Test-P1
+4. Enter the Test-P1 directory.
+5. Initialize Git with: git init
+6. Create the following empty directories: backend, android, ios, docs, tests, scripts
+7. Create an empty README.md file.
+8. Create a .gitignore file appropriate for a Python backend + Android/iOS project.
+9. Open/inspect the resulting directory structure.
+10. Do not install dependencies. 11. Do not create application code.
+12. Do not modify anything outside the Test-P1 folder.
+
+EXPECTED STRUCTURE
+Test-P1/
+├── backend/
+├── android/
+├── ios/
+├── docs/
+├── tests/
+├── scripts/
+├── .gitignore
+└── README.md
+
+IMPORTANT
+The Android and iOS directories are intentionally created now even though their
+implementation will be handled later.
+Do not use Docker, PostgreSQL, Redis, Flutter, Node.js or any other technology.
+
+SUCCESS CONDITION
+The Test-P1 folder exists in the terminal's original working directory, Git is
+initialized, and the exact directory structure above exists.
+
+At the end: run a command that displays the directory structure; run git status;
+report the exact project path.
+
+STOP. Do not proceed to Task A1.
+```
+**Result:** Created at `C:\Users\Salar_vljd\Desktop\1\Test-P1`, `git init` run, six empty directories, `.gitignore`, empty `README.md`. Android/iOS placeholders deliberately created early.
+
+---
+
+## PROMPT A1 — FOUNDATION
+
+```
+TEST P1 — BACKEND TASK A1
+FOUNDATION
+
+PROJECT SCOPE
+- Android + iOS mobile clients will exist, but you are NOT implementing mobile code.
+- Backend is Python. Framework is FastAPI. Database is SQLite.
+- No PostgreSQL. No Redis. No Docker. No microservices. No cloud AI. No fine-tuning.
+
+LANGUAGE RULE
+Use English for source code, class names, variable names, database names, API paths,
+JSON field names, logs, tests, and documentation. Farsi is ONLY for user-facing
+mobile UI and is NOT part of this backend task.
+
+TARGET STRUCTURE
+Test-P1/
+├── backend/
+│   ├── app/{api,core,db,models,schemas,repositories,services}/ and main.py
+│   └── tests/
+├── docs/  ├── scripts/  ├── .gitignore  └── README.md
+
+PYTHON — Use Python 3.13. Create a local virtual environment. Use pip and
+requirements/pyproject configuration in a simple reproducible way. Install only what
+is actually needed. At minimum prepare for: FastAPI, Uvicorn, Pydantic, SQLAlchemy,
+Alembic, pytest, httpx, Ruff. Do not add unnecessary packages.
+
+FASTAPI — Create GET /api/v1/health and GET /api/v1/ready.
+The application must start successfully.
+
+DATABASE — Prepare SQLite configuration but do not create the complete schema yet.
+
+CONFIGURATION — Use environment variables/configuration objects. Create .env.example.
+Never commit real secrets.
+
+QUALITY — Configure Ruff. Configure pytest. Create basic tests.
+
+DOCUMENTATIONCreate docs/engineering/stack.md and docs/engineering/development.md.
+Document: Python version, FastAPI, SQLite, SQLAlchemy, Alembic, testing,
+formatting/linting, how to start the backend.
+
+IMPORTANT — Do not implement authentication, users, health records, AI, reports,
+analytics.
+
+SUCCESS CONDITION
+From a clean checkout a developer can: create the venv, install dependencies, start
+FastAPI, open /api/v1/health, run pytest, run Ruff.
+
+Before finishing: run tests, run Ruff, start the server, verify endpoints.
+Create docs/engineering/task-a1-report.md reporting exactly: files created,
+dependencies, commands executed, tests, problems, remaining warnings.
+
+STOP. Do not start A2.
+```
+**Result:** 18 files created. **Encountered a real problem:** `pip` and `uv` repeatedly timed out fetching `.metadata` from PyPI while direct wheel downloads worked. Resolved by downloading 34 wheels via `Invoke-WebRequest` (URLs from the PyPI JSON API) into a local folder and installing with `pip install --no-index`. 3 tests passing; Ruff clean; server started and `/api/v1/health`, `/api/v1/ready`, `/docs` all verified live.
+
+---
+
+## PROMPT A2 — SQLITE DATABASE AND DOMAIN MODEL
+
+```
+TEST P1 — BACKEND TASK A2
+SQLITE DATABASE AND DOMAIN MODEL
+
+Read A1 and its documentation before changing anything.
+
+OBJECTIVE
+Create the canonical backend domain model and SQLite persistence layer.
+
+TECHNOLOGY: SQLite, SQLAlchemy 2.x, Alembic.
+
+ARCHITECTURE
+API → service/application layer → domain model → repository → SQLAlchemy.
+Do not expose SQLAlchemy models directly from API endpoints.
+
+DOMAIN ENTITIES — create appropriate models for:
+User, UserProfile, Identity, Session, VerificationCode, HealthSource, Device,
+HealthRecord, HealthProvenance, SyncState, Insight, ReadinessResult, Conversation,
+ChatMessage, Report.
+Do not over-engineer relationships that P1 does not need.
+
+HEALTH RECORD — a canonical HealthRecord must support: id, user_id, metric_type,
+numeric/text value as appropriate, unit, timestamp, source, device_id when known,
+source_record_id when available, provenance, created_at, updated_at.
+The model must allow future health metrics without redesigning the entire database.
+
+MANUAL MEASUREMENT SUPPORT — prepare for heart rate, blood pressure, glucose,
+weight, oxygen saturation, temperature. Do not implement medical interpretation.
+
+DATABASE — Implement SQLAlchemy models, Alembic, initial migration, foreign keys,
+indexes, uniqueness constraints, timestamps.
+
+REPOSITORIES — create repositories for the core entities where useful.
+Repositories must be testable without FastAPI.
+
+TESTS — test database creation, migrations, insert/update/delete, foreign keys,
+uniqueness, repository queries, health record persistence, timestamps.
+
+IMPORTANT — Do not create API endpoints for all models yet. Do not implement
+authentication behavior yet. Do not implement analytics yet.
+
+SUCCESS CONDITION
+A clean SQLite database can be created entirely through Alembic and the canonical
+domain model can be persisted/retrieved through repositories.
+
+Create docs/domain/ and docs/engineering/task-a2-report.md.
+Document the domain model and important decisions.
+
+Run: migration, tests, Ruff. STOP.
+```
+**Result:** 15 tables created via migration `d67dc254f790`; 11 repositories; 14 new tests (17 total). Clean-database creation and a downgrade/upgrade round trip both verified. Ruff violations (43 → 0) fixed via per-file-ignores for generated migrations and `datetime.UTC` modernization.
+
+---
+
+## PROMPT A3 — API CONTRACTS AND SYSTEM BOUNDARIES
+
+```
+TEST P1 — BACKEND TASK A3
+API CONTRACTS AND SYSTEM BOUNDARIES
+
+Read all A1-A2 documentation.
+
+OBJECTIVE
+Define the stable contract between backend and mobile applications.
+Mobile applications will be Android and iOS. Mobile implementation is NOT part of
+this task. Create versioned APIs under /api/v1/.
+
+CREATE CONTRACTS FOR
+Authentication: signup, verification, login, logout, refresh/session, password change.
+Profile: get profile, update profile.
+Health: health record retrieval, creation when needed, filtering, date-range queries.
+Devices: register device, device status, health-source information.
+Synchronization: sync status, upload/sync contract, incremental synchronization metadata.
+Analytics: readiness result, trends, summary data.
+AI: AI capability/status, AI request, AI response contract.
+Reports: report request, report metadata, report retrieval/status.
+
+IMPORTANT ARCHITECTURE
+The mobile application is local-first. Do NOT design the backend assuming that every
+raw health record must permanently live on the server. The backend should support
+explicitly defined server operations. Clearly document: what stays local, what can be
+sent to the backend, why it is sent, what the backend stores.
+
+JSON CONTRACTS — Use Pydantic schemas. Every public API request/response must have
+explicit schemas. Do not return database models directly.
+
+ERROR FORMAT — define one consistent API error format including a machine-readable
+error code, a human-readable message, and a request ID when appropriate.
+
+SECURITY — Never accept user identity from a request body when it should come from
+authentication context.
+
+OPENAPI — Ensure FastAPI generates complete OpenAPI documentation.
+
+Create: docs/api/openapi-notes.md, auth.md, health.md, sync.md, analytics.md, ai.md,
+reports.md, and a concise docs/api/mobile-contract.md — the primary contract for the
+Android/iOS developer.
+
+IMPORTANT — Do not implement every endpoint's business logic yet. The goal is to freeze
+contracts and boundaries. Create ADRs for important decisions.
+
+TEST — Add schema/serialization tests.
+
+SUCCESS CONDITION
+A mobile developer can read docs/api/mobile-contract.md and know exactly what requests
+and responses the app must implement.
+
+Create docs/engineering/task-a3-report.md. STOP.
+```
+**Result:** **29 paths / 34 operations contracted and frozen**, with `501 not_implemented` stubs. 56 schemas each given a canonical example asserted against the schema by strict key-set round-trip. 5 ADRs written (0001–0005). **140 new tests (157 total).** The new tests caught a real bug: the error-envelope helper was emitting a flat body instead of the `{"error": ...}` wrapper.
+
+---
+
+## PROMPT A4 — AUTHENTICATION
+
+```
+TEST P1 — BACKEND TASK A4
+AUTHENTICATION
+
+Read A1-A3 first.
+
+OBJECTIVE
+Implement the complete backend authentication system according to the A3 API contracts.
+
+SUPPORTED AUTHENTICATION: 1. Email + password  2. Phone + password
+3. Google identity  4. Apple identity
+
+EMAIL/PHONE OTP — Implement: six-digit OTP, five-minute expiration, one-time use,
+previous OTP invalidation, attempt limit, resend cooldown, rate limiting.
+Never store plaintext OTPs. Create a provider interface: OTPDeliveryProvider. Create
+development implementations that allow local testing. Create production provider
+interfaces for email and SMS. Do not hard-code a vendor.
+
+PASSWORD — Use a modern password hashing approach suitable for production.
+Never store plaintext passwords.
+
+LOGIN — Implement signup, verification, login, logout, session handling, session
+expiration, session revocation, password change.
+
+SOCIAL LOGIN — Create provider interfaces and backend validation boundaries for Google
+and Apple. Do not trust identity information simply because it came from the mobile client.
+
+ACCOUNT SAFETY — Prevent duplicate identities, account takeover through unsafe linking,
+login using another user's identity, unrestricted OTP guessing.
+
+RATE LIMIT: login, signup, OTP verification, OTP resend.
+
+TESTS — Thoroughly test: registration, duplicate email, duplicate phone, incorrect
+password, correct password, expired OTP, incorrect OTP, reused OTP, too many attempts,
+resend cooldown, logout, revoked session, unauthorized request, social identity
+validation failures.
+
+Do not implement mobile UI.
+
+SUCCESS CONDITION
+All authentication behavior works through automated API/integration tests.
+
+Update docs/api/auth.md, docs/security/authentication.md, docs/engineering/task-a4-report.md.
+Run all tests and Ruff. STOP.
+```
+**Result:** All 8 auth operations implemented. 6-digit OTP with full lifecycle; `OTPDeliveryProvider` interface + in-memory dev provider + email/SMS production interfaces; **stdlib-crypto hashing (scrypt + HMAC) with zero new dependencies** (ADR-0006); social verification server-side behind a provider seam (ADR-0007/0008). **57 new tests (218 total).** Also created ADRs 0006–0008 (the code docstrings already referenced them).
+
+---
+
+## PROMPT A5 — USER PROFILE SYSTEM
+
+```
+TEST P1 — BACKEND TASK A5
+USER PROFILE SYSTEM
+
+Read previous tasks first.
+
+OBJECTIVE
+Implement the user profile system described in the Test P1 requirements.
+
+PROFILE DATA — Support: name, age, gender, height, weight. These values are used by
+profile, analytics, AI context, and reports. Separate profile information from
+authentication credentials.
+
+API — Implement GET /api/v1/profile and PUT /api/v1/profile. Only authenticated users
+may access their own profile. Never trust user_id from the request to determine ownership.
+
+VALIDATION — Validate required fields, type, ranges for technically impossible values,
+and unit consistency. Do not make clinical judgments.
+
+AUDITABILITY — Track created_at and updated_at.
+
+TESTS — Test create profile, read profile, update profile, unauthorized access,
+cross-user access attempt, invalid data, partial update behavior, persistence.
+
+Update API documentation. Create docs/engineering/task-a5-report.md.
+
+SUCCESS CONDITION
+Authentication and profile work together correctly and are fully tested. STOP.
+```
+**Result:** Profile columns added via migration `b52d0e4f6a78`. GET + PATCH + PUT (PUT aliased to identical partial semantics) implemented. `canonical_height_cm` / `canonical_weight_kg` helpers added for downstream consumers. ADR-0009 written. **39 new tests (257 total).**
+
+---
+
+## PROMPT A6 — HEALTH DATA API
+
+```
+TEST P1 — BACKEND TASK A6
+HEALTH DATA API
+
+Read all previous documentation.
+
+OBJECTIVE
+Implement the backend health-data service around the canonical HealthRecord model.
+
+IMPORTANT — The health record model must be source-agnostic. Possible sources include
+Android Health Connect, iOS HealthKit, manual input, and future device integrations.
+The backend must not contain Android-specific or iOS-specific business logic.
+
+HEALTH RECORD — Support metric_type, value, unit, timestamp, source, device,
+source_record_id, provenance.
+
+API OPERATIONS — Implement according to A3. Create/accept health records where
+explicitly required. Read by metric, by date range, by source, by device. Support
+pagination for large results. Do not load unlimited history into memory.
+
+PROVENANCE — Preserve source, source record ID, device, original timestamp where
+relevant, and ingestion timestamp.
+
+DATA QUALITY — Implement technical validation. Reject malformed records. Do not reject
+a technically valid measurement merely because it looks medically unusual.
+
+DEDUPLICATION — Create deterministic source-aware duplicate handling. Do not
+deduplicate only because two measurements have equal values.
+
+AUTHORIZATION — A user must only access their own records.
+
+TESTS — Test creation, retrieval, date filtering, metric filtering, source filtering,
+pagination, duplicate handling, invalid data, unauthorized access.
+
+Update docs/api/health.md and docs/domain/health-data.md.
+Create docs/engineering/task-a6-report.md.
+
+SUCCESS CONDITION
+The backend provides a stable, source-independent health-data API that Android and iOS
+can use. STOP.
+```
+**Result:** Health-source catalogue seeded via migration `c73afa41d209`. All 3 record operations implemented with filtering, paging, provenance, technical-only validation, and deterministic source-aware dedup (dedup tuple excludes values). **36 new tests (293 total).** Two real defects caught by the new tests: `StrictFloat` needed so `True` could not coerce to `1.0`, and the injected `Response` was needed to return 201 vs 200 correctly.
+
+---
+
+## PROMPT A7 — HEALTH SYNCHRONIZATION SERVICE
+
+```
+TEST P1 — BACKEND TASK A7
+HEALTH SYNCHRONIZATION SERVICE
+
+Read all previous tasks.
+
+OBJECTIVE
+Implement the backend side of synchronization without turning the backend into the
+only health-data source.
+
+ARCHITECTURE — Mobile health data may exist locally first. Backend synchronization is
+an explicit operation. Implement contracts for: sync status, sync cursor, upload
+batches, synchronization metadata, retry-safe requests.
+
+IDEMPOTENCY — Synchronization must be safe to repeat. The same health record must not
+become multiple records because the same request is retried. Use stable source
+identifiers/idempotency where available.
+
+BATCHING — Support batches rather than requiring one HTTP request per health sample.
+Handle partial failures, validation failures, duplicate samples, retry, and interrupted
+synchronization.
+
+SYNC RESULT — Return structured information: accepted, rejected, duplicated, failed.
+Do not silently discard records.
+
+SECURITY — Ensure authenticated user ownership, no cross-user writes, no
+client-controlled ownership, no sensitive data in logs.
+
+IMPORTANT — Do not invent a cloud synchronization strategy beyond what is required
+for P1. Keep the synchronization interfaces extensible.
+
+TESTS — Test first sync, repeated sync, duplicate request, partial batch failure,
+malformed record, unauthorized sync, retry, interruption recovery.
+
+Document docs/api/sync.md and docs/engineering/synchronization.md.
+Create docs/engineering/task-a7-report.md. STOP.
+```
+**Result:** Migration `72ffbe210b19` added `sync_batches` + `health_records.client_record_id`. **Three independent idempotency layers** implemented (batch replay by `client_id`, row uniqueness by `client_record_id`, dedup tuple). Per-record commits with metadata committed last so an interruption cannot corrupt state. **24 new tests (319 total).** The tests caught that a batch row committed too early could leave a retry tombstone.
+
+---
+
+## PROMPT A8 — DETERMINISTIC ANALYTICS AND READINESS
+
+```
+TEST P1 — BACKEND TASK A8
+DETERMINISTIC ANALYTICS AND READINESS
+
+Read previous tasks.
+
+OBJECTIVE
+Implement the health analytics engine.
+
+CRITICAL RULE — Do NOT use an LLM. All official numerical calculations must be
+deterministic.
+
+IMPLEMENT — Date-range analytics: daily, weekly, monthly, custom range. For applicable
+metrics: average, minimum, maximum, count, trend, data coverage.
+
+BASELINE — Create user-specific baselines where enough historical data exists.
+
+READINESS — Implement a configurable readiness score from 0-100. Initial components:
+sleep, resting heart-rate trend, activity balance, HRV where available, self-reported
+recovery, data completeness. Do not scatter weights throughout the codebase. Create:
+ReadinessScore, ReadinessComponent, ReadinessConfidence, Baseline.
+
+INSUFFICIENT DATA — The system must explicitly represent insufficient data. Never invent
+missing values. The output must distinguish: score, confidence, missing components,
+data coverage.
+
+INSIGHTS — Generate deterministic observations such as increase/decrease from personal
+baseline, detected trend, missing data, changed coverage. Do not generate diagnoses.
+
+VERSIONING — Every analytics algorithm must have a version, so future reports can
+identify which calculation produced the result.
+
+TESTING — Use fixed datasets with exact expected results. Test normal data, missing
+data, insufficient history, date boundaries, duplicate records, personal baseline,
+readiness.
+
+Create docs/engineering/analytics.md and docs/engineering/task-a8-report.md.
+
+SUCCESS CONDITION
+Same input data + same algorithm version = same output. STOP.
+```
+**Result:** Migration `a8b7c6d5e4f3` added `algorithm_version` + `fingerprint` to readiness snapshots (fingerprinted for read-through caching). Four new modules: `analytics_config.py` (single home for all weights/versions), `analytics_math.py` (pure math), `readiness.py` (six weighted components), `analytics_service.py` (orchestration). **110 new tests (429 total).** The tests caught three genuine defects: component `contribution` was 100× too large, `sample_stddev` bypassed the engine-wide 4-decimal rounding, and `normalize_metric_samples` wrongly excluded every sample of metrics without a configured canonical unit.
+
+---
+
+## PROMPT A9 — MODEL-INDEPENDENT AI CONTRACT
+
+```
+TEST P1 — BACKEND TASK A9
+MODEL-INDEPENDENT AI CONTRACT
+
+Read the complete architecture before implementing.
+
+OBJECTIVE
+Create the backend contract for application AI without coupling the system to a
+specific model.
+
+IMPORTANT — There is: NO fine-tuning, NO model training, NO Ollama dependency, NO
+mandatory cloud AI, NO specific model dependency. The actual AI runtime will be
+handled on the mobile side.
+
+BACKEND RESPONSIBILITY — The backend should only define the structured contract needed
+by the application. Create: AIAnalysisRequest, AIAnalysisResult, AIChatRequest,
+AIChatResponse, AIModelMetadata, AIModelCapabilities.
+
+OPERATIONS — Support contract definitions for: health summary, insight explanation,
+weekly recap, monthly recap, chatbot response, basic health question response.
+
+HEALTH CONTEXT — AI should receive controlled structured context. Do not give an LLM
+unrestricted database access. Define a HealthContext structure that may contain:
+selected date range, selected metrics, analytics results, trends, readiness, data
+coverage, relevant profile information.
+
+NUMERICAL TRUTH — Analytics remains the source of truth for numbers. AI may explain
+numbers supplied to it. AI must not become the source of official calculated values.
+
+OUTPUT VALIDATION — Define strict schemas for AI output. Malformed AI output must be
+rejected.
+
+MODEL INDEPENDENCE — The contracts must work with a larger local model, a smaller
+local model, or another future model. The rest of the backend must not refer to Qwen,
+Gemma, Ollama or any specific model name.
+
+API — Implement only the backend endpoints necessary for these contracts. Do not
+implement an AI model.
+
+TESTS — Test valid request, invalid request, valid response, malformed AI response,
+missing data, version compatibility.
+
+Create docs/engineering/ai-contract.md, docs/api/ai.md, docs/engineering/task-a9-report.md.
+
+SUCCESS CONDITION
+A future mobile AI implementation can change models without changing the backend's
+fundamental API contract. STOP.
+```
+**Result:** `ai_contract.py` (pure validation/versioning rules) + `ai_service.py` (orchestration, context building, quota, reply validation). All 4 AI operations implemented. **104 new tests (571 total)**, including a repository-wide scan asserting no model or vendor name appears anywhere in the backend. This pass also fixed a documentation defect: `docs/api/ai.md` had inherited A3-era vendor names (`provider: openai`, `model: gpt-4o-mini`) in its examples — rewritten vendor-free.
+
+---
+
+## PROMPT A10 — REPORT SERVICE, FINAL INTEGRATION AND BACKEND FREEZE
+
+```
+TEST P1 — BACKEND TASK A10
+REPORT SERVICE, FINAL INTEGRATION AND BACKEND FREEZE
+
+Read every previous task and all architecture documents.
+
+OBJECTIVE
+Finish the backend P1 implementation and prepare a stable backend contract for the
+Android/iOS developers.
+
+REPORT TYPES — Support weekly, monthly, custom date range, doctor-oriented summary.
+
+REPORT DATA — Reports must use deterministic analytics. Create structured objects for:
+report, section, metric, chart data, narrative, metadata, data coverage, source information.
+
+NUMERICAL DATA — Charts and numerical values must come from the analytics engine. AI
+may provide narrative text through the A9 contract. Never let AI invent measurements,
+averages, ranges, dates, or chart values.
+
+DOCTOR SUMMARY — Include structured support for profile, reporting period, key metrics,
+trends, changes, data coverage, data sources, limitations. Do not generate diagnoses.
+
+PDF — The actual PDF may be generated locally by mobile. The backend should provide
+structured report data and metadata rather than requiring the backend to render the PDF.
+
+FINAL API REVIEW — Check every API for authentication, authorization, validation,
+pagination, errors, ownership, logging, and stable response schemas.
+
+SECURITY REVIEW — Search the entire repository for plaintext passwords, plaintext OTPs,
+secrets, tokens in logs, unsafe user ownership, debug endpoints, accidental sensitive
+logging.
+
+TESTING — Run all: unit tests, integration tests, API tests, database migration tests,
+authentication tests, health-data tests, synchronization tests, analytics tests, AI
+contract tests, report tests.
+
+FINAL CONTRACT — Update docs/api/mobile-contract.md. This must be the single
+authoritative document that the mobile developer uses. Include authentication, profile,
+health, sync, analytics, AI, reports, errors, authentication headers, and
+request/response examples. Do not change the API contract casually after this point.
+
+Create docs/engineering/backend-freeze.md and docs/engineering/task-a10-final-report.md.
+The final report must contain: implemented functionality, tests passed, known
+limitations, technical debt, security findings, API version, database version, and
+remaining integration work.
+
+SUCCESS CONDITION
+The backend is runnable from a clean checkout, migrations work, tests pass, and the
+mobile developer has a stable documented API.
+
+STOP COMPLETELY AFTER THIS TASK.
+```
+**Result:** The last 8 operations (devices + reports) implemented; the global `501` declarations were **retired entirely**. 43 new tests (614 total). The final API review surfaced four real defects that were then fixed: a stray `_Part2` marker in `report_service.py`, a broken f-string in `build_limitations`, a wrong unit source, and a default-window off-by-one (7/30 inclusive days, not 8/31). It also discovered that the `Report` model has **no `status` column** — rather than add a migration, status is *derived* (stored content ⇒ `ready`), which is documented. `mobile-contract.md` rewritten as the authoritative 240-line contract. Backend formally **frozen**.
+
+---
+
+# PART 8 — QUALITY GATES AND EVIDENCE
+
+## 8.1 Final verified state
+
+| Gate | Command | Result |
+|---|---|---|
+| Tests | `pytest` | **614 passed**, 0 failed, 0 errors, 0 skipped |
+| Lint | `ruff check .` | All checks passed (exit 0) |
+| Format | `ruff format --check .` | 87 files already formatted (exit 0) |
+| Migrations | `alembic current` | `a8b7c6d5e4f3 (head)` — single head |
+| Import | `python -c "from app.main import app"` | OK |
+| Live server | `uvicorn app.main:app` | `/api/v1/health` 200, `/docs` 200, `/openapi.json` → 29 paths |
+
+## 8.2 Standard commands
+
+```powershell
+cd Test-P1\backend
+
+# environment (first time only)
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+
+# database
+.\.venv\Scripts\alembic.exe upgrade head
+
+# run
+.\.venv\Scripts\uvicorn.exe app.main:app --reload --port 8000
+
+# quality gate
+.\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\ruff.exe check .
+.\.venv\Scripts\ruff.exe format --check .
+```
+
+## 8.3 Dependencies (exact)
+
+**Runtime:** `fastapi==0.116.2`, `uvicorn[standard]==0.34.3`, `pydantic==2.13.4`, `pydantic-settings==2.15.0`, `SQLAlchemy==2.0.54`, `alembic==1.15.2`
+**Dev:** `pytest==8.4.2`, `httpx==0.28.1`, `ruff==0.8.6`
+**Python:** 3.13 · **No cryptography library** — hashing and token signing use the standard library only (ADR-0006).
+
+---
+
+# PART 9 — KNOWN LIMITATIONS AND TECHNICAL DEBT
+
+| # | Item | Status |
+|---|---|---|
+| 1 | **No account/data deletion endpoint** | Not implemented. Server-side wipe is a future backend task. |
+| 2 | **`reports` has no `status` column** | Status is *derived* (stored content ⇒ `ready`). `pending`/`running`/`failed` are reserved for a future async generator. No async report queue exists. |
+| 3 | **Rate limiting is in-process** | A single-process sliding window (`core/rate_limit.py`). It does not survive restart and does not coordinate across workers. The seam for Redis exists but is not wired. |
+| 4 | **OTP delivery is memory-only** | `InMemoryOTPProvider` for development. `EmailOTPProvider`/`SMSOTPProvider` are interfaces with no vendor implementation — deliberately, so no vendor is hard-coded. |
+| 5 | **Social verification is a dev HMAC verifier** | `DevHmacSocialProvider` verifies real HMAC signatures so the flow runs offline, but it is not Google's or Apple's JWKS verification. `JwkSocialProvider` is the production interface. |
+| 6 | **No CORS middleware** | Native mobile apps do not need it. It would only be needed for browser previews. |
+| 7 | **Secrets have development defaults** | `SECRET_KEY`, `google_dev_token_secret`, `apple_dev_token_secret` all have insecure defaults that **must** be overridden via environment in any real deployment. |
+| 8 | **SQLite is single-writer** | Fine for P1 scale; not suitable for concurrent multi-user load without changing the database. |
+| 9 | **Stale docstrings** | `app/db/session.py` says "No tables are defined yet" and `docs/engineering/stack.md` says "No revisions exist yet". Both predate A2 and are inaccurate. |
+| 10 | **Report metric cap** | Reports cap at 12 metrics per metric block; the truncation is explicitly stated in the report's own `limitations` rather than silently applied. |
+| 11 | **Reserved-but-unused vocabulary** | Sync `failed` code `out_of_order` and `SyncChangeItem.op = "delete"` are reserved for future use; nothing emits them yet. |
+| 12 | **Git has zero commits** | Everything is untracked. There is no baseline to diff against and no tag history. |
+
+---
+
+# PART 10 — HANDOFF INSTRUCTIONS FOR THE RECEIVING AI
+
+If you are an AI receiving this document, here is how to work on this project:
+
+**Read first, in this order:**
+1. `docs/api/mobile-contract.md` — the frozen contract you must not break.
+2. `docs/engineering/backend-freeze.md` — what is frozen and the change policy.
+3. `docs/adr/` — the nine decisions that explain why the code looks the way it does.
+4. This document's Parts 4–6 — the architecture, data model, and API surface.
+
+**Rules you must follow:**
+- **Do not change the API contract casually.** v1 is additive-only: you may add optional fields; you may not rename or remove anything. `backend/tests/test_openapi_a3.py` and `test_contracts_a3.py` enforce this — if they fail, you broke the contract.
+- **Never accept `user_id` from a request body, query, or path.** Identity comes only from `require_user` / `require_context` (ADR-0002). There is a negative test for this.
+- **Never return an ORM model from an endpoint.** Add or extend a Pydantic schema in `app/schemas/`, and add a canonical example to `backend/tests/contract_examples.py` in the same change.
+- **Layer discipline is enforced by review, not the compiler.** router → service → repository → model. Repositories must not import FastAPI; services must not touch SQL directly.
+- **Determinism is a hard requirement for analytics.** No randomness, no wall-clock reads inside calculations, no LLM. Same data + same algorithm version must produce identical output.
+- **Never invent missing data.** Insufficient data must be represented explicitly, never imputed.
+- **Do not add a vendor, a cloud service, or an LLM dependency.** Seams exist for these; implement them per deployment.
+- **No medical interpretation and no diagnoses** anywhere in this codebase.
+- **Log nothing sensitive** — no tokens, no health values, no AI prompts or replies.
+
+**Before declaring any work complete, run and show the output of:**
+```
+python -m pytest
+ruff check .
+ruff format --check .
+alembic current
+```
+
+**Conventions:** English everywhere · 100-column lines · `ruff` rules E/F/I/UP · target Python 3.13 · type hints on public functions · module and function docstrings explaining *why*, not just *what* · one task = one focused change with a written report.
+
+---
+
+**END OF DOCUMENT.**
