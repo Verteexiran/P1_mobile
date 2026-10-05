@@ -1,0 +1,86 @@
+{
+  "@@locale": "fa",
+
+  "appTitle": "Test-P1",
+
+  "navHome": "خانه",
+  "navInsights": "بینش‌ها",
+  "navAi": "هوش مصنوعی",
+  "navReports": "گزارش‌ها",
+  "navProfile": "پروفایل",
+
+  "homeTitle": "خانه",
+  "homeEmptyTitle": "هنوز داده‌ای ثبت نشده",
+  "homeEmptyBody": "به‌محض ثبت اولین داده، خلاصه‌ی آن اینجا نمایش داده می‌شود.",
+
+  "insightsTitle": "بینش‌ها",
+  "insightsEmptyTitle": "بینشی برای نمایش نیست",
+  "insightsEmptyBody": "برای دیدن الگوها و روندها، چند روز داده ثبت کنید.",
+
+  "aiTitle": "هوش مصنوعی",
+  "aiEmptyTitle": "هنوز پرسشی نپرسیده‌اید",
+  "aiEmptyBody": "می‌توانید درباره‌ی داده‌های خودتان بپرسید؛ پاسخ‌ها فقط بر پایه‌ی همین داده‌هاست.",
+
+  "reportsTitle": "گزارش‌ها",
+  "reportsEmptyTitle": "گزارشی آماده نیست",
+  "reportsEmptyBody": "گزارش‌های دوره‌ای پس از جمع‌آوری داده‌های کافی ساخته می‌شوند.",
+
+  "profileTitle": "پروفایل",
+  "profileEmptyTitle": "پروفایلی تنظیم نشده",
+  "profileEmptyBody": "برای شروع، نام و چند اطلاعات پایه را وارد کنید.",
+
+  "galleryTitle": "گالری طراحی",
+  "galleryBack": "بازگشت",
+
+  "gallerySectionColors": "رنگ‌ها",
+  "gallerySectionButtons": "دکمه‌ها",
+  "gallerySectionCards": "کارت‌ها",
+  "gallerySectionInputs": "ورودی‌ها",
+  "gallerySectionFeedback": "بازخورد و وضعیت",
+  "gallerySectionEmptyState": "حالت خالی",
+  "gallerySectionTypography": "متن‌ها",
+  "gallerySectionFormatters": "قالب‌بندی اعداد و تاریخ",
+
+  "buttonPrimary": "ادامه",
+  "buttonSecondary": "انصراف",
+  "buttonText": "جزئیات بیشتر",
+
+  "fieldLabel": "عنوان گزارش",
+  "fieldHint": "مثلاً خلاصه‌ی هفته",
+  "fieldHelper": "می‌توانید بعداً این عنوان را تغییر دهید.",
+  "fieldError": "لطفاً عنوانی بنویسید.",
+
+  "statusSynced": "همگام‌سازی‌شده",
+  "statusPending": "در انتظار",
+  "statusFailed": "نیازمند بررسی",
+  "statusPaused": "متوقف",
+  "statusAi": "هوش مصنوعی",
+
+  "progressLabel": "میزان تکمیل",
+
+  "errorTitle": "مشکلی پیش آمد",
+  "errorBody": "اطلاعات این بخش بارگذاری نشد. بیایید دوباره تلاش کنیم.",
+  "errorRetry": "تلاش دوباره",
+
+  "emptyGenericTitle": "هنوز چیزی اینجا نیست",
+  "emptyGenericBody": "وقتی داده‌ای اضافه شود، همین‌جا نمایش داده می‌شود.",
+
+  "routeNotFoundTitle": "این صفحه پیدا نشد",
+  "routeNotFoundBody": "شاید نشانی عوض شده باشد. از خانه دوباره شروع کنیم.",
+  "backToHome": "بازگشت به خانه",
+
+  "gallerySampleDate": "۱۴ مهر ۱۴۰۴",
+  "gallerySampleNumber": "۱٬۲۵۰",
+
+  "errorNetwork": "ارتباط با سرور برقرار نشد.",
+  "errorTimeout": "پاسخی به‌موقع نرسید.",
+  "errorUnauthorized": "نشست شما منقضی شده است.",
+  "errorForbidden": "به این بخش دسترسی ندارید.",
+  "errorNotFound": "موردی که دنبالش بودید پیدا نشد.",
+  "errorValidation": "بعضی اطلاعات کامل نیست.",
+  "errorConflict": "این اطلاعات با نسخه‌ی دیگری هماهنگ نیست.",
+  "errorRateLimited": "درخواست‌ها بیش از حد بود؛ کمی بعد دوباره تلاش کنید.",
+  "errorServer": "خطایی در سرور رخ داد.",
+  "errorUnknown": "خطای ناشناخته‌ای رخ داد.",
+  "errorOffline": "دستگاه آفلاین است."
+}

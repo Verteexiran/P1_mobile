@@ -1,0 +1,374 @@
+import 'package:flutter/material.dart';
+import 'package:test_p1/core/utils/jalali_dates.dart';
+import 'package:test_p1/core/utils/persian_numbers.dart';
+import 'package:test_p1/design_system/components/app_button.dart';
+import 'package:test_p1/design_system/components/app_card.dart';
+import 'package:test_p1/design_system/components/app_progress_bar.dart';
+import 'package:test_p1/design_system/components/app_text_field.dart';
+import 'package:test_p1/design_system/components/empty_state.dart';
+import 'package:test_p1/design_system/components/friendly_error.dart';
+import 'package:test_p1/design_system/components/status_pill.dart';
+import 'package:test_p1/design_system/tokens.dart';
+import 'package:test_p1/l10n/l10n.dart';
+
+/// Every component in every state, stacked for inspection.
+class GallerySections extends StatefulWidget {
+  const GallerySections({super.key});
+
+  @override
+  State<GallerySections> createState() => _GallerySectionsState();
+}
+
+class _GallerySectionsState extends State<GallerySections> {
+  final TextEditingController _controller = TextEditingController(
+    text: 'گزارش هفته',
+  );
+  String? _fieldError;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        _section(context, context.l10n.gallerySectionColors, _colors(context)),
+        _section(
+          context,
+          context.l10n.gallerySectionTypography,
+          _typography(context),
+        ),
+        _section(
+          context,
+          context.l10n.gallerySectionButtons,
+          _buttons(context),
+        ),
+        _section(context, context.l10n.gallerySectionCards, _cards(context)),
+        _section(context, context.l10n.gallerySectionInputs, _inputs(context)),
+        _section(
+          context,
+          context.l10n.gallerySectionFeedback,
+          _feedback(context),
+        ),
+        _section(
+          context,
+          context.l10n.gallerySectionEmptyState,
+          _emptyState(context),
+        ),
+        _section(
+          context,
+          context.l10n.gallerySectionFormatters,
+          _formatters(context),
+        ),
+      ],
+    );
+  }
+
+  Widget _section(BuildContext context, String title, List<Widget> children) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.xxl),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Text(title, style: AppTypeScale.h3),
+          const SizedBox(height: AppSpacing.md),
+          for (final Widget child in children) ...<Widget>[
+            child,
+            const SizedBox(height: AppSpacing.md),
+          ],
+        ],
+      ),
+    );
+  }
+
+  List<Widget> _colors(BuildContext context) {
+    return <Widget>[
+      const AppCard(
+        child: Wrap(
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.sm,
+          children: <Widget>[
+            _Swatch(color: AppColors.background, name: 'background'),
+            _Swatch(color: AppColors.surface, name: 'surface'),
+            _Swatch(color: AppColors.surfaceElevated, name: 'surfaceElevated'),
+            _Swatch(color: AppColors.surfaceSunken, name: 'surfaceSunken'),
+            _Swatch(color: AppColors.outline, name: 'outline'),
+            _Swatch(color: AppColors.outlineStrong, name: 'outlineStrong'),
+            _Swatch(color: AppColors.text, name: 'text'),
+            _Swatch(color: AppColors.textMuted, name: 'textMuted'),
+            _Swatch(color: AppColors.textSubtle, name: 'textSubtle'),
+            _Swatch(color: AppColors.disabled, name: 'disabled'),
+            _Swatch(color: AppColors.primary, name: 'primary'),
+            _Swatch(color: AppColors.primaryPressed, name: 'primaryPressed'),
+            _Swatch(color: AppColors.primarySoft, name: 'primarySoft'),
+            _Swatch(color: AppColors.success, name: 'success'),
+            _Swatch(color: AppColors.successSoft, name: 'successSoft'),
+            _Swatch(color: AppColors.error, name: 'error'),
+            _Swatch(color: AppColors.errorSoft, name: 'errorSoft'),
+            _Swatch(color: AppColors.berry, name: 'berry'),
+            _Swatch(color: AppColors.berrySoft, name: 'berrySoft'),
+          ],
+        ),
+      ),
+    ];
+  }
+
+  List<Widget> _typography(BuildContext context) {
+    return <Widget>[
+      const AppCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Text('H1 40/48', style: AppTypeScale.h1),
+            SizedBox(height: AppSpacing.sm),
+            Text('H2 32/40', style: AppTypeScale.h2),
+            SizedBox(height: AppSpacing.sm),
+            Text('H3 24/32', style: AppTypeScale.h3),
+            SizedBox(height: AppSpacing.sm),
+            Text('body 18/28', style: AppTypeScale.body),
+            SizedBox(height: AppSpacing.sm),
+            Text('small 16/24', style: AppTypeScale.small),
+            SizedBox(height: AppSpacing.sm),
+            Text('caption 14/20', style: AppTypeScale.caption),
+          ],
+        ),
+      ),
+    ];
+  }
+
+  List<Widget> _buttons(BuildContext context) {
+    return <Widget>[
+      AppButton(label: context.l10n.buttonPrimary, onPressed: () {}),
+      AppButton(
+        label: context.l10n.buttonPrimary,
+        onPressed: () {},
+        isLoading: true,
+      ),
+      AppButton(label: context.l10n.buttonPrimary, onPressed: null),
+      AppButton(
+        label: context.l10n.buttonSecondary,
+        onPressed: () {},
+        variant: AppButtonVariant.secondary,
+      ),
+      AppButton(
+        label: context.l10n.buttonSecondary,
+        onPressed: null,
+        variant: AppButtonVariant.secondary,
+      ),
+      AppButton(
+        label: context.l10n.buttonText,
+        onPressed: () {},
+        variant: AppButtonVariant.text,
+      ),
+      AppButton(
+        label: context.l10n.buttonText,
+        onPressed: () {},
+        variant: AppButtonVariant.text,
+        icon: Icons.chevron_left,
+        expand: false,
+      ),
+    ];
+  }
+
+  List<Widget> _cards(BuildContext context) {
+    return <Widget>[
+      const AppCard(
+        child: Text(
+          'AppCard — radius 20, 1 px outline',
+          style: AppTypeScale.body,
+        ),
+      ),
+      AppCard(
+        color: AppColors.surfaceElevated,
+        borderColor: AppColors.primary,
+        onTap: () {},
+        child: const Text(
+          'AppCard — tappable, elevated surface, primary border',
+          style: AppTypeScale.body,
+        ),
+      ),
+    ];
+  }
+
+  List<Widget> _inputs(BuildContext context) {
+    return <Widget>[
+      AppTextField(
+        label: context.l10n.fieldLabel,
+        hint: context.l10n.fieldHint,
+        helperText: context.l10n.fieldHelper,
+        controller: _controller,
+        onChanged: (String value) => setState(() {
+          _fieldError = value.trim().isEmpty ? context.l10n.fieldError : null;
+        }),
+        errorText: _fieldError,
+      ),
+      AppTextField(
+        label: context.l10n.fieldLabel,
+        hint: context.l10n.fieldHint,
+        controller: _controller,
+        enabled: false,
+      ),
+    ];
+  }
+
+  List<Widget> _feedback(BuildContext context) {
+    return <Widget>[
+      AppCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Text(context.l10n.progressLabel, style: AppTypeScale.small),
+            const SizedBox(height: AppSpacing.sm),
+            const AppProgressBar(value: 0.5, semanticLabel: 'میزان تکمیل'),
+            const SizedBox(height: AppSpacing.lg),
+            const AppProgressBar(value: 0.0),
+            const SizedBox(height: AppSpacing.lg),
+            const AppProgressBar(value: 1.0),
+            const SizedBox(height: AppSpacing.lg),
+            const AppProgressBar(value: 3, total: 7),
+            const SizedBox(height: AppSpacing.lg),
+            const AppProgressBar(
+              value: 0.6,
+              color: AppColors.primary,
+              trackColor: AppColors.surfaceSunken,
+            ),
+          ],
+        ),
+      ),
+      AppCard(
+        child: Wrap(
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.sm,
+          children: <Widget>[
+            StatusPill(
+              label: context.l10n.statusSynced,
+              icon: Icons.cloud_done_outlined,
+              tone: StatusTone.success,
+            ),
+            StatusPill(
+              label: context.l10n.statusPending,
+              icon: Icons.schedule,
+              tone: StatusTone.primary,
+            ),
+            StatusPill(
+              label: context.l10n.statusFailed,
+              icon: Icons.error_outline,
+              tone: StatusTone.gentleError,
+            ),
+            StatusPill(
+              label: context.l10n.statusPaused,
+              icon: Icons.pause_circle_outline,
+              tone: StatusTone.neutral,
+            ),
+            const StatusPill(
+              label: 'هوش مصنوعی',
+              icon: Icons.auto_awesome,
+              tone: StatusTone.berry,
+            ),
+          ],
+        ),
+      ),
+      FriendlyError(
+        title: context.l10n.errorTitle,
+        message: context.l10n.errorBody,
+        retryLabel: context.l10n.errorRetry,
+        onRetry: () {},
+      ),
+    ];
+  }
+
+  List<Widget> _emptyState(BuildContext context) {
+    return <Widget>[
+      AppCard(
+        padding: EdgeInsets.zero,
+        child: SizedBox(
+          height: 320,
+          child: EmptyState(
+            icon: Icons.inbox_outlined,
+            title: context.l10n.emptyGenericTitle,
+            message: context.l10n.emptyGenericBody,
+          ),
+        ),
+      ),
+    ];
+  }
+
+  List<Widget> _formatters(BuildContext context) {
+    // Fixed reference date: the gallery must look the same every time.
+    final DateTime reference = DateTime.utc(2025, 10, 6, 6, 30);
+    return <Widget>[
+      AppCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Text(
+              '${context.l10n.gallerySampleDate} — ${JalaliDates.long(reference)}',
+              style: AppTypeScale.body,
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            Text(JalaliDates.dateTime(reference), style: AppTypeScale.small),
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              '${context.l10n.gallerySampleNumber} — '
+              '${PersianNumbers.format(1250)}',
+              style: AppTypeScale.body,
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              PersianNumbers.format(12.345, fractionDigits: 1),
+              style: AppTypeScale.small,
+            ),
+          ],
+        ),
+      ),
+    ];
+  }
+}
+
+/// A colour chip with its token name. Token names are code, not UI copy,
+/// so they stay in Latin: this screen exists to inspect the palette.
+class _Swatch extends StatelessWidget {
+  const _Swatch({required this.color, required this.name});
+
+  final Color color;
+  final String name;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 150,
+      padding: const EdgeInsets.all(AppSpacing.sm),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceElevated,
+        borderRadius: BorderRadius.circular(AppRadii.chip),
+        border: Border.all(color: AppColors.outline),
+      ),
+      child: Row(
+        children: <Widget>[
+          Container(
+            width: 24,
+            height: 24,
+            decoration: BoxDecoration(
+              color: color,
+              borderRadius: BorderRadius.circular(AppRadii.chip),
+              border: Border.all(color: AppColors.outlineStrong),
+            ),
+          ),
+          const SizedBox(width: AppSpacing.sm),
+          Expanded(
+            child: Text(
+              name,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: AppTypeScale.caption.copyWith(color: AppColors.textMuted),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

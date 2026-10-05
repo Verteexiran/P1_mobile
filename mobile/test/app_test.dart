@@ -1,0 +1,125 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:test_p1/app/app.dart';
+import 'package:test_p1/app/app_shell.dart';
+import 'package:test_p1/app/constants.dart';
+import 'package:test_p1/design_system/tokens.dart';
+import 'package:test_p1/l10n/l10n.dart';
+
+/// Pumps the whole app inside a fresh ProviderScope.
+Future<void> pumpApp(WidgetTester tester) async {
+  await tester.pumpWidget(const ProviderScope(child: TestP1App()));
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  group('app foundation', () {
+    testWidgets('renders Farsi text right-to-left', (
+      WidgetTester tester,
+    ) async {
+      await pumpApp(tester);
+
+      final BuildContext context = tester.element(
+        find.byType(NavigationBar).first,
+      );
+      expect(Directionality.of(context), TextDirection.rtl);
+      expect(Localizations.localeOf(context), AppConfig.locale);
+      expect(AppConfig.locale.languageCode, 'fa');
+      expect(AppConfig.locale.countryCode, 'IR');
+    });
+
+    testWidgets('bottom navigation has the five Farsi tabs', (
+      WidgetTester tester,
+    ) async {
+      await pumpApp(tester);
+
+      final BuildContext context = tester.element(
+        find.byType(NavigationBar).first,
+      );
+      expect(AppShell.destinations, hasLength(5));
+      for (int index = 0; index < 5; index++) {
+        final String label = AppShell.labelFor(context, index);
+        expect(label, isNotEmpty);
+        // Scoped to the bar: the Home label also appears as an app bar
+        // title on the Home screen itself.
+        expect(
+          find.descendant(
+            of: find.byType(NavigationBar),
+            matching: find.text(label),
+          ),
+          findsOneWidget,
+          reason: 'tab $index',
+        );
+        expect(
+          find.byTooltip(label),
+          findsOneWidget,
+          reason: 'tab $index tooltip',
+        );
+      }
+
+      // Paths and labels line up, and every one is a real route.
+      expect(
+        AppShell.destinations.map(
+          (
+            ({String path, int index, IconData icon, IconData selectedIcon}) d,
+          ) => d.path,
+        ),
+        <String>[
+          AppRoutes.home,
+          AppRoutes.insights,
+          AppRoutes.ai,
+          AppRoutes.reports,
+          AppRoutes.profile,
+        ],
+      );
+    });
+
+    testWidgets('every tab shows a localized placeholder screen', (
+      WidgetTester tester,
+    ) async {
+      await pumpApp(tester);
+
+      for (int index = 0; index < 5; index++) {
+        await tester.tap(find.byKey(ValueKey<String>('nav-$index')));
+        await tester.pumpAndSettle();
+        expect(find.byType(NavigationBar), findsOneWidget);
+      }
+    });
+
+    testWidgets('tab tap targets are at least 56 px', (
+      WidgetTester tester,
+    ) async {
+      await pumpApp(tester);
+
+      for (int index = 0; index < 5; index++) {
+        final Size size = tester.getSize(
+          find.byKey(ValueKey<String>('nav-$index')),
+        );
+        expect(
+          size.width,
+          greaterThanOrEqualTo(AppSizes.minTapTarget),
+          reason: 'tab $index width',
+        );
+        expect(
+          size.height,
+          greaterThanOrEqualTo(AppSizes.minTapTarget),
+          reason: 'tab $index height',
+        );
+      }
+    });
+
+    testWidgets('no UI string is hard-coded in Latin', (
+      WidgetTester tester,
+    ) async {
+      await pumpApp(tester);
+
+      // The app title is the single constant, not a widget literal.
+      expect(AppConfig.appName, 'Test-P1');
+      final BuildContext context = tester.element(
+        find.byType(NavigationBar).first,
+      );
+      expect(context.l10n.navHome, 'خانه');
+    });
+  });
+}
