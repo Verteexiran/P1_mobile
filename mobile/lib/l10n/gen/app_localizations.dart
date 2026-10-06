@@ -483,6 +483,66 @@ abstract class AppLocalizations {
   /// In fa, this message translates to:
   /// **'دستگاه آفلاین است.'**
   String get errorOffline;
+
+  /// No description provided for @serverCheckTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'بررسی اتصال به سرور'**
+  String get serverCheckTitle;
+
+  /// No description provided for @serverCheckBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'وضعیت سرور و آمادگی پایگاه داده را بررسی می‌کند. این صفحه فقط برای توسعه است.'**
+  String get serverCheckBody;
+
+  /// No description provided for @serverCheckRun.
+  ///
+  /// In fa, this message translates to:
+  /// **'بررسی اتصال'**
+  String get serverCheckRun;
+
+  /// No description provided for @serverCheckHealth.
+  ///
+  /// In fa, this message translates to:
+  /// **'وضعیت سرور'**
+  String get serverCheckHealth;
+
+  /// No description provided for @serverCheckReady.
+  ///
+  /// In fa, this message translates to:
+  /// **'آمادگی'**
+  String get serverCheckReady;
+
+  /// No description provided for @serverCheckOk.
+  ///
+  /// In fa, this message translates to:
+  /// **'سالم'**
+  String get serverCheckOk;
+
+  /// No description provided for @serverCheckFailed.
+  ///
+  /// In fa, this message translates to:
+  /// **'ناموفق'**
+  String get serverCheckFailed;
+
+  /// No description provided for @serverCheckNotRun.
+  ///
+  /// In fa, this message translates to:
+  /// **'اجرا نشده'**
+  String get serverCheckNotRun;
+
+  /// No description provided for @serverCheckLatency.
+  ///
+  /// In fa, this message translates to:
+  /// **'زمان پاسخ: {ms} میلی‌ثانیه'**
+  String serverCheckLatency(String ms);
+
+  /// No description provided for @serverCheckRequestId.
+  ///
+  /// In fa, this message translates to:
+  /// **'شناسه درخواست: {id}'**
+  String serverCheckRequestId(String id);
 }
 
 class _AppLocalizationsDelegate

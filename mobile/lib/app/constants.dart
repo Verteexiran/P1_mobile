@@ -28,4 +28,7 @@ class AppRoutes {
 
   /// Debug-only component gallery. Never present in release builds.
   static const String devGallery = '/dev/gallery';
+
+  /// Debug-only server check. Never present in release builds.
+  static const String devServerCheck = '/dev/server-check';
 }

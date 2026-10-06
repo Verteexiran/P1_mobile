@@ -90,7 +90,7 @@ void main() {
         'not_implemented',
       ];
       for (final String code in codes) {
-        final AppFailure failure = AppFailure(code: code);
+        final AppFailure failure = AppFailure.fromCode(code);
         final String message = failure.message(l10n);
         expect(message, isNotEmpty, reason: code);
         // No English backend text ever reaches the screen.
@@ -99,16 +99,16 @@ void main() {
     });
 
     test('falls back to the unknown message for an unrecognized code', () {
-      const AppFailure failure = AppFailure(
-        code: 'something_new_from_the_backend',
+      final AppFailure failure = AppFailure.fromCode(
+        'something_new_from_the_backend',
       );
+      expect(failure, isA<UnknownFailure>());
       expect(failure.resolvedCode, AppErrorCode.unknown);
       expect(failure.message(l10n), l10n.errorUnknown);
     });
 
     test('never exposes the raw backend message', () {
-      const AppFailure failure = AppFailure(
-        code: 'validation_error',
+      const AppFailure failure = ValidationFailure(
         requestId: '4f7b1c9a0d2e4f56',
         statusCode: 422,
         fieldErrors: <String>['email'],

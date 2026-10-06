@@ -7,6 +7,7 @@ import 'package:test_p1/design_system/components/app_scaffold.dart';
 import 'package:test_p1/design_system/components/empty_state.dart';
 import 'package:test_p1/features/ai/ai_screen.dart';
 import 'package:test_p1/features/dev_gallery/gallery_screen.dart';
+import 'package:test_p1/features/dev_server_check/server_check_screen.dart';
 import 'package:test_p1/features/home/home_screen.dart';
 import 'package:test_p1/features/insights/insights_screen.dart';
 import 'package:test_p1/features/profile/profile_screen.dart';
@@ -96,12 +97,18 @@ GoRouter createRouter({
           ),
         ],
       ),
-      if (includeDevRoutes)
+      if (includeDevRoutes) ...<RouteBase>[
         GoRoute(
           path: AppRoutes.devGallery,
           builder: (BuildContext context, GoRouterState state) =>
               const GalleryScreen(),
         ),
+        GoRoute(
+          path: AppRoutes.devServerCheck,
+          builder: (BuildContext context, GoRouterState state) =>
+              const ServerCheckScreen(),
+        ),
+      ],
     ],
   );
 }

@@ -212,4 +212,39 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get errorOffline => 'دستگاه آفلاین است.';
+
+  @override
+  String get serverCheckTitle => 'بررسی اتصال به سرور';
+
+  @override
+  String get serverCheckBody =>
+      'وضعیت سرور و آمادگی پایگاه داده را بررسی می‌کند. این صفحه فقط برای توسعه است.';
+
+  @override
+  String get serverCheckRun => 'بررسی اتصال';
+
+  @override
+  String get serverCheckHealth => 'وضعیت سرور';
+
+  @override
+  String get serverCheckReady => 'آمادگی';
+
+  @override
+  String get serverCheckOk => 'سالم';
+
+  @override
+  String get serverCheckFailed => 'ناموفق';
+
+  @override
+  String get serverCheckNotRun => 'اجرا نشده';
+
+  @override
+  String serverCheckLatency(String ms) {
+    return 'زمان پاسخ: $ms میلی‌ثانیه';
+  }
+
+  @override
+  String serverCheckRequestId(String id) {
+    return 'شناسه درخواست: $id';
+  }
 }

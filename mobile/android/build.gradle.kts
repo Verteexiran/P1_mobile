@@ -3,9 +3,11 @@ allprojects {
         google()
         mavenCentral()
         // F00-HOTFIX backup: aggregated Google Maven + Maven Central mirror.
-        // Reachable from VPN-restricted networks (e.g. Iran); harmless where
-        // google()/mavenCentral() already work. Keep last as a fallback.
-        maven("https://maven.aliyun.com/repository/public/")
+        // F02: Aliyun is unreachable from this network (TCP connect
+        // timeouts), so it was rotated to Tencent's aggregate mirror. Kept
+        // last as a fallback; inert while dependencyResolutionManagement uses
+        // PREFER_SETTINGS (settings repositories win).
+        maven("https://mirrors.cloud.tencent.com/nexus/repository/maven-public/")
     }
 }
 

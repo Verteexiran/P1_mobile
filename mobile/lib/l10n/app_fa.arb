@@ -82,5 +82,26 @@
   "errorRateLimited": "درخواست‌ها بیش از حد بود؛ کمی بعد دوباره تلاش کنید.",
   "errorServer": "خطایی در سرور رخ داد.",
   "errorUnknown": "خطای ناشناخته‌ای رخ داد.",
-  "errorOffline": "دستگاه آفلاین است."
+  "errorOffline": "دستگاه آفلاین است.",
+
+  "serverCheckTitle": "بررسی اتصال به سرور",
+  "serverCheckBody": "وضعیت سرور و آمادگی پایگاه داده را بررسی می‌کند. این صفحه فقط برای توسعه است.",
+  "serverCheckRun": "بررسی اتصال",
+  "serverCheckHealth": "وضعیت سرور",
+  "serverCheckReady": "آمادگی",
+  "serverCheckOk": "سالم",
+  "serverCheckFailed": "ناموفق",
+  "serverCheckNotRun": "اجرا نشده",
+  "serverCheckLatency": "زمان پاسخ: {ms} میلی‌ثانیه",
+  "@serverCheckLatency": {
+    "placeholders": {
+      "ms": {"type": "String"}
+    }
+  },
+  "serverCheckRequestId": "شناسه درخواست: {id}",
+  "@serverCheckRequestId": {
+    "placeholders": {
+      "id": {"type": "String"}
+    }
+  }
 }
