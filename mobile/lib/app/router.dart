@@ -6,6 +6,11 @@ import 'package:test_p1/design_system/components/app_button.dart';
 import 'package:test_p1/design_system/components/app_scaffold.dart';
 import 'package:test_p1/design_system/components/empty_state.dart';
 import 'package:test_p1/features/ai/ai_screen.dart';
+import 'package:test_p1/features/auth/login_screen.dart';
+import 'package:test_p1/features/auth/otp_screen.dart';
+import 'package:test_p1/features/auth/session_controller.dart';
+import 'package:test_p1/features/auth/sign_up_screen.dart';
+import 'package:test_p1/features/auth/welcome_screen.dart';
 import 'package:test_p1/features/dev_gallery/gallery_screen.dart';
 import 'package:test_p1/features/dev_server_check/server_check_screen.dart';
 import 'package:test_p1/features/home/home_screen.dart';
@@ -19,19 +24,42 @@ import 'package:test_p1/l10n/l10n.dart';
 /// Five tabs live in a [StatefulShellRoute] so each tab keeps its own
 /// navigation stack. The debug gallery sits outside the shell and is only
 /// added when [includeDevRoutes] is true, which is [kDebugMode] in the
-/// running app: a release build has no `/dev/gallery` route at all.
+/// running app: a release build has no '/dev/gallery' route at all.
+///
+/// The auth routes are declared at the top level so they are reachable even
+/// when the session gate has not yet confirmed the user's identity.
 GoRouter createRouter({
   required bool includeDevRoutes,
-  String initialLocation = AppRoutes.home,
+  String initialLocation = AppRoutes.authWelcome,
+  required SessionStatus Function() sessionStatus,
 }) {
   return GoRouter(
     initialLocation: initialLocation,
     debugLogDiagnostics: false,
-    // An unknown location (for example /dev/gallery in a release build)
-    // gets a calm Farsi screen with a way back, never a raw Flutter error.
     errorBuilder: (BuildContext context, GoRouterState state) =>
         const _RouteNotFoundScreen(),
     routes: <RouteBase>[
+      // ---- Auth routes (only reachable while signed out) ----
+      GoRoute(
+        path: AppRoutes.authWelcome,
+        builder: (BuildContext context, GoRouterState state) =>
+            const WelcomeScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.authSignUp,
+        builder: (BuildContext context, GoRouterState state) =>
+            const SignUpScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.authVerify,
+        builder: (BuildContext context, GoRouterState state) =>
+            const OtpScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.authLogin,
+        builder: (BuildContext context, GoRouterState state) =>
+            const LoginScreen(),
+      ),
       StatefulShellRoute.indexedStack(
         builder:
             (
@@ -110,7 +138,34 @@ GoRouter createRouter({
         ),
       ],
     ],
+    // The session gate. Signed-out users only see auth screens; signed-in
+    // users land on the Home tab. The status is read on every redirect so
+    // the gate opens the moment [SessionController] settles.
+    redirect: (BuildContext context, GoRouterState state) {
+      final SessionStatus status = sessionStatus();
+      // Auth routes: gated.
+      if (_isAuthLocation(state.uri.path)) {
+        if (status == SessionStatus.signedIn) {
+          return AppRoutes.home;
+        }
+        return null; // signedOut or restoring: show the auth screen.
+      }
+      // Protected shell: only reachable when signed in.
+      if (status == SessionStatus.signedIn) {
+        return null;
+      }
+      return AppRoutes.authWelcome;
+    },
   );
+}
+
+/// Returns true when [location] is any of the F03 auth routes.
+bool _isAuthLocation(String? location) {
+  if (location == null) return false;
+  return location == AppRoutes.authWelcome ||
+      location == AppRoutes.authSignUp ||
+      location == AppRoutes.authVerify ||
+      location == AppRoutes.authLogin;
 }
 
 /// Shown when no route matches. The path is never rendered: a URL is not

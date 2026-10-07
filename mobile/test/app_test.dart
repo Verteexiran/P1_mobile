@@ -4,12 +4,26 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:test_p1/app/app.dart';
 import 'package:test_p1/app/app_shell.dart';
 import 'package:test_p1/app/constants.dart';
+import 'package:test_p1/core/network/providers.dart';
+import 'package:test_p1/core/network/token_store.dart';
 import 'package:test_p1/design_system/tokens.dart';
 import 'package:test_p1/l10n/l10n.dart';
 
-/// Pumps the whole app inside a fresh ProviderScope.
+/// Pumps the whole app with a signed-in session inside a fresh container.
+///
+/// The session gate treats `restoring` (and signed-out) as "gate closed",
+/// so the app boots on the welcome screen unless the gate is open: the
+/// token store is pre-seeded and the gate forced open through the session
+/// controller before pumping.
 Future<void> pumpApp(WidgetTester tester) async {
-  await tester.pumpWidget(const ProviderScope(child: TestP1App()));
+  final InMemoryTokenStore tokens = InMemoryTokenStore();
+  await tokens.save(accessToken: 'access-test', refreshToken: 'refresh-test');
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [tokenStoreProvider.overrideWithValue(tokens)],
+      child: const TestP1App(),
+    ),
+  );
   await tester.pumpAndSettle();
 }
 

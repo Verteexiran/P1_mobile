@@ -8,11 +8,15 @@ import 'package:test_p1/app/constants.dart';
 import 'package:test_p1/app/router.dart';
 import 'package:test_p1/design_system/components/app_button.dart';
 import 'package:test_p1/design_system/components/empty_state.dart';
+import 'package:test_p1/features/auth/session_controller.dart';
 import 'package:test_p1/features/dev_gallery/gallery_screen.dart';
 import 'package:test_p1/l10n/l10n.dart';
 
 /// A router that stands in for a release build: no dev routes at all.
-GoRouter releaseRouter() => createRouter(includeDevRoutes: false);
+GoRouter releaseRouter() => createRouter(
+  includeDevRoutes: false,
+  sessionStatus: () => SessionStatus.signedIn,
+);
 
 /// The five tab paths, in tab order.
 List<String> get tabPaths => <String>[
@@ -23,7 +27,16 @@ List<String> get tabPaths => <String>[
   AppRoutes.profile,
 ];
 
-/// Every path the router can reach, flattened out of the shell branches.
+/// The F03 auth paths, in declaration order.
+List<String> get authPaths => <String>[
+  AppRoutes.authWelcome,
+  AppRoutes.authSignUp,
+  AppRoutes.authVerify,
+  AppRoutes.authLogin,
+];
+
+/// Every path the router can reach, flattened out of the shell branches,
+/// in declaration order: auth routes first, then the five tabs.
 List<String> pathsOf(GoRouter router) {
   return router.configuration.routes
       .expand<RouteBase>((RouteBase route) {
@@ -55,7 +68,10 @@ Future<void> pumpWith(WidgetTester tester, GoRouter router) async {
 void main() {
   group('debug gallery route', () {
     test('is registered when dev routes are included', () {
-      final GoRouter router = createRouter(includeDevRoutes: true);
+      final GoRouter router = createRouter(
+        includeDevRoutes: true,
+        sessionStatus: () => SessionStatus.signedIn,
+      );
       addTearDown(router.dispose);
       expect(pathsOf(router), contains(AppRoutes.devGallery));
       expect(AppRoutes.devGallery, '/dev/gallery');
@@ -66,7 +82,9 @@ void main() {
       addTearDown(router.dispose);
       expect(pathsOf(router), isNot(contains(AppRoutes.devGallery)));
       // The five tab routes are always there.
-      expect(pathsOf(router), tabPaths);
+      expect(pathsOf(router), containsAll(tabPaths));
+      // The F03 auth routes are always there too.
+      expect(pathsOf(router), containsAll(authPaths));
     });
 
     test('the running app only builds the gallery in debug mode', () {
@@ -106,6 +124,7 @@ void main() {
       final GoRouter router = createRouter(
         includeDevRoutes: true,
         initialLocation: AppRoutes.devGallery,
+        sessionStatus: () => SessionStatus.signedIn,
       );
       await pumpWith(tester, router);
 
@@ -143,6 +162,7 @@ void main() {
       final GoRouter router = createRouter(
         includeDevRoutes: true,
         initialLocation: AppRoutes.devGallery,
+        sessionStatus: () => SessionStatus.signedIn,
       );
       await pumpWith(tester, router);
 

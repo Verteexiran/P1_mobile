@@ -543,6 +543,306 @@ abstract class AppLocalizations {
   /// In fa, this message translates to:
   /// **'شناسه درخواست: {id}'**
   String serverCheckRequestId(String id);
+
+  /// No description provided for @authWelcomeTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'خوش آمدید'**
+  String get authWelcomeTitle;
+
+  /// No description provided for @authWelcomeBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'برای ادامه وارد شوید یا حساب جدید بسازید.'**
+  String get authWelcomeBody;
+
+  /// No description provided for @authSignUpButton.
+  ///
+  /// In fa, this message translates to:
+  /// **'ایجاد حساب'**
+  String get authSignUpButton;
+
+  /// No description provided for @authLoginButton.
+  ///
+  /// In fa, this message translates to:
+  /// **'ورود'**
+  String get authLoginButton;
+
+  /// No description provided for @authOrContinueWith.
+  ///
+  /// In fa, this message translates to:
+  /// **'یا ادامه با'**
+  String get authOrContinueWith;
+
+  /// No description provided for @authGoogle.
+  ///
+  /// In fa, this message translates to:
+  /// **'گوگل'**
+  String get authGoogle;
+
+  /// No description provided for @authApple.
+  ///
+  /// In fa, this message translates to:
+  /// **'اپل'**
+  String get authApple;
+
+  /// No description provided for @authSignUpTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'ایجاد حساب'**
+  String get authSignUpTitle;
+
+  /// No description provided for @authSignUpSubtitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'ایمیل یا شماره موبایل و یک گذرواژه انتخاب کنید.'**
+  String get authSignUpSubtitle;
+
+  /// No description provided for @authLoginTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'ورود'**
+  String get authLoginTitle;
+
+  /// No description provided for @authLoginSubtitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'با ایمیل یا شماره موبایل خود وارد شوید.'**
+  String get authLoginSubtitle;
+
+  /// No description provided for @authHaveAccount.
+  ///
+  /// In fa, this message translates to:
+  /// **'قبلاً ثبت‌نام کرده‌اید؟'**
+  String get authHaveAccount;
+
+  /// No description provided for @authNoAccount.
+  ///
+  /// In fa, this message translates to:
+  /// **'حساب ندارید؟'**
+  String get authNoAccount;
+
+  /// No description provided for @authModeEmail.
+  ///
+  /// In fa, this message translates to:
+  /// **'ایمیل'**
+  String get authModeEmail;
+
+  /// No description provided for @authModePhone.
+  ///
+  /// In fa, this message translates to:
+  /// **'شماره موبایل'**
+  String get authModePhone;
+
+  /// No description provided for @authEmailField.
+  ///
+  /// In fa, this message translates to:
+  /// **'ایمیل'**
+  String get authEmailField;
+
+  /// No description provided for @authPhoneField.
+  ///
+  /// In fa, this message translates to:
+  /// **'شماره موبایل'**
+  String get authPhoneField;
+
+  /// No description provided for @authPasswordField.
+  ///
+  /// In fa, this message translates to:
+  /// **'گذرواژه'**
+  String get authPasswordField;
+
+  /// No description provided for @authPasswordHelper.
+  ///
+  /// In fa, this message translates to:
+  /// **'۸ تا ۱۲۸ کاراکتر'**
+  String get authPasswordHelper;
+
+  /// No description provided for @authShowPassword.
+  ///
+  /// In fa, this message translates to:
+  /// **'نمایش گذرواژه'**
+  String get authShowPassword;
+
+  /// No description provided for @authHidePassword.
+  ///
+  /// In fa, this message translates to:
+  /// **'پنهان کردن گذرواژه'**
+  String get authHidePassword;
+
+  /// No description provided for @authContinue.
+  ///
+  /// In fa, this message translates to:
+  /// **'ادامه'**
+  String get authContinue;
+
+  /// No description provided for @authBack.
+  ///
+  /// In fa, this message translates to:
+  /// **'بازگشت'**
+  String get authBack;
+
+  /// No description provided for @authOtpTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'کد تایید'**
+  String get authOtpTitle;
+
+  /// No description provided for @authOtpSentEmail.
+  ///
+  /// In fa, this message translates to:
+  /// **'کد ۶ رقمی به ایمیل {target} ارسال شد.'**
+  String authOtpSentEmail(String target);
+
+  /// No description provided for @authOtpSentPhone.
+  ///
+  /// In fa, this message translates to:
+  /// **'کد ۶ رقمی به شماره {target} ارسال شد.'**
+  String authOtpSentPhone(String target);
+
+  /// No description provided for @authOtpValidFor.
+  ///
+  /// In fa, this message translates to:
+  /// **'این کد تا ۵ دقیقه معتبر است.'**
+  String get authOtpValidFor;
+
+  /// No description provided for @authOtpField.
+  ///
+  /// In fa, this message translates to:
+  /// **'کد ۶ رقمی'**
+  String get authOtpField;
+
+  /// No description provided for @authVerifyButton.
+  ///
+  /// In fa, this message translates to:
+  /// **'تایید کد'**
+  String get authVerifyButton;
+
+  /// No description provided for @authResend.
+  ///
+  /// In fa, this message translates to:
+  /// **'ارسال دوباره کد'**
+  String get authResend;
+
+  /// No description provided for @authResendCooldown.
+  ///
+  /// In fa, this message translates to:
+  /// **'ارسال دوباره ({seconds} ثانیه)'**
+  String authResendCooldown(String seconds);
+
+  /// No description provided for @authOtpEditInfo.
+  ///
+  /// In fa, this message translates to:
+  /// **'اطلاعات اشتباه است؟ ویرایش'**
+  String get authOtpEditInfo;
+
+  /// No description provided for @authErrorEmpty.
+  ///
+  /// In fa, this message translates to:
+  /// **'این قسمت را پر کنید.'**
+  String get authErrorEmpty;
+
+  /// No description provided for @authErrorInvalidEmail.
+  ///
+  /// In fa, this message translates to:
+  /// **'لطفاً ایمیل معتبر وارد کنید؛ مثال: sara@example.com'**
+  String get authErrorInvalidEmail;
+
+  /// No description provided for @authErrorEmailTooLong.
+  ///
+  /// In fa, this message translates to:
+  /// **'ایمیل نمی‌تواند بیش از ۳۲۰ کاراکتر باشد.'**
+  String get authErrorEmailTooLong;
+
+  /// No description provided for @authErrorInvalidPhone.
+  ///
+  /// In fa, this message translates to:
+  /// **'شماره را با کد کشور وارد کنید؛ مثال: +989121234567'**
+  String get authErrorInvalidPhone;
+
+  /// No description provided for @authErrorPhoneTooLong.
+  ///
+  /// In fa, this message translates to:
+  /// **'شماره موبایل خیلی طولانی است.'**
+  String get authErrorPhoneTooLong;
+
+  /// No description provided for @authErrorPasswordShort.
+  ///
+  /// In fa, this message translates to:
+  /// **'گذرواژه باید دست‌کم ۸ کاراکتر باشد.'**
+  String get authErrorPasswordShort;
+
+  /// No description provided for @authErrorPasswordLong.
+  ///
+  /// In fa, this message translates to:
+  /// **'گذرواژه نمی‌تواند بیش از ۱۲۸ کاراکتر باشد.'**
+  String get authErrorPasswordLong;
+
+  /// No description provided for @authErrorInvalidCode.
+  ///
+  /// In fa, this message translates to:
+  /// **'کد باید ۶ رقم باشد.'**
+  String get authErrorInvalidCode;
+
+  /// No description provided for @authErrorWrongCode.
+  ///
+  /// In fa, this message translates to:
+  /// **'کد تایید درست نیست یا منقضی شده است؛ لطفاً دوباره بررسی کنید.'**
+  String get authErrorWrongCode;
+
+  /// No description provided for @authErrorInvalidCredentials.
+  ///
+  /// In fa, this message translates to:
+  /// **'اطلاعات ورود درست نیست یا حساب هنوز تایید نشده است.'**
+  String get authErrorInvalidCredentials;
+
+  /// No description provided for @authErrorRateLimited.
+  ///
+  /// In fa, this message translates to:
+  /// **'{seconds} ثانیه دیگر می‌توانید دوباره تلاش کنید.'**
+  String authErrorRateLimited(String seconds);
+
+  /// No description provided for @authErrorRateLimitedNow.
+  ///
+  /// In fa, this message translates to:
+  /// **'تلاش‌ها بیش از حد زیاد بود؛ کمی بعد دوباره تلاش کنید.'**
+  String get authErrorRateLimitedNow;
+
+  /// No description provided for @authErrorConflict.
+  ///
+  /// In fa, this message translates to:
+  /// **'این ایمیل یا شماره قبلاً ثبت شده است؛ اگر حساب دارید، وارد شوید.'**
+  String get authErrorConflict;
+
+  /// No description provided for @authErrorAlreadyVerified.
+  ///
+  /// In fa, this message translates to:
+  /// **'این حساب قبلاً تایید شده است؛ کافی است وارد شوید.'**
+  String get authErrorAlreadyVerified;
+
+  /// No description provided for @authErrorNotFound.
+  ///
+  /// In fa, this message translates to:
+  /// **'برای این ایمیل یا شماره، حساب در انتظاری وجود ندارد.'**
+  String get authErrorNotFound;
+
+  /// No description provided for @authErrorSocialConflict.
+  ///
+  /// In fa, this message translates to:
+  /// **'حسابی با این ایمیل وجود دارد؛ برای ادامه با گذرواژه وارد شوید.'**
+  String get authErrorSocialConflict;
+
+  /// No description provided for @authErrorSocialNotConfigured.
+  ///
+  /// In fa, this message translates to:
+  /// **'ورود با {provider} هنوز راه‌اندازی نشده است؛ به‌زودی در دسترس می‌شود.'**
+  String authErrorSocialNotConfigured(String provider);
+
+  /// No description provided for @authLogout.
+  ///
+  /// In fa, this message translates to:
+  /// **'خروج از حساب'**
+  String get authLogout;
 }
 
 class _AppLocalizationsDelegate

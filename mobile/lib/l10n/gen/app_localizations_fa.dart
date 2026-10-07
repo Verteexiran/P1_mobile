@@ -247,4 +247,176 @@ class AppLocalizationsFa extends AppLocalizations {
   String serverCheckRequestId(String id) {
     return 'شناسه درخواست: $id';
   }
+
+  @override
+  String get authWelcomeTitle => 'خوش آمدید';
+
+  @override
+  String get authWelcomeBody => 'برای ادامه وارد شوید یا حساب جدید بسازید.';
+
+  @override
+  String get authSignUpButton => 'ایجاد حساب';
+
+  @override
+  String get authLoginButton => 'ورود';
+
+  @override
+  String get authOrContinueWith => 'یا ادامه با';
+
+  @override
+  String get authGoogle => 'گوگل';
+
+  @override
+  String get authApple => 'اپل';
+
+  @override
+  String get authSignUpTitle => 'ایجاد حساب';
+
+  @override
+  String get authSignUpSubtitle =>
+      'ایمیل یا شماره موبایل و یک گذرواژه انتخاب کنید.';
+
+  @override
+  String get authLoginTitle => 'ورود';
+
+  @override
+  String get authLoginSubtitle => 'با ایمیل یا شماره موبایل خود وارد شوید.';
+
+  @override
+  String get authHaveAccount => 'قبلاً ثبت‌نام کرده‌اید؟';
+
+  @override
+  String get authNoAccount => 'حساب ندارید؟';
+
+  @override
+  String get authModeEmail => 'ایمیل';
+
+  @override
+  String get authModePhone => 'شماره موبایل';
+
+  @override
+  String get authEmailField => 'ایمیل';
+
+  @override
+  String get authPhoneField => 'شماره موبایل';
+
+  @override
+  String get authPasswordField => 'گذرواژه';
+
+  @override
+  String get authPasswordHelper => '۸ تا ۱۲۸ کاراکتر';
+
+  @override
+  String get authShowPassword => 'نمایش گذرواژه';
+
+  @override
+  String get authHidePassword => 'پنهان کردن گذرواژه';
+
+  @override
+  String get authContinue => 'ادامه';
+
+  @override
+  String get authBack => 'بازگشت';
+
+  @override
+  String get authOtpTitle => 'کد تایید';
+
+  @override
+  String authOtpSentEmail(String target) {
+    return 'کد ۶ رقمی به ایمیل $target ارسال شد.';
+  }
+
+  @override
+  String authOtpSentPhone(String target) {
+    return 'کد ۶ رقمی به شماره $target ارسال شد.';
+  }
+
+  @override
+  String get authOtpValidFor => 'این کد تا ۵ دقیقه معتبر است.';
+
+  @override
+  String get authOtpField => 'کد ۶ رقمی';
+
+  @override
+  String get authVerifyButton => 'تایید کد';
+
+  @override
+  String get authResend => 'ارسال دوباره کد';
+
+  @override
+  String authResendCooldown(String seconds) {
+    return 'ارسال دوباره ($seconds ثانیه)';
+  }
+
+  @override
+  String get authOtpEditInfo => 'اطلاعات اشتباه است؟ ویرایش';
+
+  @override
+  String get authErrorEmpty => 'این قسمت را پر کنید.';
+
+  @override
+  String get authErrorInvalidEmail =>
+      'لطفاً ایمیل معتبر وارد کنید؛ مثال: sara@example.com';
+
+  @override
+  String get authErrorEmailTooLong =>
+      'ایمیل نمی‌تواند بیش از ۳۲۰ کاراکتر باشد.';
+
+  @override
+  String get authErrorInvalidPhone =>
+      'شماره را با کد کشور وارد کنید؛ مثال: +989121234567';
+
+  @override
+  String get authErrorPhoneTooLong => 'شماره موبایل خیلی طولانی است.';
+
+  @override
+  String get authErrorPasswordShort => 'گذرواژه باید دست‌کم ۸ کاراکتر باشد.';
+
+  @override
+  String get authErrorPasswordLong =>
+      'گذرواژه نمی‌تواند بیش از ۱۲۸ کاراکتر باشد.';
+
+  @override
+  String get authErrorInvalidCode => 'کد باید ۶ رقم باشد.';
+
+  @override
+  String get authErrorWrongCode =>
+      'کد تایید درست نیست یا منقضی شده است؛ لطفاً دوباره بررسی کنید.';
+
+  @override
+  String get authErrorInvalidCredentials =>
+      'اطلاعات ورود درست نیست یا حساب هنوز تایید نشده است.';
+
+  @override
+  String authErrorRateLimited(String seconds) {
+    return '$seconds ثانیه دیگر می‌توانید دوباره تلاش کنید.';
+  }
+
+  @override
+  String get authErrorRateLimitedNow =>
+      'تلاش‌ها بیش از حد زیاد بود؛ کمی بعد دوباره تلاش کنید.';
+
+  @override
+  String get authErrorConflict =>
+      'این ایمیل یا شماره قبلاً ثبت شده است؛ اگر حساب دارید، وارد شوید.';
+
+  @override
+  String get authErrorAlreadyVerified =>
+      'این حساب قبلاً تایید شده است؛ کافی است وارد شوید.';
+
+  @override
+  String get authErrorNotFound =>
+      'برای این ایمیل یا شماره، حساب در انتظاری وجود ندارد.';
+
+  @override
+  String get authErrorSocialConflict =>
+      'حسابی با این ایمیل وجود دارد؛ برای ادامه با گذرواژه وارد شوید.';
+
+  @override
+  String authErrorSocialNotConfigured(String provider) {
+    return 'ورود با $provider هنوز راه‌اندازی نشده است؛ به‌زودی در دسترس می‌شود.';
+  }
+
+  @override
+  String get authLogout => 'خروج از حساب';
 }

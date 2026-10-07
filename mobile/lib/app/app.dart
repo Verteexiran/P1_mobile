@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:test_p1/app/constants.dart';
 import 'package:test_p1/app/router.dart';
 import 'package:test_p1/design_system/theme.dart';
+import 'package:test_p1/features/auth/session_controller.dart';
 import 'package:test_p1/l10n/l10n.dart';
 
 void main() {
@@ -16,8 +17,31 @@ void main() {
 /// The router is a single mutable object, so it is created once per
 /// container rather than on every rebuild.
 final Provider<GoRouter> routerProvider = Provider<GoRouter>((Ref ref) {
-  final GoRouter router = createRouter(includeDevRoutes: kDebugMode);
+  // The session gate reads this provider on every redirect. The controller
+  // starts restoring immediately, so the gate stays closed while the
+  // storage read is in flight and settles the moment it completes.
+  final GoRouter router = createRouter(
+    includeDevRoutes: kDebugMode,
+    sessionStatus: () => ref.read(sessionControllerProvider),
+  );
   ref.onDispose(router.dispose);
+
+  // React to the session changing. The router's redirect builder only runs
+  // before a navigation, so the app needs this extra watch to move the user
+  // the instant a sign-in or sign-out lands (for example right after a
+  // successful OTP verify lands on this screen).
+  ref.listen<SessionStatus>(sessionControllerProvider, (
+    SessionStatus? prev,
+    SessionStatus status,
+  ) {
+    if (status == SessionStatus.restoring) return;
+    if (status == SessionStatus.signedIn) {
+      router.go(AppRoutes.home);
+    } else {
+      router.go(AppRoutes.authWelcome);
+    }
+  });
+
   return router;
 });
 

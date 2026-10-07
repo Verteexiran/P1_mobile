@@ -103,5 +103,84 @@
     "placeholders": {
       "id": {"type": "String"}
     }
-  }
+  }  ,"authWelcomeTitle": "خوش آمدید",
+  "authWelcomeBody": "برای ادامه وارد شوید یا حساب جدید بسازید.",
+  "authSignUpButton": "ایجاد حساب",
+  "authLoginButton": "ورود",
+  "authOrContinueWith": "یا ادامه با",
+  "authGoogle": "گوگل",
+  "authApple": "اپل",
+
+  "authSignUpTitle": "ایجاد حساب",
+  "authSignUpSubtitle": "ایمیل یا شماره موبایل و یک گذرواژه انتخاب کنید.",
+  "authLoginTitle": "ورود",
+  "authLoginSubtitle": "با ایمیل یا شماره موبایل خود وارد شوید.",
+  "authHaveAccount": "قبلاً ثبت‌نام کرده‌اید؟",
+  "authNoAccount": "حساب ندارید؟",
+  "authModeEmail": "ایمیل",
+  "authModePhone": "شماره موبایل",
+  "authEmailField": "ایمیل",
+  "authPhoneField": "شماره موبایل",
+  "authPasswordField": "گذرواژه",
+  "authPasswordHelper": "۸ تا ۱۲۸ کاراکتر",
+  "authShowPassword": "نمایش گذرواژه",
+  "authHidePassword": "پنهان کردن گذرواژه",
+  "authContinue": "ادامه",
+  "authBack": "بازگشت",
+
+  "authOtpTitle": "کد تایید",
+  "authOtpSentEmail": "کد ۶ رقمی به ایمیل {target} ارسال شد.",
+  "@authOtpSentEmail": {
+    "placeholders": {
+      "target": {"type": "String"}
+    }
+  },
+  "authOtpSentPhone": "کد ۶ رقمی به شماره {target} ارسال شد.",
+  "@authOtpSentPhone": {
+    "placeholders": {
+      "target": {"type": "String"}
+    }
+  },
+  "authOtpValidFor": "این کد تا ۵ دقیقه معتبر است.",
+  "authOtpField": "کد ۶ رقمی",
+  "authVerifyButton": "تایید کد",
+  "authResend": "ارسال دوباره کد",
+  "authResendCooldown": "ارسال دوباره ({seconds} ثانیه)",
+  "@authResendCooldown": {
+    "placeholders": {
+      "seconds": {"type": "String"}
+    }
+  },
+  "authOtpEditInfo": "اطلاعات اشتباه است؟ ویرایش",
+
+  "authErrorEmpty": "این قسمت را پر کنید.",
+  "authErrorInvalidEmail": "لطفاً ایمیل معتبر وارد کنید؛ مثال: sara@example.com",
+  "authErrorEmailTooLong": "ایمیل نمی‌تواند بیش از ۳۲۰ کاراکتر باشد.",
+  "authErrorInvalidPhone": "شماره را با کد کشور وارد کنید؛ مثال: +989121234567",
+  "authErrorPhoneTooLong": "شماره موبایل خیلی طولانی است.",
+  "authErrorPasswordShort": "گذرواژه باید دست‌کم ۸ کاراکتر باشد.",
+  "authErrorPasswordLong": "گذرواژه نمی‌تواند بیش از ۱۲۸ کاراکتر باشد.",
+  "authErrorInvalidCode": "کد باید ۶ رقم باشد.",
+
+  "authErrorWrongCode": "کد تایید درست نیست یا منقضی شده است؛ لطفاً دوباره بررسی کنید.",
+  "authErrorInvalidCredentials": "اطلاعات ورود درست نیست یا حساب هنوز تایید نشده است.",
+  "authErrorRateLimited": "{seconds} ثانیه دیگر می‌توانید دوباره تلاش کنید.",
+  "@authErrorRateLimited": {
+    "placeholders": {
+      "seconds": {"type": "String"}
+    }
+  },
+  "authErrorRateLimitedNow": "تلاش‌ها بیش از حد زیاد بود؛ کمی بعد دوباره تلاش کنید.",
+  "authErrorConflict": "این ایمیل یا شماره قبلاً ثبت شده است؛ اگر حساب دارید، وارد شوید.",
+  "authErrorAlreadyVerified": "این حساب قبلاً تایید شده است؛ کافی است وارد شوید.",
+  "authErrorNotFound": "برای این ایمیل یا شماره، حساب در انتظاری وجود ندارد.",
+  "authErrorSocialConflict": "حسابی با این ایمیل وجود دارد؛ برای ادامه با گذرواژه وارد شوید.",
+  "authErrorSocialNotConfigured": "ورود با {provider} هنوز راه‌اندازی نشده است؛ به‌زودی در دسترس می‌شود.",
+  "@authErrorSocialNotConfigured": {
+    "placeholders": {
+      "provider": {"type": "String"}
+    }
+  },
+
+  "authLogout": "خروج از حساب"
 }

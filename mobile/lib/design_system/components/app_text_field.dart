@@ -22,6 +22,8 @@ class AppTextField extends StatefulWidget {
     this.maxLines = 1,
     this.enabled = true,
     this.focusNode,
+    this.obscureText = false,
+    this.suffix,
     this.autofocus = false,
   });
 
@@ -39,6 +41,12 @@ class AppTextField extends StatefulWidget {
   final int maxLines;
   final bool enabled;
   final FocusNode? focusNode;
+
+  /// Hides the characters (passwords).
+  final bool obscureText;
+
+  /// Optional trailing widget (e.g. the reveal toggle), sized by caller.
+  final Widget? suffix;
   final bool autofocus;
 
   @override
@@ -101,6 +109,7 @@ class _AppTextFieldState extends State<AppTextField> {
                 onSubmitted: widget.onSubmitted,
                 keyboardType: widget.keyboardType,
                 textInputAction: widget.textInputAction,
+                obscureText: widget.obscureText,
                 maxLines: widget.maxLines,
                 style: AppTypeScale.body.copyWith(
                   color: widget.enabled ? AppColors.text : AppColors.disabled,
@@ -110,6 +119,7 @@ class _AppTextFieldState extends State<AppTextField> {
                   labelText: widget.label,
                   hintText: widget.hint,
                   helperText: widget.helperText,
+                  suffixIcon: widget.suffix,
                   errorText: widget.errorText,
                   filled: true,
                   fillColor: widget.enabled

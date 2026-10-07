@@ -23,6 +23,28 @@ class PersianNumbers {
     return out.toString();
   }
 
+  /// Replaces every Persian/Arabic-Indic digit in [input] with its Latin
+  /// counterpart, so a value typed on a Farsi keyboard travels in ASCII
+  /// as the API expects. Non-digit characters are left alone.
+  static String toLatin(String input) {
+    final StringBuffer out = StringBuffer();
+    for (final int rune in input.runes) {
+      final String char = String.fromCharCode(rune);
+      int index = _persianDigits.indexOf(char);
+      if (index != -1) {
+        out.write(_latinDigits[index]);
+        continue;
+      }
+      // Arabic-Indic digits (U+0660-U+0669) some keyboards emit.
+      if (rune >= 0x0660 && rune <= 0x0669) {
+        out.write(_latinDigits[rune - 0x0660]);
+        continue;
+      }
+      out.write(char);
+    }
+    return out.toString();
+  }
+
   /// Converts [input] to Persian digits.
   static String digits(num input) => toPersian(input.toString());
 

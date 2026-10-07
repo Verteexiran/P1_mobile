@@ -31,4 +31,10 @@ class AppRoutes {
 
   /// Debug-only server check. Never present in release builds.
   static const String devServerCheck = '/dev/server-check';
+
+  /// Auth (F03): every auth route, reachable only before the session gate.
+  static const String authWelcome = '/auth/welcome';
+  static const String authSignUp = '/auth/signup';
+  static const String authVerify = '/auth/verify';
+  static const String authLogin = '/auth/login';
 }

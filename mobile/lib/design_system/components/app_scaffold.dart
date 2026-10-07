@@ -9,6 +9,7 @@ class AppScaffold extends StatelessWidget {
     super.key,
     required this.body,
     this.title,
+    this.leading,
     this.actions,
     this.bottomNavigationBar,
     this.floatingActionButton,
@@ -19,6 +20,10 @@ class AppScaffold extends StatelessWidget {
   final Widget body;
 
   /// Already-localized screen title. Omit for a screen without a bar.
+  /// Optional leading widget (e.g. an explicit back button; GoRouter
+  /// routes opened with go do not always offer a system back).
+  final Widget? leading;
+
   final String? title;
   final List<Widget>? actions;
   final Widget? bottomNavigationBar;
@@ -35,6 +40,7 @@ class AppScaffold extends StatelessWidget {
       backgroundColor: AppColors.background,
       appBar: showAppBar && hasTitle
           ? AppBar(
+              leading: leading,
               title: Text(title!),
               actions: actions,
               bottom: PreferredSize(

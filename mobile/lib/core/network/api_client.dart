@@ -104,6 +104,29 @@ class ApiClient {
     }
   }
 
+  /// POSTs [data] as JSON and decodes the body into a string map.
+  ///
+  /// Pass [noAuth] for the public auth endpoints (`/auth/signup`,
+  /// `/auth/verify`, `/auth/login`, ...): the bearer header is skipped so
+  /// a missing or expired token never shadows the real backend error.
+  Future<ApiResult<Map<String, Object?>>> postJson(
+    String path, {
+    Object? data,
+    bool noAuth = false,
+  }) async {
+    try {
+      final Response<dynamic> response = await _dio.post(
+        path,
+        data: data,
+        options: Options(extra: <String, Object?>{'f02_no_auth': noAuth}),
+      );
+      _rememberRequestId(response);
+      return ApiOk(data: _stringMap(response.data), requestId: lastRequestId);
+    } on DioException catch (error) {
+      return ApiErr(failure: await _failureOf(error));
+    }
+  }
+
   /// Reads the bearer token for the interceptor.
   Future<String?> _accessToken() => _tokens.readAccess();
 
