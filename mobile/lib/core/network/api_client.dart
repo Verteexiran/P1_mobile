@@ -94,6 +94,34 @@ class ApiClient {
     return result.map(ReadyDto.fromJson);
   }
 
+  /// GETs [path] with the bearer attached and decodes the body into a
+  /// string map (e.g. `GET /profile`, task F04).
+  Future<ApiResult<Map<String, Object?>>> getJson(String path) async {
+    return _getMap(path);
+  }
+
+  /// PATCHes [data] as JSON and decodes the body into a string map
+  /// (e.g. `PATCH /profile`, task F04).
+  ///
+  /// PATCH is the contract's partial-update verb: only the fields in
+  /// [data] change on the server; an explicit `null` clears a field.
+  Future<ApiResult<Map<String, Object?>>> patchJson(
+    String path, {
+    Object? data,
+  }) async {
+    try {
+      final Response<dynamic> response = await _dio.patch(
+        path,
+        data: data,
+        options: Options(extra: <String, Object?>{'f02_no_auth': false}),
+      );
+      _rememberRequestId(response);
+      return ApiOk(data: _stringMap(response.data), requestId: lastRequestId);
+    } on DioException catch (error) {
+      return ApiErr(failure: await _failureOf(error));
+    }
+  }
+
   Future<ApiResult<Map<String, Object?>>> _getMap(String path) async {
     try {
       final Response<dynamic> response = await _dio.get(path);

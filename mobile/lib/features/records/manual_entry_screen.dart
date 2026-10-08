@@ -1,0 +1,341 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:test_p1/core/utils/jalali_dates.dart';
+import 'package:test_p1/design_system/components/app_scaffold.dart';
+import 'package:test_p1/design_system/components/app_text_field.dart';
+import 'package:test_p1/design_system/tokens.dart';
+import 'package:test_p1/features/records/manual_entry_controller.dart';
+import 'package:test_p1/features/records/records_catalog.dart';
+import 'package:test_p1/l10n/l10n.dart';
+
+/// F05: hand entry of one health record, stored locally only. No network,
+/// no unit conversion, no clinical judgement - technical validation only.
+class ManualEntryScreen extends ConsumerStatefulWidget {
+  const ManualEntryScreen({super.key});
+
+  @override
+  ConsumerState<ManualEntryScreen> createState() => _ManualEntryScreenState();
+}
+
+class _ManualEntryScreenState extends ConsumerState<ManualEntryScreen> {
+  final TextEditingController _value = TextEditingController();
+  final TextEditingController _secondary = TextEditingController();
+  final TextEditingController _unit = TextEditingController();
+  final TextEditingController _note = TextEditingController();
+
+  /// Local wall-clock time of the measurement, sent to storage as UTC.
+  DateTime _when = DateTime.now();
+
+  /// Ensures the unit field follows the selected metric's default exactly once.
+  String? _unitSyncedFor;
+
+  @override
+  void dispose() {
+    _value.dispose();
+    _secondary.dispose();
+    _unit.dispose();
+    _note.dispose();
+    super.dispose();
+  }
+
+  /// Maps a controller error code to a localized sentence.
+  String _error(AppLocalizations l, String? code) {
+    switch (code) {
+      case 'required':
+        return l.recordsErrorRequired;
+      case 'tooLong':
+        return l.recordsErrorTooLong;
+      case 'invalidNumber':
+        return l.recordsErrorInvalidNumber;
+      case 'needsValue':
+        return l.recordsErrorNeedsValue;
+      case 'saveFailed':
+        return l.recordsErrorSaveFailed;
+      default:
+        return code ?? '';
+    }
+  }
+
+  String _metricLabel(AppLocalizations l, String key) {
+    switch (key) {
+      case 'heart_rate':
+        return l.metricHeartRate;
+      case 'blood_pressure':
+        return l.metricBloodPressure;
+      case 'glucose':
+        return l.metricGlucose;
+      case 'weight':
+        return l.metricWeight;
+      case 'spo2':
+        return l.metricSpo2;
+      case 'temperature':
+        return l.metricTemperature;
+      default:
+        return key;
+    }
+  }
+
+  Future<void> _save() async {
+    FocusScope.of(context).unfocus();
+    final bool ok = await ref
+        .read(manualEntryControllerProvider.notifier)
+        .save(
+          valueRaw: _value.text,
+          secondaryRaw: _secondary.text,
+          unitRaw: _unit.text,
+          noteRaw: _note.text,
+          measuredAt: _when,
+        );
+    if (!mounted) return;
+    if (ok) Navigator.of(context).pop();
+  }
+
+  Future<void> _pickDate() async {
+    final DateTime? picked = await showDatePicker(
+      context: context,
+      initialDate: _when,
+      firstDate: DateTime(2000),
+      lastDate: DateTime.now().add(const Duration(days: 1)),
+    );
+    if (picked != null && mounted) {
+      setState(() {
+        _when = DateTime(
+          picked.year,
+          picked.month,
+          picked.day,
+          _when.hour,
+          _when.minute,
+        );
+      });
+    }
+  }
+
+  Future<void> _pickTime() async {
+    final TimeOfDay? picked = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.fromDateTime(_when),
+    );
+    if (picked != null && mounted) {
+      setState(() {
+        _when = DateTime(
+          _when.year,
+          _when.month,
+          _when.day,
+          picked.hour,
+          picked.minute,
+        );
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l = context.l10n;
+    final ManualEntryState st = ref.watch(manualEntryControllerProvider);
+    final ManualMetric metric = ManualMetrics.byKey(st.metricKey);
+    if (_unitSyncedFor != st.metricKey) {
+      _unitSyncedFor = st.metricKey;
+      _unit.text = metric.defaultUnit;
+    }
+    return AppScaffold(
+      title: l.recordsNew,
+      leading: IconButton(
+        icon: const Icon(Icons.arrow_forward),
+        onPressed: () => Navigator.of(context).pop(),
+      ),
+      body: _Body(
+        l: l,
+        st: st,
+        metric: metric,
+        metricLabel: (String key) => _metricLabel(l, key),
+        error: (String? code) => _error(l, code),
+        valueCtrl: _value,
+        secondaryCtrl: _secondary,
+        unitCtrl: _unit,
+        noteCtrl: _note,
+        when: _when,
+        onMetric: (String key) =>
+            ref.read(manualEntryControllerProvider.notifier).selectMetric(key),
+        onDate: _pickDate,
+        onTime: _pickTime,
+        onSave: _save,
+      ),
+    );
+  }
+}
+
+/// The form itself: metric picker, values, unit, when, note, save.
+class _Body extends StatelessWidget {
+  const _Body({
+    required this.l,
+    required this.st,
+    required this.metric,
+    required this.metricLabel,
+    required this.error,
+    required this.valueCtrl,
+    required this.secondaryCtrl,
+    required this.unitCtrl,
+    required this.noteCtrl,
+    required this.when,
+    required this.onMetric,
+    required this.onDate,
+    required this.onTime,
+    required this.onSave,
+  });
+
+  final AppLocalizations l;
+  final ManualEntryState st;
+  final ManualMetric metric;
+  final String Function(String key) metricLabel;
+  final String Function(String? code) error;
+  final TextEditingController valueCtrl;
+  final TextEditingController secondaryCtrl;
+  final TextEditingController unitCtrl;
+  final TextEditingController noteCtrl;
+  final DateTime when;
+  final ValueChanged<String> onMetric;
+  final VoidCallback onDate;
+  final VoidCallback onTime;
+  final VoidCallback onSave;
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.only(
+        top: AppSpacing.lg,
+        bottom: AppSpacing.xxl,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          DropdownButtonFormField<String>(
+            initialValue: st.metricKey,
+            dropdownColor: AppColors.surfaceElevated,
+            decoration: InputDecoration(
+              labelText: l.recordsMetric,
+              filled: true,
+              fillColor: AppColors.surfaceSunken,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(AppRadii.textField),
+              ),
+            ),
+            items: <DropdownMenuItem<String>>[
+              for (final ManualMetric m in ManualMetrics.all)
+                DropdownMenuItem<String>(
+                  value: m.key,
+                  child: Text(metricLabel(m.key)),
+                ),
+            ],
+            onChanged: (String? key) {
+              if (key != null) onMetric(key);
+            },
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          AppTextField(
+            label: metric.needsSecondary ? l.recordsSystolic : l.recordsValue,
+            controller: valueCtrl,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            errorText: st.valueError == null ? null : error(st.valueError),
+          ),
+          if (metric.needsSecondary) ...<Widget>[
+            const SizedBox(height: AppSpacing.lg),
+            AppTextField(
+              label: l.recordsDiastolic,
+              controller: secondaryCtrl,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              errorText: st.secondaryError == null
+                  ? null
+                  : error(st.secondaryError),
+            ),
+          ],
+          const SizedBox(height: AppSpacing.lg),
+          AppTextField(label: l.recordsUnit, controller: unitCtrl),
+          const SizedBox(height: AppSpacing.lg),
+          _WhenRow(
+            when: when,
+            onDate: onDate,
+            onTime: onTime,
+            pickDate: l.recordsPickDate,
+            pickTime: l.recordsPickTime,
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          AppTextField(
+            label: l.recordsNote,
+            hint: l.recordsNoteHint,
+            controller: noteCtrl,
+            maxLines: 2,
+          ),
+          if (st.formError != null) ...<Widget>[
+            const SizedBox(height: AppSpacing.sm),
+            Text(
+              error(st.formError),
+              style: AppTypeScale.small.copyWith(color: AppColors.error),
+            ),
+          ],
+          const SizedBox(height: AppSpacing.xl),
+          if (st.saving)
+            const Center(child: CircularProgressIndicator())
+          else
+            SizedBox(
+              height: AppSizes.buttonMinHeight,
+              child: ElevatedButton(
+                onPressed: onSave,
+                child: Text(l.recordsSave),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Measured-at row: Jalali date + local time pickers.
+class _WhenRow extends StatelessWidget {
+  const _WhenRow({
+    required this.when,
+    required this.onDate,
+    required this.onTime,
+    required this.pickDate,
+    required this.pickTime,
+  });
+
+  final DateTime when;
+  final VoidCallback onDate;
+  final VoidCallback onTime;
+  final String pickDate;
+  final String pickTime;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.md,
+        vertical: AppSpacing.sm,
+      ),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceSunken,
+        borderRadius: BorderRadius.circular(AppRadii.textField),
+        border: Border.all(
+          color: AppColors.outline,
+          width: AppSizes.borderWidth,
+        ),
+      ),
+      child: Row(
+        children: <Widget>[
+          const Icon(Icons.event_outlined, color: AppColors.textSubtle),
+          const SizedBox(width: AppSpacing.sm),
+          Expanded(
+            child: Text(
+              JalaliDates.dateTime(when.toUtc()),
+              style: AppTypeScale.small,
+            ),
+          ),
+          TextButton(onPressed: onDate, child: Text(pickDate)),
+          TextButton(onPressed: onTime, child: Text(pickTime)),
+        ],
+      ),
+    );
+  }
+}

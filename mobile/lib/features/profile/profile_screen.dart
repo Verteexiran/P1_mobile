@@ -1,21 +1,240 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'package:test_p1/core/network/profile_dtos.dart';
+import 'package:test_p1/core/utils/jalali_dates.dart';
+import 'package:test_p1/core/utils/persian_numbers.dart';
+import 'package:test_p1/design_system/components/app_button.dart';
+import 'package:test_p1/design_system/components/app_card.dart';
 import 'package:test_p1/design_system/components/app_scaffold.dart';
 import 'package:test_p1/design_system/components/empty_state.dart';
+import 'package:test_p1/design_system/components/friendly_error.dart';
+import 'package:test_p1/design_system/tokens.dart';
+import 'package:test_p1/features/auth/session_controller.dart';
+import 'package:test_p1/features/profile/change_password_screen.dart';
+import 'package:test_p1/features/profile/profile_controller.dart';
+import 'package:test_p1/features/profile/profile_edit_screen.dart';
 import 'package:test_p1/l10n/l10n.dart';
 
-/// Placeholder for the Profile tab.
-class ProfileScreen extends StatelessWidget {
+/// The Profile tab: reads `GET /profile`, shows the contract's fields
+/// with Persian digits and a Jalali timestamp, and offers the three F04
+/// actions - edit, change password, sign out. Signing out always clears
+/// the local tokens, even when the server-side revoke fails.
+class ProfileScreen extends ConsumerStatefulWidget {
   const ProfileScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return AppScaffold(
-      title: context.l10n.profileTitle,
-      body: EmptyState(
-        icon: Icons.person_outline,
-        title: context.l10n.profileEmptyTitle,
-        message: context.l10n.profileEmptyBody,
+  ConsumerState<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends ConsumerState<ProfileScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // Load on first frame: the provider may still hold a previous
+    // state, which is fine - a refresh replaces it.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) ref.read(profileControllerProvider.notifier).load();
+    });
+  }
+
+  Future<void> _openEdit(ProfileDto profile) {
+    return Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => ProfileEditScreen(
+          profile: profile,
+          // The save already refreshed the controller's state; the tab
+          // only needs to return from the pushed edit screen.
+          onSaved: (_) {
+            if (mounted) Navigator.of(context).pop();
+          },
+        ),
       ),
     );
   }
+
+  void _openChangePassword() {
+    Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(builder: (_) => const ChangePasswordScreen()),
+    );
+  }
+
+  Future<void> _confirmSignOut() async {
+    final AppLocalizations l10n = context.l10n;
+    final bool? confirmed = await showDialog<bool>(
+      context: context,
+      builder: (BuildContext dialogContext) => AlertDialog(
+        backgroundColor: AppColors.surfaceElevated,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadii.modal),
+        ),
+        title: Text(l10n.profileLogoutTitle, style: AppTypeScale.h3),
+        content: Text(l10n.profileLogoutBody, style: AppTypeScale.body),
+        actions: <Widget>[
+          AppButton(
+            label: l10n.buttonSecondary,
+            variant: AppButtonVariant.text,
+            expand: false,
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+          ),
+          AppButton(
+            label: l10n.profileLogoutConfirm,
+            expand: false,
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    // Local-first: `signOut` clears the tokens even when
+    // `POST /auth/logout` fails (transport errors are swallowed there).
+    await ref.read(sessionControllerProvider.notifier).signOut();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = context.l10n;
+    final ProfileState status = ref.watch(profileControllerProvider);
+    final ProfileDto? profile = status.profile;
+
+    return AppScaffold(
+      title: l10n.profileTitle,
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            if (profile == null &&
+                (status.status == ProfileStatus.initial ||
+                    status.status == ProfileStatus.loading))
+              const Center(
+                child: Padding(
+                  padding: EdgeInsets.all(AppSpacing.xl),
+                  child: CircularProgressIndicator(),
+                ),
+              )
+            else if (profile == null && status.failure != null)
+              FriendlyError(
+                title: l10n.errorTitle,
+                message: status.failure!.message(l10n),
+                onRetry: () =>
+                    ref.read(profileControllerProvider.notifier).load(),
+                retryLabel: l10n.errorRetry,
+              )
+            else if (profile == null)
+              EmptyState(
+                icon: Icons.person_outline,
+                title: l10n.profileEmptyTitle,
+                message: l10n.profileEmptyBody,
+              )
+            else ...<Widget>[
+              AppCard(
+                padding: const EdgeInsets.all(AppSpacing.lg),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    _row(l10n, l10n.profileName, profile.name),
+                    _row(l10n, l10n.profileAge, _numberOrNull(profile.age)),
+                    _row(
+                      l10n,
+                      l10n.profileGender,
+                      profile.gender == null
+                          ? null
+                          : _genderLabel(l10n, profile.gender!),
+                    ),
+                    _row(
+                      l10n,
+                      l10n.profileHeight,
+                      profile.height == null
+                          ? null
+                          : '${_numText(profile.height!)} '
+                                '${profile.heightUnit ?? ''}',
+                    ),
+                    _row(
+                      l10n,
+                      l10n.profileWeight,
+                      profile.weight == null
+                          ? null
+                          : '${_numText(profile.weight!)} '
+                                '${profile.weightUnit ?? ''}',
+                    ),
+                    _row(l10n, l10n.profileEmail, profile.email),
+                    _row(l10n, l10n.profilePhone, profile.phone),
+                    _row(
+                      l10n,
+                      l10n.profileUpdated,
+                      profile.updatedAt.isEmpty
+                          ? null
+                          : JalaliDates.fromIso(profile.updatedAt),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: AppSpacing.xl),
+              AppButton(
+                label: l10n.profileEdit,
+                icon: Icons.edit_outlined,
+                onPressed: () => _openEdit(profile),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              AppButton(
+                label: l10n.profileChangePassword,
+                icon: Icons.lock_outline,
+                variant: AppButtonVariant.secondary,
+                onPressed: _openChangePassword,
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              AppButton(
+                label: l10n.authLogout,
+                icon: Icons.logout,
+                variant: AppButtonVariant.text,
+                onPressed: _confirmSignOut,
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// One label/value pair; null or empty shows the "not set" sentence.
+  Widget _row(AppLocalizations l10n, String label, String? value) {
+    final String text = value == null || value.isEmpty
+        ? l10n.profileNotSet
+        : value;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Text(
+            label,
+            style: AppTypeScale.small.copyWith(color: AppColors.textSubtle),
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          Text(text, style: AppTypeScale.bodyMedium),
+        ],
+      ),
+    );
+  }
+
+  String? _numberOrNull(int? value) =>
+      value == null ? null : PersianNumbers.digits(value);
+
+  /// Latin [value] as the screen's Persian digits, without a whole
+  /// double's `.0` (175.0 -> ۱۷۵, 72.5 -> ۷۲.۵).
+  String _numText(num value) {
+    final String latin = value is int || value == value.roundToDouble()
+        ? value.toInt().toString()
+        : value.toString();
+    return PersianNumbers.toPersian(latin);
+  }
+
+  String _genderLabel(AppLocalizations l10n, String value) => switch (value) {
+    'female' => l10n.genderFemale,
+    'male' => l10n.genderMale,
+    'other' => l10n.genderOther,
+    'prefer_not_to_say' => l10n.genderPreferNotToSay,
+    _ => value,
+  };
 }

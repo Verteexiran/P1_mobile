@@ -10,6 +10,7 @@ import 'package:test_p1/core/network/token_store.dart';
 import 'package:test_p1/features/auth/login_screen.dart';
 import 'package:test_p1/features/auth/session_controller.dart';
 import 'package:test_p1/features/auth/welcome_screen.dart';
+import 'package:test_p1/features/onboarding/onboarding_store.dart';
 
 /// Pumps the whole app with [router] installed.
 Future<void> pumpWithRouter(WidgetTester tester, GoRouter router) async {
@@ -102,7 +103,13 @@ void main() {
         refreshToken: 'refresh-test',
       );
       final ProviderContainer container = ProviderContainer.test(
-        overrides: [tokenStoreProvider.overrideWithValue(tokens)],
+        overrides: [
+          tokenStoreProvider.overrideWithValue(tokens),
+          // Signed-in boot must land on the tabs (F04 flag already set).
+          onboardingStoreProvider.overrideWithValue(
+            InMemoryOnboardingStore()..setCompletedSync(true),
+          ),
+        ],
       );
       addTearDown(container.dispose);
 

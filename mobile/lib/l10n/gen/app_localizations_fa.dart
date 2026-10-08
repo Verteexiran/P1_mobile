@@ -419,4 +419,259 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get authLogout => 'خروج از حساب';
+
+  @override
+  String get profileEditTitle => 'ویرایش پروفایل';
+
+  @override
+  String get profileName => 'نام';
+
+  @override
+  String get profileAge => 'سن';
+
+  @override
+  String get profileGender => 'جنسیت';
+
+  @override
+  String get profileHeight => 'قد';
+
+  @override
+  String get profileWeight => 'وزن';
+
+  @override
+  String get profileHeightUnit => 'واحد قد';
+
+  @override
+  String get profileWeightUnit => 'واحد وزن';
+
+  @override
+  String get profileEmail => 'ایمیل';
+
+  @override
+  String get profilePhone => 'شماره موبایل';
+
+  @override
+  String get profileUpdated => 'آخرین به‌روزرسانی';
+
+  @override
+  String get profileNotSet => 'تنظیم نشده';
+
+  @override
+  String get profileEdit => 'ویرایش اطلاعات';
+
+  @override
+  String get profileChangePassword => 'تغییر گذرواژه';
+
+  @override
+  String get profileLogoutTitle => 'از حساب خارج می‌شوید؟';
+
+  @override
+  String get profileLogoutBody => 'برای ادامه کار باید دوباره وارد شوید.';
+
+  @override
+  String get profileLogoutConfirm => 'خروج از حساب';
+
+  @override
+  String get profileErrorNameEmpty => 'نام نمی‌تواند خالی باشد.';
+
+  @override
+  String get profileErrorNameTooLong =>
+      'نام نمی‌تواند بیش از ۱۲۰ کاراکتر باشد.';
+
+  @override
+  String get profileErrorNotANumber => 'لطفاً یک عدد وارد کنید.';
+
+  @override
+  String get profileErrorAgeRange => 'سن باید بین ۰ تا ۱۳۰ سال باشد.';
+
+  @override
+  String get profileErrorHeightRange => 'قد برای این واحد معتبر نیست.';
+
+  @override
+  String get profileErrorWeightRange => 'وزن برای این واحد معتبر نیست.';
+
+  @override
+  String get profileErrorGender => 'جنسیت انتخاب‌شده معتبر نیست.';
+
+  @override
+  String get editName => 'نام جدید';
+
+  @override
+  String get editAge => 'سن جدید';
+
+  @override
+  String get genderFemale => 'زن';
+
+  @override
+  String get genderMale => 'مرد';
+
+  @override
+  String get genderOther => 'سایر';
+
+  @override
+  String get genderPreferNotToSay => 'ترجیح می‌دهم نگویم';
+
+  @override
+  String get authSave => 'ذخیره';
+
+  @override
+  String get authCancel => 'انصراف';
+
+  @override
+  String get authSkip => 'رد شدن';
+
+  @override
+  String get authDone => 'پایان';
+
+  @override
+  String get onboardingTitle => 'شروع کار';
+
+  @override
+  String get onboardingProgressTitle => 'چند پرسش کوتاه مانده است';
+
+  @override
+  String onboardingProgressSteps(int current, int total) {
+    return 'قدمت $current از $total';
+  }
+
+  @override
+  String get onboardingName => 'نام شما چیست؟';
+
+  @override
+  String get onboardingNameField => 'نام';
+
+  @override
+  String get onboardingAge => 'سن شما چند سال است؟';
+
+  @override
+  String get onboardingAgeField => 'سن (سال)';
+
+  @override
+  String get onboardingGender => 'جنسیت خود را انتخاب کنید';
+
+  @override
+  String get onboardingHeight => 'قد شما چقدر است؟';
+
+  @override
+  String get onboardingHeightUnit => 'واحد قد';
+
+  @override
+  String get onboardingWeight => 'وزن شما چقدر است؟';
+
+  @override
+  String get onboardingWeightUnit => 'واحد وزن';
+
+  @override
+  String get authChangePasswordTitle => 'تغییر گذرواژه';
+
+  @override
+  String get authCurrentPassword => 'گذرواژه فعلی';
+
+  @override
+  String get authNewPassword => 'گذرواژه جدید';
+
+  @override
+  String get authConfirmPassword => 'تکرار گذرواژه جدید';
+
+  @override
+  String get authChangePasswordButton => 'تغییر گذرواژه';
+
+  @override
+  String get authErrorPasswordMismatch => 'گذرواژه‌های جدید یکسان نیستند.';
+
+  @override
+  String get authErrorWrongCurrent => 'گذرواژه فعلی درست نیست.';
+
+  @override
+  String get recordsTitle => 'سوابق سلامت';
+
+  @override
+  String get recordsEmptyTitle => 'هنوز رکوردی ثبت نشده';
+
+  @override
+  String get recordsEmptyBody => 'اولین رکورد خود را ثبت کنید.';
+
+  @override
+  String get recordsAddFirst => 'ثبت اولین رکورد';
+
+  @override
+  String get recordsNew => 'ثبت رکورد جدید';
+
+  @override
+  String get recordsMetric => 'شاخص';
+
+  @override
+  String get recordsValue => 'مقدار';
+
+  @override
+  String get recordsSystolic => 'فشار سیستولیک';
+
+  @override
+  String get recordsDiastolic => 'فشار دیاستولیک';
+
+  @override
+  String get recordsUnit => 'واحد';
+
+  @override
+  String get recordsNote => 'یادداشت';
+
+  @override
+  String get recordsNoteHint => 'توضیح کوتاه';
+
+  @override
+  String get recordsPickDate => 'تاریخ';
+
+  @override
+  String get recordsPickTime => 'ساعت';
+
+  @override
+  String get recordsSave => 'ذخیره رکورد';
+
+  @override
+  String get recordsFilter => 'پالایش';
+
+  @override
+  String get recordsAllMetrics => 'همه شاخص‌ها';
+
+  @override
+  String get recordsApply => 'اعمال';
+
+  @override
+  String get recordsViewAll => 'مشاهده سوابق';
+
+  @override
+  String get recordsAddNew => 'ثبت رکورد';
+
+  @override
+  String get metricHeartRate => 'ضربان قلب';
+
+  @override
+  String get metricBloodPressure => 'فشار خون';
+
+  @override
+  String get metricGlucose => 'قند خون';
+
+  @override
+  String get metricWeight => 'وزن';
+
+  @override
+  String get metricSpo2 => 'اکسیژن خون';
+
+  @override
+  String get metricTemperature => 'دما';
+
+  @override
+  String get recordsErrorRequired => 'این قسمت را پر کنید.';
+
+  @override
+  String get recordsErrorTooLong => 'متن بیش از حد طولانی است.';
+
+  @override
+  String get recordsErrorInvalidNumber => 'یک عدد معتبر وارد کنید.';
+
+  @override
+  String get recordsErrorNeedsValue => 'دست‌کم یک مقدار وارد کنید.';
+
+  @override
+  String get recordsErrorSaveFailed => 'ذخیره ناموفق بود.';
 }

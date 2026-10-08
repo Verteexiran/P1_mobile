@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -6,6 +8,7 @@ import 'package:test_p1/app/constants.dart';
 import 'package:test_p1/app/router.dart';
 import 'package:test_p1/design_system/theme.dart';
 import 'package:test_p1/features/auth/session_controller.dart';
+import 'package:test_p1/features/onboarding/onboarding_store.dart';
 import 'package:test_p1/l10n/l10n.dart';
 
 void main() {
@@ -36,7 +39,7 @@ final Provider<GoRouter> routerProvider = Provider<GoRouter>((Ref ref) {
   ) {
     if (status == SessionStatus.restoring) return;
     if (status == SessionStatus.signedIn) {
-      router.go(AppRoutes.home);
+      unawaited(_enterApp(ref, router));
     } else {
       router.go(AppRoutes.authWelcome);
     }
@@ -44,6 +47,22 @@ final Provider<GoRouter> routerProvider = Provider<GoRouter>((Ref ref) {
 
   return router;
 });
+
+/// Opens the app after a sign-in: the one-time F04 onboarding flow on a
+/// first login, the Home tab otherwise. When the local flag cannot be
+/// read at all, the flow is skipped for this session - the same storage
+/// carries the tokens, so a device that cannot read the flag could not
+/// have opened a session either (this is only a guard).
+Future<void> _enterApp(Ref ref, GoRouter router) async {
+  bool completed = true;
+  try {
+    completed = await ref.read(onboardingStoreProvider).isCompleted();
+  } catch (_) {
+    completed = true;
+  }
+  if (!ref.mounted) return;
+  router.go(completed ? AppRoutes.home : AppRoutes.onboarding);
+}
 
 /// Root widget. Exposed so widget tests can pump the whole app.
 class TestP1App extends ConsumerWidget {

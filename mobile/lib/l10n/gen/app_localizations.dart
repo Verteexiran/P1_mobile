@@ -843,6 +843,510 @@ abstract class AppLocalizations {
   /// In fa, this message translates to:
   /// **'خروج از حساب'**
   String get authLogout;
+
+  /// No description provided for @profileEditTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'ویرایش پروفایل'**
+  String get profileEditTitle;
+
+  /// No description provided for @profileName.
+  ///
+  /// In fa, this message translates to:
+  /// **'نام'**
+  String get profileName;
+
+  /// No description provided for @profileAge.
+  ///
+  /// In fa, this message translates to:
+  /// **'سن'**
+  String get profileAge;
+
+  /// No description provided for @profileGender.
+  ///
+  /// In fa, this message translates to:
+  /// **'جنسیت'**
+  String get profileGender;
+
+  /// No description provided for @profileHeight.
+  ///
+  /// In fa, this message translates to:
+  /// **'قد'**
+  String get profileHeight;
+
+  /// No description provided for @profileWeight.
+  ///
+  /// In fa, this message translates to:
+  /// **'وزن'**
+  String get profileWeight;
+
+  /// No description provided for @profileHeightUnit.
+  ///
+  /// In fa, this message translates to:
+  /// **'واحد قد'**
+  String get profileHeightUnit;
+
+  /// No description provided for @profileWeightUnit.
+  ///
+  /// In fa, this message translates to:
+  /// **'واحد وزن'**
+  String get profileWeightUnit;
+
+  /// No description provided for @profileEmail.
+  ///
+  /// In fa, this message translates to:
+  /// **'ایمیل'**
+  String get profileEmail;
+
+  /// No description provided for @profilePhone.
+  ///
+  /// In fa, this message translates to:
+  /// **'شماره موبایل'**
+  String get profilePhone;
+
+  /// No description provided for @profileUpdated.
+  ///
+  /// In fa, this message translates to:
+  /// **'آخرین به‌روزرسانی'**
+  String get profileUpdated;
+
+  /// No description provided for @profileNotSet.
+  ///
+  /// In fa, this message translates to:
+  /// **'تنظیم نشده'**
+  String get profileNotSet;
+
+  /// No description provided for @profileEdit.
+  ///
+  /// In fa, this message translates to:
+  /// **'ویرایش اطلاعات'**
+  String get profileEdit;
+
+  /// No description provided for @profileChangePassword.
+  ///
+  /// In fa, this message translates to:
+  /// **'تغییر گذرواژه'**
+  String get profileChangePassword;
+
+  /// No description provided for @profileLogoutTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'از حساب خارج می‌شوید؟'**
+  String get profileLogoutTitle;
+
+  /// No description provided for @profileLogoutBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'برای ادامه کار باید دوباره وارد شوید.'**
+  String get profileLogoutBody;
+
+  /// No description provided for @profileLogoutConfirm.
+  ///
+  /// In fa, this message translates to:
+  /// **'خروج از حساب'**
+  String get profileLogoutConfirm;
+
+  /// No description provided for @profileErrorNameEmpty.
+  ///
+  /// In fa, this message translates to:
+  /// **'نام نمی‌تواند خالی باشد.'**
+  String get profileErrorNameEmpty;
+
+  /// No description provided for @profileErrorNameTooLong.
+  ///
+  /// In fa, this message translates to:
+  /// **'نام نمی‌تواند بیش از ۱۲۰ کاراکتر باشد.'**
+  String get profileErrorNameTooLong;
+
+  /// No description provided for @profileErrorNotANumber.
+  ///
+  /// In fa, this message translates to:
+  /// **'لطفاً یک عدد وارد کنید.'**
+  String get profileErrorNotANumber;
+
+  /// No description provided for @profileErrorAgeRange.
+  ///
+  /// In fa, this message translates to:
+  /// **'سن باید بین ۰ تا ۱۳۰ سال باشد.'**
+  String get profileErrorAgeRange;
+
+  /// No description provided for @profileErrorHeightRange.
+  ///
+  /// In fa, this message translates to:
+  /// **'قد برای این واحد معتبر نیست.'**
+  String get profileErrorHeightRange;
+
+  /// No description provided for @profileErrorWeightRange.
+  ///
+  /// In fa, this message translates to:
+  /// **'وزن برای این واحد معتبر نیست.'**
+  String get profileErrorWeightRange;
+
+  /// No description provided for @profileErrorGender.
+  ///
+  /// In fa, this message translates to:
+  /// **'جنسیت انتخاب‌شده معتبر نیست.'**
+  String get profileErrorGender;
+
+  /// No description provided for @editName.
+  ///
+  /// In fa, this message translates to:
+  /// **'نام جدید'**
+  String get editName;
+
+  /// No description provided for @editAge.
+  ///
+  /// In fa, this message translates to:
+  /// **'سن جدید'**
+  String get editAge;
+
+  /// No description provided for @genderFemale.
+  ///
+  /// In fa, this message translates to:
+  /// **'زن'**
+  String get genderFemale;
+
+  /// No description provided for @genderMale.
+  ///
+  /// In fa, this message translates to:
+  /// **'مرد'**
+  String get genderMale;
+
+  /// No description provided for @genderOther.
+  ///
+  /// In fa, this message translates to:
+  /// **'سایر'**
+  String get genderOther;
+
+  /// No description provided for @genderPreferNotToSay.
+  ///
+  /// In fa, this message translates to:
+  /// **'ترجیح می‌دهم نگویم'**
+  String get genderPreferNotToSay;
+
+  /// No description provided for @authSave.
+  ///
+  /// In fa, this message translates to:
+  /// **'ذخیره'**
+  String get authSave;
+
+  /// No description provided for @authCancel.
+  ///
+  /// In fa, this message translates to:
+  /// **'انصراف'**
+  String get authCancel;
+
+  /// No description provided for @authSkip.
+  ///
+  /// In fa, this message translates to:
+  /// **'رد شدن'**
+  String get authSkip;
+
+  /// No description provided for @authDone.
+  ///
+  /// In fa, this message translates to:
+  /// **'پایان'**
+  String get authDone;
+
+  /// No description provided for @onboardingTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'شروع کار'**
+  String get onboardingTitle;
+
+  /// No description provided for @onboardingProgressTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'چند پرسش کوتاه مانده است'**
+  String get onboardingProgressTitle;
+
+  /// No description provided for @onboardingProgressSteps.
+  ///
+  /// In fa, this message translates to:
+  /// **'قدمت {current} از {total}'**
+  String onboardingProgressSteps(int current, int total);
+
+  /// No description provided for @onboardingName.
+  ///
+  /// In fa, this message translates to:
+  /// **'نام شما چیست؟'**
+  String get onboardingName;
+
+  /// No description provided for @onboardingNameField.
+  ///
+  /// In fa, this message translates to:
+  /// **'نام'**
+  String get onboardingNameField;
+
+  /// No description provided for @onboardingAge.
+  ///
+  /// In fa, this message translates to:
+  /// **'سن شما چند سال است؟'**
+  String get onboardingAge;
+
+  /// No description provided for @onboardingAgeField.
+  ///
+  /// In fa, this message translates to:
+  /// **'سن (سال)'**
+  String get onboardingAgeField;
+
+  /// No description provided for @onboardingGender.
+  ///
+  /// In fa, this message translates to:
+  /// **'جنسیت خود را انتخاب کنید'**
+  String get onboardingGender;
+
+  /// No description provided for @onboardingHeight.
+  ///
+  /// In fa, this message translates to:
+  /// **'قد شما چقدر است؟'**
+  String get onboardingHeight;
+
+  /// No description provided for @onboardingHeightUnit.
+  ///
+  /// In fa, this message translates to:
+  /// **'واحد قد'**
+  String get onboardingHeightUnit;
+
+  /// No description provided for @onboardingWeight.
+  ///
+  /// In fa, this message translates to:
+  /// **'وزن شما چقدر است؟'**
+  String get onboardingWeight;
+
+  /// No description provided for @onboardingWeightUnit.
+  ///
+  /// In fa, this message translates to:
+  /// **'واحد وزن'**
+  String get onboardingWeightUnit;
+
+  /// No description provided for @authChangePasswordTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'تغییر گذرواژه'**
+  String get authChangePasswordTitle;
+
+  /// No description provided for @authCurrentPassword.
+  ///
+  /// In fa, this message translates to:
+  /// **'گذرواژه فعلی'**
+  String get authCurrentPassword;
+
+  /// No description provided for @authNewPassword.
+  ///
+  /// In fa, this message translates to:
+  /// **'گذرواژه جدید'**
+  String get authNewPassword;
+
+  /// No description provided for @authConfirmPassword.
+  ///
+  /// In fa, this message translates to:
+  /// **'تکرار گذرواژه جدید'**
+  String get authConfirmPassword;
+
+  /// No description provided for @authChangePasswordButton.
+  ///
+  /// In fa, this message translates to:
+  /// **'تغییر گذرواژه'**
+  String get authChangePasswordButton;
+
+  /// No description provided for @authErrorPasswordMismatch.
+  ///
+  /// In fa, this message translates to:
+  /// **'گذرواژه‌های جدید یکسان نیستند.'**
+  String get authErrorPasswordMismatch;
+
+  /// No description provided for @authErrorWrongCurrent.
+  ///
+  /// In fa, this message translates to:
+  /// **'گذرواژه فعلی درست نیست.'**
+  String get authErrorWrongCurrent;
+
+  /// No description provided for @recordsTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'سوابق سلامت'**
+  String get recordsTitle;
+
+  /// No description provided for @recordsEmptyTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'هنوز رکوردی ثبت نشده'**
+  String get recordsEmptyTitle;
+
+  /// No description provided for @recordsEmptyBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'اولین رکورد خود را ثبت کنید.'**
+  String get recordsEmptyBody;
+
+  /// No description provided for @recordsAddFirst.
+  ///
+  /// In fa, this message translates to:
+  /// **'ثبت اولین رکورد'**
+  String get recordsAddFirst;
+
+  /// No description provided for @recordsNew.
+  ///
+  /// In fa, this message translates to:
+  /// **'ثبت رکورد جدید'**
+  String get recordsNew;
+
+  /// No description provided for @recordsMetric.
+  ///
+  /// In fa, this message translates to:
+  /// **'شاخص'**
+  String get recordsMetric;
+
+  /// No description provided for @recordsValue.
+  ///
+  /// In fa, this message translates to:
+  /// **'مقدار'**
+  String get recordsValue;
+
+  /// No description provided for @recordsSystolic.
+  ///
+  /// In fa, this message translates to:
+  /// **'فشار سیستولیک'**
+  String get recordsSystolic;
+
+  /// No description provided for @recordsDiastolic.
+  ///
+  /// In fa, this message translates to:
+  /// **'فشار دیاستولیک'**
+  String get recordsDiastolic;
+
+  /// No description provided for @recordsUnit.
+  ///
+  /// In fa, this message translates to:
+  /// **'واحد'**
+  String get recordsUnit;
+
+  /// No description provided for @recordsNote.
+  ///
+  /// In fa, this message translates to:
+  /// **'یادداشت'**
+  String get recordsNote;
+
+  /// No description provided for @recordsNoteHint.
+  ///
+  /// In fa, this message translates to:
+  /// **'توضیح کوتاه'**
+  String get recordsNoteHint;
+
+  /// No description provided for @recordsPickDate.
+  ///
+  /// In fa, this message translates to:
+  /// **'تاریخ'**
+  String get recordsPickDate;
+
+  /// No description provided for @recordsPickTime.
+  ///
+  /// In fa, this message translates to:
+  /// **'ساعت'**
+  String get recordsPickTime;
+
+  /// No description provided for @recordsSave.
+  ///
+  /// In fa, this message translates to:
+  /// **'ذخیره رکورد'**
+  String get recordsSave;
+
+  /// No description provided for @recordsFilter.
+  ///
+  /// In fa, this message translates to:
+  /// **'پالایش'**
+  String get recordsFilter;
+
+  /// No description provided for @recordsAllMetrics.
+  ///
+  /// In fa, this message translates to:
+  /// **'همه شاخص‌ها'**
+  String get recordsAllMetrics;
+
+  /// No description provided for @recordsApply.
+  ///
+  /// In fa, this message translates to:
+  /// **'اعمال'**
+  String get recordsApply;
+
+  /// No description provided for @recordsViewAll.
+  ///
+  /// In fa, this message translates to:
+  /// **'مشاهده سوابق'**
+  String get recordsViewAll;
+
+  /// No description provided for @recordsAddNew.
+  ///
+  /// In fa, this message translates to:
+  /// **'ثبت رکورد'**
+  String get recordsAddNew;
+
+  /// No description provided for @metricHeartRate.
+  ///
+  /// In fa, this message translates to:
+  /// **'ضربان قلب'**
+  String get metricHeartRate;
+
+  /// No description provided for @metricBloodPressure.
+  ///
+  /// In fa, this message translates to:
+  /// **'فشار خون'**
+  String get metricBloodPressure;
+
+  /// No description provided for @metricGlucose.
+  ///
+  /// In fa, this message translates to:
+  /// **'قند خون'**
+  String get metricGlucose;
+
+  /// No description provided for @metricWeight.
+  ///
+  /// In fa, this message translates to:
+  /// **'وزن'**
+  String get metricWeight;
+
+  /// No description provided for @metricSpo2.
+  ///
+  /// In fa, this message translates to:
+  /// **'اکسیژن خون'**
+  String get metricSpo2;
+
+  /// No description provided for @metricTemperature.
+  ///
+  /// In fa, this message translates to:
+  /// **'دما'**
+  String get metricTemperature;
+
+  /// No description provided for @recordsErrorRequired.
+  ///
+  /// In fa, this message translates to:
+  /// **'این قسمت را پر کنید.'**
+  String get recordsErrorRequired;
+
+  /// No description provided for @recordsErrorTooLong.
+  ///
+  /// In fa, this message translates to:
+  /// **'متن بیش از حد طولانی است.'**
+  String get recordsErrorTooLong;
+
+  /// No description provided for @recordsErrorInvalidNumber.
+  ///
+  /// In fa, this message translates to:
+  /// **'یک عدد معتبر وارد کنید.'**
+  String get recordsErrorInvalidNumber;
+
+  /// No description provided for @recordsErrorNeedsValue.
+  ///
+  /// In fa, this message translates to:
+  /// **'دست‌کم یک مقدار وارد کنید.'**
+  String get recordsErrorNeedsValue;
+
+  /// No description provided for @recordsErrorSaveFailed.
+  ///
+  /// In fa, this message translates to:
+  /// **'ذخیره ناموفق بود.'**
+  String get recordsErrorSaveFailed;
 }
 
 class _AppLocalizationsDelegate

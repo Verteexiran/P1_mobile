@@ -98,6 +98,9 @@ class AppButton extends StatelessWidget {
             ),
     );
 
+    // An expanding button fills the incoming width (a Column's stretch
+    // or an Expanded flex) without ever asking for an unbounded width
+    // itself — so it stays legal inside Rows, dialogs, and scroll views.
     return Semantics(
       button: true,
       enabled: enabled,

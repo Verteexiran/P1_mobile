@@ -15,7 +15,10 @@ import 'package:test_p1/features/dev_gallery/gallery_screen.dart';
 import 'package:test_p1/features/dev_server_check/server_check_screen.dart';
 import 'package:test_p1/features/home/home_screen.dart';
 import 'package:test_p1/features/insights/insights_screen.dart';
+import 'package:test_p1/features/onboarding/onboarding_screen.dart';
 import 'package:test_p1/features/profile/profile_screen.dart';
+import 'package:test_p1/features/records/manual_entry_screen.dart';
+import 'package:test_p1/features/records/records_list_screen.dart';
 import 'package:test_p1/features/reports/reports_screen.dart';
 import 'package:test_p1/l10n/l10n.dart';
 
@@ -60,6 +63,13 @@ GoRouter createRouter({
         builder: (BuildContext context, GoRouterState state) =>
             const LoginScreen(),
       ),
+      // F04: the one-time onboarding flow. A protected location (the
+      // session gate applies below), reached right after a first login.
+      GoRoute(
+        path: AppRoutes.onboarding,
+        builder: (BuildContext context, GoRouterState state) =>
+            OnboardingScreen(onCompleted: () => context.go(AppRoutes.home)),
+      ),
       StatefulShellRoute.indexedStack(
         builder:
             (
@@ -84,6 +94,20 @@ GoRouter createRouter({
                 path: AppRoutes.home,
                 builder: (BuildContext context, GoRouterState state) =>
                     const HomeScreen(),
+                routes: <RouteBase>[
+                  GoRoute(
+                    path: 'records',
+                    builder: (BuildContext context, GoRouterState state) =>
+                        const RecordsListScreen(),
+                    routes: <RouteBase>[
+                      GoRoute(
+                        path: 'new',
+                        builder: (BuildContext context, GoRouterState state) =>
+                            const ManualEntryScreen(),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ],
           ),

@@ -1,37 +1,28 @@
 {
   "@@locale": "fa",
-
   "appTitle": "Test-P1",
-
   "navHome": "خانه",
   "navInsights": "بینش‌ها",
   "navAi": "هوش مصنوعی",
   "navReports": "گزارش‌ها",
   "navProfile": "پروفایل",
-
   "homeTitle": "خانه",
   "homeEmptyTitle": "هنوز داده‌ای ثبت نشده",
   "homeEmptyBody": "به‌محض ثبت اولین داده، خلاصه‌ی آن اینجا نمایش داده می‌شود.",
-
   "insightsTitle": "بینش‌ها",
   "insightsEmptyTitle": "بینشی برای نمایش نیست",
   "insightsEmptyBody": "برای دیدن الگوها و روندها، چند روز داده ثبت کنید.",
-
   "aiTitle": "هوش مصنوعی",
   "aiEmptyTitle": "هنوز پرسشی نپرسیده‌اید",
   "aiEmptyBody": "می‌توانید درباره‌ی داده‌های خودتان بپرسید؛ پاسخ‌ها فقط بر پایه‌ی همین داده‌هاست.",
-
   "reportsTitle": "گزارش‌ها",
   "reportsEmptyTitle": "گزارشی آماده نیست",
   "reportsEmptyBody": "گزارش‌های دوره‌ای پس از جمع‌آوری داده‌های کافی ساخته می‌شوند.",
-
   "profileTitle": "پروفایل",
   "profileEmptyTitle": "پروفایلی تنظیم نشده",
   "profileEmptyBody": "برای شروع، نام و چند اطلاعات پایه را وارد کنید.",
-
   "galleryTitle": "گالری طراحی",
   "galleryBack": "بازگشت",
-
   "gallerySectionColors": "رنگ‌ها",
   "gallerySectionButtons": "دکمه‌ها",
   "gallerySectionCards": "کارت‌ها",
@@ -40,38 +31,29 @@
   "gallerySectionEmptyState": "حالت خالی",
   "gallerySectionTypography": "متن‌ها",
   "gallerySectionFormatters": "قالب‌بندی اعداد و تاریخ",
-
   "buttonPrimary": "ادامه",
   "buttonSecondary": "انصراف",
   "buttonText": "جزئیات بیشتر",
-
   "fieldLabel": "عنوان گزارش",
   "fieldHint": "مثلاً خلاصه‌ی هفته",
   "fieldHelper": "می‌توانید بعداً این عنوان را تغییر دهید.",
   "fieldError": "لطفاً عنوانی بنویسید.",
-
   "statusSynced": "همگام‌سازی‌شده",
   "statusPending": "در انتظار",
   "statusFailed": "نیازمند بررسی",
   "statusPaused": "متوقف",
   "statusAi": "هوش مصنوعی",
-
   "progressLabel": "میزان تکمیل",
-
   "errorTitle": "مشکلی پیش آمد",
   "errorBody": "اطلاعات این بخش بارگذاری نشد. بیایید دوباره تلاش کنیم.",
   "errorRetry": "تلاش دوباره",
-
   "emptyGenericTitle": "هنوز چیزی اینجا نیست",
   "emptyGenericBody": "وقتی داده‌ای اضافه شود، همین‌جا نمایش داده می‌شود.",
-
   "routeNotFoundTitle": "این صفحه پیدا نشد",
   "routeNotFoundBody": "شاید نشانی عوض شده باشد. از خانه دوباره شروع کنیم.",
   "backToHome": "بازگشت به خانه",
-
   "gallerySampleDate": "۱۴ مهر ۱۴۰۴",
   "gallerySampleNumber": "۱٬۲۵۰",
-
   "errorNetwork": "ارتباط با سرور برقرار نشد.",
   "errorTimeout": "پاسخی به‌موقع نرسید.",
   "errorUnauthorized": "نشست شما منقضی شده است.",
@@ -83,7 +65,6 @@
   "errorServer": "خطایی در سرور رخ داد.",
   "errorUnknown": "خطای ناشناخته‌ای رخ داد.",
   "errorOffline": "دستگاه آفلاین است.",
-
   "serverCheckTitle": "بررسی اتصال به سرور",
   "serverCheckBody": "وضعیت سرور و آمادگی پایگاه داده را بررسی می‌کند. این صفحه فقط برای توسعه است.",
   "serverCheckRun": "بررسی اتصال",
@@ -95,22 +76,26 @@
   "serverCheckLatency": "زمان پاسخ: {ms} میلی‌ثانیه",
   "@serverCheckLatency": {
     "placeholders": {
-      "ms": {"type": "String"}
+      "ms": {
+        "type": "String"
+      }
     }
   },
   "serverCheckRequestId": "شناسه درخواست: {id}",
   "@serverCheckRequestId": {
     "placeholders": {
-      "id": {"type": "String"}
+      "id": {
+        "type": "String"
+      }
     }
-  }  ,"authWelcomeTitle": "خوش آمدید",
+  },
+  "authWelcomeTitle": "خوش آمدید",
   "authWelcomeBody": "برای ادامه وارد شوید یا حساب جدید بسازید.",
   "authSignUpButton": "ایجاد حساب",
   "authLoginButton": "ورود",
   "authOrContinueWith": "یا ادامه با",
   "authGoogle": "گوگل",
   "authApple": "اپل",
-
   "authSignUpTitle": "ایجاد حساب",
   "authSignUpSubtitle": "ایمیل یا شماره موبایل و یک گذرواژه انتخاب کنید.",
   "authLoginTitle": "ورود",
@@ -127,18 +112,21 @@
   "authHidePassword": "پنهان کردن گذرواژه",
   "authContinue": "ادامه",
   "authBack": "بازگشت",
-
   "authOtpTitle": "کد تایید",
   "authOtpSentEmail": "کد ۶ رقمی به ایمیل {target} ارسال شد.",
   "@authOtpSentEmail": {
     "placeholders": {
-      "target": {"type": "String"}
+      "target": {
+        "type": "String"
+      }
     }
   },
   "authOtpSentPhone": "کد ۶ رقمی به شماره {target} ارسال شد.",
   "@authOtpSentPhone": {
     "placeholders": {
-      "target": {"type": "String"}
+      "target": {
+        "type": "String"
+      }
     }
   },
   "authOtpValidFor": "این کد تا ۵ دقیقه معتبر است.",
@@ -148,11 +136,12 @@
   "authResendCooldown": "ارسال دوباره ({seconds} ثانیه)",
   "@authResendCooldown": {
     "placeholders": {
-      "seconds": {"type": "String"}
+      "seconds": {
+        "type": "String"
+      }
     }
   },
   "authOtpEditInfo": "اطلاعات اشتباه است؟ ویرایش",
-
   "authErrorEmpty": "این قسمت را پر کنید.",
   "authErrorInvalidEmail": "لطفاً ایمیل معتبر وارد کنید؛ مثال: sara@example.com",
   "authErrorEmailTooLong": "ایمیل نمی‌تواند بیش از ۳۲۰ کاراکتر باشد.",
@@ -161,13 +150,14 @@
   "authErrorPasswordShort": "گذرواژه باید دست‌کم ۸ کاراکتر باشد.",
   "authErrorPasswordLong": "گذرواژه نمی‌تواند بیش از ۱۲۸ کاراکتر باشد.",
   "authErrorInvalidCode": "کد باید ۶ رقم باشد.",
-
   "authErrorWrongCode": "کد تایید درست نیست یا منقضی شده است؛ لطفاً دوباره بررسی کنید.",
   "authErrorInvalidCredentials": "اطلاعات ورود درست نیست یا حساب هنوز تایید نشده است.",
   "authErrorRateLimited": "{seconds} ثانیه دیگر می‌توانید دوباره تلاش کنید.",
   "@authErrorRateLimited": {
     "placeholders": {
-      "seconds": {"type": "String"}
+      "seconds": {
+        "type": "String"
+      }
     }
   },
   "authErrorRateLimitedNow": "تلاش‌ها بیش از حد زیاد بود؛ کمی بعد دوباره تلاش کنید.",
@@ -178,9 +168,104 @@
   "authErrorSocialNotConfigured": "ورود با {provider} هنوز راه‌اندازی نشده است؛ به‌زودی در دسترس می‌شود.",
   "@authErrorSocialNotConfigured": {
     "placeholders": {
-      "provider": {"type": "String"}
+      "provider": {
+        "type": "String"
+      }
     }
   },
-
-  "authLogout": "خروج از حساب"
+  "authLogout": "خروج از حساب",
+  "profileEditTitle": "ویرایش پروفایل",
+  "profileName": "نام",
+  "profileAge": "سن",
+  "profileGender": "جنسیت",
+  "profileHeight": "قد",
+  "profileWeight": "وزن",
+  "profileHeightUnit": "واحد قد",
+  "profileWeightUnit": "واحد وزن",
+  "profileEmail": "ایمیل",
+  "profilePhone": "شماره موبایل",
+  "profileUpdated": "آخرین به‌روزرسانی",
+  "profileNotSet": "تنظیم نشده",
+  "profileEdit": "ویرایش اطلاعات",
+  "profileChangePassword": "تغییر گذرواژه",
+  "profileLogoutTitle": "از حساب خارج می‌شوید؟",
+  "profileLogoutBody": "برای ادامه کار باید دوباره وارد شوید.",
+  "profileLogoutConfirm": "خروج از حساب",
+  "profileErrorNameEmpty": "نام نمی‌تواند خالی باشد.",
+  "profileErrorNameTooLong": "نام نمی‌تواند بیش از ۱۲۰ کاراکتر باشد.",
+  "profileErrorNotANumber": "لطفاً یک عدد وارد کنید.",
+  "profileErrorAgeRange": "سن باید بین ۰ تا ۱۳۰ سال باشد.",
+  "profileErrorHeightRange": "قد برای این واحد معتبر نیست.",
+  "profileErrorWeightRange": "وزن برای این واحد معتبر نیست.",
+  "profileErrorGender": "جنسیت انتخاب‌شده معتبر نیست.",
+  "editName": "نام جدید",
+  "editAge": "سن جدید",
+  "genderFemale": "زن",
+  "genderMale": "مرد",
+  "genderOther": "سایر",
+  "genderPreferNotToSay": "ترجیح می‌دهم نگویم",
+  "authSave": "ذخیره",
+  "authCancel": "انصراف",
+  "authSkip": "رد شدن",
+  "authDone": "پایان",
+  "onboardingTitle": "شروع کار",
+  "onboardingProgressTitle": "چند پرسش کوتاه مانده است",
+  "onboardingProgressSteps": "قدمت {current} از {total}",
+  "@onboardingProgressSteps": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingName": "نام شما چیست؟",
+  "onboardingNameField": "نام",
+  "onboardingAge": "سن شما چند سال است؟",
+  "onboardingAgeField": "سن (سال)",
+  "onboardingGender": "جنسیت خود را انتخاب کنید",
+  "onboardingHeight": "قد شما چقدر است؟",
+  "onboardingHeightUnit": "واحد قد",
+  "onboardingWeight": "وزن شما چقدر است؟",
+  "onboardingWeightUnit": "واحد وزن",
+  "authChangePasswordTitle": "تغییر گذرواژه",
+  "authCurrentPassword": "گذرواژه فعلی",
+  "authNewPassword": "گذرواژه جدید",
+  "authConfirmPassword": "تکرار گذرواژه جدید",
+  "authChangePasswordButton": "تغییر گذرواژه",
+  "authErrorPasswordMismatch": "گذرواژه‌های جدید یکسان نیستند.",
+  "authErrorWrongCurrent": "گذرواژه فعلی درست نیست.",
+  "recordsTitle": "سوابق سلامت",
+  "recordsEmptyTitle": "هنوز رکوردی ثبت نشده",
+  "recordsEmptyBody": "اولین رکورد خود را ثبت کنید.",
+  "recordsAddFirst": "ثبت اولین رکورد",
+  "recordsNew": "ثبت رکورد جدید",
+  "recordsMetric": "شاخص",
+  "recordsValue": "مقدار",
+  "recordsSystolic": "فشار سیستولیک",
+  "recordsDiastolic": "فشار دیاستولیک",
+  "recordsUnit": "واحد",
+  "recordsNote": "یادداشت",
+  "recordsNoteHint": "توضیح کوتاه",
+  "recordsPickDate": "تاریخ",
+  "recordsPickTime": "ساعت",
+  "recordsSave": "ذخیره رکورد",
+  "recordsFilter": "پالایش",
+  "recordsAllMetrics": "همه شاخص‌ها",
+  "recordsApply": "اعمال",
+  "recordsViewAll": "مشاهده سوابق",
+  "recordsAddNew": "ثبت رکورد",
+  "metricHeartRate": "ضربان قلب",
+  "metricBloodPressure": "فشار خون",
+  "metricGlucose": "قند خون",
+  "metricWeight": "وزن",
+  "metricSpo2": "اکسیژن خون",
+  "metricTemperature": "دما",
+  "recordsErrorRequired": "این قسمت را پر کنید.",
+  "recordsErrorTooLong": "متن بیش از حد طولانی است.",
+  "recordsErrorInvalidNumber": "یک عدد معتبر وارد کنید.",
+  "recordsErrorNeedsValue": "دست‌کم یک مقدار وارد کنید.",
+  "recordsErrorSaveFailed": "ذخیره ناموفق بود."
 }

@@ -7,6 +7,7 @@ import 'package:test_p1/app/constants.dart';
 import 'package:test_p1/core/network/providers.dart';
 import 'package:test_p1/core/network/token_store.dart';
 import 'package:test_p1/design_system/tokens.dart';
+import 'package:test_p1/features/onboarding/onboarding_store.dart';
 import 'package:test_p1/l10n/l10n.dart';
 
 /// Pumps the whole app with a signed-in session inside a fresh container.
@@ -14,13 +15,19 @@ import 'package:test_p1/l10n/l10n.dart';
 /// The session gate treats `restoring` (and signed-out) as "gate closed",
 /// so the app boots on the welcome screen unless the gate is open: the
 /// token store is pre-seeded and the gate forced open through the session
-/// controller before pumping.
+/// controller before pumping. The onboarding flag is pre-marked done so a
+/// signed-in boot lands on the tabs (F04), not on the first-login flow.
 Future<void> pumpApp(WidgetTester tester) async {
   final InMemoryTokenStore tokens = InMemoryTokenStore();
   await tokens.save(accessToken: 'access-test', refreshToken: 'refresh-test');
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [tokenStoreProvider.overrideWithValue(tokens)],
+      overrides: [
+        tokenStoreProvider.overrideWithValue(tokens),
+        onboardingStoreProvider.overrideWithValue(
+          InMemoryOnboardingStore()..setCompletedSync(true),
+        ),
+      ],
       child: const TestP1App(),
     ),
   );

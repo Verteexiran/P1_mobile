@@ -26,6 +26,16 @@ class AppRoutes {
   static const String reports = '/reports';
   static const String profile = '/profile';
 
+  /// F04: the one-time onboarding flow, reached right after a first
+  /// login and before the tabs.
+  static const String onboarding = '/onboarding';
+
+  /// F05: local health records, reachable from Home, fully offline.
+  static const String records = '/home/records';
+
+  /// F05: manual entry screen above the records list.
+  static const String recordsNew = '/home/records/new';
+
   /// Debug-only component gallery. Never present in release builds.
   static const String devGallery = '/dev/gallery';
 

@@ -2,10 +2,12 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:test_p1/core/database/local_database.dart';
 import 'package:test_p1/core/network/providers.dart';
 import 'package:test_p1/core/network/sign_out_bus.dart';
 import 'package:test_p1/core/network/token_store.dart';
 import 'package:test_p1/features/auth/auth_repository.dart';
+import 'package:test_p1/features/records/data/records_owner.dart';
 
 /// Where the user is in the sign-in lifecycle.
 enum SessionStatus {
@@ -32,6 +34,8 @@ class SessionController extends Notifier<SessionStatus> {
   SessionStatus build() {
     final SignOutBus bus = ref.read(signOutBusProvider);
     final StreamSubscription<void> subscription = bus.stream.listen((void _) {
+      // Forced sign-out (refresh failed): same local wipe as [signOut].
+      unawaited(_wipeLocalRecords());
       state = SessionStatus.signedOut;
     });
     ref.onDispose(subscription.cancel);
@@ -76,7 +80,29 @@ class SessionController extends Notifier<SessionStatus> {
       // Transport errors never block a local sign-out (local-first).
     }
     await ref.read(tokenStoreProvider).clear();
+    // Flip the gate first so sign-out state is never held hostage by local
+    // storage (a storage channel can stall; the wipe below must not keep
+    // the user signed in). The wipe still runs to completion before this
+    // future resolves.
     state = SessionStatus.signedOut;
+    await _wipeLocalRecords();
+  }
+
+  /// F05: local health records are private to the owner. Wipes the local
+  /// database and the cached owner key on every sign-out (manual or
+  /// forced) so the next account on this device can never read the
+  /// previous owner's rows. A failed wipe never blocks the sign-out.
+  Future<void> _wipeLocalRecords() async {
+    try {
+      await LocalDatabase.instance.deleteAll();
+    } catch (_) {
+      // Never block sign-out on a storage failure.
+    }
+    try {
+      await ref.read(recordsOwnerStoreProvider).clear();
+    } catch (_) {
+      // Never block sign-out on a storage failure.
+    }
   }
 
   static bool _present(String? token) => token != null && token.isNotEmpty;
