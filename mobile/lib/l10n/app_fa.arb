@@ -267,5 +267,142 @@
   "recordsErrorTooLong": "متن بیش از حد طولانی است.",
   "recordsErrorInvalidNumber": "یک عدد معتبر وارد کنید.",
   "recordsErrorNeedsValue": "دست‌کم یک مقدار وارد کنید.",
-  "recordsErrorSaveFailed": "ذخیره ناموفق بود."
+  "recordsErrorSaveFailed": "ذخیره ناموفق بود.",
+  "syncSyncNow": "همگام‌سازی اکنون",
+  "syncSyncing": "در حال همگام‌سازی…",
+  "syncSyncCompleted": "همگام‌سازی به پایان رسید",
+  "syncSyncError": "مشکلی در همگام‌سازی پیش آمد",
+  "syncSyncErrorBody": "درخواست همگام‌سازی ناموفق بود؛ دوباره تلاش کنید.",
+  "syncSyncErrorRetry": "دوباره همگام‌سازی",
+  "syncLastSync": "آخرین همگام‌سازی",
+  "syncNeverSynced": "هیچ‌وقت همگام‌نشده",
+  "syncPending": "در انتظار",
+  "syncRejected": "رد شده",
+  "syncPendingRecords": "رکورد در انتظار ({n})",
+  "@syncPendingRecords": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "syncRejectedRecords": "رکورد رد شده ({n})",
+  "@syncRejectedRecords": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "syncDevicePill": "دستگاه: {name}",
+  "@syncDevicePill": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "syncNoDevice": "دستگاه‌ای ثبت‌نکرده",
+  "syncUploading": "در حال ارسال رکوردها…",
+  "syncDownloading": "در حال دریافت به‌روزرسانی‌ها…",
+  "syncUploadAccepted": "پذیرفته",
+  "syncUploadDuplicates": "تکراری",
+  "syncUploadRejected": "رد شده",
+  "syncUploadFailed": "ناموفق",
+  "syncUploadRetryable": "قابل امتحان مجدد",
+  "syncDevice": "دستگاه",
+  "syncSyncStepRegister": "یکجه‌سازی دستگاه…",
+  "syncSyncStepUpload": "در حال ارسال…",
+  "syncSyncStepDownload": "در حال دریافت…",
+  "syncDeviceStatus": "وضعیت دستگاه",
+  "syncDeviceStatusSynced": "همگام‌شده",
+  "syncDeviceStatusStale": "مکرّر",
+  "syncDeviceStatusError": "خطا",
+  "syncDeviceStatusUnknown": "ناشناخته",
+
+  "dashReadinessTitle": "آمادگی",
+  "dashOutOf": "از ۱۰۰",
+  "dashConfidence": "اطمینان",
+  "dashConfidenceNone": "ناموجود",
+  "dashConfidenceLow": "کم",
+  "dashConfidenceMedium": "متوسط",
+  "dashConfidenceHigh": "زیاد",
+  "dashCoverage": "پوشش روزها",
+  "dashCoverageValue": "{observed} از {expected} روز",
+  "@dashCoverageValue": {
+    "placeholders": {
+      "observed": {
+        "type": "String"
+      },
+      "expected": {
+        "type": "String"
+      }
+    }
+  },
+  "dashInsufficientTitle": "داده کافی نیست",
+  "dashInsufficientBody": "برای محاسبه آمادگی، رکورد بیشتری ثبت کنید.",
+  "dashMissingTitle": "موارد ناقص",
+  "dashNoRecordsTitle": "هنوز رکوردی ثبت نشده",
+  "dashNoRecordsBody": "با ثبت اولین رکورد، آمادگی شما نمایش داده می‌شود.",
+  "dashLoading": "در حال دریافت اطلاعات…",
+  "dashLatestTitle": "آخرین مقادیر",
+  "dashLatestEmpty": "هنوز مقداری ثبت نشده است.",
+  "dashUpdated": "به‌روزرسانی: {time}",
+  "@dashUpdated": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dashOffline": "آفلاین",
+  "dashSummary7": "{count} رکورد در ۷ روز اخیر",
+  "@dashSummary7": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "dashCompSleep": "خواب",
+  "dashCompRestingHeartRate": "ضربان قلب استراحت",
+  "dashCompActivityBalance": "تعادل فعالیت",
+  "dashCompHrv": "HRV",
+  "dashCompRecovery": "بازیابی",
+  "dashCompCompleteness": "تکمیل داده‌ها",
+
+  "insightsMetricLabel": "شاخص",
+  "insightsRangeLabel": "بازه زمانی",
+  "insightsRange7": "۷ روز",
+  "insightsRange30": "۳۰ روز",
+  "insightsRange90": "۹۰ روز",
+  "insightsNoDataTitle": "داده‌ای در این بازه نیست",
+  "insightsNoDataBody": "برای این شاخص در این بازه رکوردی ثبت نشده است.",
+  "insightsTrendUp": "رو به افزایش",
+  "insightsTrendDown": "رو به کاهش",
+  "insightsTrendFlat": "بدون تغییر محسوس",
+  "insightsTrendUnknown": "داده برای روند کافی نیست",
+  "insightsChange": "تغییر نسبت به ابتدا",
+  "insightsAvg": "میانگین",
+  "insightsMin": "کمینه",
+  "insightsMax": "بیشینه",
+  "insightsCount": "تعداد نمونه",
+  "insightsCoverage": "پوشش",
+  "insightsBaseline": "میانگین پیشین",
+  "insightsNoBaseline": "تاریخچه کافی برای مقایسه نیست",
+  "insightsLineLegend": "میانگین روزانه",
+  "insightsBarLegend": "تعداد نمونه",
+
+  "aiUnavailableTitle": "دستیار فعلاً در دسترس نیست",
+  "aiUnavailableBody": "هر وقت آماده شد، همین‌جا گفت‌وگو را شروع می‌کنیم.",
+  "aiLoading": "در حال آماده‌سازی گفت‌وگو…",
+  "aiInputHint": "پیام خود را بنویسید…",
+  "aiSend": "ارسال",
+  "aiTyping": "دستیار در حال نوشتن است…",
+  "aiQuotaTitle": "سهم امروز تمام شد",
+  "aiQuotaBody": "سهم گفت‌وگوی امروز شما تمام شده است؛ لطفاً فردا دوباره تلاش کنید.",
+  "aiDisclaimer": "این دستیار فقط اطلاعات عمومی می‌دهد و پزشک نیست.",
+  "aiTooLong": "پیام شما از حد مجاز طولانی‌تر است.",
+  "aiStatusFailedTitle": "گفت‌وگو آماده نشد",
+  "aiConversationReset": "گفت‌وگو تازه شد؛ لطفاً پیام خود را دوباره بفرستید."
 }
