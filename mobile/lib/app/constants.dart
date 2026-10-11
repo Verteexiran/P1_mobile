@@ -36,6 +36,10 @@ class AppRoutes {
   /// F05: manual entry screen above the records list.
   static const String recordsNew = '/home/records/new';
 
+  /// F09: one full report. Nested under the reports branch so the tab
+  /// keeps its stack (`/reports/11`).
+  static const String reportDetail = '/reports/:reportId';
+
   /// Debug-only component gallery. Never present in release builds.
   static const String devGallery = '/dev/gallery';
 

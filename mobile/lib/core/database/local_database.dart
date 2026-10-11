@@ -3,7 +3,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:sqflite/sqflite.dart';
 
 /// Local-first SQLite store. The phone owns the full raw history and works
-/// fully offline; nothing here uploads (F06 owns the sync worker).
+/// fully offline; F06 owns the sync worker that pushes and pulls it.
 ///
 /// Versioned migrations: [dbVersion] bumps additively ([onUpgrade] only ever
 /// creates tables or adds columns, never drops or renames).
@@ -14,14 +14,24 @@ class LocalDatabase {
   static final LocalDatabase instance = LocalDatabase._();
 
   /// Current schema version. Bump when [onUpgrade] gains a new step.
-  static const int dbVersion = 1;
+  static const int dbVersion = 3;
 
   /// File name of the on-device database.
   static const String dbFileName = 'testp1.db';
 
   /// Table holding every health record the contract needs, plus local-only
-  /// columns (`sync_state`, `client_record_id`, `owner_key`).
+  /// columns (`sync_state`, `client_record_id`, `owner_key`, F06:
+  /// `server_record_id`, `sync_reject_reason`).
   static const String tableRecords = 'health_records';
+
+  /// F06: small owner-scoped key/value store for sync bookkeeping
+  /// (download cursor, last successful sync time). Never leaves the device.
+  static const String tableSyncMeta = 'sync_meta';
+
+  /// F09: offline cache of finished reports (`GET /reports/{id}` bodies).
+  /// Keyed by the stable server id plus the owner key; only `ready` rows
+  /// with a body are stored, never pending/running/failed.
+  static const String tableReports = 'reports_cache';
 
   Database? _db;
 
@@ -58,11 +68,13 @@ class LocalDatabase {
     await db.execute('PRAGMA foreign_keys = ON');
   }
 
-  /// v1 schema. Every contract field plus local-only columns:
-  /// `owner_key` (per-user scoping), `client_record_id` (idempotency key the
-  /// contract requires, unique per owner), `sync_state` (pending/synced/
-  /// rejected). Timestamps are INTEGER msSinceEpoch UTC; the API/Jalali
-  /// layers convert at the boundary.
+  /// v1 columns plus the F06 additions. Every contract field plus local-only
+  /// columns: `owner_key` (per-user scoping), `client_record_id`
+  /// (idempotency key the contract requires, unique per owner), `sync_state`
+  /// (pending/synced/rejected), `server_record_id` (row id on the backend,
+  /// used to apply `/sync/changes` upserts idempotently), `sync_reject_reason`
+  /// (the machine `rejected[].code` kept with a rejected row). Timestamps are
+  /// INTEGER msSinceEpoch UTC; the API/Jalali layers convert at the boundary.
   static Future<void> createSchema(DatabaseExecutor db) async {
     await db.execute('''
 CREATE TABLE $tableRecords(
@@ -81,6 +93,8 @@ CREATE TABLE $tableRecords(
   extra TEXT NULL,
   sync_state TEXT NOT NULL DEFAULT 'pending'
     CHECK(sync_state IN ('pending','synced','rejected')),
+  server_record_id INTEGER NULL,
+  sync_reject_reason TEXT NULL,
   created_at_utc INTEGER NOT NULL,
   updated_at_utc INTEGER NOT NULL,
   UNIQUE(owner_key, client_record_id)
@@ -97,31 +111,107 @@ CREATE TABLE $tableRecords(
       'CREATE INDEX idx_records_owner_source ON $tableRecords'
       '(owner_key, source_key)',
     );
+    await db.execute(
+      'CREATE INDEX idx_records_owner_server ON $tableRecords'
+      '(owner_key, server_record_id)',
+    );
+    await db.execute('''
+CREATE TABLE $tableSyncMeta(
+  owner_key TEXT NOT NULL,
+  meta_key TEXT NOT NULL,
+  meta_value TEXT NULL,
+  PRIMARY KEY(owner_key, meta_key)
+)''');
+    await db.execute('''
+CREATE TABLE $tableReports(
+  id INTEGER NOT NULL,
+  owner_key TEXT NOT NULL,
+  report_key TEXT NOT NULL,
+  title TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'ready',
+  body TEXT NULL,
+  payload_json TEXT NULL,
+  updated_at_utc INTEGER NOT NULL,
+  PRIMARY KEY(id, owner_key)
+)''');
+    await db.execute(
+      'CREATE INDEX idx_reports_owner_updated ON $tableReports'
+      '(owner_key, updated_at_utc DESC, id DESC)',
+    );
   }
 
-  /// Additive migrations only. v1 is the first version, so older handles
-  /// just (re)create the schema; future versions add `if (oldVersion < N)`
-  /// steps below without touching earlier ones.
+  /// Additive migrations only. Each step assumes the schema of its
+  /// predecessor and never rewrites an earlier one.
   static Future<void> onUpgrade(
     Database db,
     int oldVersion,
     int newVersion,
   ) async {
     if (oldVersion < 1) {
+      // First install: createSchema already builds the current (v2) schema.
       await createSchema(db);
+    } else if (oldVersion < 2) {
+      // v2 (F06): two new record columns, their index, and `sync_meta`.
+      await db.execute(
+        'ALTER TABLE $tableRecords ADD COLUMN server_record_id INTEGER NULL',
+      );
+      await db.execute(
+        'ALTER TABLE $tableRecords ADD COLUMN sync_reject_reason TEXT NULL',
+      );
+      await db.execute(
+        'CREATE INDEX idx_records_owner_server ON $tableRecords'
+        '(owner_key, server_record_id)',
+      );
+      await db.execute('''
+CREATE TABLE $tableSyncMeta(
+  owner_key TEXT NOT NULL,
+  meta_key TEXT NOT NULL,
+  meta_value TEXT NULL,
+  PRIMARY KEY(owner_key, meta_key)
+)''');
+    } else if (oldVersion < 3) {
+      // v3 (F09): offline cache of finished reports.
+      await db.execute('''
+CREATE TABLE $tableReports(
+  id INTEGER NOT NULL,
+  owner_key TEXT NOT NULL,
+  report_key TEXT NOT NULL,
+  title TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'ready',
+  body TEXT NULL,
+  payload_json TEXT NULL,
+  updated_at_utc INTEGER NOT NULL,
+  PRIMARY KEY(id, owner_key)
+)''');
+      await db.execute(
+        'CREATE INDEX idx_reports_owner_updated ON $tableReports'
+        '(owner_key, updated_at_utc DESC, id DESC)',
+      );
     }
-    // Future: `if (oldVersion < 2) { await db.execute('ALTER TABLE ...'); }`
   }
 
   /// Drops every local record (logout wipe: no leak to the next account).
   Future<int> deleteAll() async {
     final DatabaseExecutor db = await database;
-    return db.delete(tableRecords);
+    final int records = await db.delete(tableRecords);
+    await db.delete(tableSyncMeta);
+    await db.delete(tableReports);
+    return records;
   }
 
-  /// Drops one owner's rows only.
+  /// Drops one owner's rows only (records + sync bookkeeping + reports).
   Future<int> deleteForOwner(String ownerKey) async {
     final DatabaseExecutor db = await database;
+    await db.delete(
+      tableSyncMeta,
+      where: 'owner_key = ?',
+      whereArgs: <Object?>[ownerKey],
+    );
+    await db.delete(
+      tableReports,
+      where: 'owner_key = ?',
+      whereArgs: <Object?>[ownerKey],
+    );
     return db.delete(
       tableRecords,
       where: 'owner_key = ?',

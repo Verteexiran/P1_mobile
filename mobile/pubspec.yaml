@@ -45,6 +45,10 @@ dependencies:
   sqflite: ^2.4.4+1
   path: ^1.9.1
   path_provider: ^2.1.6
+  fl_chart: ^1.2.0
+  # F09: maintained Markdown renderer (flutter_markdown is discontinued;
+  # flutter_markdown_plus is its actively maintained continuation).
+  flutter_markdown_plus: ^1.0.12
 
 dev_dependencies:
   flutter_test:

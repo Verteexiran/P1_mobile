@@ -674,4 +674,383 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get recordsErrorSaveFailed => 'ذخیره ناموفق بود.';
+
+  @override
+  String get syncSyncNow => 'همگام‌سازی اکنون';
+
+  @override
+  String get syncSyncing => 'در حال همگام‌سازی…';
+
+  @override
+  String get syncSyncCompleted => 'همگام‌سازی به پایان رسید';
+
+  @override
+  String get syncSyncError => 'مشکلی در همگام‌سازی پیش آمد';
+
+  @override
+  String get syncSyncErrorBody =>
+      'درخواست همگام‌سازی ناموفق بود؛ دوباره تلاش کنید.';
+
+  @override
+  String get syncSyncErrorRetry => 'دوباره همگام‌سازی';
+
+  @override
+  String get syncLastSync => 'آخرین همگام‌سازی';
+
+  @override
+  String get syncNeverSynced => 'هیچ‌وقت همگام‌نشده';
+
+  @override
+  String get syncPending => 'در انتظار';
+
+  @override
+  String get syncRejected => 'رد شده';
+
+  @override
+  String syncPendingRecords(String n) {
+    return 'رکورد در انتظار ($n)';
+  }
+
+  @override
+  String syncRejectedRecords(String n) {
+    return 'رکورد رد شده ($n)';
+  }
+
+  @override
+  String syncDevicePill(String name) {
+    return 'دستگاه: $name';
+  }
+
+  @override
+  String get syncNoDevice => 'دستگاه‌ای ثبت‌نکرده';
+
+  @override
+  String get syncUploading => 'در حال ارسال رکوردها…';
+
+  @override
+  String get syncDownloading => 'در حال دریافت به‌روزرسانی‌ها…';
+
+  @override
+  String get syncUploadAccepted => 'پذیرفته';
+
+  @override
+  String get syncUploadDuplicates => 'تکراری';
+
+  @override
+  String get syncUploadRejected => 'رد شده';
+
+  @override
+  String get syncUploadFailed => 'ناموفق';
+
+  @override
+  String get syncUploadRetryable => 'قابل امتحان مجدد';
+
+  @override
+  String get syncDevice => 'دستگاه';
+
+  @override
+  String get syncSyncStepRegister => 'یکجه‌سازی دستگاه…';
+
+  @override
+  String get syncSyncStepUpload => 'در حال ارسال…';
+
+  @override
+  String get syncSyncStepDownload => 'در حال دریافت…';
+
+  @override
+  String get syncDeviceStatus => 'وضعیت دستگاه';
+
+  @override
+  String get syncDeviceStatusSynced => 'همگام‌شده';
+
+  @override
+  String get syncDeviceStatusStale => 'مکرّر';
+
+  @override
+  String get syncDeviceStatusError => 'خطا';
+
+  @override
+  String get syncDeviceStatusUnknown => 'ناشناخته';
+
+  @override
+  String get dashReadinessTitle => 'آمادگی';
+
+  @override
+  String get dashOutOf => 'از ۱۰۰';
+
+  @override
+  String get dashConfidence => 'اطمینان';
+
+  @override
+  String get dashConfidenceNone => 'ناموجود';
+
+  @override
+  String get dashConfidenceLow => 'کم';
+
+  @override
+  String get dashConfidenceMedium => 'متوسط';
+
+  @override
+  String get dashConfidenceHigh => 'زیاد';
+
+  @override
+  String get dashCoverage => 'پوشش روزها';
+
+  @override
+  String dashCoverageValue(String observed, String expected) {
+    return '$observed از $expected روز';
+  }
+
+  @override
+  String get dashInsufficientTitle => 'داده کافی نیست';
+
+  @override
+  String get dashInsufficientBody =>
+      'برای محاسبه آمادگی، رکورد بیشتری ثبت کنید.';
+
+  @override
+  String get dashMissingTitle => 'موارد ناقص';
+
+  @override
+  String get dashNoRecordsTitle => 'هنوز رکوردی ثبت نشده';
+
+  @override
+  String get dashNoRecordsBody =>
+      'با ثبت اولین رکورد، آمادگی شما نمایش داده می‌شود.';
+
+  @override
+  String get dashLoading => 'در حال دریافت اطلاعات…';
+
+  @override
+  String get dashLatestTitle => 'آخرین مقادیر';
+
+  @override
+  String get dashLatestEmpty => 'هنوز مقداری ثبت نشده است.';
+
+  @override
+  String dashUpdated(String time) {
+    return 'به‌روزرسانی: $time';
+  }
+
+  @override
+  String get dashOffline => 'آفلاین';
+
+  @override
+  String dashSummary7(String count) {
+    return '$count رکورد در ۷ روز اخیر';
+  }
+
+  @override
+  String get dashCompSleep => 'خواب';
+
+  @override
+  String get dashCompRestingHeartRate => 'ضربان قلب استراحت';
+
+  @override
+  String get dashCompActivityBalance => 'تعادل فعالیت';
+
+  @override
+  String get dashCompHrv => 'HRV';
+
+  @override
+  String get dashCompRecovery => 'بازیابی';
+
+  @override
+  String get dashCompCompleteness => 'تکمیل داده‌ها';
+
+  @override
+  String get insightsMetricLabel => 'شاخص';
+
+  @override
+  String get insightsRangeLabel => 'بازه زمانی';
+
+  @override
+  String get insightsRange7 => '۷ روز';
+
+  @override
+  String get insightsRange30 => '۳۰ روز';
+
+  @override
+  String get insightsRange90 => '۹۰ روز';
+
+  @override
+  String get insightsNoDataTitle => 'داده‌ای در این بازه نیست';
+
+  @override
+  String get insightsNoDataBody =>
+      'برای این شاخص در این بازه رکوردی ثبت نشده است.';
+
+  @override
+  String get insightsTrendUp => 'رو به افزایش';
+
+  @override
+  String get insightsTrendDown => 'رو به کاهش';
+
+  @override
+  String get insightsTrendFlat => 'بدون تغییر محسوس';
+
+  @override
+  String get insightsTrendUnknown => 'داده برای روند کافی نیست';
+
+  @override
+  String get insightsChange => 'تغییر نسبت به ابتدا';
+
+  @override
+  String get insightsAvg => 'میانگین';
+
+  @override
+  String get insightsMin => 'کمینه';
+
+  @override
+  String get insightsMax => 'بیشینه';
+
+  @override
+  String get insightsCount => 'تعداد نمونه';
+
+  @override
+  String get insightsCoverage => 'پوشش';
+
+  @override
+  String get insightsBaseline => 'میانگین پیشین';
+
+  @override
+  String get insightsNoBaseline => 'تاریخچه کافی برای مقایسه نیست';
+
+  @override
+  String get insightsLineLegend => 'میانگین روزانه';
+
+  @override
+  String get insightsBarLegend => 'تعداد نمونه';
+
+  @override
+  String get aiUnavailableTitle => 'دستیار فعلاً در دسترس نیست';
+
+  @override
+  String get aiUnavailableBody =>
+      'هر وقت آماده شد، همین‌جا گفت‌وگو را شروع می‌کنیم.';
+
+  @override
+  String get aiLoading => 'در حال آماده‌سازی گفت‌وگو…';
+
+  @override
+  String get aiInputHint => 'پیام خود را بنویسید…';
+
+  @override
+  String get aiSend => 'ارسال';
+
+  @override
+  String get aiTyping => 'دستیار در حال نوشتن است…';
+
+  @override
+  String get aiQuotaTitle => 'سهم امروز تمام شد';
+
+  @override
+  String get aiQuotaBody =>
+      'سهم گفت‌وگوی امروز شما تمام شده است؛ لطفاً فردا دوباره تلاش کنید.';
+
+  @override
+  String get aiDisclaimer => 'این دستیار فقط اطلاعات عمومی می‌دهد و پزشک نیست.';
+
+  @override
+  String get aiTooLong => 'پیام شما از حد مجاز طولانی‌تر است.';
+
+  @override
+  String get aiStatusFailedTitle => 'گفت‌وگو آماده نشد';
+
+  @override
+  String get aiConversationReset =>
+      'گفت‌وگو تازه شد؛ لطفاً پیام خود را دوباره بفرستید.';
+
+  @override
+  String get reportsNew => 'گزارش جدید';
+
+  @override
+  String get reportsRetry => 'تلاش دوباره';
+
+  @override
+  String get reportsOffline => 'آفلاین — آخرین فهرست نمایش داده می‌شود.';
+
+  @override
+  String get reportKeyWeekly => 'خلاصه هفتگی';
+
+  @override
+  String get reportKeyMonthly => 'خلاصه ماهانه';
+
+  @override
+  String get reportKeyCustom => 'بازه دلخواه';
+
+  @override
+  String get reportKeyDoctor => 'خلاصه پزشکی';
+
+  @override
+  String get reportStatusPending => 'در انتظار آماده‌سازی';
+
+  @override
+  String get reportStatusRunning => 'در حال آماده‌سازی';
+
+  @override
+  String get reportStatusReady => 'آماده';
+
+  @override
+  String get reportStatusFailed => 'ناموفق';
+
+  @override
+  String get reportStatusUnknown => 'نامشخص';
+
+  @override
+  String get reportNewTitle => 'گزارش جدید';
+
+  @override
+  String get reportNewKeyLabel => 'نوع گزارش';
+
+  @override
+  String get reportNewTitleLabel => 'عنوان (اختیاری)';
+
+  @override
+  String get reportNewTitleHint => 'مثلاً خلاصه هفته';
+
+  @override
+  String get reportNewStart => 'از تاریخ';
+
+  @override
+  String get reportNewEnd => 'تا تاریخ';
+
+  @override
+  String get reportNewPickDate => 'انتخاب تاریخ';
+
+  @override
+  String get reportNewRequest => 'درخواست گزارش';
+
+  @override
+  String get reportNewCancel => 'انصراف';
+
+  @override
+  String get reportWindowError =>
+      'بازه معتبر نیست؛ هر دو تاریخ لازم است و سقف ۹۰ روز است.';
+
+  @override
+  String get reportDetailLimitations => 'محدودیت‌های گزارش';
+
+  @override
+  String get reportDetailNotReadyTitle => 'گزارش هنوز آماده نیست';
+
+  @override
+  String get reportDetailNotReadyBody =>
+      'گزارش در حال آماده‌سازی است؛ کمی بعد دوباره تلاش کنید.';
+
+  @override
+  String get reportDetailFailedTitle => 'ساخت گزارش ناموفق بود';
+
+  @override
+  String get reportDetailFailedBody => 'با همان نوع گزارش دوباره درخواست کنید.';
+
+  @override
+  String get reportDetailRetryRequest => 'درخواست دوباره';
+
+  @override
+  String get reportDetailOffline =>
+      'آفلاین — نسخه ذخیره‌شده نمایش داده می‌شود.';
+
+  @override
+  String get reportDetailOpen => 'مشاهده گزارش';
 }

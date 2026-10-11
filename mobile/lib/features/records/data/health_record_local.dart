@@ -1,6 +1,7 @@
 /// One locally stored health measurement: every field the frozen contract
 /// needs, plus local-only columns (`ownerKey`, `clientRecordId`,
-/// `syncState`). Unknown map keys are ignored, never round-tripped.
+/// `syncState`, and from F06 `serverRecordId` / `syncRejectReason`).
+/// Unknown map keys are ignored, never round-tripped.
 class HealthRecordLocal {
   const HealthRecordLocal({
     this.id,
@@ -17,6 +18,8 @@ class HealthRecordLocal {
     this.sourceRecordId,
     this.extra,
     this.syncState = SyncState.pending,
+    this.serverRecordId,
+    this.syncRejectReason,
     required this.createdAtUtc,
     required this.updatedAtUtc,
   });
@@ -28,7 +31,7 @@ class HealthRecordLocal {
   final String ownerKey;
 
   /// Idempotency key, exactly as the contract requires: generated once per
-  /// row (UUID v4), unique per owner, reused by the F06 sync worker as
+  /// row (UUID-like), unique per owner, reused by the F06 sync worker as
   /// `SyncRecordInput.client_record_id`.
   final String clientRecordId;
 
@@ -61,6 +64,15 @@ class HealthRecordLocal {
   /// Local-only upload state.
   final SyncState syncState;
 
+  /// F06: this row's id on the backend, written when a `/sync/changes`
+  /// upsert maps it (or an upload acknowledgement ties it) to the server.
+  final int? serverRecordId;
+
+  /// F06: the machine `rejected[].code` kept when the server refused this
+  /// record (`invalid_value`, `duplicate`, ...). English server sentences
+  /// are never stored (rules 5); the UI maps the code to Farsi.
+  final String? syncRejectReason;
+
   final DateTime createdAtUtc;
   final DateTime updatedAtUtc;
 
@@ -68,6 +80,8 @@ class HealthRecordLocal {
     int? Function()? id,
     SyncState? syncState,
     DateTime? updatedAtUtc,
+    int? Function()? serverRecordId,
+    String? Function()? syncRejectReason,
   }) {
     return HealthRecordLocal(
       id: id != null ? id() : this.id,
@@ -84,6 +98,12 @@ class HealthRecordLocal {
       sourceRecordId: sourceRecordId,
       extra: extra,
       syncState: syncState ?? this.syncState,
+      serverRecordId: serverRecordId != null
+          ? serverRecordId()
+          : this.serverRecordId,
+      syncRejectReason: syncRejectReason != null
+          ? syncRejectReason()
+          : this.syncRejectReason,
       createdAtUtc: createdAtUtc,
       updatedAtUtc: updatedAtUtc ?? this.updatedAtUtc,
     );
@@ -107,6 +127,8 @@ class HealthRecordLocal {
       sourceRecordId: map['source_record_id'] as String?,
       extra: map['extra'] as String?,
       syncState: SyncStateParsing.fromName(map['sync_state'] as String?),
+      serverRecordId: _asInt(map['server_record_id']),
+      syncRejectReason: map['sync_reject_reason'] as String?,
       createdAtUtc: _asDate(map['created_at_utc']),
       updatedAtUtc: _asDate(map['updated_at_utc']),
     );
@@ -129,6 +151,8 @@ class HealthRecordLocal {
       'source_record_id': sourceRecordId,
       'extra': extra,
       'sync_state': syncState.name,
+      'server_record_id': serverRecordId,
+      'sync_reject_reason': syncRejectReason,
       'created_at_utc': createdAtUtc.millisecondsSinceEpoch,
       'updated_at_utc': updatedAtUtc.millisecondsSinceEpoch,
     };

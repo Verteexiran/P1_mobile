@@ -19,6 +19,7 @@ import 'package:test_p1/features/onboarding/onboarding_screen.dart';
 import 'package:test_p1/features/profile/profile_screen.dart';
 import 'package:test_p1/features/records/manual_entry_screen.dart';
 import 'package:test_p1/features/records/records_list_screen.dart';
+import 'package:test_p1/features/reports/report_detail_screen.dart';
 import 'package:test_p1/features/reports/reports_screen.dart';
 import 'package:test_p1/l10n/l10n.dart';
 
@@ -135,6 +136,19 @@ GoRouter createRouter({
                 path: AppRoutes.reports,
                 builder: (BuildContext context, GoRouterState state) =>
                     const ReportsScreen(),
+                routes: <RouteBase>[
+                  GoRoute(
+                    path: ':reportId',
+                    builder: (BuildContext context, GoRouterState state) {
+                      final int id =
+                          int.tryParse(
+                            state.pathParameters['reportId'] ?? '',
+                          ) ??
+                          0;
+                      return ReportDetailScreen(reportId: id);
+                    },
+                  ),
+                ],
               ),
             ],
           ),

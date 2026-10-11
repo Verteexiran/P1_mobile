@@ -1347,6 +1347,720 @@ abstract class AppLocalizations {
   /// In fa, this message translates to:
   /// **'ذخیره ناموفق بود.'**
   String get recordsErrorSaveFailed;
+
+  /// No description provided for @syncSyncNow.
+  ///
+  /// In fa, this message translates to:
+  /// **'همگام‌سازی اکنون'**
+  String get syncSyncNow;
+
+  /// No description provided for @syncSyncing.
+  ///
+  /// In fa, this message translates to:
+  /// **'در حال همگام‌سازی…'**
+  String get syncSyncing;
+
+  /// No description provided for @syncSyncCompleted.
+  ///
+  /// In fa, this message translates to:
+  /// **'همگام‌سازی به پایان رسید'**
+  String get syncSyncCompleted;
+
+  /// No description provided for @syncSyncError.
+  ///
+  /// In fa, this message translates to:
+  /// **'مشکلی در همگام‌سازی پیش آمد'**
+  String get syncSyncError;
+
+  /// No description provided for @syncSyncErrorBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'درخواست همگام‌سازی ناموفق بود؛ دوباره تلاش کنید.'**
+  String get syncSyncErrorBody;
+
+  /// No description provided for @syncSyncErrorRetry.
+  ///
+  /// In fa, this message translates to:
+  /// **'دوباره همگام‌سازی'**
+  String get syncSyncErrorRetry;
+
+  /// No description provided for @syncLastSync.
+  ///
+  /// In fa, this message translates to:
+  /// **'آخرین همگام‌سازی'**
+  String get syncLastSync;
+
+  /// No description provided for @syncNeverSynced.
+  ///
+  /// In fa, this message translates to:
+  /// **'هیچ‌وقت همگام‌نشده'**
+  String get syncNeverSynced;
+
+  /// No description provided for @syncPending.
+  ///
+  /// In fa, this message translates to:
+  /// **'در انتظار'**
+  String get syncPending;
+
+  /// No description provided for @syncRejected.
+  ///
+  /// In fa, this message translates to:
+  /// **'رد شده'**
+  String get syncRejected;
+
+  /// No description provided for @syncPendingRecords.
+  ///
+  /// In fa, this message translates to:
+  /// **'رکورد در انتظار ({n})'**
+  String syncPendingRecords(String n);
+
+  /// No description provided for @syncRejectedRecords.
+  ///
+  /// In fa, this message translates to:
+  /// **'رکورد رد شده ({n})'**
+  String syncRejectedRecords(String n);
+
+  /// No description provided for @syncDevicePill.
+  ///
+  /// In fa, this message translates to:
+  /// **'دستگاه: {name}'**
+  String syncDevicePill(String name);
+
+  /// No description provided for @syncNoDevice.
+  ///
+  /// In fa, this message translates to:
+  /// **'دستگاه‌ای ثبت‌نکرده'**
+  String get syncNoDevice;
+
+  /// No description provided for @syncUploading.
+  ///
+  /// In fa, this message translates to:
+  /// **'در حال ارسال رکوردها…'**
+  String get syncUploading;
+
+  /// No description provided for @syncDownloading.
+  ///
+  /// In fa, this message translates to:
+  /// **'در حال دریافت به‌روزرسانی‌ها…'**
+  String get syncDownloading;
+
+  /// No description provided for @syncUploadAccepted.
+  ///
+  /// In fa, this message translates to:
+  /// **'پذیرفته'**
+  String get syncUploadAccepted;
+
+  /// No description provided for @syncUploadDuplicates.
+  ///
+  /// In fa, this message translates to:
+  /// **'تکراری'**
+  String get syncUploadDuplicates;
+
+  /// No description provided for @syncUploadRejected.
+  ///
+  /// In fa, this message translates to:
+  /// **'رد شده'**
+  String get syncUploadRejected;
+
+  /// No description provided for @syncUploadFailed.
+  ///
+  /// In fa, this message translates to:
+  /// **'ناموفق'**
+  String get syncUploadFailed;
+
+  /// No description provided for @syncUploadRetryable.
+  ///
+  /// In fa, this message translates to:
+  /// **'قابل امتحان مجدد'**
+  String get syncUploadRetryable;
+
+  /// No description provided for @syncDevice.
+  ///
+  /// In fa, this message translates to:
+  /// **'دستگاه'**
+  String get syncDevice;
+
+  /// No description provided for @syncSyncStepRegister.
+  ///
+  /// In fa, this message translates to:
+  /// **'یکجه‌سازی دستگاه…'**
+  String get syncSyncStepRegister;
+
+  /// No description provided for @syncSyncStepUpload.
+  ///
+  /// In fa, this message translates to:
+  /// **'در حال ارسال…'**
+  String get syncSyncStepUpload;
+
+  /// No description provided for @syncSyncStepDownload.
+  ///
+  /// In fa, this message translates to:
+  /// **'در حال دریافت…'**
+  String get syncSyncStepDownload;
+
+  /// No description provided for @syncDeviceStatus.
+  ///
+  /// In fa, this message translates to:
+  /// **'وضعیت دستگاه'**
+  String get syncDeviceStatus;
+
+  /// No description provided for @syncDeviceStatusSynced.
+  ///
+  /// In fa, this message translates to:
+  /// **'همگام‌شده'**
+  String get syncDeviceStatusSynced;
+
+  /// No description provided for @syncDeviceStatusStale.
+  ///
+  /// In fa, this message translates to:
+  /// **'مکرّر'**
+  String get syncDeviceStatusStale;
+
+  /// No description provided for @syncDeviceStatusError.
+  ///
+  /// In fa, this message translates to:
+  /// **'خطا'**
+  String get syncDeviceStatusError;
+
+  /// No description provided for @syncDeviceStatusUnknown.
+  ///
+  /// In fa, this message translates to:
+  /// **'ناشناخته'**
+  String get syncDeviceStatusUnknown;
+
+  /// No description provided for @dashReadinessTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'آمادگی'**
+  String get dashReadinessTitle;
+
+  /// No description provided for @dashOutOf.
+  ///
+  /// In fa, this message translates to:
+  /// **'از ۱۰۰'**
+  String get dashOutOf;
+
+  /// No description provided for @dashConfidence.
+  ///
+  /// In fa, this message translates to:
+  /// **'اطمینان'**
+  String get dashConfidence;
+
+  /// No description provided for @dashConfidenceNone.
+  ///
+  /// In fa, this message translates to:
+  /// **'ناموجود'**
+  String get dashConfidenceNone;
+
+  /// No description provided for @dashConfidenceLow.
+  ///
+  /// In fa, this message translates to:
+  /// **'کم'**
+  String get dashConfidenceLow;
+
+  /// No description provided for @dashConfidenceMedium.
+  ///
+  /// In fa, this message translates to:
+  /// **'متوسط'**
+  String get dashConfidenceMedium;
+
+  /// No description provided for @dashConfidenceHigh.
+  ///
+  /// In fa, this message translates to:
+  /// **'زیاد'**
+  String get dashConfidenceHigh;
+
+  /// No description provided for @dashCoverage.
+  ///
+  /// In fa, this message translates to:
+  /// **'پوشش روزها'**
+  String get dashCoverage;
+
+  /// No description provided for @dashCoverageValue.
+  ///
+  /// In fa, this message translates to:
+  /// **'{observed} از {expected} روز'**
+  String dashCoverageValue(String observed, String expected);
+
+  /// No description provided for @dashInsufficientTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'داده کافی نیست'**
+  String get dashInsufficientTitle;
+
+  /// No description provided for @dashInsufficientBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'برای محاسبه آمادگی، رکورد بیشتری ثبت کنید.'**
+  String get dashInsufficientBody;
+
+  /// No description provided for @dashMissingTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'موارد ناقص'**
+  String get dashMissingTitle;
+
+  /// No description provided for @dashNoRecordsTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'هنوز رکوردی ثبت نشده'**
+  String get dashNoRecordsTitle;
+
+  /// No description provided for @dashNoRecordsBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'با ثبت اولین رکورد، آمادگی شما نمایش داده می‌شود.'**
+  String get dashNoRecordsBody;
+
+  /// No description provided for @dashLoading.
+  ///
+  /// In fa, this message translates to:
+  /// **'در حال دریافت اطلاعات…'**
+  String get dashLoading;
+
+  /// No description provided for @dashLatestTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'آخرین مقادیر'**
+  String get dashLatestTitle;
+
+  /// No description provided for @dashLatestEmpty.
+  ///
+  /// In fa, this message translates to:
+  /// **'هنوز مقداری ثبت نشده است.'**
+  String get dashLatestEmpty;
+
+  /// No description provided for @dashUpdated.
+  ///
+  /// In fa, this message translates to:
+  /// **'به‌روزرسانی: {time}'**
+  String dashUpdated(String time);
+
+  /// No description provided for @dashOffline.
+  ///
+  /// In fa, this message translates to:
+  /// **'آفلاین'**
+  String get dashOffline;
+
+  /// No description provided for @dashSummary7.
+  ///
+  /// In fa, this message translates to:
+  /// **'{count} رکورد در ۷ روز اخیر'**
+  String dashSummary7(String count);
+
+  /// No description provided for @dashCompSleep.
+  ///
+  /// In fa, this message translates to:
+  /// **'خواب'**
+  String get dashCompSleep;
+
+  /// No description provided for @dashCompRestingHeartRate.
+  ///
+  /// In fa, this message translates to:
+  /// **'ضربان قلب استراحت'**
+  String get dashCompRestingHeartRate;
+
+  /// No description provided for @dashCompActivityBalance.
+  ///
+  /// In fa, this message translates to:
+  /// **'تعادل فعالیت'**
+  String get dashCompActivityBalance;
+
+  /// No description provided for @dashCompHrv.
+  ///
+  /// In fa, this message translates to:
+  /// **'HRV'**
+  String get dashCompHrv;
+
+  /// No description provided for @dashCompRecovery.
+  ///
+  /// In fa, this message translates to:
+  /// **'بازیابی'**
+  String get dashCompRecovery;
+
+  /// No description provided for @dashCompCompleteness.
+  ///
+  /// In fa, this message translates to:
+  /// **'تکمیل داده‌ها'**
+  String get dashCompCompleteness;
+
+  /// No description provided for @insightsMetricLabel.
+  ///
+  /// In fa, this message translates to:
+  /// **'شاخص'**
+  String get insightsMetricLabel;
+
+  /// No description provided for @insightsRangeLabel.
+  ///
+  /// In fa, this message translates to:
+  /// **'بازه زمانی'**
+  String get insightsRangeLabel;
+
+  /// No description provided for @insightsRange7.
+  ///
+  /// In fa, this message translates to:
+  /// **'۷ روز'**
+  String get insightsRange7;
+
+  /// No description provided for @insightsRange30.
+  ///
+  /// In fa, this message translates to:
+  /// **'۳۰ روز'**
+  String get insightsRange30;
+
+  /// No description provided for @insightsRange90.
+  ///
+  /// In fa, this message translates to:
+  /// **'۹۰ روز'**
+  String get insightsRange90;
+
+  /// No description provided for @insightsNoDataTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'داده‌ای در این بازه نیست'**
+  String get insightsNoDataTitle;
+
+  /// No description provided for @insightsNoDataBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'برای این شاخص در این بازه رکوردی ثبت نشده است.'**
+  String get insightsNoDataBody;
+
+  /// No description provided for @insightsTrendUp.
+  ///
+  /// In fa, this message translates to:
+  /// **'رو به افزایش'**
+  String get insightsTrendUp;
+
+  /// No description provided for @insightsTrendDown.
+  ///
+  /// In fa, this message translates to:
+  /// **'رو به کاهش'**
+  String get insightsTrendDown;
+
+  /// No description provided for @insightsTrendFlat.
+  ///
+  /// In fa, this message translates to:
+  /// **'بدون تغییر محسوس'**
+  String get insightsTrendFlat;
+
+  /// No description provided for @insightsTrendUnknown.
+  ///
+  /// In fa, this message translates to:
+  /// **'داده برای روند کافی نیست'**
+  String get insightsTrendUnknown;
+
+  /// No description provided for @insightsChange.
+  ///
+  /// In fa, this message translates to:
+  /// **'تغییر نسبت به ابتدا'**
+  String get insightsChange;
+
+  /// No description provided for @insightsAvg.
+  ///
+  /// In fa, this message translates to:
+  /// **'میانگین'**
+  String get insightsAvg;
+
+  /// No description provided for @insightsMin.
+  ///
+  /// In fa, this message translates to:
+  /// **'کمینه'**
+  String get insightsMin;
+
+  /// No description provided for @insightsMax.
+  ///
+  /// In fa, this message translates to:
+  /// **'بیشینه'**
+  String get insightsMax;
+
+  /// No description provided for @insightsCount.
+  ///
+  /// In fa, this message translates to:
+  /// **'تعداد نمونه'**
+  String get insightsCount;
+
+  /// No description provided for @insightsCoverage.
+  ///
+  /// In fa, this message translates to:
+  /// **'پوشش'**
+  String get insightsCoverage;
+
+  /// No description provided for @insightsBaseline.
+  ///
+  /// In fa, this message translates to:
+  /// **'میانگین پیشین'**
+  String get insightsBaseline;
+
+  /// No description provided for @insightsNoBaseline.
+  ///
+  /// In fa, this message translates to:
+  /// **'تاریخچه کافی برای مقایسه نیست'**
+  String get insightsNoBaseline;
+
+  /// No description provided for @insightsLineLegend.
+  ///
+  /// In fa, this message translates to:
+  /// **'میانگین روزانه'**
+  String get insightsLineLegend;
+
+  /// No description provided for @insightsBarLegend.
+  ///
+  /// In fa, this message translates to:
+  /// **'تعداد نمونه'**
+  String get insightsBarLegend;
+
+  /// No description provided for @aiUnavailableTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'دستیار فعلاً در دسترس نیست'**
+  String get aiUnavailableTitle;
+
+  /// No description provided for @aiUnavailableBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'هر وقت آماده شد، همین‌جا گفت‌وگو را شروع می‌کنیم.'**
+  String get aiUnavailableBody;
+
+  /// No description provided for @aiLoading.
+  ///
+  /// In fa, this message translates to:
+  /// **'در حال آماده‌سازی گفت‌وگو…'**
+  String get aiLoading;
+
+  /// No description provided for @aiInputHint.
+  ///
+  /// In fa, this message translates to:
+  /// **'پیام خود را بنویسید…'**
+  String get aiInputHint;
+
+  /// No description provided for @aiSend.
+  ///
+  /// In fa, this message translates to:
+  /// **'ارسال'**
+  String get aiSend;
+
+  /// No description provided for @aiTyping.
+  ///
+  /// In fa, this message translates to:
+  /// **'دستیار در حال نوشتن است…'**
+  String get aiTyping;
+
+  /// No description provided for @aiQuotaTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'سهم امروز تمام شد'**
+  String get aiQuotaTitle;
+
+  /// No description provided for @aiQuotaBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'سهم گفت‌وگوی امروز شما تمام شده است؛ لطفاً فردا دوباره تلاش کنید.'**
+  String get aiQuotaBody;
+
+  /// No description provided for @aiDisclaimer.
+  ///
+  /// In fa, this message translates to:
+  /// **'این دستیار فقط اطلاعات عمومی می‌دهد و پزشک نیست.'**
+  String get aiDisclaimer;
+
+  /// No description provided for @aiTooLong.
+  ///
+  /// In fa, this message translates to:
+  /// **'پیام شما از حد مجاز طولانی‌تر است.'**
+  String get aiTooLong;
+
+  /// No description provided for @aiStatusFailedTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'گفت‌وگو آماده نشد'**
+  String get aiStatusFailedTitle;
+
+  /// No description provided for @aiConversationReset.
+  ///
+  /// In fa, this message translates to:
+  /// **'گفت‌وگو تازه شد؛ لطفاً پیام خود را دوباره بفرستید.'**
+  String get aiConversationReset;
+
+  /// No description provided for @reportsNew.
+  ///
+  /// In fa, this message translates to:
+  /// **'گزارش جدید'**
+  String get reportsNew;
+
+  /// No description provided for @reportsRetry.
+  ///
+  /// In fa, this message translates to:
+  /// **'تلاش دوباره'**
+  String get reportsRetry;
+
+  /// No description provided for @reportsOffline.
+  ///
+  /// In fa, this message translates to:
+  /// **'آفلاین — آخرین فهرست نمایش داده می‌شود.'**
+  String get reportsOffline;
+
+  /// No description provided for @reportKeyWeekly.
+  ///
+  /// In fa, this message translates to:
+  /// **'خلاصه هفتگی'**
+  String get reportKeyWeekly;
+
+  /// No description provided for @reportKeyMonthly.
+  ///
+  /// In fa, this message translates to:
+  /// **'خلاصه ماهانه'**
+  String get reportKeyMonthly;
+
+  /// No description provided for @reportKeyCustom.
+  ///
+  /// In fa, this message translates to:
+  /// **'بازه دلخواه'**
+  String get reportKeyCustom;
+
+  /// No description provided for @reportKeyDoctor.
+  ///
+  /// In fa, this message translates to:
+  /// **'خلاصه پزشکی'**
+  String get reportKeyDoctor;
+
+  /// No description provided for @reportStatusPending.
+  ///
+  /// In fa, this message translates to:
+  /// **'در انتظار آماده‌سازی'**
+  String get reportStatusPending;
+
+  /// No description provided for @reportStatusRunning.
+  ///
+  /// In fa, this message translates to:
+  /// **'در حال آماده‌سازی'**
+  String get reportStatusRunning;
+
+  /// No description provided for @reportStatusReady.
+  ///
+  /// In fa, this message translates to:
+  /// **'آماده'**
+  String get reportStatusReady;
+
+  /// No description provided for @reportStatusFailed.
+  ///
+  /// In fa, this message translates to:
+  /// **'ناموفق'**
+  String get reportStatusFailed;
+
+  /// No description provided for @reportStatusUnknown.
+  ///
+  /// In fa, this message translates to:
+  /// **'نامشخص'**
+  String get reportStatusUnknown;
+
+  /// No description provided for @reportNewTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'گزارش جدید'**
+  String get reportNewTitle;
+
+  /// No description provided for @reportNewKeyLabel.
+  ///
+  /// In fa, this message translates to:
+  /// **'نوع گزارش'**
+  String get reportNewKeyLabel;
+
+  /// No description provided for @reportNewTitleLabel.
+  ///
+  /// In fa, this message translates to:
+  /// **'عنوان (اختیاری)'**
+  String get reportNewTitleLabel;
+
+  /// No description provided for @reportNewTitleHint.
+  ///
+  /// In fa, this message translates to:
+  /// **'مثلاً خلاصه هفته'**
+  String get reportNewTitleHint;
+
+  /// No description provided for @reportNewStart.
+  ///
+  /// In fa, this message translates to:
+  /// **'از تاریخ'**
+  String get reportNewStart;
+
+  /// No description provided for @reportNewEnd.
+  ///
+  /// In fa, this message translates to:
+  /// **'تا تاریخ'**
+  String get reportNewEnd;
+
+  /// No description provided for @reportNewPickDate.
+  ///
+  /// In fa, this message translates to:
+  /// **'انتخاب تاریخ'**
+  String get reportNewPickDate;
+
+  /// No description provided for @reportNewRequest.
+  ///
+  /// In fa, this message translates to:
+  /// **'درخواست گزارش'**
+  String get reportNewRequest;
+
+  /// No description provided for @reportNewCancel.
+  ///
+  /// In fa, this message translates to:
+  /// **'انصراف'**
+  String get reportNewCancel;
+
+  /// No description provided for @reportWindowError.
+  ///
+  /// In fa, this message translates to:
+  /// **'بازه معتبر نیست؛ هر دو تاریخ لازم است و سقف ۹۰ روز است.'**
+  String get reportWindowError;
+
+  /// No description provided for @reportDetailLimitations.
+  ///
+  /// In fa, this message translates to:
+  /// **'محدودیت‌های گزارش'**
+  String get reportDetailLimitations;
+
+  /// No description provided for @reportDetailNotReadyTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'گزارش هنوز آماده نیست'**
+  String get reportDetailNotReadyTitle;
+
+  /// No description provided for @reportDetailNotReadyBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'گزارش در حال آماده‌سازی است؛ کمی بعد دوباره تلاش کنید.'**
+  String get reportDetailNotReadyBody;
+
+  /// No description provided for @reportDetailFailedTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'ساخت گزارش ناموفق بود'**
+  String get reportDetailFailedTitle;
+
+  /// No description provided for @reportDetailFailedBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'با همان نوع گزارش دوباره درخواست کنید.'**
+  String get reportDetailFailedBody;
+
+  /// No description provided for @reportDetailRetryRequest.
+  ///
+  /// In fa, this message translates to:
+  /// **'درخواست دوباره'**
+  String get reportDetailRetryRequest;
+
+  /// No description provided for @reportDetailOffline.
+  ///
+  /// In fa, this message translates to:
+  /// **'آفلاین — نسخه ذخیره‌شده نمایش داده می‌شود.'**
+  String get reportDetailOffline;
+
+  /// No description provided for @reportDetailOpen.
+  ///
+  /// In fa, this message translates to:
+  /// **'مشاهده گزارش'**
+  String get reportDetailOpen;
 }
 
 class _AppLocalizationsDelegate
