@@ -62,6 +62,11 @@ Verify:
 - `GET http://127.0.0.1:8000/api/v1/ready` → `{"status":"ok","database":"ok"}`
 - Interactive docs: `http://127.0.0.1:8000/docs`
 
+**Signup testing tip.** Watch the backend terminal for the OTP code when
+testing signup: with `APP_ENV=development` (the default) each created
+verification code is logged as `OTP for <email>: <code> (expires in N minutes)`.
+Production (`APP_ENV` set to anything else) never logs codes.
+
 ## 5. Run tests
 
 ```powershell

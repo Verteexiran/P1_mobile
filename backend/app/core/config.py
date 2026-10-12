@@ -11,6 +11,8 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     app_name: str = "Test-P1"
+    # Only the exact value "development" enables dev conveniences such as
+    # printing signup OTP codes to the console (auth_service.issue_otp).
     app_env: str = "development"
     app_version: str = "0.1.0"
     api_v1_prefix: str = "/api/v1"

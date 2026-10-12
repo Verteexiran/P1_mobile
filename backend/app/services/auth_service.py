@@ -2,7 +2,10 @@
 
 Rules enforced here (see docs/security/authentication.md):
 - passwords stored as scrypt hashes; OTPs stored as HMAC hashes — never
-  plaintext, never logged, never returned in a response;
+  plaintext, never returned in a response; in development only
+  (APP_ENV=development) the signup code is printed to the backend console
+  so testers can complete signup — production never logs it (see
+  docs/security/authentication.md §3);
 - 6-digit codes, 5-minute expiry, one-time use, previous code invalidated on
   resend, 5 attempts per code, resend cooldown + hourly caps;
 - duplicate email/phone -> 409; unverified accounts cannot log in;
@@ -13,6 +16,7 @@ Rules enforced here (see docs/security/authentication.md):
 
 from __future__ import annotations
 
+import logging
 from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import select, update
@@ -48,6 +52,8 @@ from app.schemas.auth import (
 )
 from app.services.otp_providers import EMAIL_CHANNEL, SMS_CHANNEL, get_otp_provider
 from app.services.social_providers import SocialTokenError, get_social_provider
+
+logger = logging.getLogger(__name__)
 
 PURPOSE_SIGNUP = "signup"
 OTP_FAILURE_MESSAGE = "Invalid or expired verification code."
@@ -177,6 +183,18 @@ def issue_otp(db: DbSession, user: User, channel: str, target: str) -> Verificat
     )
     db.flush()
     get_otp_provider(channel).send(target, code)
+    if settings.app_env == "development":
+        # Hotfix: development-only console aid — testers cannot receive
+        # real email/SMS in this offline environment. This is the single
+        # sanctioned exception to "never log codes" (docs/security/
+        # authentication.md §3); any other APP_ENV (e.g. production)
+        # logs nothing. INFO, not DEBUG: the default LOG_LEVEL is INFO.
+        logger.info(
+            "OTP for %s: %s (expires in %d minutes)",
+            target,
+            code,
+            settings.otp_ttl_seconds // 60,
+        )
     return VerificationChallenge(
         channel=channel,  # type: ignore[arg-type]
         target=target,

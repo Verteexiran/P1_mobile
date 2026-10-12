@@ -16,7 +16,10 @@ source), `docs/api/mobile-contract.md` (client rules).
 | Social id token       | nothing (validated per request)                         | —                       |
 
 No code, password, or token is ever written to logs, returned in a response
-body, or placed in a URL query string (`auth.md` §Security rules).
+body, or placed in a URL query string (`auth.md` §Security rules). Sole
+exception: development only (`APP_ENV=development`) prints the signup code
+to the backend console so testers can complete signup (§3); any other
+environment logs nothing.
 
 Implementation: `backend/app/core/security.py`.
 
@@ -63,6 +66,13 @@ Implementation: `backend/app/core/security.py`.
 - The code never appears in an API response; in this offline environment the
   development provider keeps it in memory for tests and Swagger UI. Production
   deployments register a real email/SMS provider behind the same interface.
+- **Development console logging (hotfix).** When `APP_ENV=development`
+  (the default), `auth_service.issue_otp` additionally logs
+  `OTP for <target>: <code> (expires in N minutes)` at INFO level to the
+  backend terminal, so testers can read the code straight from the console.
+  The gate is an exact string comparison against `development`; production
+  deployments (any other `APP_ENV`) log nothing, and the stored row remains
+  an HMAC hash in every environment.
 
 Implementation: `auth_service.issue_otp` / `verify_code` /
 `resend_code`; `services/otp_providers.py`.
