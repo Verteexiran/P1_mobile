@@ -828,6 +828,19 @@ class AppLocalizationsFa extends AppLocalizations {
   String get dashLatestEmpty => 'هنوز مقداری ثبت نشده است.';
 
   @override
+  String get gaugeNormal => 'طبیعی';
+
+  @override
+  String get gaugeCaution => 'نیازمند توجه';
+
+  @override
+  String get gaugeDanger => 'خطر';
+
+  @override
+  String get gaugeDisclaimer =>
+      'راهنما بر اساس محدوده‌های مرجع عمومی است و تشخیص پزشکی نیست.';
+
+  @override
   String dashUpdated(String time) {
     return 'به‌روزرسانی: $time';
   }

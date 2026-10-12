@@ -1630,6 +1630,30 @@ abstract class AppLocalizations {
   /// **'هنوز مقداری ثبت نشده است.'**
   String get dashLatestEmpty;
 
+  /// No description provided for @gaugeNormal.
+  ///
+  /// In fa, this message translates to:
+  /// **'طبیعی'**
+  String get gaugeNormal;
+
+  /// No description provided for @gaugeCaution.
+  ///
+  /// In fa, this message translates to:
+  /// **'نیازمند توجه'**
+  String get gaugeCaution;
+
+  /// No description provided for @gaugeDanger.
+  ///
+  /// In fa, this message translates to:
+  /// **'خطر'**
+  String get gaugeDanger;
+
+  /// No description provided for @gaugeDisclaimer.
+  ///
+  /// In fa, this message translates to:
+  /// **'راهنما بر اساس محدوده‌های مرجع عمومی است و تشخیص پزشکی نیست.'**
+  String get gaugeDisclaimer;
+
   /// No description provided for @dashUpdated.
   ///
   /// In fa, this message translates to:

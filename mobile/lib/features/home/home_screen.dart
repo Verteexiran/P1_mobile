@@ -13,6 +13,7 @@ import 'package:test_p1/features/home/dashboard_controller.dart';
 import 'package:test_p1/features/home/latest_values_card.dart';
 import 'package:test_p1/features/home/readiness_card.dart';
 import 'package:test_p1/features/home/sync_status_card.dart';
+import 'package:test_p1/features/insights/insight_trend_controller.dart';
 import 'package:test_p1/l10n/l10n.dart';
 
 /// Home tab: the F07 dashboard (readiness + latest local values) above the
@@ -72,7 +73,11 @@ class HomeScreen extends ConsumerWidget {
             const SizedBox(height: AppSpacing.sm),
             ReadinessCard(state: st),
             const SizedBox(height: AppSpacing.sm),
-            LatestValuesCard(values: st.latestValues),
+            LatestValuesCard(
+              values: st.latestValues,
+              onMetricTap: (String metricKey) =>
+                  _openMetricInsights(context, ref, metricKey),
+            ),
             const SizedBox(height: AppSpacing.sm),
             const SyncStatusCard(),
             const SizedBox(height: AppSpacing.lg),
@@ -93,5 +98,19 @@ class HomeScreen extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  /// Opens Insights pre-selected to [metricKey]'s history: the controller
+  /// loads that metric first, then the shell switches to the Insights tab.
+  void _openMetricInsights(
+    BuildContext context,
+    WidgetRef ref,
+    String metricKey,
+  ) {
+    final InsightTrendState current = ref.read(insightTrendControllerProvider);
+    ref
+        .read(insightTrendControllerProvider.notifier)
+        .load(metricType: metricKey, range: current.range);
+    context.go(AppRoutes.insights);
   }
 }

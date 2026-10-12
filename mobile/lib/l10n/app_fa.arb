@@ -347,6 +347,10 @@
   "dashLoading": "در حال دریافت اطلاعات…",
   "dashLatestTitle": "آخرین مقادیر",
   "dashLatestEmpty": "هنوز مقداری ثبت نشده است.",
+  "gaugeNormal": "طبیعی",
+  "gaugeCaution": "نیازمند توجه",
+  "gaugeDanger": "خطر",
+  "gaugeDisclaimer": "راهنما بر اساس محدوده‌های مرجع عمومی است و تشخیص پزشکی نیست.",
   "dashUpdated": "به‌روزرسانی: {time}",
   "@dashUpdated": {
     "placeholders": {

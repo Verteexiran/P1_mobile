@@ -32,6 +32,14 @@ class AppColors {
   static const Color success = Color(0xFF22C55E);
   static const Color successSoft = Color(0xFF123524);
 
+  // Warning (Amber) — clinical caution band on health gauges.
+  static const Color warning = Color(0xFFF59E0B);
+  static const Color warningSoft = Color(0xFF3A2A10);
+
+  // Danger (clinical danger band on health gauges).
+  static const Color danger = Color(0xFFEF4444);
+  static const Color dangerSoft = Color(0xFF3B1D22);
+
   // Gentle error (Coral, never a harsh red)
   static const Color error = Color(0xFFF87171);
   static const Color errorSoft = Color(0xFF3B1D22);
