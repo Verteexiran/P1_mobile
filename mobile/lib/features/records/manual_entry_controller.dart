@@ -1,9 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:test_p1/features/home/dashboard_controller.dart';
 import 'package:test_p1/features/profile/profile_controller.dart';
 import 'package:test_p1/features/records/data/health_record_repository.dart';
 import 'package:test_p1/features/records/data/records_owner.dart';
 import 'package:test_p1/features/records/data/records_providers.dart';
 import 'package:test_p1/features/records/records_catalog.dart';
+import 'package:test_p1/features/records/records_list_controller.dart';
 import 'package:test_p1/features/records/records_validators.dart';
 
 /// Draft state of the manual entry form.
@@ -117,6 +119,12 @@ class ManualEntryController extends Notifier<ManualEntryState> {
         measuredAtUtc: measuredAt.toUtc(),
       );
       state = state.copyWith(saving: false, savedId: () => row.id);
+      // HOTFIX: the dashboard's latest-values cache is built once and kept
+      // alive under Home; without this the new record only appears after an
+      // app restart. Invalidate lazily so the next watch refetches locally
+      // (latest values) and the list rebuilds if already mounted.
+      ref.invalidate(dashboardControllerProvider);
+      ref.invalidate(recordsListControllerProvider);
       return true;
     } catch (_) {
       state = state.copyWith(saving: false, formError: () => 'saveFailed');
