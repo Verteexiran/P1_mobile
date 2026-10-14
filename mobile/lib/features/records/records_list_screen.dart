@@ -189,7 +189,7 @@ class _RecordsListScreenState extends ConsumerState<RecordsListScreen> {
     String? picked = st.metric;
     showModalBottomSheet<void>(
       context: context,
-      backgroundColor: AppColors.surfaceElevated,
+      backgroundColor: context.tokens.surfaceElevated,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(AppRadii.modal),
@@ -203,7 +203,12 @@ class _RecordsListScreenState extends ConsumerState<RecordsListScreen> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
-                Text(l.recordsFilter, style: AppTypeScale.h3),
+                Text(
+                  l.recordsFilter,
+                  style: AppTypeScale.h3.copyWith(
+                    color: sheetContext.tokens.text,
+                  ),
+                ),
                 const SizedBox(height: AppSpacing.lg),
                 StatefulBuilder(
                   builder:
@@ -213,11 +218,11 @@ class _RecordsListScreenState extends ConsumerState<RecordsListScreen> {
                       ) {
                         return DropdownButtonFormField<String?>(
                           initialValue: picked,
-                          dropdownColor: AppColors.surfaceElevated,
+                          dropdownColor: ctx.tokens.surfaceElevated,
                           decoration: InputDecoration(
                             labelText: l.recordsMetric,
                             filled: true,
-                            fillColor: AppColors.surfaceSunken,
+                            fillColor: ctx.tokens.surfaceSunken,
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(
                                 AppRadii.textField,
@@ -324,7 +329,7 @@ class _DaySection extends StatelessWidget {
                               ? valueText(r)
                               : '${valueText(r)} ${r.unit}',
                           style: AppTypeScale.small.copyWith(
-                            color: AppColors.textSubtle,
+                            color: context.tokens.textSubtle,
                           ),
                         ),
                       ],

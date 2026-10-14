@@ -188,7 +188,9 @@ class _Chip extends StatelessWidget {
       selected: selected,
       button: true,
       child: Material(
-        color: selected ? AppColors.primarySoft : AppColors.surfaceElevated,
+        color: selected
+            ? context.tokens.primarySoft
+            : context.tokens.surfaceElevated,
         borderRadius: BorderRadius.circular(AppRadii.pill),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -200,14 +202,18 @@ class _Chip extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(AppRadii.pill),
               border: Border.all(
-                color: selected ? AppColors.primary : AppColors.outline,
+                color: selected
+                    ? context.tokens.primary
+                    : context.tokens.outline,
                 width: AppSizes.borderWidth,
               ),
             ),
             child: Text(
               label,
               style: AppTypeScale.smallMedium.copyWith(
-                color: selected ? AppColors.primary : AppColors.textMuted,
+                color: selected
+                    ? context.tokens.primary
+                    : context.tokens.textMuted,
               ),
             ),
           ),
@@ -235,7 +241,7 @@ class _TrendCard extends ConsumerWidget {
         children: <Widget>[
           Row(
             children: <Widget>[
-              const Icon(Icons.show_chart, color: AppColors.primary),
+              Icon(Icons.show_chart, color: context.tokens.primary),
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: Text(

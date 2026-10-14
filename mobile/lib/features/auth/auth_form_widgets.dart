@@ -30,10 +30,10 @@ class IdentifierModeSwitch extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(AppSpacing.xs),
       decoration: BoxDecoration(
-        color: AppColors.surfaceSunken,
+        color: context.tokens.surfaceSunken,
         borderRadius: BorderRadius.circular(AppRadii.chip),
         border: Border.all(
-          color: AppColors.outline,
+          color: context.tokens.outline,
           width: AppSizes.borderWidth,
         ),
       ),
@@ -84,7 +84,9 @@ class _ModeSegment extends StatelessWidget {
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: AppSizes.minTapTarget),
         child: Material(
-          color: selected ? AppColors.primarySoft : Colors.transparent,
+          color: selected
+              ? context.tokens.primarySoft
+              : Colors.transparent,
           borderRadius: BorderRadius.circular(AppRadii.chip - 2),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
@@ -93,7 +95,7 @@ class _ModeSegment extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: <Widget>[
                 if (selected) ...<Widget>[
-                  const Icon(Icons.check, size: 18, color: AppColors.primary),
+                  Icon(Icons.check, size: 18, color: context.tokens.primary),
                   const SizedBox(width: AppSpacing.xs),
                 ],
                 Flexible(
@@ -102,7 +104,9 @@ class _ModeSegment extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTypeScale.smallMedium.copyWith(
-                      color: selected ? AppColors.primary : AppColors.textMuted,
+                      color: selected
+                          ? context.tokens.primary
+                          : context.tokens.textMuted,
                     ),
                   ),
                 ),
@@ -162,7 +166,7 @@ class _PasswordFieldState extends State<PasswordField> {
         icon: Icon(
           _obscured ? Icons.visibility_off_outlined : Icons.visibility_outlined,
           size: 22,
-          color: AppColors.textMuted,
+          color: context.tokens.textMuted,
         ),
         tooltip: _obscured ? l10n.authShowPassword : l10n.authHidePassword,
         constraints: const BoxConstraints(
@@ -245,12 +249,18 @@ class _SocialNotice extends StatelessWidget {
       key: const ValueKey<String>('social-notice'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        const Icon(Icons.info_outline, size: 20, color: AppColors.textSubtle),
+        Icon(
+          Icons.info_outline,
+          size: 20,
+          color: context.tokens.textSubtle,
+        ),
         const SizedBox(width: AppSpacing.sm),
         Expanded(
           child: Text(
             message,
-            style: AppTypeScale.small.copyWith(color: AppColors.textSubtle),
+            style: AppTypeScale.small.copyWith(
+              color: context.tokens.textSubtle,
+            ),
           ),
         ),
       ],

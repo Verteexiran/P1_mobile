@@ -33,7 +33,7 @@ class LatestValuesCard extends StatelessWidget {
         children: <Widget>[
           Row(
             children: <Widget>[
-              const Icon(Icons.timeline, color: AppColors.primary),
+              Icon(Icons.timeline, color: context.tokens.primary),
               const SizedBox(width: AppSpacing.sm),
               Text(l.dashLatestTitle, style: AppTypeScale.bodyMedium),
             ],

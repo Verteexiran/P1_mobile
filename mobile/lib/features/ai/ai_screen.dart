@@ -190,27 +190,29 @@ class _EmptyChat extends StatelessWidget {
             Container(
               width: 88,
               height: 88,
-              decoration: const BoxDecoration(
-                color: AppColors.surface,
+              decoration: BoxDecoration(
+                color: context.tokens.surface,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.auto_awesome_outlined,
                 size: 40,
-                color: AppColors.textSubtle,
+                color: context.tokens.textSubtle,
               ),
             ),
             const SizedBox(height: AppSpacing.lg),
             Text(
               l.aiEmptyTitle,
               textAlign: TextAlign.center,
-              style: AppTypeScale.h3,
+              style: AppTypeScale.h3.copyWith(color: context.tokens.text),
             ),
             const SizedBox(height: AppSpacing.sm),
             Text(
               l.aiEmptyBody,
               textAlign: TextAlign.center,
-              style: AppTypeScale.small.copyWith(color: AppColors.textSubtle),
+              style: AppTypeScale.small.copyWith(
+                color: context.tokens.textSubtle,
+              ),
             ),
           ],
         ),
@@ -241,10 +243,12 @@ class _Bubble extends StatelessWidget {
         constraints: const BoxConstraints(maxWidth: 320),
         padding: const EdgeInsets.all(AppSpacing.md),
         decoration: BoxDecoration(
-          color: isUser ? AppColors.primarySoft : AppColors.berrySoft,
+          color: isUser
+              ? context.tokens.primarySoft
+              : context.tokens.berrySoft,
           borderRadius: BorderRadius.circular(AppRadii.card),
           border: Border.all(
-            color: isUser ? AppColors.primary : AppColors.berry,
+            color: isUser ? context.tokens.primary : context.tokens.berry,
             width: AppSizes.borderWidth,
           ),
         ),
@@ -255,10 +259,17 @@ class _Bubble extends StatelessWidget {
             Icon(
               isUser ? Icons.person_outline : Icons.auto_awesome_outlined,
               size: 20,
-              color: isUser ? AppColors.primary : AppColors.berry,
+              color: isUser ? context.tokens.primary : context.tokens.berry,
             ),
             const SizedBox(width: AppSpacing.sm),
-            Flexible(child: Text(bubble.text, style: AppTypeScale.small)),
+            Flexible(
+              child: Text(
+                bubble.text,
+                style: AppTypeScale.small.copyWith(
+                  color: context.tokens.text,
+                ),
+              ),
+            ),
           ],
         ),
       ),
@@ -283,10 +294,10 @@ class _TypingRow extends StatelessWidget {
         ),
         padding: const EdgeInsets.all(AppSpacing.md),
         decoration: BoxDecoration(
-          color: AppColors.berrySoft,
+          color: context.tokens.berrySoft,
           borderRadius: BorderRadius.circular(AppRadii.card),
           border: Border.all(
-            color: AppColors.berry,
+            color: context.tokens.berry,
             width: AppSizes.borderWidth,
           ),
         ),
@@ -299,7 +310,14 @@ class _TypingRow extends StatelessWidget {
               child: CircularProgressIndicator(strokeWidth: 2),
             ),
             const SizedBox(width: AppSpacing.sm),
-            Flexible(child: Text(l.aiTyping, style: AppTypeScale.small)),
+            Flexible(
+              child: Text(
+                l.aiTyping,
+                style: AppTypeScale.small.copyWith(
+                  color: context.tokens.text,
+                ),
+              ),
+            ),
           ],
         ),
       ),
@@ -399,19 +417,19 @@ class _QuotaBanner extends StatelessWidget {
       ),
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
-        color: AppColors.surfaceElevated,
+        color: context.tokens.surfaceElevated,
         borderRadius: BorderRadius.circular(AppRadii.card),
         border: Border.all(
-          color: AppColors.outlineStrong,
+          color: context.tokens.outlineStrong,
           width: AppSizes.borderWidth,
         ),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          const Icon(
+          Icon(
             Icons.hourglass_bottom_outlined,
-            color: AppColors.textMuted,
+            color: context.tokens.textMuted,
             size: 24,
           ),
           const SizedBox(width: AppSpacing.md),
@@ -419,12 +437,17 @@ class _QuotaBanner extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Text(l.aiQuotaTitle, style: AppTypeScale.smallMedium),
+                Text(
+                  l.aiQuotaTitle,
+                  style: AppTypeScale.smallMedium.copyWith(
+                    color: context.tokens.text,
+                  ),
+                ),
                 const SizedBox(height: AppSpacing.xs),
                 Text(
                   l.aiQuotaBody,
                   style: AppTypeScale.small.copyWith(
-                    color: AppColors.textMuted,
+                    color: context.tokens.textMuted,
                   ),
                 ),
               ],
@@ -477,13 +500,15 @@ class _InputBar extends StatelessWidget {
                   if (enabled && !sending) onSend();
                 },
                 style: AppTypeScale.small.copyWith(
-                  color: enabled ? AppColors.text : AppColors.disabled,
+                  color: enabled
+                      ? context.tokens.text
+                      : context.tokens.disabled,
                 ),
-                cursorColor: AppColors.primary,
+                cursorColor: context.tokens.primary,
                 decoration: InputDecoration(
                   hintText: l.aiInputHint,
                   filled: true,
-                  fillColor: AppColors.surfaceSunken,
+                  fillColor: context.tokens.surfaceSunken,
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: AppSpacing.lg,
                     vertical: AppSpacing.md,
@@ -497,7 +522,7 @@ class _InputBar extends StatelessWidget {
               height: AppSizes.minTapTarget,
               child: Material(
                 color: enabled && !sending
-                    ? AppColors.primary
+                    ? context.tokens.primary
                     : Colors.transparent,
                 borderRadius: BorderRadius.circular(AppRadii.button),
                 clipBehavior: Clip.antiAlias,
@@ -510,17 +535,14 @@ class _InputBar extends StatelessWidget {
                           ? const SizedBox(
                               width: 20,
                               height: 20,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: AppColors.text,
-                              ),
+                              child: CircularProgressIndicator(strokeWidth: 2),
                             )
                           : Icon(
                               Icons.send_outlined,
                               size: 24,
                               color: enabled
-                                  ? AppColors.background
-                                  : AppColors.disabled,
+                                  ? context.tokens.background
+                                  : context.tokens.disabled,
                             ),
                     ),
                   ),

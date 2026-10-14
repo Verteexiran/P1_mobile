@@ -10,6 +10,7 @@ import 'package:test_p1/core/features/reports/report_dtos.dart';
 import 'package:test_p1/core/utils/jalali_dates.dart';
 import 'package:test_p1/design_system/components/app_button.dart';
 import 'package:test_p1/design_system/components/app_text_field.dart';
+import 'package:test_p1/design_system/theme.dart';
 import 'package:test_p1/design_system/tokens.dart';
 import 'package:test_p1/features/reports/new_report_draft.dart';
 import 'package:test_p1/features/reports/report_day_button.dart';
@@ -130,7 +131,9 @@ class _Range extends ConsumerWidget {
         if (draft.badWindow)
           Text(
             l.reportWindowError,
-            style: AppTypeScale.caption.copyWith(color: AppColors.error),
+            style: AppTypeScale.caption.copyWith(
+              color: context.tokens.error,
+            ),
           ),
       ],
     );
@@ -138,11 +141,18 @@ class _Range extends ConsumerWidget {
 
   Future<void> _pick(BuildContext context, WidgetRef ref, bool isStart) async {
     final DateTime now = DateTime.now();
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final DateTime? p = await showDatePicker(
       context: context,
       initialDate: (isStart ? draft.start : draft.end) ?? now,
       firstDate: DateTime.utc(now.year - 2),
       lastDate: DateTime.utc(now.year, now.month, now.day),
+      builder: (BuildContext context, Widget? child) {
+        return Theme(
+          data: buildAppTheme(isDarkMode: isDark),
+          child: child ?? const SizedBox.shrink(),
+        );
+      },
     );
     if (p == null) return;
     if (isStart) {
@@ -180,10 +190,19 @@ class _KeyRow extends StatelessWidget {
               selected
                   ? Icons.radio_button_checked
                   : Icons.radio_button_unchecked,
-              color: selected ? AppColors.primary : AppColors.textSubtle,
+              color: selected
+                  ? context.tokens.primary
+                  : context.tokens.textSubtle,
             ),
             const SizedBox(width: AppSpacing.sm),
-            Expanded(child: Text(label, style: AppTypeScale.small)),
+            Expanded(
+              child: Text(
+                label,
+                style: AppTypeScale.small.copyWith(
+                  color: context.tokens.text,
+                ),
+              ),
+            ),
           ],
         ),
       ),

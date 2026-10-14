@@ -86,31 +86,32 @@ class _GallerySectionsState extends State<GallerySections> {
   }
 
   List<Widget> _colors(BuildContext context) {
+    final AppThemeTokens tokens = context.tokens;
     return <Widget>[
-      const AppCard(
+      AppCard(
         child: Wrap(
           spacing: AppSpacing.sm,
           runSpacing: AppSpacing.sm,
           children: <Widget>[
-            _Swatch(color: AppColors.background, name: 'background'),
-            _Swatch(color: AppColors.surface, name: 'surface'),
-            _Swatch(color: AppColors.surfaceElevated, name: 'surfaceElevated'),
-            _Swatch(color: AppColors.surfaceSunken, name: 'surfaceSunken'),
-            _Swatch(color: AppColors.outline, name: 'outline'),
-            _Swatch(color: AppColors.outlineStrong, name: 'outlineStrong'),
-            _Swatch(color: AppColors.text, name: 'text'),
-            _Swatch(color: AppColors.textMuted, name: 'textMuted'),
-            _Swatch(color: AppColors.textSubtle, name: 'textSubtle'),
-            _Swatch(color: AppColors.disabled, name: 'disabled'),
-            _Swatch(color: AppColors.primary, name: 'primary'),
-            _Swatch(color: AppColors.primaryPressed, name: 'primaryPressed'),
-            _Swatch(color: AppColors.primarySoft, name: 'primarySoft'),
-            _Swatch(color: AppColors.success, name: 'success'),
-            _Swatch(color: AppColors.successSoft, name: 'successSoft'),
-            _Swatch(color: AppColors.error, name: 'error'),
-            _Swatch(color: AppColors.errorSoft, name: 'errorSoft'),
-            _Swatch(color: AppColors.berry, name: 'berry'),
-            _Swatch(color: AppColors.berrySoft, name: 'berrySoft'),
+            _Swatch(color: tokens.background, name: 'background'),
+            _Swatch(color: tokens.surface, name: 'surface'),
+            _Swatch(color: tokens.surfaceElevated, name: 'surfaceElevated'),
+            _Swatch(color: tokens.surfaceSunken, name: 'surfaceSunken'),
+            _Swatch(color: tokens.outline, name: 'outline'),
+            _Swatch(color: tokens.outlineStrong, name: 'outlineStrong'),
+            _Swatch(color: tokens.text, name: 'text'),
+            _Swatch(color: tokens.textMuted, name: 'textMuted'),
+            _Swatch(color: tokens.textSubtle, name: 'textSubtle'),
+            _Swatch(color: tokens.disabled, name: 'disabled'),
+            _Swatch(color: tokens.primary, name: 'primary'),
+            _Swatch(color: tokens.primaryPressed, name: 'primaryPressed'),
+            _Swatch(color: tokens.primarySoft, name: 'primarySoft'),
+            _Swatch(color: tokens.success, name: 'success'),
+            _Swatch(color: tokens.successSoft, name: 'successSoft'),
+            _Swatch(color: tokens.error, name: 'error'),
+            _Swatch(color: tokens.errorSoft, name: 'errorSoft'),
+            _Swatch(color: tokens.berry, name: 'berry'),
+            _Swatch(color: tokens.berrySoft, name: 'berrySoft'),
           ],
         ),
       ),
@@ -183,8 +184,8 @@ class _GallerySectionsState extends State<GallerySections> {
         ),
       ),
       AppCard(
-        color: AppColors.surfaceElevated,
-        borderColor: AppColors.primary,
+        color: context.tokens.surfaceElevated,
+        borderColor: context.tokens.primary,
         onTap: () {},
         child: const Text(
           'AppCard — tappable, elevated surface, primary border',
@@ -231,10 +232,10 @@ class _GallerySectionsState extends State<GallerySections> {
             const SizedBox(height: AppSpacing.lg),
             const AppProgressBar(value: 3, total: 7),
             const SizedBox(height: AppSpacing.lg),
-            const AppProgressBar(
+            AppProgressBar(
               value: 0.6,
-              color: AppColors.primary,
-              trackColor: AppColors.surfaceSunken,
+              color: context.tokens.primary,
+              trackColor: context.tokens.surfaceSunken,
             ),
           ],
         ),
@@ -343,9 +344,9 @@ class _Swatch extends StatelessWidget {
       width: 150,
       padding: const EdgeInsets.all(AppSpacing.sm),
       decoration: BoxDecoration(
-        color: AppColors.surfaceElevated,
+        color: context.tokens.surfaceElevated,
         borderRadius: BorderRadius.circular(AppRadii.chip),
-        border: Border.all(color: AppColors.outline),
+        border: Border.all(color: context.tokens.outline),
       ),
       child: Row(
         children: <Widget>[
@@ -355,7 +356,7 @@ class _Swatch extends StatelessWidget {
             decoration: BoxDecoration(
               color: color,
               borderRadius: BorderRadius.circular(AppRadii.chip),
-              border: Border.all(color: AppColors.outlineStrong),
+              border: Border.all(color: context.tokens.outlineStrong),
             ),
           ),
           const SizedBox(width: AppSpacing.sm),
@@ -364,7 +365,9 @@ class _Swatch extends StatelessWidget {
               name,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: AppTypeScale.caption.copyWith(color: AppColors.textMuted),
+              style: AppTypeScale.caption.copyWith(
+                color: context.tokens.textMuted,
+              ),
             ),
           ),
         ],

@@ -28,15 +28,25 @@ class ReportDayButton extends StatelessWidget {
           vertical: AppSpacing.md,
         ),
         decoration: BoxDecoration(
-          color: AppColors.surfaceSunken,
+          color: context.tokens.surfaceSunken,
           borderRadius: BorderRadius.circular(AppRadii.textField),
-          border: Border.all(color: AppColors.outline),
+          border: Border.all(color: context.tokens.outline),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Text(label, style: AppTypeScale.caption),
-            Text(value, style: AppTypeScale.smallMedium),
+            Text(
+              label,
+              style: AppTypeScale.caption.copyWith(
+                color: context.tokens.textMuted,
+              ),
+            ),
+            Text(
+              value,
+              style: AppTypeScale.smallMedium.copyWith(
+                color: context.tokens.text,
+              ),
+            ),
           ],
         ),
       ),

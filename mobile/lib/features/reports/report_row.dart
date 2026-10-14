@@ -50,11 +50,18 @@ class ReportRow extends StatelessWidget {
                   tone: reportStatusTone(meta.status),
                 ),
                 const SizedBox(width: AppSpacing.sm),
-                Expanded(child: Text(when, style: AppTypeScale.caption)),
-                const Icon(
+                Expanded(
+                  child: Text(
+                    when,
+                    style: AppTypeScale.caption.copyWith(
+                      color: context.tokens.textMuted,
+                    ),
+                  ),
+                ),
+                Icon(
                   Icons.arrow_back_ios,
                   size: 16,
-                  color: AppColors.textSubtle,
+                  color: context.tokens.textSubtle,
                 ),
               ],
             ),

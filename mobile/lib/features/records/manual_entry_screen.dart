@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:test_p1/core/utils/jalali_dates.dart';
 import 'package:test_p1/design_system/components/app_scaffold.dart';
 import 'package:test_p1/design_system/components/app_text_field.dart';
+import 'package:test_p1/design_system/theme.dart';
 import 'package:test_p1/design_system/tokens.dart';
 import 'package:test_p1/features/records/manual_entry_controller.dart';
 import 'package:test_p1/features/records/records_catalog.dart';
@@ -91,11 +92,18 @@ class _ManualEntryScreenState extends ConsumerState<ManualEntryScreen> {
   }
 
   Future<void> _pickDate() async {
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final DateTime? picked = await showDatePicker(
       context: context,
       initialDate: _when,
       firstDate: DateTime(2000),
       lastDate: DateTime.now().add(const Duration(days: 1)),
+      builder: (BuildContext context, Widget? child) {
+        return Theme(
+          data: buildAppTheme(isDarkMode: isDark),
+          child: child ?? const SizedBox.shrink(),
+        );
+      },
     );
     if (picked != null && mounted) {
       setState(() {
@@ -111,9 +119,16 @@ class _ManualEntryScreenState extends ConsumerState<ManualEntryScreen> {
   }
 
   Future<void> _pickTime() async {
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final TimeOfDay? picked = await showTimePicker(
       context: context,
       initialTime: TimeOfDay.fromDateTime(_when),
+      builder: (BuildContext context, Widget? child) {
+        return Theme(
+          data: buildAppTheme(isDarkMode: isDark),
+          child: child ?? const SizedBox.shrink(),
+        );
+      },
     );
     if (picked != null && mounted) {
       setState(() {
@@ -210,11 +225,11 @@ class _Body extends StatelessWidget {
         children: <Widget>[
           DropdownButtonFormField<String>(
             initialValue: st.metricKey,
-            dropdownColor: AppColors.surfaceElevated,
+            dropdownColor: context.tokens.surfaceElevated,
             decoration: InputDecoration(
               labelText: l.recordsMetric,
               filled: true,
-              fillColor: AppColors.surfaceSunken,
+              fillColor: context.tokens.surfaceSunken,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(AppRadii.textField),
               ),
@@ -271,7 +286,7 @@ class _Body extends StatelessWidget {
             const SizedBox(height: AppSpacing.sm),
             Text(
               error(st.formError),
-              style: AppTypeScale.small.copyWith(color: AppColors.error),
+              style: AppTypeScale.small.copyWith(color: context.tokens.error),
             ),
           ],
           const SizedBox(height: AppSpacing.xl),
@@ -315,21 +330,23 @@ class _WhenRow extends StatelessWidget {
         vertical: AppSpacing.sm,
       ),
       decoration: BoxDecoration(
-        color: AppColors.surfaceSunken,
+        color: context.tokens.surfaceSunken,
         borderRadius: BorderRadius.circular(AppRadii.textField),
         border: Border.all(
-          color: AppColors.outline,
+          color: context.tokens.outline,
           width: AppSizes.borderWidth,
         ),
       ),
       child: Row(
         children: <Widget>[
-          const Icon(Icons.event_outlined, color: AppColors.textSubtle),
+          Icon(Icons.event_outlined, color: context.tokens.textSubtle),
           const SizedBox(width: AppSpacing.sm),
           Expanded(
             child: Text(
               JalaliDates.dateTime(when.toUtc()),
-              style: AppTypeScale.small,
+              style: AppTypeScale.small.copyWith(
+                color: context.tokens.text,
+              ),
             ),
           ),
           TextButton(onPressed: onDate, child: Text(pickDate)),

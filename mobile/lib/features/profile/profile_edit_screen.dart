@@ -267,10 +267,12 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
           constraints: const BoxConstraints(minHeight: AppSizes.minTapTarget),
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
           decoration: BoxDecoration(
-            color: selected ? AppColors.primarySoft : AppColors.surfaceElevated,
+            color: selected
+                ? context.tokens.primarySoft
+                : context.tokens.surfaceElevated,
             borderRadius: BorderRadius.circular(AppRadii.chip),
             border: Border.all(
-              color: selected ? AppColors.primary : AppColors.outline,
+              color: selected ? context.tokens.primary : context.tokens.outline,
             ),
           ),
           child: Row(
@@ -279,12 +281,14 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
               Text(
                 label,
                 style: AppTypeScale.bodyMedium.copyWith(
-                  color: selected ? AppColors.primary : AppColors.textMuted,
+                  color: selected
+                      ? context.tokens.primary
+                      : context.tokens.textMuted,
                 ),
               ),
               if (selected) ...<Widget>[
                 const SizedBox(width: AppSpacing.xs),
-                const Icon(Icons.check, size: 18, color: AppColors.primary),
+                Icon(Icons.check, size: 18, color: context.tokens.primary),
               ],
             ],
           ),

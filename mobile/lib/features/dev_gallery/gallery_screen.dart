@@ -36,7 +36,7 @@ class GalleryScreen extends StatelessWidget {
                     tooltip: context.l10n.galleryBack,
                     style: IconButton.styleFrom(
                       minimumSize: const Size.square(AppSizes.minTapTarget),
-                      foregroundColor: AppColors.primary,
+                      foregroundColor: context.tokens.primary,
                     ),
                   ),
                   const SizedBox(width: AppSpacing.md),
