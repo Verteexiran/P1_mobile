@@ -5,8 +5,10 @@ import 'package:test_p1/design_system/components/app_scaffold.dart';
 import 'package:test_p1/design_system/components/app_text_field.dart';
 import 'package:test_p1/design_system/theme.dart';
 import 'package:test_p1/design_system/tokens.dart';
+import 'package:test_p1/features/home/domain/metric_ranges.dart';
 import 'package:test_p1/features/records/manual_entry_controller.dart';
 import 'package:test_p1/features/records/records_catalog.dart';
+import 'package:test_p1/features/records/records_validators.dart';
 import 'package:test_p1/l10n/l10n.dart';
 
 /// F05: hand entry of one health record, stored locally only. No network,
@@ -265,6 +267,13 @@ class _Body extends StatelessWidget {
                   : error(st.secondaryError),
             ),
           ],
+          _ImplausibleHint(
+            metricKey: st.metricKey,
+            valueCtrl: valueCtrl,
+            secondaryCtrl: secondaryCtrl,
+            unitCtrl: unitCtrl,
+            text: l.recordsImplausibleHint,
+          ),
           const SizedBox(height: AppSpacing.lg),
           AppTextField(label: l.recordsUnit, controller: unitCtrl),
           const SizedBox(height: AppSpacing.lg),
@@ -344,15 +353,85 @@ class _WhenRow extends StatelessWidget {
           Expanded(
             child: Text(
               JalaliDates.dateTime(when.toUtc()),
-              style: AppTypeScale.small.copyWith(
-                color: context.tokens.text,
-              ),
+              style: AppTypeScale.small.copyWith(color: context.tokens.text),
             ),
           ),
           TextButton(onPressed: onDate, child: Text(pickDate)),
           TextButton(onPressed: onTime, child: Text(pickTime)),
         ],
       ),
+    );
+  }
+}
+
+/// Non-blocking calm warning shown when typed values fall outside the
+/// plausible envelope (rule 7: never blocks saving, never diagnoses).
+/// Rebuilds on any edit of the value, secondary or unit field.
+class _ImplausibleHint extends StatelessWidget {
+  const _ImplausibleHint({
+    required this.metricKey,
+    required this.valueCtrl,
+    required this.secondaryCtrl,
+    required this.unitCtrl,
+    required this.text,
+  });
+
+  final String metricKey;
+  final TextEditingController valueCtrl;
+  final TextEditingController secondaryCtrl;
+  final TextEditingController unitCtrl;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: Listenable.merge(<Listenable>[
+        valueCtrl,
+        secondaryCtrl,
+        unitCtrl,
+      ]),
+      builder: (BuildContext context, Widget? _) {
+        final double? v = RecordsValidators.number(
+          valueCtrl.text,
+          required: false,
+        ).value;
+        final double? s = RecordsValidators.number(
+          secondaryCtrl.text,
+          required: false,
+        ).value;
+        final String unit = unitCtrl.text.trim();
+        final bool show =
+            v != null &&
+            MetricRanges.isImplausible(
+              metricKey,
+              v,
+              s,
+              unit.isEmpty ? null : unit,
+            );
+        if (!show) return const SizedBox.shrink();
+        return Padding(
+          padding: const EdgeInsets.only(top: AppSpacing.sm),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Icon(
+                Icons.info_outline,
+                size: 18,
+                color: context.tokens.textMuted,
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: Text(
+                  text,
+                  style: AppTypeScale.caption.copyWith(
+                    color: context.tokens.textMuted,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

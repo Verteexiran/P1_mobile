@@ -31,10 +31,10 @@ class AppCard extends StatelessWidget {
       padding: margin ?? EdgeInsets.zero,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: color ?? AppColors.surface,
+          color: color ?? context.tokens.surface,
           borderRadius: radius,
           border: Border.all(
-            color: borderColor ?? AppColors.outline,
+            color: borderColor ?? context.tokens.outline,
             width: AppSizes.borderWidth,
           ),
         ),

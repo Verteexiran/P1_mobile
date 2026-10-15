@@ -27,14 +27,15 @@ class FriendlyError extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppThemeTokens tokens = context.tokens;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
-        color: AppColors.errorSoft,
+        color: tokens.errorSoft,
         borderRadius: BorderRadius.circular(AppRadii.card),
         border: Border.all(
-          color: AppColors.error.withValues(alpha: 0.45),
+          color: tokens.error.withValues(alpha: 0.45),
           width: AppSizes.borderWidth,
         ),
       ),
@@ -44,7 +45,7 @@ class FriendlyError extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              const Icon(Icons.info_outline, color: AppColors.error, size: 24),
+              Icon(Icons.info_outline, color: tokens.error, size: 24),
               const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: Column(
@@ -53,14 +54,14 @@ class FriendlyError extends StatelessWidget {
                     Text(
                       title,
                       style: AppTypeScale.bodyMedium.copyWith(
-                        color: AppColors.error,
+                        color: tokens.error,
                       ),
                     ),
                     const SizedBox(height: AppSpacing.xs),
                     Text(
                       message,
                       style: AppTypeScale.small.copyWith(
-                        color: AppColors.textMuted,
+                        color: tokens.textMuted,
                       ),
                     ),
                   ],

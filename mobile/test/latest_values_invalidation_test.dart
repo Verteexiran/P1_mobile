@@ -37,13 +37,13 @@ ApiClient _offlineClient(FakeAdapter adapter) {
 }
 
 Map<String, Object?> _envelope(String code) => <String, Object?>{
-      'error': <String, Object?>{
-        'code': 'not_found',
-        'message': 'English message never shown ($code).',
-        'request_id': 'req-hotfix',
-        'details': const <Map<String, String>>[],
-      },
-    };
+  'error': <String, Object?>{
+    'code': 'not_found',
+    'message': 'English message never shown ($code).',
+    'request_id': 'req-hotfix',
+    'details': const <Map<String, String>>[],
+  },
+};
 
 void main() {
   late Database db;
@@ -74,7 +74,8 @@ void main() {
         recordsOwnerStoreProvider.overrideWithValue(ownerStore),
         apiClientProvider.overrideWithValue(_offlineClient(adapter)),
         analyticsRepositoryProvider.overrideWith(
-          (Ref ref) => AnalyticsRepository(client: ref.watch(apiClientProvider)),
+          (Ref ref) =>
+              AnalyticsRepository(client: ref.watch(apiClientProvider)),
         ),
       ],
     );
@@ -103,13 +104,8 @@ void main() {
 
       // Warm the dashboard once (empty latest values), like Home on launch.
       container.read(dashboardControllerProvider);
-      await waitFor(
-        () => !container.read(dashboardControllerProvider).loading,
-      );
-      expect(
-        container.read(dashboardControllerProvider).latestValues,
-        isEmpty,
-      );
+      await waitFor(() => !container.read(dashboardControllerProvider).loading);
+      expect(container.read(dashboardControllerProvider).latestValues, isEmpty);
 
       // Save a new heart-rate record from the Add Record flow.
       final bool ok = await container

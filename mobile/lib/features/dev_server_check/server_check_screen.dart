@@ -29,9 +29,7 @@ class ServerCheckScreen extends ConsumerWidget {
         children: <Widget>[
           Text(
             context.l10n.serverCheckBody,
-            style: AppTypeScale.small.copyWith(
-              color: context.tokens.textMuted,
-            ),
+            style: AppTypeScale.small.copyWith(color: context.tokens.textMuted),
           ),
           const SizedBox(height: AppSpacing.lg),
           AppButton(
@@ -109,9 +107,7 @@ class _ProbeCard extends StatelessWidget {
             const SizedBox(height: AppSpacing.sm),
             Text(
               probe.summary,
-              style: AppTypeScale.small.copyWith(
-                color: context.tokens.text,
-              ),
+              style: AppTypeScale.small.copyWith(color: context.tokens.text),
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(

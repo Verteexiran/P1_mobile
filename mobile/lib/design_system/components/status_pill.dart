@@ -22,26 +22,27 @@ class StatusPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppThemeTokens tokens = context.tokens;
     final ({Color foreground, Color background}) palette = switch (tone) {
       StatusTone.neutral => (
-        foreground: AppColors.textMuted,
-        background: AppColors.surfaceElevated,
+        foreground: tokens.textMuted,
+        background: tokens.surfaceElevated,
       ),
       StatusTone.primary => (
-        foreground: AppColors.primary,
-        background: AppColors.primarySoft,
+        foreground: tokens.primary,
+        background: tokens.primarySoft,
       ),
       StatusTone.success => (
-        foreground: AppColors.success,
-        background: AppColors.successSoft,
+        foreground: tokens.success,
+        background: tokens.successSoft,
       ),
       StatusTone.gentleError => (
-        foreground: AppColors.error,
-        background: AppColors.errorSoft,
+        foreground: tokens.error,
+        background: tokens.errorSoft,
       ),
       StatusTone.berry => (
-        foreground: AppColors.berry,
-        background: AppColors.berrySoft,
+        foreground: tokens.berry,
+        background: tokens.berrySoft,
       ),
     };
 

@@ -131,9 +131,7 @@ class _Range extends ConsumerWidget {
         if (draft.badWindow)
           Text(
             l.reportWindowError,
-            style: AppTypeScale.caption.copyWith(
-              color: context.tokens.error,
-            ),
+            style: AppTypeScale.caption.copyWith(color: context.tokens.error),
           ),
       ],
     );
@@ -198,9 +196,7 @@ class _KeyRow extends StatelessWidget {
             Expanded(
               child: Text(
                 label,
-                style: AppTypeScale.small.copyWith(
-                  color: context.tokens.text,
-                ),
+                style: AppTypeScale.small.copyWith(color: context.tokens.text),
               ),
             ),
           ],

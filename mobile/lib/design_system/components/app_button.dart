@@ -37,15 +37,16 @@ class AppButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppThemeTokens tokens = context.tokens;
     final bool enabled = onPressed != null && !isLoading;
     final Color foreground = switch (variant) {
-      AppButtonVariant.primary => AppColors.background,
-      AppButtonVariant.secondary => AppColors.primary,
-      AppButtonVariant.text => AppColors.primary,
+      AppButtonVariant.primary => tokens.background,
+      AppButtonVariant.secondary => tokens.primary,
+      AppButtonVariant.text => tokens.primary,
     };
 
     final TextStyle labelStyle = AppTypeScale.bodyMedium.copyWith(
-      color: enabled ? foreground : AppColors.disabled,
+      color: enabled ? foreground : tokens.disabled,
     );
 
     final Widget content = AnimatedSwitcher(
@@ -113,7 +114,7 @@ class AppButton extends StatelessWidget {
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             onTap: enabled ? onPressed : null,
-            splashColor: _splashColor(),
+            splashColor: _splashColor(context),
             highlightColor: Colors.transparent,
             child: Ink(
               decoration: BoxDecoration(
@@ -149,27 +150,30 @@ class AppButton extends StatelessWidget {
 
   Color _background(BuildContext context, bool enabled) {
     if (!enabled) return Colors.transparent;
+    final AppThemeTokens tokens = context.tokens;
     return switch (variant) {
-      AppButtonVariant.primary => AppColors.primary,
-      AppButtonVariant.secondary => AppColors.surfaceElevated,
+      AppButtonVariant.primary => tokens.primary,
+      AppButtonVariant.secondary => tokens.surfaceElevated,
       AppButtonVariant.text => Colors.transparent,
     };
   }
 
   Color _borderColor(BuildContext context, bool enabled) {
-    if (!enabled) return AppColors.outline;
+    final AppThemeTokens tokens = context.tokens;
+    if (!enabled) return tokens.outline;
     return switch (variant) {
-      AppButtonVariant.primary => AppColors.primary,
-      AppButtonVariant.secondary => AppColors.outlineStrong,
+      AppButtonVariant.primary => tokens.primary,
+      AppButtonVariant.secondary => tokens.outlineStrong,
       AppButtonVariant.text => Colors.transparent,
     };
   }
 
-  Color? _splashColor() {
+  Color? _splashColor(BuildContext context) {
+    final AppThemeTokens tokens = context.tokens;
     return switch (variant) {
-      AppButtonVariant.primary => AppColors.primaryPressed,
-      AppButtonVariant.secondary => AppColors.primarySoft,
-      AppButtonVariant.text => AppColors.primarySoft,
+      AppButtonVariant.primary => tokens.primaryPressed,
+      AppButtonVariant.secondary => tokens.primarySoft,
+      AppButtonVariant.text => tokens.primarySoft,
     };
   }
 }

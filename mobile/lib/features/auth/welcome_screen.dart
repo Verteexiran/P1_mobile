@@ -24,6 +24,11 @@ class WelcomeScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
             const SizedBox(height: AppSpacing.section),
+            Image.asset(
+              'assets/branding/logo-foreground.png',
+              width: 120,
+              height: 120,
+            ),
             const Text(
               AppConfig.appName,
               textAlign: TextAlign.center,

@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:test_p1/app/constants.dart';
 import 'package:test_p1/app/router.dart';
+import 'package:test_p1/core/theme/theme_controller.dart';
 import 'package:test_p1/design_system/theme.dart';
 import 'package:test_p1/features/auth/session_controller.dart';
 import 'package:test_p1/features/onboarding/onboarding_store.dart';
@@ -70,11 +71,13 @@ class TestP1App extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final bool isDarkMode = ref.watch(themeControllerProvider);
     return MaterialApp.router(
       onGenerateTitle: (BuildContext context) => AppConfig.appName,
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.dark,
-      themeMode: ThemeMode.dark,
+      theme: buildAppTheme(isDarkMode: false),
+      darkTheme: buildAppTheme(isDarkMode: true),
+      themeMode: isDarkMode ? ThemeMode.dark : ThemeMode.light,
       locale: AppConfig.locale,
       // The generated delegate accepts any 'fa' locale; declaring the
       // full fa_IR here keeps Localizations.localeOf() reporting the

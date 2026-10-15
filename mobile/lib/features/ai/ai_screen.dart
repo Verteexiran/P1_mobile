@@ -243,9 +243,7 @@ class _Bubble extends StatelessWidget {
         constraints: const BoxConstraints(maxWidth: 320),
         padding: const EdgeInsets.all(AppSpacing.md),
         decoration: BoxDecoration(
-          color: isUser
-              ? context.tokens.primarySoft
-              : context.tokens.berrySoft,
+          color: isUser ? context.tokens.primarySoft : context.tokens.berrySoft,
           borderRadius: BorderRadius.circular(AppRadii.card),
           border: Border.all(
             color: isUser ? context.tokens.primary : context.tokens.berry,
@@ -265,9 +263,7 @@ class _Bubble extends StatelessWidget {
             Flexible(
               child: Text(
                 bubble.text,
-                style: AppTypeScale.small.copyWith(
-                  color: context.tokens.text,
-                ),
+                style: AppTypeScale.small.copyWith(color: context.tokens.text),
               ),
             ),
           ],
@@ -313,9 +309,7 @@ class _TypingRow extends StatelessWidget {
             Flexible(
               child: Text(
                 l.aiTyping,
-                style: AppTypeScale.small.copyWith(
-                  color: context.tokens.text,
-                ),
+                style: AppTypeScale.small.copyWith(color: context.tokens.text),
               ),
             ),
           ],

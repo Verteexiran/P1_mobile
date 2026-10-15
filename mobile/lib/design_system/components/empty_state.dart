@@ -38,23 +38,25 @@ class EmptyState extends StatelessWidget {
             Container(
               width: 88,
               height: 88,
-              decoration: const BoxDecoration(
-                color: AppColors.surface,
+              decoration: BoxDecoration(
+                color: context.tokens.surface,
                 shape: BoxShape.circle,
               ),
-              child: Icon(icon, size: 40, color: AppColors.textSubtle),
+              child: Icon(icon, size: 40, color: context.tokens.textSubtle),
             ),
             const SizedBox(height: AppSpacing.lg),
             Text(
               title,
               textAlign: TextAlign.center,
-              style: AppTypeScale.h3.copyWith(color: AppColors.text),
+              style: AppTypeScale.h3.copyWith(color: context.tokens.text),
             ),
             const SizedBox(height: AppSpacing.sm),
             Text(
               message,
               textAlign: TextAlign.center,
-              style: AppTypeScale.small.copyWith(color: AppColors.textSubtle),
+              style: AppTypeScale.small.copyWith(
+                color: context.tokens.textSubtle,
+              ),
             ),
             if (action != null) ...<Widget>[
               const SizedBox(height: AppSpacing.xl),

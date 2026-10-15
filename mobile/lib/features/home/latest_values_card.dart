@@ -1,18 +1,19 @@
-/// F07 "latest values" card: the newest local record for each known metric,
-/// rendered offline-first from the phone's own history (rule 6) as a
-/// two-column grid of clinical circular gauges. Values carry Persian
-/// digits; blood pressure keeps its `120/80` form. Tapping a gauge opens
-/// that metric's history in Insights. Gauge bands are informational
-/// reference context, never a diagnosis.
+/// Minimal latest values section for the Home dashboard.
+///
+/// Calm, compact and offline-first: a start-aligned H4 title with normal top
+/// padding, a centered 3-per-row [Wrap] of full-ring gauge tiles, then one
+/// small disclaimer caption. Tapping a tile opens the details bottom sheet.
+/// Status logic stays in [MetricRanges]; this file is presentation only.
 library;
 
 import 'package:flutter/material.dart';
 
+import 'package:test_p1/core/utils/jalali_dates.dart';
 import 'package:test_p1/core/utils/persian_numbers.dart';
-import 'package:test_p1/design_system/components/app_card.dart';
+import 'package:test_p1/design_system/components/app_button.dart';
 import 'package:test_p1/design_system/components/health_gauge.dart';
 import 'package:test_p1/design_system/tokens.dart';
-import 'package:test_p1/features/home/metric_bands.dart';
+import 'package:test_p1/features/home/domain/metric_ranges.dart';
 import 'package:test_p1/features/records/data/health_record_local.dart';
 import 'package:test_p1/l10n/l10n.dart';
 
@@ -21,62 +22,165 @@ class LatestValuesCard extends StatelessWidget {
 
   final List<HealthRecordLocal> values;
 
-  /// Fired with the metric key when a gauge is tapped. Null disables taps.
+  /// Fired with the metric key when the sheet asks to view the trend.
+  /// Null hides the sheet button.
   final ValueChanged<String>? onMetricTap;
 
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = context.l10n;
-    return AppCard(
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(top: AppSpacing.lg),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          Row(
-            children: <Widget>[
-              Icon(Icons.timeline, color: context.tokens.primary),
-              const SizedBox(width: AppSpacing.sm),
-              Text(l.dashLatestTitle, style: AppTypeScale.bodyMedium),
-            ],
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(
+              l.dashLatestTitle,
+              style: AppTypeScale.h4.copyWith(color: context.tokens.text),
+            ),
           ),
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: AppSpacing.lg),
           if (values.isEmpty)
             Text(l.dashLatestEmpty, style: AppTypeScale.small)
           else ...<Widget>[
-            GridView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                mainAxisSpacing: AppSpacing.sm,
-                crossAxisSpacing: AppSpacing.sm,
-                mainAxisExtent: 144,
-              ),
-              itemCount: values.length,
-              itemBuilder: (BuildContext context, int index) {
-                final HealthRecordLocal row = values[index];
-                final MetricBand band = MetricBands.classify(
-                  row.metricType,
-                  row.valueNum,
-                  row.valueNumSecondary,
-                );
-                return Center(
-                  child: HealthGauge(
-                    metricKey: row.metricType,
-                    label: _metricLabel(l, row.metricType),
-                    valueText: _valueText(row),
-                    unit: (row.unit ?? '').isEmpty ? null : row.unit,
-                    band: band,
-                    bandLabel: _bandLabel(l, band),
-                    onTap: onMetricTap,
-                  ),
+            LayoutBuilder(
+              builder: (BuildContext context, BoxConstraints constraints) {
+                const double gap = AppSpacing.lg;
+                final double tileWidth = ((constraints.maxWidth - gap * 2) / 3)
+                    .floorToDouble();
+                return Wrap(
+                  spacing: gap,
+                  runSpacing: AppSpacing.xl,
+                  alignment: WrapAlignment.center,
+                  children: <Widget>[
+                    for (final HealthRecordLocal row in values)
+                      SizedBox(
+                        width: tileWidth,
+                        child: _gauge(context, l, row),
+                      ),
+                  ],
                 );
               },
             ),
-            const SizedBox(height: AppSpacing.sm),
-            Text(l.gaugeDisclaimer, style: AppTypeScale.caption),
+            const SizedBox(height: AppSpacing.lg),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: Text(
+                l.gaugeDisclaimer,
+                style: AppTypeScale.caption.copyWith(
+                  color: context.tokens.textSubtle,
+                ),
+              ),
+            ),
           ],
         ],
       ),
+    );
+  }
+
+  /// One minimal tile: classification and display unit only.
+  Widget _gauge(
+    BuildContext context,
+    AppLocalizations l,
+    HealthRecordLocal row,
+  ) {
+    final MetricEvaluation ev = MetricRanges.evaluate(
+      row.metricType,
+      row.valueNum,
+      row.valueNumSecondary,
+      row.unit,
+    );
+    return HealthGauge(
+      metricKey: row.metricType,
+      label: _metricLabel(l, row.metricType),
+      valueText: _valueText(row),
+      unit: _displayUnit(row),
+      status: ev.status,
+      bandLabel: _statusLabel(l, ev.status),
+      onTap: (_) => _openDetails(context, l, row, ev),
+    );
+  }
+
+  /// Opens the details bottom sheet for one record.
+  void _openDetails(
+    BuildContext context,
+    AppLocalizations l,
+    HealthRecordLocal row,
+    MetricEvaluation ev,
+  ) {
+    final String metric = _metricLabel(l, row.metricType);
+    final String value = _valueText(row);
+    final String? unit = _displayUnit(row);
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: context.tokens.surfaceElevated,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppRadii.modal),
+        ),
+      ),
+      builder: (BuildContext sheetContext) {
+        final AppLocalizations sl = sheetContext.l10n;
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.xl),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Text(
+                  metric,
+                  style: AppTypeScale.h4.copyWith(
+                    color: sheetContext.tokens.text,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                Text(
+                  unit == null ? value : '$value $unit',
+                  style: AppTypeScale.bodyMedium.copyWith(
+                    color: sheetContext.tokens.text,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                Text(
+                  _statusLabel(sl, ev.status),
+                  style: AppTypeScale.small.copyWith(
+                    color: sheetContext.tokens.textMuted,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                Text(
+                  JalaliDates.dateTime(row.measuredAtUtc),
+                  style: AppTypeScale.caption.copyWith(
+                    color: sheetContext.tokens.textSubtle,
+                  ),
+                ),
+                if (ev.implausible) ...<Widget>[
+                  const SizedBox(height: AppSpacing.sm),
+                  Text(
+                    sl.gaugeCheckValue,
+                    style: AppTypeScale.small.copyWith(
+                      color: sheetContext.tokens.textMuted,
+                    ),
+                  ),
+                ],
+                if (onMetricTap != null) ...<Widget>[
+                  const SizedBox(height: AppSpacing.lg),
+                  AppButton(
+                    label: sl.gaugeViewTrend,
+                    onPressed: () {
+                      Navigator.of(sheetContext).pop();
+                      onMetricTap!(row.metricType);
+                    },
+                  ),
+                ],
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }
@@ -94,14 +198,26 @@ String _metricLabel(AppLocalizations l, String key) {
   };
 }
 
-/// Farsi band word; unknown (e.g. weight) shows no band line.
-String? _bandLabel(AppLocalizations l, MetricBand band) {
-  return switch (band) {
-    MetricBand.normal => l.gaugeNormal,
-    MetricBand.caution => l.gaugeCaution,
-    MetricBand.danger => l.gaugeDanger,
-    MetricBand.unknown => null,
+/// Farsi status word for the sheet and semantics.
+String _statusLabel(AppLocalizations l, MetricStatus status) {
+  return switch (status) {
+    MetricStatus.normal => l.gaugeNormal,
+    MetricStatus.attention => l.gaugeCaution,
+    MetricStatus.danger => l.gaugeDanger,
+    MetricStatus.none => l.gaugeNone,
   };
+}
+
+/// Display unit: temperature shows "°C", others pass through verbatim.
+String? _displayUnit(HealthRecordLocal row) {
+  final String raw = (row.unit ?? '').trim();
+  if (raw.isEmpty) return null;
+  if (row.metricType == 'temperature') {
+    final String norm = raw.toLowerCase().replaceAll('°', '').trim();
+    if (norm == 'c' || norm == 'celsius' || norm == 'degc') return '°C';
+    return raw;
+  }
+  return raw;
 }
 
 /// `120/80` for blood pressure, plain number otherwise; Persian digits.

@@ -6,21 +6,24 @@ import '../tokens.dart';
 ///
 /// The fill is a ratio of [value] to [total]; it never implies a judgement
 /// about the data it represents.
+///
+/// Null [color]/[trackColor] resolve from the active theme, so the bar
+/// follows the light/dark toggle.
 class AppProgressBar extends StatelessWidget {
   const AppProgressBar({
     super.key,
     required this.value,
     this.total = 1,
-    this.color = AppColors.success,
-    this.trackColor = AppColors.surfaceSunken,
+    this.color,
+    this.trackColor,
     this.semanticLabel,
   });
 
   /// Current amount. May be any number; it is clamped against [total].
   final double value;
   final double total;
-  final Color color;
-  final Color trackColor;
+  final Color? color;
+  final Color? trackColor;
 
   /// Already-localized description of what is progressing.
   final String? semanticLabel;
@@ -30,6 +33,8 @@ class AppProgressBar extends StatelessWidget {
     final double safeTotal = total <= 0 ? 1 : total;
     final double clamped = value.clamp(0.0, safeTotal);
     final double ratio = safeTotal == 0 ? 0 : clamped / safeTotal;
+    final Color fill = color ?? context.tokens.success;
+    final Color track = trackColor ?? context.tokens.surfaceSunken;
 
     return Semantics(
       label: semanticLabel,
@@ -41,7 +46,7 @@ class AppProgressBar extends StatelessWidget {
             Container(
               key: const ValueKey<String>('progress-track'),
               height: AppSizes.progressBarHeight,
-              color: trackColor,
+              color: track,
             ),
             LayoutBuilder(
               builder: (BuildContext context, BoxConstraints constraints) {
@@ -52,7 +57,7 @@ class AppProgressBar extends StatelessWidget {
                   height: AppSizes.progressBarHeight,
                   width: constraints.maxWidth * ratio,
                   decoration: BoxDecoration(
-                    color: color,
+                    color: fill,
                     borderRadius: BorderRadius.circular(AppRadii.pill),
                   ),
                 );

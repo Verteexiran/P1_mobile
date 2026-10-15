@@ -14,6 +14,7 @@ import 'package:test_p1/features/auth/session_controller.dart';
 import 'package:test_p1/features/profile/change_password_screen.dart';
 import 'package:test_p1/features/profile/profile_controller.dart';
 import 'package:test_p1/features/profile/profile_edit_screen.dart';
+import 'package:test_p1/features/profile/theme_toggle_button.dart';
 import 'package:test_p1/l10n/l10n.dart';
 
 /// The Profile tab: reads `GET /profile`, shows the contract's fields
@@ -64,12 +65,18 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final bool? confirmed = await showDialog<bool>(
       context: context,
       builder: (BuildContext dialogContext) => AlertDialog(
-        backgroundColor: AppColors.surfaceElevated,
+        backgroundColor: dialogContext.tokens.surfaceElevated,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadii.modal),
         ),
-        title: Text(l10n.profileLogoutTitle, style: AppTypeScale.h3),
-        content: Text(l10n.profileLogoutBody, style: AppTypeScale.body),
+        title: Text(
+          l10n.profileLogoutTitle,
+          style: AppTypeScale.h3.copyWith(color: dialogContext.tokens.text),
+        ),
+        content: Text(
+          l10n.profileLogoutBody,
+          style: AppTypeScale.body.copyWith(color: dialogContext.tokens.text),
+        ),
         actions: <Widget>[
           AppButton(
             label: l10n.buttonSecondary,
@@ -99,6 +106,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
     return AppScaffold(
       title: l10n.profileTitle,
+      // RTL: `actions` lands top-left, the spec'd toggle spot.
+      actions: const <Widget>[ThemeToggleButton()],
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(AppSpacing.lg),
         child: Column(
@@ -209,10 +218,15 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         children: <Widget>[
           Text(
             label,
-            style: AppTypeScale.small.copyWith(color: AppColors.textSubtle),
+            style: AppTypeScale.small.copyWith(
+              color: context.tokens.textSubtle,
+            ),
           ),
           const SizedBox(height: AppSpacing.xs),
-          Text(text, style: AppTypeScale.bodyMedium),
+          Text(
+            text,
+            style: AppTypeScale.bodyMedium.copyWith(color: context.tokens.text),
+          ),
         ],
       ),
     );

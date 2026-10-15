@@ -71,6 +71,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get profileTitle => 'پروفایل';
 
   @override
+  String get themeToggleTooltip => 'تغییر تم';
+
+  @override
   String get profileEmptyTitle => 'پروفایلی تنظیم نشده';
 
   @override
@@ -837,8 +840,34 @@ class AppLocalizationsFa extends AppLocalizations {
   String get gaugeDanger => 'خطر';
 
   @override
+  String get gaugeNone => 'بدون محدوده';
+
+  @override
+  String get gaugeCheckValue => 'مقدار را بررسی کنید';
+
+  @override
+  String get gaugeViewTrend => 'مشاهده روند';
+
+  @override
+  String get recordsImplausibleHint =>
+      'این مقدار غیرعادی به نظر می‌رسد؛ در صورت اطمینان ذخیره کنید.';
+
+  @override
   String get gaugeDisclaimer =>
       'راهنما بر اساس محدوده‌های مرجع عمومی است و تشخیص پزشکی نیست.';
+
+  @override
+  String get timeJustNow => 'همین حالا';
+
+  @override
+  String timeAgoMinutes(String n) {
+    return '$n دقیقه پیش';
+  }
+
+  @override
+  String timeAgoHours(String n) {
+    return '$n ساعت پیش';
+  }
 
   @override
   String dashUpdated(String time) {

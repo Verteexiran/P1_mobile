@@ -115,9 +115,7 @@ class _MissingChip extends StatelessWidget {
           const SizedBox(width: AppSpacing.xs),
           Text(
             label,
-            style: AppTypeScale.caption.copyWith(
-              color: context.tokens.text,
-            ),
+            style: AppTypeScale.caption.copyWith(color: context.tokens.text),
           ),
         ],
       ),

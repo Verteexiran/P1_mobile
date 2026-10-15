@@ -19,6 +19,7 @@
   "reportsEmptyTitle": "گزارشی آماده نیست",
   "reportsEmptyBody": "گزارش‌های دوره‌ای پس از جمع‌آوری داده‌های کافی ساخته می‌شوند.",
   "profileTitle": "پروفایل",
+  "themeToggleTooltip": "تغییر تم",
   "profileEmptyTitle": "پروفایلی تنظیم نشده",
   "profileEmptyBody": "برای شروع، نام و چند اطلاعات پایه را وارد کنید.",
   "galleryTitle": "گالری طراحی",
@@ -350,7 +351,30 @@
   "gaugeNormal": "طبیعی",
   "gaugeCaution": "نیازمند توجه",
   "gaugeDanger": "خطر",
+  "gaugeNone": "بدون محدوده",
+  "gaugeCheckValue": "مقدار را بررسی کنید",
+  "gaugeViewTrend": "مشاهده روند",
+  "recordsImplausibleHint": "این مقدار غیرعادی به نظر می‌رسد؛ در صورت اطمینان ذخیره کنید.",
   "gaugeDisclaimer": "راهنما بر اساس محدوده‌های مرجع عمومی است و تشخیص پزشکی نیست.",
+  "timeJustNow": "همین حالا",
+  "timeAgoMinutes": "{n} دقیقه پیش",
+  "@timeAgoMinutes": {
+    "description": "Relative record age; n is already in Persian digits",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "timeAgoHours": "{n} ساعت پیش",
+  "@timeAgoHours": {
+    "description": "Relative record age; n is already in Persian digits",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "dashUpdated": "به‌روزرسانی: {time}",
   "@dashUpdated": {
     "placeholders": {

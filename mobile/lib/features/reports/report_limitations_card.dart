@@ -25,10 +25,10 @@ class ReportLimitationsCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
-        color: AppColors.berrySoft,
+        color: context.tokens.berrySoft,
         borderRadius: BorderRadius.circular(AppRadii.card),
         border: Border.all(
-          color: AppColors.berry.withValues(alpha: 0.45),
+          color: context.tokens.berry.withValues(alpha: 0.45),
           width: AppSizes.borderWidth,
         ),
       ),
@@ -37,9 +37,9 @@ class ReportLimitationsCard extends StatelessWidget {
         children: <Widget>[
           Row(
             children: <Widget>[
-              const Icon(
+              Icon(
                 Icons.warning_amber_outlined,
-                color: AppColors.berry,
+                color: context.tokens.berry,
                 size: 24,
               ),
               const SizedBox(width: AppSpacing.sm),
@@ -47,7 +47,7 @@ class ReportLimitationsCard extends StatelessWidget {
                 child: Text(
                   l.reportDetailLimitations,
                   style: AppTypeScale.smallMedium.copyWith(
-                    color: AppColors.berry,
+                    color: context.tokens.berry,
                   ),
                 ),
               ),
@@ -60,8 +60,20 @@ class ReportLimitationsCard extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  const Text('•  ', style: AppTypeScale.small),
-                  Expanded(child: Text(item, style: AppTypeScale.small)),
+                  Text(
+                    '•  ',
+                    style: AppTypeScale.small.copyWith(
+                      color: context.tokens.text,
+                    ),
+                  ),
+                  Expanded(
+                    child: Text(
+                      item,
+                      style: AppTypeScale.small.copyWith(
+                        color: context.tokens.text,
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),

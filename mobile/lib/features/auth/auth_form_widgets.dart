@@ -84,9 +84,7 @@ class _ModeSegment extends StatelessWidget {
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: AppSizes.minTapTarget),
         child: Material(
-          color: selected
-              ? context.tokens.primarySoft
-              : Colors.transparent,
+          color: selected ? context.tokens.primarySoft : Colors.transparent,
           borderRadius: BorderRadius.circular(AppRadii.chip - 2),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
@@ -249,11 +247,7 @@ class _SocialNotice extends StatelessWidget {
       key: const ValueKey<String>('social-notice'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        Icon(
-          Icons.info_outline,
-          size: 20,
-          color: context.tokens.textSubtle,
-        ),
+        Icon(Icons.info_outline, size: 20, color: context.tokens.textSubtle),
         const SizedBox(width: AppSpacing.sm),
         Expanded(
           child: Text(

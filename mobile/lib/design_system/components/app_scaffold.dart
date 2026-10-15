@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../tokens.dart';
 
-/// The screen frame: dark background, safe areas, and an optional
+/// The screen frame: theme background, safe areas, and an optional
 /// bottom bar that clears the system navigation inset.
 class AppScaffold extends StatelessWidget {
   const AppScaffold({
@@ -37,7 +37,7 @@ class AppScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool hasTitle = title != null && title!.isNotEmpty;
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.tokens.background,
       appBar: showAppBar && hasTitle
           ? AppBar(
               leading: leading,
@@ -47,7 +47,7 @@ class AppScaffold extends StatelessWidget {
                 preferredSize: const Size.fromHeight(AppSizes.borderWidth),
                 child: Container(
                   height: AppSizes.borderWidth,
-                  color: AppColors.outline,
+                  color: context.tokens.outline,
                 ),
               ),
             )

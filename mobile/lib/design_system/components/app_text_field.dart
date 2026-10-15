@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../tokens.dart';
 
 /// A single-line or multi-line text input. Radius 12, focus ring in
-/// [AppColors.primary].
+/// the theme primary color.
 ///
 /// The error state uses coral and an inline message; it never blocks
 /// typing and never uses a harsh red.
@@ -77,12 +77,13 @@ class _AppTextFieldState extends State<AppTextField> {
     return AnimatedBuilder(
       animation: _focusNode,
       builder: (BuildContext context, Widget? child) {
+        final AppThemeTokens tokens = context.tokens;
         final bool focused = _focusNode.hasFocus;
         final Color borderColor = hasError
-            ? AppColors.error
+            ? tokens.error
             : focused
-            ? AppColors.primary
-            : AppColors.outline;
+            ? tokens.primary
+            : tokens.outline;
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -94,7 +95,7 @@ class _AppTextFieldState extends State<AppTextField> {
               padding: const EdgeInsets.all(AppSpacing.xs),
               decoration: BoxDecoration(
                 color: focused && !hasError
-                    ? AppColors.primarySoft
+                    ? tokens.primarySoft
                     : Colors.transparent,
                 borderRadius: BorderRadius.circular(
                   AppRadii.textField + AppSpacing.xs,
@@ -112,9 +113,9 @@ class _AppTextFieldState extends State<AppTextField> {
                 obscureText: widget.obscureText,
                 maxLines: widget.maxLines,
                 style: AppTypeScale.body.copyWith(
-                  color: widget.enabled ? AppColors.text : AppColors.disabled,
+                  color: widget.enabled ? tokens.text : tokens.disabled,
                 ),
-                cursorColor: AppColors.primary,
+                cursorColor: tokens.primary,
                 decoration: InputDecoration(
                   labelText: widget.label,
                   hintText: widget.hint,
@@ -123,8 +124,8 @@ class _AppTextFieldState extends State<AppTextField> {
                   errorText: widget.errorText,
                   filled: true,
                   fillColor: widget.enabled
-                      ? AppColors.surfaceSunken
-                      : AppColors.surfaceSunken.withValues(alpha: 0.5),
+                      ? tokens.surfaceSunken
+                      : tokens.surfaceSunken.withValues(alpha: 0.5),
                   border: _border(borderColor, width: AppSizes.borderWidth),
                   enabledBorder: _border(
                     borderColor,
@@ -132,10 +133,10 @@ class _AppTextFieldState extends State<AppTextField> {
                   ),
                   focusedBorder: _border(borderColor, width: 2),
                   errorBorder: _border(
-                    AppColors.error,
+                    tokens.error,
                     width: AppSizes.borderWidth,
                   ),
-                  focusedErrorBorder: _border(AppColors.error, width: 2),
+                  focusedErrorBorder: _border(tokens.error, width: 2),
                 ),
               ),
             ),

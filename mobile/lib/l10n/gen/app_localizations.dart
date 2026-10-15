@@ -208,6 +208,12 @@ abstract class AppLocalizations {
   /// **'پروفایل'**
   String get profileTitle;
 
+  /// No description provided for @themeToggleTooltip.
+  ///
+  /// In fa, this message translates to:
+  /// **'تغییر تم'**
+  String get themeToggleTooltip;
+
   /// No description provided for @profileEmptyTitle.
   ///
   /// In fa, this message translates to:
@@ -1648,11 +1654,53 @@ abstract class AppLocalizations {
   /// **'خطر'**
   String get gaugeDanger;
 
+  /// No description provided for @gaugeNone.
+  ///
+  /// In fa, this message translates to:
+  /// **'بدون محدوده'**
+  String get gaugeNone;
+
+  /// No description provided for @gaugeCheckValue.
+  ///
+  /// In fa, this message translates to:
+  /// **'مقدار را بررسی کنید'**
+  String get gaugeCheckValue;
+
+  /// No description provided for @gaugeViewTrend.
+  ///
+  /// In fa, this message translates to:
+  /// **'مشاهده روند'**
+  String get gaugeViewTrend;
+
+  /// No description provided for @recordsImplausibleHint.
+  ///
+  /// In fa, this message translates to:
+  /// **'این مقدار غیرعادی به نظر می‌رسد؛ در صورت اطمینان ذخیره کنید.'**
+  String get recordsImplausibleHint;
+
   /// No description provided for @gaugeDisclaimer.
   ///
   /// In fa, this message translates to:
   /// **'راهنما بر اساس محدوده‌های مرجع عمومی است و تشخیص پزشکی نیست.'**
   String get gaugeDisclaimer;
+
+  /// No description provided for @timeJustNow.
+  ///
+  /// In fa, this message translates to:
+  /// **'همین حالا'**
+  String get timeJustNow;
+
+  /// Relative record age; n is already in Persian digits
+  ///
+  /// In fa, this message translates to:
+  /// **'{n} دقیقه پیش'**
+  String timeAgoMinutes(String n);
+
+  /// Relative record age; n is already in Persian digits
+  ///
+  /// In fa, this message translates to:
+  /// **'{n} ساعت پیش'**
+  String timeAgoHours(String n);
 
   /// No description provided for @dashUpdated.
   ///
