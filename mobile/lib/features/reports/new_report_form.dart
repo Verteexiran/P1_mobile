@@ -61,6 +61,7 @@ class NewReportForm extends ConsumerWidget {
             Row(
               children: <Widget>[
                 Expanded(
+                  flex: 1,
                   child: AppButton(
                     label: l.reportNewCancel,
                     variant: AppButtonVariant.text,
@@ -69,8 +70,10 @@ class NewReportForm extends ConsumerWidget {
                   ),
                 ),
                 Expanded(
+                  flex: 3,
                   child: AppButton(
                     label: l.reportNewRequest,
+                    semanticLabel: l.reportNewRequestSemantic,
                     icon: Icons.add,
                     isLoading: busy,
                     onPressed: busy

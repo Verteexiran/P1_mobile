@@ -2071,8 +2071,14 @@ abstract class AppLocalizations {
   /// No description provided for @reportNewRequest.
   ///
   /// In fa, this message translates to:
-  /// **'درخواست گزارش'**
+  /// **'درخواست'**
   String get reportNewRequest;
+
+  /// No description provided for @reportNewRequestSemantic.
+  ///
+  /// In fa, this message translates to:
+  /// **'درخواست گزارش'**
+  String get reportNewRequestSemantic;
 
   /// No description provided for @reportNewCancel.
   ///

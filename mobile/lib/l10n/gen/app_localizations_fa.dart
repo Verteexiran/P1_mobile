@@ -1061,7 +1061,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get reportNewPickDate => 'انتخاب تاریخ';
 
   @override
-  String get reportNewRequest => 'درخواست گزارش';
+  String get reportNewRequest => 'درخواست';
+
+  @override
+  String get reportNewRequestSemantic => 'درخواست گزارش';
 
   @override
   String get reportNewCancel => 'انصراف';
