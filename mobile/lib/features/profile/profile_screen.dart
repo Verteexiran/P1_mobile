@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:test_p1/core/features/connected_devices/connected_devices_providers.dart';
+import 'package:test_p1/core/features/connected_devices/connected_devices_state.dart';
 import 'package:test_p1/core/network/profile_dtos.dart';
 import 'package:test_p1/core/utils/jalali_dates.dart';
 import 'package:test_p1/core/utils/persian_numbers.dart';
@@ -9,6 +11,7 @@ import 'package:test_p1/design_system/components/app_card.dart';
 import 'package:test_p1/design_system/components/app_scaffold.dart';
 import 'package:test_p1/design_system/components/empty_state.dart';
 import 'package:test_p1/design_system/components/friendly_error.dart';
+import 'package:test_p1/design_system/components/status_pill.dart';
 import 'package:test_p1/design_system/tokens.dart';
 import 'package:test_p1/features/auth/session_controller.dart';
 import 'package:test_p1/features/profile/change_password_screen.dart';
@@ -109,6 +112,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = context.l10n;
     final ProfileState status = ref.watch(profileControllerProvider);
+    final ConnectedDevicesState devices = ref.watch(
+      connectedDevicesControllerProvider,
+    );
     final ProfileDto? profile = status.profile;
 
     return AppScaffold(
@@ -200,11 +206,35 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 onPressed: _openChangePassword,
               ),
               const SizedBox(height: AppSpacing.sm),
-              AppButton(
-                label: l10n.connectedDevicesTitle,
-                icon: Icons.devices_outlined,
-                variant: AppButtonVariant.secondary,
-                onPressed: _openConnectedDevices,
+              AppCard(
+                onTap: _openConnectedDevices,
+                child: Row(
+                  children: <Widget>[
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: <Widget>[
+                          Text(
+                            l10n.connectedDevicesTitle,
+                            style: AppTypeScale.bodyMedium.copyWith(
+                              color: context.tokens.text,
+                            ),
+                          ),
+                          const SizedBox(height: AppSpacing.xs),
+                          Text(
+                            _connectedStatusLabel(l10n, devices.phoneStatus),
+                            style: AppTypeScale.small.copyWith(
+                              color: context.tokens.textMuted,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: AppSpacing.md),
+                    _connectedStatusPill(l10n, devices.phoneStatus),
+                  ],
+                ),
               ),
               const SizedBox(height: AppSpacing.sm),
               AppButton(
@@ -265,4 +295,45 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     'prefer_not_to_say' => l10n.genderPreferNotToSay,
     _ => value,
   };
+
+  /// Farsi status label for the connected devices card (icon + word, never
+  /// color alone).
+  String _connectedStatusLabel(AppLocalizations l10n, PhoneStatus status) =>
+      switch (status) {
+        PhoneStatus.connected => l10n.connectedStatusConnected,
+        PhoneStatus.notConnected => l10n.connectedStatusNotConnected,
+        PhoneStatus.needsPermission => l10n.connectedStatusNeedsPermission,
+        PhoneStatus.unavailable => l10n.connectedStatusUnavailable,
+      };
+
+  /// Status pill for the connected devices card: icon + Farsi word.
+  Widget _connectedStatusPill(AppLocalizations l10n, PhoneStatus status) {
+    final config = switch (status) {
+      PhoneStatus.connected => (
+        label: l10n.connectedStatusConnected,
+        icon: Icons.check_circle_outlined,
+        tone: StatusTone.success,
+      ),
+      PhoneStatus.notConnected => (
+        label: l10n.connectedStatusNotConnected,
+        icon: Icons.link_off_outlined,
+        tone: StatusTone.neutral,
+      ),
+      PhoneStatus.needsPermission => (
+        label: l10n.connectedStatusNeedsPermission,
+        icon: Icons.error_outline,
+        tone: StatusTone.primary,
+      ),
+      PhoneStatus.unavailable => (
+        label: l10n.connectedStatusUnavailable,
+        icon: Icons.block_outlined,
+        tone: StatusTone.gentleError,
+      ),
+    };
+    return StatusPill(
+      label: config.label,
+      icon: config.icon,
+      tone: config.tone,
+    );
+  }
 }
