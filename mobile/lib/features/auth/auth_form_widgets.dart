@@ -152,7 +152,6 @@ class _PasswordFieldState extends State<PasswordField> {
     return AppTextField(
       controller: widget.controller,
       label: widget.label ?? l10n.authPasswordField,
-      helperText: l10n.authPasswordHelper,
       errorText: widget.errorText,
       onChanged: widget.onChanged,
       onSubmitted: widget.onSubmitted,
