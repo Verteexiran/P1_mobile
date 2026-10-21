@@ -108,7 +108,6 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
                   AppTextField(
                     controller: _newCtrl,
                     label: l10n.authNewPassword,
-                    helperText: l10n.authPasswordHelper,
                     obscureText: true,
                     textInputAction: TextInputAction.next,
                   ),

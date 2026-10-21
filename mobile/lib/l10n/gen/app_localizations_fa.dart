@@ -307,9 +307,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get authPasswordField => 'گذرواژه';
 
   @override
-  String get authPasswordHelper => '۸ تا ۱۲۸ کاراکتر';
-
-  @override
   String get authShowPassword => 'نمایش گذرواژه';
 
   @override
@@ -507,12 +504,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get genderMale => 'مرد';
-
-  @override
-  String get genderOther => 'سایر';
-
-  @override
-  String get genderPreferNotToSay => 'ترجیح می‌دهم نگویم';
 
   @override
   String get authSave => 'ذخیره';

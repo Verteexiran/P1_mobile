@@ -397,8 +397,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   String _genderLabel(AppLocalizations l10n, String value) => switch (value) {
     'female' => l10n.genderFemale,
     'male' => l10n.genderMale,
-    'other' => l10n.genderOther,
-    'prefer_not_to_say' => l10n.genderPreferNotToSay,
     _ => value,
   };
 }

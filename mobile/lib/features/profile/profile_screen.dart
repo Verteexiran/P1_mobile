@@ -250,26 +250,38 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     );
   }
 
-  /// One label/value pair; null or empty shows the "not set" sentence.
+  /// One compact label/value row: label on the start side, value on the end
+  /// side, separated by a thin divider.  No empty vertical padding, so the
+  /// card is as short as possible (rules 9: theme tokens only, light+dark,
+  /// RTL).
   Widget _row(AppLocalizations l10n, String label, String? value) {
     final String text = value == null || value.isEmpty
         ? l10n.profileNotSet
         : value;
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+      child: Row(
         children: <Widget>[
-          Text(
-            label,
-            style: AppTypeScale.small.copyWith(
-              color: context.tokens.textSubtle,
+          Expanded(
+            child: Text(
+              label,
+              style: AppTypeScale.small.copyWith(
+                color: context.tokens.textSubtle,
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
           ),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            text,
-            style: AppTypeScale.bodyMedium.copyWith(color: context.tokens.text),
+          const VerticalDivider(width: AppSizes.borderWidth, thickness: 1),
+          Expanded(
+            child: Text(
+              text,
+              style: AppTypeScale.bodyMedium.copyWith(
+                color: context.tokens.text,
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
         ],
       ),

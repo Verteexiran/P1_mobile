@@ -143,10 +143,9 @@ void main() {
       await tester.tap(find.widgetWithText(AppButton, l10n.authSkip));
       await tester.pumpAndSettle();
 
-      // Step 3: gender, from the four contract chips.
+      // Step 3: gender, from the two contract chips.
       expect(find.text(l10n.onboardingGender), findsOneWidget);
       expect(find.text(l10n.genderFemale), findsOneWidget);
-      expect(find.text(l10n.genderPreferNotToSay), findsOneWidget);
     });
   });
 

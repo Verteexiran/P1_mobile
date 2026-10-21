@@ -61,8 +61,8 @@ class ProfileDto {
   /// Completed years, 0-130.
   final int? age;
 
-  /// Open enum: `female`, `male`, `other`, `prefer_not_to_say`. Unknown
-  /// future values fall through to the UI's default arm.
+  /// Open enum: `female`, `male`. Unknown future values fall through to
+  /// the UI's default arm.
   final String? gender;
 
   /// Numeric height; the unit is one of `cm`, `m`, `in`.

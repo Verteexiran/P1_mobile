@@ -122,13 +122,11 @@ void main() {
     });
   });
 
-  group('gender (contract: open enum of four values)', () {
-    test('exactly the four contract values, in contract order', () {
+  group('gender (contract: open enum of two values)', () {
+    test('exactly the two contract values, in contract order', () {
       expect(ProfileValidators.genders, <String>[
         'female',
         'male',
-        'other',
-        'prefer_not_to_say',
       ]);
     });
   });

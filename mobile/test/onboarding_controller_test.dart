@@ -118,8 +118,13 @@ void main() {
         container.read(onboardingProvider).error,
         ProfileValidationError.genderInvalid,
       );
-      expect(controller.answerCurrent('other'), isTrue);
-      expect(controller.answers[2], 'other');
+      // 'other' is no longer a valid choice.
+      expect(controller.answerCurrent('other'), isFalse);
+      expect(
+        container.read(onboardingProvider).error,
+        ProfileValidationError.genderInvalid,
+      );
+      expect(controller.answers[2], isNull);
     });
   });
 

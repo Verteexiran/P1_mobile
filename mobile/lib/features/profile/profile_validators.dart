@@ -56,12 +56,7 @@ class ProfileValidators {
 
   /// Gender values, in contract order (open enum: unknown values must
   /// fall through to a default arm in the UI).
-  static const List<String> genders = <String>[
-    'female',
-    'male',
-    'other',
-    'prefer_not_to_say',
-  ];
+  static const List<String> genders = <String>['female', 'male'];
 
   /// Per-unit physically-possible ranges from the contract.
   static const Map<String, (double, double)> heightRanges =

@@ -658,12 +658,6 @@ abstract class AppLocalizations {
   /// **'گذرواژه'**
   String get authPasswordField;
 
-  /// No description provided for @authPasswordHelper.
-  ///
-  /// In fa, this message translates to:
-  /// **'۸ تا ۱۲۸ کاراکتر'**
-  String get authPasswordHelper;
-
   /// No description provided for @authShowPassword.
   ///
   /// In fa, this message translates to:
@@ -1017,18 +1011,6 @@ abstract class AppLocalizations {
   /// In fa, this message translates to:
   /// **'مرد'**
   String get genderMale;
-
-  /// No description provided for @genderOther.
-  ///
-  /// In fa, this message translates to:
-  /// **'سایر'**
-  String get genderOther;
-
-  /// No description provided for @genderPreferNotToSay.
-  ///
-  /// In fa, this message translates to:
-  /// **'ترجیح می‌دهم نگویم'**
-  String get genderPreferNotToSay;
 
   /// No description provided for @authSave.
   ///

@@ -55,7 +55,13 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
     _ageCtrl.text = _displayNumber(widget.profile.age);
     _heightCtrl.text = _displayNumber(widget.profile.height);
     _weightCtrl.text = _displayNumber(widget.profile.weight);
-    _gender = widget.profile.gender ?? 'female';
+    // Existing users with a removed gender value keep the field empty so
+    // they can pick a valid option again; the server value is untouched.
+    _gender =
+        widget.profile.gender != null &&
+            !ProfileValidators.genders.contains(widget.profile.gender)
+        ? ''
+        : widget.profile.gender ?? '';
     _heightUnit = widget.profile.heightUnit ?? 'cm';
     _weightUnit = widget.profile.weightUnit ?? 'kg';
   }
@@ -158,6 +164,14 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
                   ),
                   const SizedBox(height: AppSpacing.lg),
                   _sectionLabel(l10n.profileGender),
+                  const SizedBox(height: AppSpacing.sm),
+                  if (_gender.isEmpty)
+                    Text(
+                      l10n.onboardingGender,
+                      style: AppTypeScale.small.copyWith(
+                        color: context.tokens.textSubtle,
+                      ),
+                    ),
                   const SizedBox(height: AppSpacing.sm),
                   Wrap(
                     spacing: AppSpacing.sm,
@@ -300,8 +314,6 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
   String _genderLabel(AppLocalizations l10n, String value) => switch (value) {
     'female' => l10n.genderFemale,
     'male' => l10n.genderMale,
-    'other' => l10n.genderOther,
-    'prefer_not_to_say' => l10n.genderPreferNotToSay,
     _ => value,
   };
 }
