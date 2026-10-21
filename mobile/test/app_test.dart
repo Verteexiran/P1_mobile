@@ -7,6 +7,7 @@ import 'package:test_p1/app/constants.dart';
 import 'package:test_p1/core/network/providers.dart';
 import 'package:test_p1/core/network/token_store.dart';
 import 'package:test_p1/design_system/tokens.dart';
+import 'package:test_p1/features/ai/ai_controller.dart';
 import 'package:test_p1/features/onboarding/onboarding_store.dart';
 import 'package:test_p1/l10n/l10n.dart';
 
@@ -27,11 +28,23 @@ Future<void> pumpApp(WidgetTester tester) async {
         onboardingStoreProvider.overrideWithValue(
           InMemoryOnboardingStore()..setCompletedSync(true),
         ),
+        aiChatControllerProvider.overrideWith(_FakeAiChatController.new),
       ],
       child: const TestP1App(),
     ),
   );
   await tester.pumpAndSettle();
+}
+
+class _FakeAiChatController extends AiChatController {
+  @override
+  AiChatState build() => const AiChatState(gate: AiGate.unavailable);
+
+  @override
+  Future<void> loadStatus() async {}
+
+  @override
+  Future<void> send(String raw) async {}
 }
 
 void main() {

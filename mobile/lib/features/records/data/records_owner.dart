@@ -14,20 +14,28 @@ abstract class RecordsOwnerStore {
 }
 
 class SecureRecordsOwnerStore implements RecordsOwnerStore {
-  SecureRecordsOwnerStore({FlutterSecureStorage? storage})
-    : _storage = storage ?? const FlutterSecureStorage();
+  SecureRecordsOwnerStore({
+    FlutterSecureStorage? storage,
+    this.readTimeout = const Duration(seconds: 2),
+    this.writeTimeout = const Duration(seconds: 5),
+  }) : _storage = storage ?? const FlutterSecureStorage();
   final FlutterSecureStorage _storage;
+
+  /// Keychain/plugin calls can stall (broken OEM keychains, missing plugin
+  /// handlers in widget tests); nothing that awaits the owner key may hang.
+  final Duration readTimeout;
+  final Duration writeTimeout;
   static const String key = 'records_owner_key';
 
   @override
-  Future<String?> readOwner() => _storage.read(key: key);
+  Future<String?> readOwner() => _storage.read(key: key).timeout(readTimeout);
 
   @override
   Future<void> setOwner(String ownerKey) =>
-      _storage.write(key: key, value: ownerKey);
+      _storage.write(key: key, value: ownerKey).timeout(writeTimeout);
 
   @override
-  Future<void> clear() => _storage.delete(key: key);
+  Future<void> clear() => _storage.delete(key: key).timeout(writeTimeout);
 }
 
 class InMemoryRecordsOwnerStore implements RecordsOwnerStore {

@@ -1,4 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:test_p1/core/features/sync/sync_controller.dart';
+import 'package:test_p1/core/features/sync/sync_providers.dart';
 import 'package:test_p1/features/home/dashboard_controller.dart';
 import 'package:test_p1/features/profile/profile_controller.dart';
 import 'package:test_p1/features/records/data/health_record_repository.dart';
@@ -125,6 +127,22 @@ class ManualEntryController extends Notifier<ManualEntryState> {
       // (latest values) and the list rebuilds if already mounted.
       ref.invalidate(dashboardControllerProvider);
       ref.invalidate(recordsListControllerProvider);
+      // Debounced background sync: never blocks the save path; the
+      // controller skips while signed out or offline with a clear message.
+      // Skipped entirely under `flutter test`: the debounce timer would
+      // outlive short widget tests (see SyncController.debugSuppressAutoSync).
+      if (!SyncController.debugSuppressAutoSync) {
+        Future<void>(() async {
+          await Future<void>.delayed(const Duration(seconds: 2));
+          try {
+            await ref
+                .read(syncControllerProvider.notifier)
+                .requestAuto(trigger: SyncRunTrigger.manualEntry);
+          } catch (_) {
+            // Auto-sync must never break manual entry.
+          }
+        });
+      }
       return true;
     } catch (_) {
       state = state.copyWith(saving: false, formError: () => 'saveFailed');

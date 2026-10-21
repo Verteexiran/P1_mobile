@@ -64,11 +64,23 @@ class DeviceRead {
   });
 
   factory DeviceRead.fromJson(Map<String, Object?> json) {
+    final Object? source = json['source'];
+    String sourceKey = '';
+    if (source is Map) {
+      final Object? key = source['key'];
+      if (key is String) {
+        sourceKey = key;
+      }
+    } else if (source is String) {
+      sourceKey = source;
+    }
+    final Object? rawId = json['id'];
+    final int id = rawId is int ? rawId : (rawId is num ? rawId.toInt() : 0);
     return DeviceRead(
-      id: json['id'] as int,
+      id: id,
       name: json['name'] as String? ?? '',
       externalId: json['external_id'] as String? ?? '',
-      source: json['source'] as String? ?? '',
+      source: sourceKey,
       createdAt: _asDateTime(json['created_at']),
       updatedAt: _asDateTime(json['updated_at']),
     );
@@ -86,17 +98,51 @@ class DeviceRead {
     'name': name,
     'external_id': externalId,
     'source': source,
-    'created_at': createdAt?.millisecondsSinceEpoch,
-    'updated_at': updatedAt?.millisecondsSinceEpoch,
+    if (createdAt != null) 'created_at': createdAt!.toUtc().toIso8601String(),
+    if (updatedAt != null) 'updated_at': updatedAt!.toUtc().toIso8601String(),
   };
 
   static DateTime? _asDateTime(Object? value) {
-    if (value is int)
+    if (value is int) {
       return DateTime.fromMillisecondsSinceEpoch(value, isUtc: true);
-    if (value is num)
+    }
+    if (value is num) {
       return DateTime.fromMillisecondsSinceEpoch(value.toInt(), isUtc: true);
+    }
+    if (value is String) {
+      return DateTime.tryParse(value);
+    }
     return null;
   }
+}
+
+/// Page of the authenticated user's devices (`GET /devices`).
+class DeviceListResponse {
+  const DeviceListResponse({required this.items, this.hasMore = false});
+
+  factory DeviceListResponse.fromJson(Map<String, Object?> json) {
+    final Object? items = json['items'];
+    final List<DeviceRead> parsed = items is List
+        ? items
+              .whereType<Map<String, Object?>>()
+              .map(DeviceRead.fromJson)
+              .toList()
+        : <DeviceRead>[];
+    bool hasMore = false;
+    final Object? page = json['page'];
+    if (page is Map<String, Object?>) {
+      final Object? more = page['has_more'];
+      if (more is bool) {
+        hasMore = more;
+      } else if (more is num) {
+        hasMore = more.toInt() == 1;
+      }
+    }
+    return DeviceListResponse(items: parsed, hasMore: hasMore);
+  }
+
+  final List<DeviceRead> items;
+  final bool hasMore;
 }
 
 /// `POST /devices` request. `source_key` is the health source of the records
@@ -107,6 +153,12 @@ class DeviceRegistrationRequest {
     required this.name,
     required this.sourceKey,
     required this.externalId,
+    this.kind,
+    this.brand,
+    this.platform,
+    this.dataPlatform,
+    this.model,
+    this.status,
   });
 
   factory DeviceRegistrationRequest.fromJson(Map<String, Object?> json) {
@@ -114,6 +166,12 @@ class DeviceRegistrationRequest {
       name: json['name'] as String? ?? '',
       sourceKey: json['source_key'] as String? ?? '',
       externalId: json['external_id'] as String? ?? '',
+      kind: json['kind'] as String?,
+      brand: json['brand'] as String?,
+      platform: json['platform'] as String?,
+      dataPlatform: json['data_platform'] as String?,
+      model: json['model'] as String?,
+      status: json['status'] as String?,
     );
   }
 
@@ -121,10 +179,34 @@ class DeviceRegistrationRequest {
   final String sourceKey;
   final String externalId;
 
+  /// `phone` or `watch` — the device kind, per the B1 contract.
+  final String? kind;
+
+  /// Watch brand: `samsung`, `apple`, `xiaomi`; null for phones.
+  final String? brand;
+
+  /// `android` or `ios`.
+  final String? platform;
+
+  /// Health store key: `google_fit` or `apple_health`.
+  final String? dataPlatform;
+
+  /// Optional model name, e.g. "Galaxy Watch 6".
+  final String? model;
+
+  /// `connected` or `disconnected`.
+  final String? status;
+
   Map<String, Object?> toJson() => <String, Object?>{
     'name': name,
     'source_key': sourceKey,
     'external_id': externalId,
+    if (kind != null) 'kind': kind,
+    if (brand != null) 'brand': brand,
+    if (platform != null) 'platform': platform,
+    if (dataPlatform != null) 'data_platform': dataPlatform,
+    if (model != null) 'model': model,
+    if (status != null) 'status': status,
   };
 }
 
@@ -152,7 +234,9 @@ class SyncUploadRecord {
       unit: json['unit'] as String?,
       valueText: json['value_text'] as String?,
       sourceRecordId: json['source_record_id'] as String?,
-      extra: json['extra'] as String?,
+      extra: json['extra'] is Map<String, Object?>
+          ? json['extra'] as Map<String, Object?>
+          : null,
     );
   }
 
@@ -164,7 +248,7 @@ class SyncUploadRecord {
   final String? unit;
   final String? valueText;
   final String? sourceRecordId;
-  final String? extra;
+  final Map<String, Object?>? extra;
 
   Map<String, Object?> toJson() => <String, Object?>{
     'client_record_id': clientRecordId,
@@ -179,17 +263,25 @@ class SyncUploadRecord {
   };
 
   static double? _asDouble(Object? value) {
-    if (value is double) return value;
-    if (value is num) return value.toDouble();
+    if (value is double) {
+      return value;
+    }
+    if (value is num && value is! bool) {
+      return value.toDouble();
+    }
     return null;
   }
 
   static DateTime? _asDateTime(Object? value) {
-    if (value is int)
+    if (value is int) {
       return DateTime.fromMillisecondsSinceEpoch(value, isUtc: true);
-    if (value is num)
+    }
+    if (value is num) {
       return DateTime.fromMillisecondsSinceEpoch(value.toInt(), isUtc: true);
-    if (value is String) return DateTime.tryParse(value);
+    }
+    if (value is String) {
+      return DateTime.tryParse(value);
+    }
     return null;
   }
 }
@@ -264,12 +356,12 @@ class SyncStatusSource {
   factory SyncStatusSource.fromJson(Map<String, Object?> json) =>
       SyncStatusSource(
         sourceKey: json['source_key'] as String? ?? '',
-        cursor: json['cursor'] as String? ?? '',
+        cursor: json['cursor'] as String?,
         lastSyncAt: _asDateTime(json['last_sync_at']),
       );
 
   final String sourceKey;
-  final String cursor;
+  final String? cursor;
   final DateTime? lastSyncAt;
 
   static DateTime? _asDateTime(Object? value) {
@@ -279,14 +371,17 @@ class SyncStatusSource {
     if (value is num) {
       return DateTime.fromMillisecondsSinceEpoch(value.toInt(), isUtc: true);
     }
-    if (value is String) return DateTime.tryParse(value);
+    if (value is String) {
+      return DateTime.tryParse(value);
+    }
     return null;
   }
 
   Map<String, Object?> toJson() => <String, Object?>{
     'source_key': sourceKey,
-    'cursor': cursor,
-    if (lastSyncAt != null) 'last_sync_at': lastSyncAt!.millisecondsSinceEpoch,
+    if (cursor != null) 'cursor': cursor,
+    if (lastSyncAt != null)
+      'last_sync_at': lastSyncAt!.toUtc().toIso8601String(),
   };
 }
 
@@ -319,26 +414,38 @@ class SyncStatusResponse {
 
   /// The upload watermark for [sourceKey] (null before the first upload).
   String? cursorFor(String sourceKey) {
-    final entry = sources.firstWhere(
-      (e) => e.sourceKey == sourceKey,
-      orElse: () =>
-          const SyncStatusSource(sourceKey: '', cursor: '', lastSyncAt: null),
-    );
-    return entry.cursor.isEmpty ? null : entry.cursor;
+    for (final SyncStatusSource entry in sources) {
+      if (entry.sourceKey == sourceKey) {
+        final String? cursor = entry.cursor;
+        if (cursor == null || cursor.isEmpty) {
+          return null;
+        }
+        return cursor;
+      }
+    }
+    return null;
   }
 
   static int _asInt(Object? value, [int fallback = 0]) {
-    if (value is int) return value;
-    if (value is num) return value.toInt();
+    if (value is int) {
+      return value;
+    }
+    if (value is num) {
+      return value.toInt();
+    }
     return fallback;
   }
 
   static DateTime? _asDateTime(Object? value) {
-    if (value is int)
+    if (value is int) {
       return DateTime.fromMillisecondsSinceEpoch(value, isUtc: true);
-    if (value is num)
+    }
+    if (value is num) {
       return DateTime.fromMillisecondsSinceEpoch(value.toInt(), isUtc: true);
-    if (value is String) return DateTime.tryParse(value);
+    }
+    if (value is String) {
+      return DateTime.tryParse(value);
+    }
     return null;
   }
 }
@@ -356,13 +463,17 @@ class SyncUploadResponse {
   });
 
   factory SyncUploadResponse.fromJson(Map<String, Object?> json) {
+    final Object? rawCursor = json['next_cursor'];
+    final String? cursor = rawCursor is String && rawCursor.isNotEmpty
+        ? rawCursor
+        : null;
     return SyncUploadResponse(
       clientId: json['client_id'] as String? ?? '',
       accepted: _asInt(json['accepted'], 0),
       duplicates: _asInt(json['duplicates'], 0),
       rejected: _parseRejections(json['rejected']),
       failed: _parseFailures(json['failed']),
-      nextCursor: json['next_cursor'] as String? ?? '',
+      nextCursor: cursor,
       serverTime: _asDateTime(json['server_time']),
     );
   }
@@ -372,14 +483,16 @@ class SyncUploadResponse {
   final int duplicates;
   final List<SyncUploadRejection> rejected;
   final List<SyncUploadFailure> failed;
-  final String nextCursor;
+  final String? nextCursor;
   final DateTime? serverTime;
 
   /// True when at least one row was stored or already present.
   bool get anythingStored => accepted + duplicates > 0;
 
   static List<SyncUploadRejection> _parseRejections(Object? value) {
-    if (value is! List) return <SyncUploadRejection>[];
+    if (value is! List) {
+      return <SyncUploadRejection>[];
+    }
     return value
         .whereType<Map<String, Object?>>()
         .map(
@@ -393,7 +506,9 @@ class SyncUploadResponse {
   }
 
   static List<SyncUploadFailure> _parseFailures(Object? value) {
-    if (value is! List) return <SyncUploadFailure>[];
+    if (value is! List) {
+      return <SyncUploadFailure>[];
+    }
     return value
         .whereType<Map<String, Object?>>()
         .map(
@@ -408,17 +523,25 @@ class SyncUploadResponse {
   }
 
   static int _asInt(Object? value, [int fallback = 0]) {
-    if (value is int) return value;
-    if (value is num) return value.toInt();
+    if (value is int) {
+      return value;
+    }
+    if (value is num) {
+      return value.toInt();
+    }
     return fallback;
   }
 
   static DateTime? _asDateTime(Object? value) {
-    if (value is int)
+    if (value is int) {
       return DateTime.fromMillisecondsSinceEpoch(value, isUtc: true);
-    if (value is num)
+    }
+    if (value is num) {
       return DateTime.fromMillisecondsSinceEpoch(value.toInt(), isUtc: true);
-    if (value is String) return DateTime.tryParse(value);
+    }
+    if (value is String) {
+      return DateTime.tryParse(value);
+    }
     return null;
   }
 }
@@ -471,31 +594,43 @@ class SyncChangesResponse {
               .map(SyncChange.fromJson)
               .toList()
         : <SyncChange>[];
+    final Object? rawCursor = json['next_cursor'];
+    final String? cursor = rawCursor is String && rawCursor.isNotEmpty
+        ? rawCursor
+        : null;
     return SyncChangesResponse(
       changes: parsed,
-      nextCursor: json['next_cursor'] as String? ?? '',
+      nextCursor: cursor,
       hasMore: _asBool(json['has_more'], false),
       serverTime: _asDateTime(json['server_time']),
     );
   }
 
   final List<SyncChange> changes;
-  final String nextCursor;
+  final String? nextCursor;
   final bool hasMore;
   final DateTime? serverTime;
 
   static bool _asBool(Object? value, [bool fallback = false]) {
-    if (value is bool) return value;
-    if (value is num) return value.toInt() == 1;
+    if (value is bool) {
+      return value;
+    }
+    if (value is num) {
+      return value.toInt() == 1;
+    }
     return fallback;
   }
 
   static DateTime? _asDateTime(Object? value) {
-    if (value is int)
+    if (value is int) {
       return DateTime.fromMillisecondsSinceEpoch(value, isUtc: true);
-    if (value is num)
+    }
+    if (value is num) {
       return DateTime.fromMillisecondsSinceEpoch(value.toInt(), isUtc: true);
-    if (value is String) return DateTime.tryParse(value);
+    }
+    if (value is String) {
+      return DateTime.tryParse(value);
+    }
     return null;
   }
 }
@@ -514,12 +649,23 @@ class SyncChange {
     required this.record,
   });
 
-  factory SyncChange.fromJson(Map<String, Object?> json) => SyncChange(
-    op: json['op'] as String? ?? 'upsert',
-    recordId: _asInt(json['record_id'], 0),
-    changedAt: _asDateTime(json['changed_at']) ?? DateTime.utc(1970),
-    record: json['record'] as Map<String, Object?>,
-  );
+  factory SyncChange.fromJson(Map<String, Object?> json) {
+    final Object? raw = json['record'];
+    final Map<String, Object?> record = raw is Map<String, Object?>
+        ? raw
+        : <String, Object?>{};
+    if (raw is Map && record.isEmpty) {
+      for (final MapEntry<dynamic, dynamic> entry in raw.entries) {
+        record[entry.key.toString()] = entry.value;
+      }
+    }
+    return SyncChange(
+      op: json['op'] as String? ?? 'upsert',
+      recordId: _asInt(json['record_id'], 0),
+      changedAt: _asDateTime(json['changed_at']) ?? DateTime.utc(1970),
+      record: record,
+    );
+  }
 
   final String op;
   final int recordId;
@@ -535,13 +681,19 @@ class SyncChange {
     if (value is num) {
       return DateTime.fromMillisecondsSinceEpoch(value.toInt(), isUtc: true);
     }
-    if (value is String) return DateTime.tryParse(value);
+    if (value is String) {
+      return DateTime.tryParse(value);
+    }
     return null;
   }
 
   static int _asInt(Object? value, [int fallback = 0]) {
-    if (value is int) return value;
-    if (value is num) return value.toInt();
+    if (value is int) {
+      return value;
+    }
+    if (value is num) {
+      return value.toInt();
+    }
     return fallback;
   }
 }

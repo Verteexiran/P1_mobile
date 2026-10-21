@@ -62,6 +62,7 @@ void main() {
           'idx_records_owner_measured',
           'idx_records_owner_metric',
           'idx_records_owner_source',
+          'idx_records_owner_server',
         ],
       );
     });

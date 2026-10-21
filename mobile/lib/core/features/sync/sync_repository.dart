@@ -21,6 +21,19 @@ class SyncRepository {
     return result.map(SyncStatusResponse.fromJson);
   }
 
+  /// `POST /sync/upload` — explicit bounded batch. The bearer token is
+  /// attached by [ApiClient]; a 401 refreshes once and replays before this
+  /// result resolves. Never throws.
+  Future<ApiResult<SyncUploadResponse>> upload(
+    SyncUploadRequest request,
+  ) async {
+    final ApiResult<Map<String, Object?>> result = await client.postJson(
+      '/sync/upload',
+      data: request.toJson(),
+    );
+    return result.map(SyncUploadResponse.fromJson);
+  }
+
   /// `GET /sync/changes` — incremental download using a *download* cursor
   /// (opaque string from a previous changes response, or empty/omitted on
   /// the first pull). `since` must never be an upload watermark.

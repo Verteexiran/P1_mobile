@@ -37,6 +37,9 @@ class HealthRecordRepository {
   HealthRecordRepository(this._executor);
   final DatabaseExecutor _executor;
 
+  /// M1: the executor the watermark store shares (same SQLite file).
+  DatabaseExecutor get executorForM1 => _executor;
+
   Future<HealthRecordLocal> create({
     required String ownerKey,
     required String clientRecordId,
@@ -206,6 +209,25 @@ class HealthRecordRepository {
       ownerKey: ownerKey,
     );
     return counts[SyncState.pending] ?? 0;
+  }
+
+  /// M1: true when a row with this owner + client id already exists.
+  ///
+  /// The import service builds stable client ids (platform + record id or
+  /// platform + metric + window), so a re-import hits the same id and is
+  /// skipped — idempotent without unique-constraint exceptions.
+  Future<bool> existsClientRecordId({
+    required String ownerKey,
+    required String clientRecordId,
+  }) async {
+    final List<Map<String, Object?>> rows = await _executor.query(
+      LocalDatabase.tableRecords,
+      columns: <String>['id'],
+      where: 'owner_key = ? AND client_record_id = ?',
+      whereArgs: <Object?>[ownerKey, clientRecordId],
+      limit: 1,
+    );
+    return rows.isNotEmpty;
   }
 
   /// Rejected rows for [ownerKey] (sync card stub + F07 dashboard).

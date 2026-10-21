@@ -12,6 +12,7 @@ import 'package:test_p1/design_system/components/friendly_error.dart';
 import 'package:test_p1/design_system/tokens.dart';
 import 'package:test_p1/features/auth/session_controller.dart';
 import 'package:test_p1/features/profile/change_password_screen.dart';
+import 'package:test_p1/features/profile/connected_devices_screen.dart';
 import 'package:test_p1/features/profile/profile_controller.dart';
 import 'package:test_p1/features/profile/profile_edit_screen.dart';
 import 'package:test_p1/features/profile/theme_toggle_button.dart';
@@ -57,6 +58,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   void _openChangePassword() {
     Navigator.of(context).push<void>(
       MaterialPageRoute<void>(builder: (_) => const ChangePasswordScreen()),
+    );
+  }
+
+  void _openConnectedDevices() {
+    Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(builder: (_) => const ConnectedDevicesScreen()),
     );
   }
 
@@ -191,6 +198,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 icon: Icons.lock_outline,
                 variant: AppButtonVariant.secondary,
                 onPressed: _openChangePassword,
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              AppButton(
+                label: l10n.connectedDevicesTitle,
+                icon: Icons.devices_outlined,
+                variant: AppButtonVariant.secondary,
+                onPressed: _openConnectedDevices,
               ),
               const SizedBox(height: AppSpacing.sm),
               AppButton(

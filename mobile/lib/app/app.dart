@@ -6,6 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:test_p1/app/constants.dart';
 import 'package:test_p1/app/router.dart';
+import 'package:test_p1/core/features/sync/sync_controller.dart';
+import 'package:test_p1/core/features/sync/sync_lifecycle.dart';
 import 'package:test_p1/core/theme/theme_controller.dart';
 import 'package:test_p1/design_system/theme.dart';
 import 'package:test_p1/features/auth/session_controller.dart';
@@ -15,7 +17,11 @@ import 'package:test_p1/l10n/l10n.dart';
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   // Lock the app to Farsi and right-to-left, whatever the device is set to.
-  runApp(const ProviderScope(child: TestP1App()));
+  final ProviderContainer container = ProviderContainer();
+  SyncLifecycle.bindContainer(container);
+  runApp(
+    UncontrolledProviderScope(container: container, child: const TestP1App()),
+  );
 }
 
 /// The router is a single mutable object, so it is created once per
@@ -66,11 +72,57 @@ Future<void> _enterApp(Ref ref, GoRouter router) async {
 }
 
 /// Root widget. Exposed so widget tests can pump the whole app.
-class TestP1App extends ConsumerWidget {
+class TestP1App extends ConsumerStatefulWidget {
   const TestP1App({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<TestP1App> createState() => _TestP1AppState();
+}
+
+class _TestP1AppState extends ConsumerState<TestP1App>
+    with WidgetsBindingObserver {
+  bool _started = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_started) {
+        return;
+      }
+      _started = true;
+      SyncLifecycle.setScope(ref);
+      SyncLifecycle.on(SyncRunTrigger.open);
+    });
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      SyncLifecycle.on(SyncRunTrigger.foreground);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // Any transition into `signedIn` (verify, social sign-in, or a stored
+    // session finishing its restore) kicks off a background sync run.
+    ref.listen(sessionControllerProvider, (
+      SessionStatus? previous,
+      SessionStatus next,
+    ) {
+      if (next == SessionStatus.signedIn &&
+          previous != SessionStatus.signedIn) {
+        SyncLifecycle.on(SyncRunTrigger.signIn);
+      }
+    });
     final bool isDarkMode = ref.watch(themeControllerProvider);
     return MaterialApp.router(
       onGenerateTitle: (BuildContext context) => AppConfig.appName,

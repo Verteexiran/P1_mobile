@@ -26,6 +26,8 @@
 		<string>$(FLUTTER_BUILD_NUMBER)</string>
 		<key>LSRequiresIPhoneOS</key>
 		<true/>
+		<key>NSHealthShareUsageDescription</key>
+		<string>این برنامه فقط داده‌های سلامت شما را از HealthKit می‌خواند تا در همین برنامه نمایش دهد؛ هیچ داده‌ای در سیستم سلامت تغییر نمی‌کند.</string>
 		<key>UIApplicationSceneManifest</key>
 		<dict>
 			<key>UIApplicationSupportsMultipleScenes</key>

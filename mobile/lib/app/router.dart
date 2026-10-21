@@ -13,6 +13,7 @@ import 'package:test_p1/features/auth/sign_up_screen.dart';
 import 'package:test_p1/features/auth/welcome_screen.dart';
 import 'package:test_p1/features/dev_gallery/gallery_screen.dart';
 import 'package:test_p1/features/dev_server_check/server_check_screen.dart';
+import 'package:test_p1/features/home/devices_screen.dart';
 import 'package:test_p1/features/home/home_screen.dart';
 import 'package:test_p1/features/insights/insights_screen.dart';
 import 'package:test_p1/features/onboarding/onboarding_screen.dart';
@@ -107,6 +108,11 @@ GoRouter createRouter({
                             const ManualEntryScreen(),
                       ),
                     ],
+                  ),
+                  GoRoute(
+                    path: 'devices',
+                    builder: (BuildContext context, GoRouterState state) =>
+                        const DevicesScreen(),
                   ),
                 ],
               ),

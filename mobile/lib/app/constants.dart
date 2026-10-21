@@ -33,6 +33,9 @@ class AppRoutes {
   /// F05: local health records, reachable from Home, fully offline.
   static const String records = '/home/records';
 
+  /// F06: device registry, reachable from Home, shows the account devices.
+  static const String devices = '/home/devices';
+
   /// F05: manual entry screen above the records list.
   static const String recordsNew = '/home/records/new';
 

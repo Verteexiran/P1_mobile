@@ -764,6 +764,49 @@ class AppLocalizationsFa extends AppLocalizations {
   String get syncDeviceStatus => 'وضعیت دستگاه';
 
   @override
+  String get syncDeviceConnected => 'متصل';
+
+  @override
+  String get syncCardTitle => 'همگام‌سازی';
+
+  @override
+  String get syncNow => 'همگام‌سازی';
+
+  @override
+  String get syncSignedOut => 'برای همگام‌سازی وارد شوید.';
+
+  @override
+  String get syncOffline => 'دستگاه آفلاین است؛ رکوردها فعلا محلی می‌مانند.';
+
+  @override
+  String get syncAllSynced => 'همه رکوردها همگام شده‌اند.';
+
+  @override
+  String get syncRejectInvalidMetric => 'قالب شاخص پذیرفته نشد.';
+
+  @override
+  String get syncRejectInvalidValue => 'مقدار رکورد پذیرفته نشد.';
+
+  @override
+  String get syncRejectUnknownSource => 'منبع رکورد شناخته نشد.';
+
+  @override
+  String get syncRejectDuplicate => 'این رکورد قبلا ثبت شده است.';
+
+  @override
+  String get syncRejectOutOfOrder => 'ترتیب رکورد پذیرفته نشد.';
+
+  @override
+  String get syncRejectStorageError =>
+      'رکورد فعلا ذخیره نشد؛ در تلاش بعدی دوباره ارسال می‌شود.';
+
+  @override
+  String get syncRejectUnknown => 'رکورد پذیرفته نشد.';
+
+  @override
+  String get syncLastUpload => 'آخرین ارسال';
+
+  @override
   String get syncDeviceStatusSynced => 'همگام‌شده';
 
   @override
@@ -774,6 +817,45 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get syncDeviceStatusUnknown => 'ناشناخته';
+
+  @override
+  String get devicesTitle => 'دستگاه‌ها';
+
+  @override
+  String get devicesEmptyTitle => 'دستگاهی ثبت نشده است';
+
+  @override
+  String get devicesEmptyBody => 'برای همگام‌سازی، همین دستگاه را ثبت کنید.';
+
+  @override
+  String get devicesRegisterTitle => 'ثبت دستگاه';
+
+  @override
+  String get devicesNameLabel => 'نام دستگاه';
+
+  @override
+  String get devicesNameHint => 'مثلاً گوشی من';
+
+  @override
+  String get devicesSourceLabel => 'منبع داده';
+
+  @override
+  String get devicesRegisterAction => 'ثبت دستگاه';
+
+  @override
+  String get devicesNameRequired => 'نام دستگاه را وارد کنید.';
+
+  @override
+  String get devicesRegisterConflict => 'این دستگاه قبلاً ثبت شده است.';
+
+  @override
+  String get devicesStatusLabel => 'وضعیت';
+
+  @override
+  String get devicesSourcesTitle => 'منابع داده';
+
+  @override
+  String get devicesRetry => 'تلاش دوباره';
 
   @override
   String get dashReadinessTitle => 'آمادگی';
@@ -1098,4 +1180,179 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get reportDetailOpen => 'مشاهده گزارش';
+
+  @override
+  String get buttonCancel => 'انصراف';
+
+  @override
+  String get metricSteps => 'قدم';
+
+  @override
+  String get metricRestingHeartRate => 'ضربان قلب در استراحت';
+
+  @override
+  String get metricSleep => 'خواب';
+
+  @override
+  String get connectedDevicesTitle => 'دستگاه‌های متصل';
+
+  @override
+  String get connectedIntroTitle => 'داده‌های سلامت شما';
+
+  @override
+  String connectedIntroBody(String platform) {
+    return '$platform داده‌های سلامت شما را نگه می‌دارد؛ این برنامه فقط آن‌ها را می‌خواند و روی همین گوشی ذخیره می‌کند.';
+  }
+
+  @override
+  String get connectedIntroReadOnly =>
+      'فقط خواندن؛ هیچ داده‌ای در سیستم سلامت گوشی تغییر نمی‌کند.';
+
+  @override
+  String get connectedPlatformAndroid => 'سلامت گوشی (Health Connect)';
+
+  @override
+  String get connectedPlatformIos => 'سلامت گوشی (HealthKit)';
+
+  @override
+  String get connectedPhoneTitle => 'این گوشی';
+
+  @override
+  String connectedPhoneOrigin(String label) {
+    return 'منبع داده: $label';
+  }
+
+  @override
+  String connectedPhoneLastImport(String when) {
+    return 'آخرین دریافت: $when';
+  }
+
+  @override
+  String connectedPhoneRecords(String count) {
+    return '$count رکورد دریافت‌شده';
+  }
+
+  @override
+  String get connectedStatusConnected => 'متصل';
+
+  @override
+  String get connectedStatusNotConnected => 'قطع است';
+
+  @override
+  String get connectedStatusNeedsPermission => 'نیاز به مجوز';
+
+  @override
+  String get connectedStatusUnavailable => 'در دسترس نیست';
+
+  @override
+  String get connectedConnect => 'اتصال';
+
+  @override
+  String get connectedAlreadyConnected => 'متصل است';
+
+  @override
+  String get connectedConnectSemantic => 'اتصال به سلامت گوشی';
+
+  @override
+  String get connectedSheetTitle => 'اتصال به سلامت گوشی';
+
+  @override
+  String get connectedSheetBody =>
+      'این برنامه فقط داده‌های سلامت را می‌خواند؛ هیچ چیزی در سیستم سلامت گوشی تغییر نمی‌کند یا ثبت نمی‌شود.';
+
+  @override
+  String get connectedSheetLocalNote =>
+      'داده‌های دریافت‌شده روی همین گوشی می‌مانند و فقط با حساب شما همگام‌سازی می‌شوند.';
+
+  @override
+  String get connectedSheetConfirm => 'ادامه و درخواست مجوز';
+
+  @override
+  String get connectedWatchTitle => 'ساعت هوشمند';
+
+  @override
+  String get connectedWatchIntro =>
+      'برنامه یک ساعت هوشمند فقط وقتی نمایش داده می‌شود که داده‌هایی با منبع همان برند در سیستم سلامت گوشی پیدا شود.';
+
+  @override
+  String connectedWatchOrigin(String label) {
+    return 'منبع داده: $label';
+  }
+
+  @override
+  String connectedWatchLastImport(String when) {
+    return 'آخرین دریافت: $when';
+  }
+
+  @override
+  String get connectedCapSupported => 'پشتیبانی می‌شود';
+
+  @override
+  String get connectedCapDependsOnWatchApp => 'بسته به برنامه ساعت';
+
+  @override
+  String get connectedCapUnverified => 'تأیید نشده است';
+
+  @override
+  String get connectedCapNotPossible => 'در این سیستم‌عامل ممکن نیست';
+
+  @override
+  String get connectedBrandSamsung => 'سامسونگ';
+
+  @override
+  String get connectedBrandApple => 'اپل';
+
+  @override
+  String get connectedBrandXiaomi => 'شیائومی';
+
+  @override
+  String get connectedBrandUnknown => 'نامشخص';
+
+  @override
+  String get connectedImportNow => 'دریافت داده‌ها';
+
+  @override
+  String get connectedImportNowSemantic => 'دریافت داده‌های سلامت از گوشی';
+
+  @override
+  String connectedImportDone(String count) {
+    return '$count رکورد جدید دریافت شد.';
+  }
+
+  @override
+  String get connectedImportNone => 'داده جدیدی برای دریافت نبود.';
+
+  @override
+  String get connectedDisconnectTitle => 'قطع ارتباط';
+
+  @override
+  String get connectedDisconnectBody =>
+      'با قطع ارتباط، دریافت داده‌های جدید متوقف می‌شود؛ رکوردهای دریافت‌شده قبلی پابرجا می‌مانند.';
+
+  @override
+  String get connectedDisconnectAction => 'قطع ارتباط';
+
+  @override
+  String get connectedOpenSettings => 'تنظیمات سیستم';
+
+  @override
+  String get connectedErrNotInstalled =>
+      'برنامه سلامت گوشی (Health Connect) روی این دستگاه نصب نیست.';
+
+  @override
+  String get connectedErrPermissionDenied =>
+      'مجوز خواندن داده‌های سلامت داده نشد.';
+
+  @override
+  String get connectedErrPermissionPartial =>
+      'مجوز به‌طور کامل داده نشد؛ برای همه داده‌ها دوباره تلاش کنید.';
+
+  @override
+  String get connectedErrUnknown => 'مشکلی پیش آمد؛ دوباره تلاش کنید.';
+
+  @override
+  String get connectedErrImportFailed => 'دریافت داده‌های سلامت انجام نشد.';
+
+  @override
+  String get connectedErrSignedOut => 'برای دریافت داده‌ها وارد حساب شوید.';
 }

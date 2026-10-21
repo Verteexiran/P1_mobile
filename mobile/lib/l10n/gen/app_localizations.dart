@@ -1510,6 +1510,90 @@ abstract class AppLocalizations {
   /// **'وضعیت دستگاه'**
   String get syncDeviceStatus;
 
+  /// No description provided for @syncDeviceConnected.
+  ///
+  /// In fa, this message translates to:
+  /// **'متصل'**
+  String get syncDeviceConnected;
+
+  /// No description provided for @syncCardTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'همگام‌سازی'**
+  String get syncCardTitle;
+
+  /// No description provided for @syncNow.
+  ///
+  /// In fa, this message translates to:
+  /// **'همگام‌سازی'**
+  String get syncNow;
+
+  /// No description provided for @syncSignedOut.
+  ///
+  /// In fa, this message translates to:
+  /// **'برای همگام‌سازی وارد شوید.'**
+  String get syncSignedOut;
+
+  /// No description provided for @syncOffline.
+  ///
+  /// In fa, this message translates to:
+  /// **'دستگاه آفلاین است؛ رکوردها فعلا محلی می‌مانند.'**
+  String get syncOffline;
+
+  /// No description provided for @syncAllSynced.
+  ///
+  /// In fa, this message translates to:
+  /// **'همه رکوردها همگام شده‌اند.'**
+  String get syncAllSynced;
+
+  /// No description provided for @syncRejectInvalidMetric.
+  ///
+  /// In fa, this message translates to:
+  /// **'قالب شاخص پذیرفته نشد.'**
+  String get syncRejectInvalidMetric;
+
+  /// No description provided for @syncRejectInvalidValue.
+  ///
+  /// In fa, this message translates to:
+  /// **'مقدار رکورد پذیرفته نشد.'**
+  String get syncRejectInvalidValue;
+
+  /// No description provided for @syncRejectUnknownSource.
+  ///
+  /// In fa, this message translates to:
+  /// **'منبع رکورد شناخته نشد.'**
+  String get syncRejectUnknownSource;
+
+  /// No description provided for @syncRejectDuplicate.
+  ///
+  /// In fa, this message translates to:
+  /// **'این رکورد قبلا ثبت شده است.'**
+  String get syncRejectDuplicate;
+
+  /// No description provided for @syncRejectOutOfOrder.
+  ///
+  /// In fa, this message translates to:
+  /// **'ترتیب رکورد پذیرفته نشد.'**
+  String get syncRejectOutOfOrder;
+
+  /// No description provided for @syncRejectStorageError.
+  ///
+  /// In fa, this message translates to:
+  /// **'رکورد فعلا ذخیره نشد؛ در تلاش بعدی دوباره ارسال می‌شود.'**
+  String get syncRejectStorageError;
+
+  /// No description provided for @syncRejectUnknown.
+  ///
+  /// In fa, this message translates to:
+  /// **'رکورد پذیرفته نشد.'**
+  String get syncRejectUnknown;
+
+  /// No description provided for @syncLastUpload.
+  ///
+  /// In fa, this message translates to:
+  /// **'آخرین ارسال'**
+  String get syncLastUpload;
+
   /// No description provided for @syncDeviceStatusSynced.
   ///
   /// In fa, this message translates to:
@@ -1533,6 +1617,84 @@ abstract class AppLocalizations {
   /// In fa, this message translates to:
   /// **'ناشناخته'**
   String get syncDeviceStatusUnknown;
+
+  /// No description provided for @devicesTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'دستگاه‌ها'**
+  String get devicesTitle;
+
+  /// No description provided for @devicesEmptyTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'دستگاهی ثبت نشده است'**
+  String get devicesEmptyTitle;
+
+  /// No description provided for @devicesEmptyBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'برای همگام‌سازی، همین دستگاه را ثبت کنید.'**
+  String get devicesEmptyBody;
+
+  /// No description provided for @devicesRegisterTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'ثبت دستگاه'**
+  String get devicesRegisterTitle;
+
+  /// No description provided for @devicesNameLabel.
+  ///
+  /// In fa, this message translates to:
+  /// **'نام دستگاه'**
+  String get devicesNameLabel;
+
+  /// No description provided for @devicesNameHint.
+  ///
+  /// In fa, this message translates to:
+  /// **'مثلاً گوشی من'**
+  String get devicesNameHint;
+
+  /// No description provided for @devicesSourceLabel.
+  ///
+  /// In fa, this message translates to:
+  /// **'منبع داده'**
+  String get devicesSourceLabel;
+
+  /// No description provided for @devicesRegisterAction.
+  ///
+  /// In fa, this message translates to:
+  /// **'ثبت دستگاه'**
+  String get devicesRegisterAction;
+
+  /// No description provided for @devicesNameRequired.
+  ///
+  /// In fa, this message translates to:
+  /// **'نام دستگاه را وارد کنید.'**
+  String get devicesNameRequired;
+
+  /// No description provided for @devicesRegisterConflict.
+  ///
+  /// In fa, this message translates to:
+  /// **'این دستگاه قبلاً ثبت شده است.'**
+  String get devicesRegisterConflict;
+
+  /// No description provided for @devicesStatusLabel.
+  ///
+  /// In fa, this message translates to:
+  /// **'وضعیت'**
+  String get devicesStatusLabel;
+
+  /// No description provided for @devicesSourcesTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'منابع داده'**
+  String get devicesSourcesTitle;
+
+  /// No description provided for @devicesRetry.
+  ///
+  /// In fa, this message translates to:
+  /// **'تلاش دوباره'**
+  String get devicesRetry;
 
   /// No description provided for @dashReadinessTitle.
   ///
@@ -2139,6 +2301,312 @@ abstract class AppLocalizations {
   /// In fa, this message translates to:
   /// **'مشاهده گزارش'**
   String get reportDetailOpen;
+
+  /// No description provided for @buttonCancel.
+  ///
+  /// In fa, this message translates to:
+  /// **'انصراف'**
+  String get buttonCancel;
+
+  /// No description provided for @metricSteps.
+  ///
+  /// In fa, this message translates to:
+  /// **'قدم'**
+  String get metricSteps;
+
+  /// No description provided for @metricRestingHeartRate.
+  ///
+  /// In fa, this message translates to:
+  /// **'ضربان قلب در استراحت'**
+  String get metricRestingHeartRate;
+
+  /// No description provided for @metricSleep.
+  ///
+  /// In fa, this message translates to:
+  /// **'خواب'**
+  String get metricSleep;
+
+  /// No description provided for @connectedDevicesTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'دستگاه‌های متصل'**
+  String get connectedDevicesTitle;
+
+  /// No description provided for @connectedIntroTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'داده‌های سلامت شما'**
+  String get connectedIntroTitle;
+
+  /// Name of the platform health store.
+  ///
+  /// In fa, this message translates to:
+  /// **'{platform} داده‌های سلامت شما را نگه می‌دارد؛ این برنامه فقط آن‌ها را می‌خواند و روی همین گوشی ذخیره می‌کند.'**
+  String connectedIntroBody(String platform);
+
+  /// No description provided for @connectedIntroReadOnly.
+  ///
+  /// In fa, this message translates to:
+  /// **'فقط خواندن؛ هیچ داده‌ای در سیستم سلامت گوشی تغییر نمی‌کند.'**
+  String get connectedIntroReadOnly;
+
+  /// No description provided for @connectedPlatformAndroid.
+  ///
+  /// In fa, this message translates to:
+  /// **'سلامت گوشی (Health Connect)'**
+  String get connectedPlatformAndroid;
+
+  /// No description provided for @connectedPlatformIos.
+  ///
+  /// In fa, this message translates to:
+  /// **'سلامت گوشی (HealthKit)'**
+  String get connectedPlatformIos;
+
+  /// No description provided for @connectedPhoneTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'این گوشی'**
+  String get connectedPhoneTitle;
+
+  /// No description provided for @connectedPhoneOrigin.
+  ///
+  /// In fa, this message translates to:
+  /// **'منبع داده: {label}'**
+  String connectedPhoneOrigin(String label);
+
+  /// No description provided for @connectedPhoneLastImport.
+  ///
+  /// In fa, this message translates to:
+  /// **'آخرین دریافت: {when}'**
+  String connectedPhoneLastImport(String when);
+
+  /// No description provided for @connectedPhoneRecords.
+  ///
+  /// In fa, this message translates to:
+  /// **'{count} رکورد دریافت‌شده'**
+  String connectedPhoneRecords(String count);
+
+  /// No description provided for @connectedStatusConnected.
+  ///
+  /// In fa, this message translates to:
+  /// **'متصل'**
+  String get connectedStatusConnected;
+
+  /// No description provided for @connectedStatusNotConnected.
+  ///
+  /// In fa, this message translates to:
+  /// **'قطع است'**
+  String get connectedStatusNotConnected;
+
+  /// No description provided for @connectedStatusNeedsPermission.
+  ///
+  /// In fa, this message translates to:
+  /// **'نیاز به مجوز'**
+  String get connectedStatusNeedsPermission;
+
+  /// No description provided for @connectedStatusUnavailable.
+  ///
+  /// In fa, this message translates to:
+  /// **'در دسترس نیست'**
+  String get connectedStatusUnavailable;
+
+  /// No description provided for @connectedConnect.
+  ///
+  /// In fa, this message translates to:
+  /// **'اتصال'**
+  String get connectedConnect;
+
+  /// No description provided for @connectedAlreadyConnected.
+  ///
+  /// In fa, this message translates to:
+  /// **'متصل است'**
+  String get connectedAlreadyConnected;
+
+  /// No description provided for @connectedConnectSemantic.
+  ///
+  /// In fa, this message translates to:
+  /// **'اتصال به سلامت گوشی'**
+  String get connectedConnectSemantic;
+
+  /// No description provided for @connectedSheetTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'اتصال به سلامت گوشی'**
+  String get connectedSheetTitle;
+
+  /// No description provided for @connectedSheetBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'این برنامه فقط داده‌های سلامت را می‌خواند؛ هیچ چیزی در سیستم سلامت گوشی تغییر نمی‌کند یا ثبت نمی‌شود.'**
+  String get connectedSheetBody;
+
+  /// No description provided for @connectedSheetLocalNote.
+  ///
+  /// In fa, this message translates to:
+  /// **'داده‌های دریافت‌شده روی همین گوشی می‌مانند و فقط با حساب شما همگام‌سازی می‌شوند.'**
+  String get connectedSheetLocalNote;
+
+  /// No description provided for @connectedSheetConfirm.
+  ///
+  /// In fa, this message translates to:
+  /// **'ادامه و درخواست مجوز'**
+  String get connectedSheetConfirm;
+
+  /// No description provided for @connectedWatchTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'ساعت هوشمند'**
+  String get connectedWatchTitle;
+
+  /// No description provided for @connectedWatchIntro.
+  ///
+  /// In fa, this message translates to:
+  /// **'برنامه یک ساعت هوشمند فقط وقتی نمایش داده می‌شود که داده‌هایی با منبع همان برند در سیستم سلامت گوشی پیدا شود.'**
+  String get connectedWatchIntro;
+
+  /// No description provided for @connectedWatchOrigin.
+  ///
+  /// In fa, this message translates to:
+  /// **'منبع داده: {label}'**
+  String connectedWatchOrigin(String label);
+
+  /// No description provided for @connectedWatchLastImport.
+  ///
+  /// In fa, this message translates to:
+  /// **'آخرین دریافت: {when}'**
+  String connectedWatchLastImport(String when);
+
+  /// No description provided for @connectedCapSupported.
+  ///
+  /// In fa, this message translates to:
+  /// **'پشتیبانی می‌شود'**
+  String get connectedCapSupported;
+
+  /// No description provided for @connectedCapDependsOnWatchApp.
+  ///
+  /// In fa, this message translates to:
+  /// **'بسته به برنامه ساعت'**
+  String get connectedCapDependsOnWatchApp;
+
+  /// No description provided for @connectedCapUnverified.
+  ///
+  /// In fa, this message translates to:
+  /// **'تأیید نشده است'**
+  String get connectedCapUnverified;
+
+  /// No description provided for @connectedCapNotPossible.
+  ///
+  /// In fa, this message translates to:
+  /// **'در این سیستم‌عامل ممکن نیست'**
+  String get connectedCapNotPossible;
+
+  /// No description provided for @connectedBrandSamsung.
+  ///
+  /// In fa, this message translates to:
+  /// **'سامسونگ'**
+  String get connectedBrandSamsung;
+
+  /// No description provided for @connectedBrandApple.
+  ///
+  /// In fa, this message translates to:
+  /// **'اپل'**
+  String get connectedBrandApple;
+
+  /// No description provided for @connectedBrandXiaomi.
+  ///
+  /// In fa, this message translates to:
+  /// **'شیائومی'**
+  String get connectedBrandXiaomi;
+
+  /// No description provided for @connectedBrandUnknown.
+  ///
+  /// In fa, this message translates to:
+  /// **'نامشخص'**
+  String get connectedBrandUnknown;
+
+  /// No description provided for @connectedImportNow.
+  ///
+  /// In fa, this message translates to:
+  /// **'دریافت داده‌ها'**
+  String get connectedImportNow;
+
+  /// No description provided for @connectedImportNowSemantic.
+  ///
+  /// In fa, this message translates to:
+  /// **'دریافت داده‌های سلامت از گوشی'**
+  String get connectedImportNowSemantic;
+
+  /// No description provided for @connectedImportDone.
+  ///
+  /// In fa, this message translates to:
+  /// **'{count} رکورد جدید دریافت شد.'**
+  String connectedImportDone(String count);
+
+  /// No description provided for @connectedImportNone.
+  ///
+  /// In fa, this message translates to:
+  /// **'داده جدیدی برای دریافت نبود.'**
+  String get connectedImportNone;
+
+  /// No description provided for @connectedDisconnectTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'قطع ارتباط'**
+  String get connectedDisconnectTitle;
+
+  /// No description provided for @connectedDisconnectBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'با قطع ارتباط، دریافت داده‌های جدید متوقف می‌شود؛ رکوردهای دریافت‌شده قبلی پابرجا می‌مانند.'**
+  String get connectedDisconnectBody;
+
+  /// No description provided for @connectedDisconnectAction.
+  ///
+  /// In fa, this message translates to:
+  /// **'قطع ارتباط'**
+  String get connectedDisconnectAction;
+
+  /// No description provided for @connectedOpenSettings.
+  ///
+  /// In fa, this message translates to:
+  /// **'تنظیمات سیستم'**
+  String get connectedOpenSettings;
+
+  /// No description provided for @connectedErrNotInstalled.
+  ///
+  /// In fa, this message translates to:
+  /// **'برنامه سلامت گوشی (Health Connect) روی این دستگاه نصب نیست.'**
+  String get connectedErrNotInstalled;
+
+  /// No description provided for @connectedErrPermissionDenied.
+  ///
+  /// In fa, this message translates to:
+  /// **'مجوز خواندن داده‌های سلامت داده نشد.'**
+  String get connectedErrPermissionDenied;
+
+  /// No description provided for @connectedErrPermissionPartial.
+  ///
+  /// In fa, this message translates to:
+  /// **'مجوز به‌طور کامل داده نشد؛ برای همه داده‌ها دوباره تلاش کنید.'**
+  String get connectedErrPermissionPartial;
+
+  /// No description provided for @connectedErrUnknown.
+  ///
+  /// In fa, this message translates to:
+  /// **'مشکلی پیش آمد؛ دوباره تلاش کنید.'**
+  String get connectedErrUnknown;
+
+  /// No description provided for @connectedErrImportFailed.
+  ///
+  /// In fa, this message translates to:
+  /// **'دریافت داده‌های سلامت انجام نشد.'**
+  String get connectedErrImportFailed;
+
+  /// No description provided for @connectedErrSignedOut.
+  ///
+  /// In fa, this message translates to:
+  /// **'برای دریافت داده‌ها وارد حساب شوید.'**
+  String get connectedErrSignedOut;
 }
 
 class _AppLocalizationsDelegate

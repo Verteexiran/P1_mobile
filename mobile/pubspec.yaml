@@ -49,6 +49,9 @@ dependencies:
   # F09: maintained Markdown renderer (flutter_markdown is discontinued;
   # flutter_markdown_plus is its actively maintained continuation).
   flutter_markdown_plus: ^1.0.12
+  # M1: OS health platform bridge (Health Connect on Android, HealthKit on iOS).
+  # Read-only: the app never writes to the OS health store.
+  health: ^13.3.2
 
 dev_dependencies:
   flutter_test:

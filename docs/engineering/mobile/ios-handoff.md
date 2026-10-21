@@ -166,6 +166,76 @@ task lands, the stub is the correct production behaviour (button visible,
 tap → quiet "unavailable" note), so **nothing in this handoff is blocked on
 Apple sign-in**.
 
+## M1 — HealthKit capability and connected-devices verification (MacBook)
+
+The Android Health Connect path is verified on Windows; the iOS HealthKit path
+needs a Mac. The friend with the MacBook should do the following before any iOS
+release build:
+
+1. Open `ios/Runner.xcworkspace` in Xcode.
+2. Select the **Runner** target → **Signing & Capabilities** → **+ Capability** →
+   **HealthKit**. This adds the `com.apple.developer.healthkit` entitlement to
+   `Runner.entitlements`. Without it, `hasPermissions`/`requestAuthorization`
+   fail at runtime.
+3. Open `ios/Runner/Info.plist` and confirm
+   `NSHealthShareUsageDescription` is present and in Farsi (it is committed as
+   `NSHealthShareUsageDescription` = the Farsi rationale). Do not leave the
+   stock English placeholder; App Store review rejects a missing/mismatched
+   HealthKit usage string.
+4. Build and run on a **real, paired iPhone** — Apple Watch data only exists on
+   a real device. The iOS Simulator has no HealthKit data of its own and cannot
+   exercise brand detection.
+
+What to verify on the real iPhone:
+
+- **Connect**: Profile → Connected devices → Connect grants HealthKit read
+  permission and the phone card shows Connected.
+- **Permissions**: granted types match the list in "Before publishing" below;
+  partial grant shows the needs-permission state, not a crash.
+- **Import**: Import now completes and reports a count (or the "nothing new"
+  sentence when empty).
+- **Sync**: imported records reach the backend through the existing sync
+  pipeline without duplicate `client_record_id`.
+- **Brand detection**: Apple Watch samples resolve to `WatchBrand.apple`
+  (manufacturer "Apple", model starting with "Watch"); Xiaomi samples written
+  by Mi Fitness/Zepp into Apple Health resolve to `WatchBrand.xiaomi` via the
+  origin rules. Record any mismatch.
+
+What `/dev/health-bridge` shows (debug build only): platform, HealthKit SDK
+status, granted data types, origin label, last import time, record count, and
+per-sample origin/device fields with the resolved watch brand. Use it to fix
+the origin/device rule lists in `watch_brand_rules.dart` if real devices differ.
+
+If something fails, send back: Xcode console log (no health values expected),
+the `/dev/health-bridge` screenshot, device model and iOS version, watch model
+and watchOS version, and which step failed.
+
+## Before publishing
+
+Google Play:
+- Health Connect permissions declaration (Play Console → App content → Health
+  Connect permissions): declare every READ permission in
+  `android/app/src/main/AndroidManifest.xml` and justify each.
+- Privacy policy URL covering health data collection, use, sharing, retention,
+  and deletion.
+
+App Store:
+- HealthKit usage descriptions (`NSHealthShareUsageDescription`) in `Info.plist`.
+- Privacy nutrition labels / answers for the data types below.
+
+Data types the app reads (one line each):
+- Heart rate — resting and active heart rate series for trends and reports.
+- Steps — daily step counts for activity trends.
+- Sleep — sleep sessions and stages for sleep insights.
+- SpO2 — blood oxygen readings for trend tracking.
+- Weight — body weight entries for weight trend.
+- Body temperature — temperature readings for trend tracking.
+- Blood pressure — systolic/diastolic readings for trend tracking.
+- Blood glucose — glucose readings for trend tracking.
+- (iOS only) Apple Health source metadata — used only to detect the watch brand
+  of an imported sample; never shown as a health value.
+
+
 ## Troubleshooting
 
 - **`xcode-select: error` / licence errors** — run

@@ -80,6 +80,13 @@ class HomeScreen extends ConsumerWidget {
             ),
             const SizedBox(height: AppSpacing.sm),
             const SyncStatusCard(),
+            const SizedBox(height: AppSpacing.sm),
+            AppButton(
+              label: l.syncDevice,
+              icon: Icons.devices_outlined,
+              variant: AppButtonVariant.secondary,
+              onPressed: () => context.push(AppRoutes.devices),
+            ),
             const SizedBox(height: AppSpacing.lg),
             AppButton(
               label: l.recordsAddNew,

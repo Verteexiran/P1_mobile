@@ -10,6 +10,7 @@ import 'package:test_p1/design_system/components/app_scaffold.dart';
 import 'package:test_p1/design_system/components/empty_state.dart';
 import 'package:test_p1/design_system/components/status_pill.dart';
 import 'package:test_p1/design_system/tokens.dart';
+import 'package:test_p1/features/home/sync_status_card.dart';
 import 'package:test_p1/features/records/data/health_record_local.dart';
 import 'package:test_p1/features/records/records_catalog.dart';
 import 'package:test_p1/features/records/records_list_controller.dart';
@@ -175,6 +176,8 @@ class _RecordsListScreenState extends ConsumerState<RecordsListScreen> {
             valueText: _valueText,
             pendingLabel: l.statusPending,
             syncedLabel: l.statusSynced,
+            rejectedLabel: l.syncRejected,
+            rejectReason: (String? code) => syncRejectLabel(l, code),
           );
         },
       ),
@@ -287,6 +290,8 @@ class _DaySection extends StatelessWidget {
     required this.valueText,
     required this.pendingLabel,
     required this.syncedLabel,
+    required this.rejectedLabel,
+    required this.rejectReason,
   });
 
   final String day;
@@ -295,6 +300,8 @@ class _DaySection extends StatelessWidget {
   final String Function(HealthRecordLocal r) valueText;
   final String pendingLabel;
   final String syncedLabel;
+  final String rejectedLabel;
+  final String Function(String? code) rejectReason;
 
   @override
   Widget build(BuildContext context) {
@@ -341,6 +348,28 @@ class _DaySection extends StatelessWidget {
                       label: syncedLabel,
                       icon: Icons.check_circle_outline,
                       tone: StatusTone.success,
+                    )
+                  else if (r.syncState == SyncState.rejected)
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: <Widget>[
+                        StatusPill(
+                          label: rejectedLabel,
+                          icon: Icons.error_outline,
+                          tone: StatusTone.gentleError,
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.only(top: AppSpacing.xs),
+                          child: Text(
+                            rejectReason(r.syncRejectReason),
+                            style: AppTypeScale.caption.copyWith(
+                              color: context.tokens.error,
+                            ),
+                            textAlign: TextAlign.end,
+                          ),
+                        ),
+                      ],
                     )
                   else
                     StatusPill(label: pendingLabel, icon: Icons.schedule),

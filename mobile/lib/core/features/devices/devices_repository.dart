@@ -104,6 +104,27 @@ class DevicesRepository {
     }
   }
 
+  /// The account's registered devices (`GET /devices`, newest page first).
+  /// Identity rides on the bearer token; foreign rows never appear here.
+  Future<List<DeviceRead>> listDevices({
+    int limit = 100,
+    int offset = 0,
+  }) async {
+    final int safeLimit = limit.clamp(1, 500);
+    final int safeOffset = offset < 0 ? 0 : offset;
+    try {
+      final ApiResult<Map<String, Object?>> result = await client.getJson(
+        '/devices?limit=$safeLimit&offset=$safeOffset',
+      );
+      if (result is ApiOk<Map<String, Object?>>) {
+        return DeviceListResponse.fromJson(result.data).items;
+      }
+      throw (result as ApiErr<Map<String, Object?>>).failure;
+    } on AppFailure {
+      rethrow;
+    }
+  }
+
   /// The account's registered device (or `null` when none has been
   /// registered yet).
   Future<DeviceRead?> getDevice() async {
@@ -115,6 +136,22 @@ class DevicesRepository {
       );
       if (result is ApiOk<Map<String, Object?>>) {
         return DeviceRead.fromJson(result.data);
+      }
+      throw (result as ApiErr<Map<String, Object?>>).failure;
+    } on AppFailure {
+      rethrow;
+    }
+  }
+
+  /// `GET /devices/{id}/status` for an explicit server id (the devices list).
+  /// Unknown machines read as 404 and surface as [AppFailure].
+  Future<DeviceStatusInfo> getDeviceStatusFor(int deviceId) async {
+    try {
+      final ApiResult<Map<String, Object?>> result = await client.getJson(
+        '/devices/$deviceId/status',
+      );
+      if (result is ApiOk<Map<String, Object?>>) {
+        return DeviceStatusInfo.fromJson(result.data);
       }
       throw (result as ApiErr<Map<String, Object?>>).failure;
     } on AppFailure {

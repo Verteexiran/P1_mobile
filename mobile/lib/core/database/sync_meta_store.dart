@@ -45,12 +45,8 @@ class SyncMetaStore {
   Future<void> writeUploadBatchClientId(
     String ownerKey,
     String clientId,
-  ) async => await database.update(
-    LocalDatabase.tableSyncMeta,
-    <String, Object?>{'meta_value': clientId},
-    where: 'owner_key = ? AND meta_key = ?',
-    whereArgs: <Object?>[ownerKey, SyncMetaKeys.uploadBatchClientId],
-  );
+  ) async =>
+      await _upsert(ownerKey, SyncMetaKeys.uploadBatchClientId, clientId);
 
   Future<void> deleteUploadBatchClientId(String ownerKey) async =>
       await database.delete(
@@ -80,13 +76,10 @@ class SyncMetaStore {
     String sourceKey,
     String? cursor,
   ) async {
-    if (cursor == null || cursor.isEmpty) return;
-    await database.update(
-      LocalDatabase.tableSyncMeta,
-      <String, Object?>{'meta_value': cursor},
-      where: 'owner_key = ? AND meta_key = ?',
-      whereArgs: <Object?>[ownerKey, SyncMetaKeys.downloadCursorFor(sourceKey)],
-    );
+    if (cursor == null || cursor.isEmpty) {
+      return;
+    }
+    await _upsert(ownerKey, SyncMetaKeys.downloadCursorFor(sourceKey), cursor);
   }
 
   /// The time the last successful run completed (ms UTC since epoch),
@@ -104,11 +97,10 @@ class SyncMetaStore {
   Future<void> writeLastSyncAt(
     String ownerKey,
     int millisecondsSinceEpoch,
-  ) async => await database.update(
-    LocalDatabase.tableSyncMeta,
-    <String, Object?>{'meta_value': millisecondsSinceEpoch},
-    where: 'owner_key = ? AND meta_key = ?',
-    whereArgs: <Object?>[ownerKey, SyncMetaKeys.lastSyncAt],
+  ) async => await _upsert(
+    ownerKey,
+    SyncMetaKeys.lastSyncAt,
+    millisecondsSinceEpoch.toString(),
   );
 
   /// Generic owner-scoped key/value. The sync card only uses cursor and
@@ -125,13 +117,36 @@ class SyncMetaStore {
       );
 
   Future<void> writeSyncMeta(String ownerKey, String key, String? value) async {
-    if (value == null || value.isEmpty) return;
-    await database.update(
-      LocalDatabase.tableSyncMeta,
-      <String, Object?>{'meta_value': value},
-      where: 'owner_key = ? AND meta_key = ?',
-      whereArgs: <Object?>[ownerKey, key],
-    );
+    if (value == null || value.isEmpty) {
+      return;
+    }
+    await _upsert(ownerKey, key, value);
+  }
+
+  /// Inserts or replaces one meta row. Plain `update` is a silent no-op on a
+  /// fresh install; upsert keeps the first sync working.
+  Future<void> _upsert(String ownerKey, String key, String value) async {
+    try {
+      await database.rawInsert(
+        'INSERT OR REPLACE INTO ${LocalDatabase.tableSyncMeta}'
+        '(owner_key, meta_key, meta_value) VALUES (?, ?, ?)',
+        <Object?>[ownerKey, key, value],
+      );
+    } catch (_) {
+      final int changed = await database.update(
+        LocalDatabase.tableSyncMeta,
+        <String, Object?>{'meta_value': value},
+        where: 'owner_key = ? AND meta_key = ?',
+        whereArgs: <Object?>[ownerKey, key],
+      );
+      if (changed == 0) {
+        await database.insert(LocalDatabase.tableSyncMeta, <String, Object?>{
+          'owner_key': ownerKey,
+          'meta_key': key,
+          'meta_value': value,
+        });
+      }
+    }
   }
 
   /// One row from `meta_value`: null when absent or not a string.
@@ -143,10 +158,19 @@ class SyncMetaStore {
 
   /// One row from `meta_value`: null when absent or not an integer.
   static int? _maybeInt(List<Map<String, Object?>> rows) {
-    if (rows.isEmpty) return null;
+    if (rows.isEmpty) {
+      return null;
+    }
     final Object? value = rows.first['meta_value'];
-    if (value is int) return value;
-    if (value is num) return value.toInt();
+    if (value is int) {
+      return value;
+    }
+    if (value is num) {
+      return value.toInt();
+    }
+    if (value is String) {
+      return int.tryParse(value);
+    }
     return null;
   }
 }

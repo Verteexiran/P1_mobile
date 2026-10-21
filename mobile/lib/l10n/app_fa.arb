@@ -316,10 +316,37 @@
   "syncSyncStepUpload": "در حال ارسال…",
   "syncSyncStepDownload": "در حال دریافت…",
   "syncDeviceStatus": "وضعیت دستگاه",
+  "syncDeviceConnected": "متصل",
+  "syncCardTitle": "همگام‌سازی",
+  "syncNow": "همگام‌سازی",
+  "syncSignedOut": "برای همگام‌سازی وارد شوید.",
+  "syncOffline": "دستگاه آفلاین است؛ رکوردها فعلا محلی می‌مانند.",
+  "syncAllSynced": "همه رکوردها همگام شده‌اند.",
+  "syncRejectInvalidMetric": "قالب شاخص پذیرفته نشد.",
+  "syncRejectInvalidValue": "مقدار رکورد پذیرفته نشد.",
+  "syncRejectUnknownSource": "منبع رکورد شناخته نشد.",
+  "syncRejectDuplicate": "این رکورد قبلا ثبت شده است.",
+  "syncRejectOutOfOrder": "ترتیب رکورد پذیرفته نشد.",
+  "syncRejectStorageError": "رکورد فعلا ذخیره نشد؛ در تلاش بعدی دوباره ارسال می‌شود.",
+  "syncRejectUnknown": "رکورد پذیرفته نشد.",
+  "syncLastUpload": "آخرین ارسال",
   "syncDeviceStatusSynced": "همگام‌شده",
   "syncDeviceStatusStale": "مکرّر",
   "syncDeviceStatusError": "خطا",
   "syncDeviceStatusUnknown": "ناشناخته",
+  "devicesTitle": "دستگاه‌ها",
+  "devicesEmptyTitle": "دستگاهی ثبت نشده است",
+  "devicesEmptyBody": "برای همگام‌سازی، همین دستگاه را ثبت کنید.",
+  "devicesRegisterTitle": "ثبت دستگاه",
+  "devicesNameLabel": "نام دستگاه",
+  "devicesNameHint": "مثلاً گوشی من",
+  "devicesSourceLabel": "منبع داده",
+  "devicesRegisterAction": "ثبت دستگاه",
+  "devicesNameRequired": "نام دستگاه را وارد کنید.",
+  "devicesRegisterConflict": "این دستگاه قبلاً ثبت شده است.",
+  "devicesStatusLabel": "وضعیت",
+  "devicesSourcesTitle": "منابع داده",
+  "devicesRetry": "تلاش دوباره",
 
   "dashReadinessTitle": "آمادگی",
   "dashOutOf": "از ۱۰۰",
@@ -463,5 +490,106 @@
   "reportDetailFailedBody": "با همان نوع گزارش دوباره درخواست کنید.",
   "reportDetailRetryRequest": "درخواست دوباره",
   "reportDetailOffline": "آفلاین — نسخه ذخیره‌شده نمایش داده می‌شود.",
-  "reportDetailOpen": "مشاهده گزارش"
+  "reportDetailOpen": "مشاهده گزارش",
+  "buttonCancel": "انصراف",
+  "metricSteps": "قدم",
+  "metricRestingHeartRate": "ضربان قلب در استراحت",
+  "metricSleep": "خواب",
+  "connectedDevicesTitle": "دستگاه‌های متصل",
+  "connectedIntroTitle": "داده‌های سلامت شما",
+  "connectedIntroBody": "{platform} داده‌های سلامت شما را نگه می‌دارد؛ این برنامه فقط آن‌ها را می‌خواند و روی همین گوشی ذخیره می‌کند.",
+  "@connectedIntroBody": {
+    "description": "Name of the platform health store.",
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "connectedIntroReadOnly": "فقط خواندن؛ هیچ داده‌ای در سیستم سلامت گوشی تغییر نمی‌کند.",
+  "connectedPlatformAndroid": "سلامت گوشی (Health Connect)",
+  "connectedPlatformIos": "سلامت گوشی (HealthKit)",
+  "connectedPhoneTitle": "این گوشی",
+  "connectedPhoneOrigin": "منبع داده: {label}",
+  "@connectedPhoneOrigin": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "connectedPhoneLastImport": "آخرین دریافت: {when}",
+  "@connectedPhoneLastImport": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "connectedPhoneRecords": "{count} رکورد دریافت‌شده",
+  "@connectedPhoneRecords": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "connectedStatusConnected": "متصل",
+  "connectedStatusNotConnected": "قطع است",
+  "connectedStatusNeedsPermission": "نیاز به مجوز",
+  "connectedStatusUnavailable": "در دسترس نیست",
+  "connectedConnect": "اتصال",
+  "connectedAlreadyConnected": "متصل است",
+  "connectedConnectSemantic": "اتصال به سلامت گوشی",
+  "connectedSheetTitle": "اتصال به سلامت گوشی",
+  "connectedSheetBody": "این برنامه فقط داده‌های سلامت را می‌خواند؛ هیچ چیزی در سیستم سلامت گوشی تغییر نمی‌کند یا ثبت نمی‌شود.",
+  "connectedSheetLocalNote": "داده‌های دریافت‌شده روی همین گوشی می‌مانند و فقط با حساب شما همگام‌سازی می‌شوند.",
+  "connectedSheetConfirm": "ادامه و درخواست مجوز",
+  "connectedWatchTitle": "ساعت هوشمند",
+  "connectedWatchIntro": "برنامه یک ساعت هوشمند فقط وقتی نمایش داده می‌شود که داده‌هایی با منبع همان برند در سیستم سلامت گوشی پیدا شود.",
+  "connectedWatchOrigin": "منبع داده: {label}",
+  "@connectedWatchOrigin": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "connectedWatchLastImport": "آخرین دریافت: {when}",
+  "@connectedWatchLastImport": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "connectedCapSupported": "پشتیبانی می‌شود",
+  "connectedCapDependsOnWatchApp": "بسته به برنامه ساعت",
+  "connectedCapUnverified": "تأیید نشده است",
+  "connectedCapNotPossible": "در این سیستم‌عامل ممکن نیست",
+  "connectedBrandSamsung": "سامسونگ",
+  "connectedBrandApple": "اپل",
+  "connectedBrandXiaomi": "شیائومی",
+  "connectedBrandUnknown": "نامشخص",
+  "connectedImportNow": "دریافت داده‌ها",
+  "connectedImportNowSemantic": "دریافت داده‌های سلامت از گوشی",
+  "connectedImportDone": "{count} رکورد جدید دریافت شد.",
+  "@connectedImportDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "connectedImportNone": "داده جدیدی برای دریافت نبود.",
+  "connectedDisconnectTitle": "قطع ارتباط",
+  "connectedDisconnectBody": "با قطع ارتباط، دریافت داده‌های جدید متوقف می‌شود؛ رکوردهای دریافت‌شده قبلی پابرجا می‌مانند.",
+  "connectedDisconnectAction": "قطع ارتباط",
+  "connectedOpenSettings": "تنظیمات سیستم",
+  "connectedErrNotInstalled": "برنامه سلامت گوشی (Health Connect) روی این دستگاه نصب نیست.",
+  "connectedErrPermissionDenied": "مجوز خواندن داده‌های سلامت داده نشد.",
+  "connectedErrPermissionPartial": "مجوز به‌طور کامل داده نشد؛ برای همه داده‌ها دوباره تلاش کنید.",
+  "connectedErrUnknown": "مشکلی پیش آمد؛ دوباره تلاش کنید.",
+  "connectedErrImportFailed": "دریافت داده‌های سلامت انجام نشد.",
+  "connectedErrSignedOut": "برای دریافت داده‌ها وارد حساب شوید."
 }
