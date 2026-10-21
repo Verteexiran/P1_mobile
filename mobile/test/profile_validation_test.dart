@@ -124,10 +124,7 @@ void main() {
 
   group('gender (contract: open enum of two values)', () {
     test('exactly the two contract values, in contract order', () {
-      expect(ProfileValidators.genders, <String>[
-        'female',
-        'male',
-      ]);
+      expect(ProfileValidators.genders, <String>['female', 'male']);
     });
   });
 }
