@@ -65,17 +65,19 @@ class NewReportForm extends ConsumerWidget {
                   child: AppButton(
                     label: l.reportNewCancel,
                     variant: AppButtonVariant.text,
-                    expand: false,
+                    expand: true,
                     onPressed: busy ? null : () => Navigator.of(context).pop(),
                   ),
                 ),
+                const SizedBox(width: AppSpacing.md),
                 Expanded(
-                  flex: 3,
+                  flex: 1,
                   child: AppButton(
                     label: l.reportNewRequest,
                     semanticLabel: l.reportNewRequestSemantic,
                     icon: Icons.add,
                     isLoading: busy,
+                    expand: true,
                     onPressed: busy
                         ? null
                         : () async {

@@ -67,12 +67,15 @@ class AppButton extends StatelessWidget {
                 ),
                 const SizedBox(width: AppSpacing.md),
                 Flexible(
-                  child: Text(
-                    label,
-                    style: labelStyle,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: TextAlign.center,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      label,
+                      style: labelStyle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
+                    ),
                   ),
                 ),
               ],
@@ -87,12 +90,15 @@ class AppButton extends StatelessWidget {
                   const SizedBox(width: AppSpacing.sm),
                 ],
                 Flexible(
-                  child: Text(
-                    label,
-                    style: labelStyle,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: TextAlign.center,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      label,
+                      style: labelStyle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
+                    ),
                   ),
                 ),
               ],
