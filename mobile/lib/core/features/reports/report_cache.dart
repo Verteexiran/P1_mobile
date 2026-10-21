@@ -142,6 +142,18 @@ class ReportCache {
     );
   }
 
+  /// Removes a report from the phone local cache (server copy kept).
+  Future<void> deleteForOwner({
+    required String ownerKey,
+    required int id,
+  }) async {
+    await database.delete(
+      LocalDatabase.tableReports,
+      where: 'id = ? AND owner_key = ?',
+      whereArgs: <Object?>[id, ownerKey],
+    );
+  }
+
   Future<List<CachedReport>> listForOwner(String ownerKey) async {
     final List<Map<String, Object?>> rows = await database.query(
       LocalDatabase.tableReports,

@@ -2607,6 +2607,42 @@ abstract class AppLocalizations {
   /// In fa, this message translates to:
   /// **'برای دریافت داده‌ها وارد حساب شوید.'**
   String get connectedErrSignedOut;
+
+  /// No description provided for @reportDeleteAction.
+  ///
+  /// In fa, this message translates to:
+  /// **'حذف گزارش'**
+  String get reportDeleteAction;
+
+  /// No description provided for @reportDeleteCancel.
+  ///
+  /// In fa, this message translates to:
+  /// **'انصراف'**
+  String get reportDeleteCancel;
+
+  /// No description provided for @reportDeleteConfirmTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'حذف گزارش؟'**
+  String get reportDeleteConfirmTitle;
+
+  /// No description provided for @reportDeleteConfirmBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'این گزارش از این گوشی حذف می‌شود.'**
+  String get reportDeleteConfirmBody;
+
+  /// No description provided for @reportDeleteConfirm.
+  ///
+  /// In fa, this message translates to:
+  /// **'حذف'**
+  String get reportDeleteConfirm;
+
+  /// No description provided for @reportDeleteSemantic.
+  ///
+  /// In fa, this message translates to:
+  /// **'حذف گزارش'**
+  String get reportDeleteSemantic;
 }
 
 class _AppLocalizationsDelegate

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 import '../tokens.dart';
 
@@ -12,6 +12,7 @@ class AppCard extends StatelessWidget {
     required this.child,
     this.padding = const EdgeInsets.all(AppSpacing.lg),
     this.onTap,
+    this.onLongPress,
     this.color,
     this.borderColor,
     this.margin,
@@ -20,6 +21,7 @@ class AppCard extends StatelessWidget {
   final Widget child;
   final EdgeInsetsGeometry padding;
   final VoidCallback? onTap;
+  final VoidCallback? onLongPress;
   final Color? color;
   final Color? borderColor;
   final EdgeInsetsGeometry? margin;
@@ -42,6 +44,7 @@ class AppCard extends StatelessWidget {
           type: MaterialType.transparency,
           child: InkWell(
             onTap: onTap,
+            onLongPress: onLongPress,
             borderRadius: radius,
             child: Padding(padding: padding, child: child),
           ),

@@ -113,7 +113,12 @@ class _Body extends ConsumerWidget {
           if (index < 0 || index >= st.items.length) {
             return const SizedBox.shrink();
           }
-          return ReportRow(l: l, meta: st.items[index]);
+          final meta = st.items[index];
+          return ReportRow(
+            l: l,
+            meta: meta,
+            onLongPress: () => _showDeleteSheet(c, ref, meta.id),
+          );
         },
       ),
     );
@@ -133,6 +138,74 @@ class _Body extends ConsumerWidget {
       'internal_error' => l.errorServer,
       _ => l.errorUnknown,
     };
+  }
+
+  void _showDeleteSheet(BuildContext context, WidgetRef ref, int id) {
+    final AppLocalizations ll = context.l10n;
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: context.tokens.surfaceElevated,
+      builder: (BuildContext ctx) {
+        return SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              ListTile(
+                leading: Icon(
+                  Icons.delete_outline,
+                  color: context.tokens.error,
+                ),
+                title: Text(
+                  ll.reportDeleteAction,
+                  style: TextStyle(color: context.tokens.error, fontSize: 16),
+                ),
+                minVerticalPadding: 16,
+                onTap: () {
+                  Navigator.pop(ctx);
+                  _confirmDelete(context, ref, id);
+                },
+              ),
+              ListTile(
+                title: Text(
+                  ll.reportDeleteCancel,
+                  style: const TextStyle(fontSize: 16),
+                ),
+                minVerticalPadding: 16,
+                onTap: () => Navigator.pop(ctx),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _confirmDelete(
+    BuildContext context,
+    WidgetRef ref,
+    int id,
+  ) async {
+    final AppLocalizations ll = context.l10n;
+    final bool? confirmed = await showDialog<bool>(
+      context: context,
+      builder: (BuildContext ctx) => AlertDialog(
+        title: Text(ll.reportDeleteConfirmTitle),
+        content: Text(ll.reportDeleteConfirmBody),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(ll.reportDeleteCancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(ll.reportDeleteConfirm),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) {
+      await ref.read(reportsListControllerProvider.notifier).deleteReport(id);
+    }
   }
 }
 

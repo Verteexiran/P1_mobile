@@ -130,6 +130,20 @@ class ReportsListController extends Notifier<ReportsListState> {
     state = state.copyWith(errorCode: () => null, offline: false);
   }
 
+  /// Removes a report locally (phone cache + list). Server copy is kept.
+  Future<void> deleteReport(int id) async {
+    state = state.copyWith(
+      items: state.items.where((ReportMetadataDto e) => e.id != id).toList(),
+      errorCode: () => null,
+    );
+    try {
+      final ReportCache cache = await ref.read(reportCacheProvider);
+      await cache.deleteForOwner(ownerKey: await _ownerKey(), id: id);
+    } catch (_) {
+      // Caching never breaks the delete flow.
+    }
+  }
+
   Future<void> _cacheMetadata(List<ReportMetadataDto> items) async {
     try {
       final ReportCache cache = await ref.read(reportCacheProvider);

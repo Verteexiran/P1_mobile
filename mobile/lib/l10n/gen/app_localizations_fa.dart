@@ -1355,4 +1355,22 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get connectedErrSignedOut => 'برای دریافت داده‌ها وارد حساب شوید.';
+
+  @override
+  String get reportDeleteAction => 'حذف گزارش';
+
+  @override
+  String get reportDeleteCancel => 'انصراف';
+
+  @override
+  String get reportDeleteConfirmTitle => 'حذف گزارش؟';
+
+  @override
+  String get reportDeleteConfirmBody => 'این گزارش از این گوشی حذف می‌شود.';
+
+  @override
+  String get reportDeleteConfirm => 'حذف';
+
+  @override
+  String get reportDeleteSemantic => 'حذف گزارش';
 }

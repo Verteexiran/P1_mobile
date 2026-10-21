@@ -347,7 +347,6 @@
   "devicesStatusLabel": "وضعیت",
   "devicesSourcesTitle": "منابع داده",
   "devicesRetry": "تلاش دوباره",
-
   "dashReadinessTitle": "آمادگی",
   "dashOutOf": "از ۱۰۰",
   "dashConfidence": "اطمینان",
@@ -425,7 +424,6 @@
   "dashCompHrv": "HRV",
   "dashCompRecovery": "بازیابی",
   "dashCompCompleteness": "تکمیل داده‌ها",
-
   "insightsMetricLabel": "شاخص",
   "insightsRangeLabel": "بازه زمانی",
   "insightsRange7": "۷ روز",
@@ -447,7 +445,6 @@
   "insightsNoBaseline": "تاریخچه کافی برای مقایسه نیست",
   "insightsLineLegend": "میانگین روزانه",
   "insightsBarLegend": "تعداد نمونه",
-
   "aiUnavailableTitle": "دستیار فعلاً در دسترس نیست",
   "aiUnavailableBody": "هر وقت آماده شد، همین‌جا گفت‌وگو را شروع می‌کنیم.",
   "aiLoading": "در حال آماده‌سازی گفت‌وگو…",
@@ -591,5 +588,11 @@
   "connectedErrPermissionPartial": "مجوز به‌طور کامل داده نشد؛ برای همه داده‌ها دوباره تلاش کنید.",
   "connectedErrUnknown": "مشکلی پیش آمد؛ دوباره تلاش کنید.",
   "connectedErrImportFailed": "دریافت داده‌های سلامت انجام نشد.",
-  "connectedErrSignedOut": "برای دریافت داده‌ها وارد حساب شوید."
+  "connectedErrSignedOut": "برای دریافت داده‌ها وارد حساب شوید.",
+  "reportDeleteAction": "حذف گزارش",
+  "reportDeleteCancel": "انصراف",
+  "reportDeleteConfirmTitle": "حذف گزارش؟",
+  "reportDeleteConfirmBody": "این گزارش از این گوشی حذف می‌شود.",
+  "reportDeleteConfirm": "حذف",
+  "reportDeleteSemantic": "حذف گزارش"
 }
