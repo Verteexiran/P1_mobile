@@ -4,6 +4,10 @@ import 'package:test_p1/core/errors/app_failure.dart';
 import 'package:test_p1/core/network/api_client.dart';
 import 'package:test_p1/core/network/profile_dtos.dart';
 import 'package:test_p1/features/profile/profile_repository.dart';
+import 'package:test_p1/features/records/data/health_record_repository.dart';
+import 'package:test_p1/features/records/data/records_providers.dart';
+import 'package:test_p1/features/home/dashboard_controller.dart';
+import 'package:test_p1/features/records/data/records_owner.dart';
 
 /// Where the Profile tab stands.
 enum ProfileStatus { initial, loading, loaded, saving }
@@ -99,6 +103,34 @@ class ProfileController extends Notifier<ProfileState> {
           profile: () => data,
           failure: () => null,
         );
+        // Single source of truth: create a weight health record so Home gauge
+        // and Insights reflect this change immediately (they read from the
+        // health record stream, not the profile field).
+        final bool weightChanged =
+            weight != current.weight || weightUnit != current.weightUnit;
+        if (weightChanged && weight != null) {
+          HealthRecordRepository? recordsRepo;
+          try {
+            recordsRepo = await ref.read(healthRecordRepositoryProvider);
+          } catch (_) {
+            recordsRepo = null;
+          }
+          if (recordsRepo != null) {
+            final String ownerKey = await _ownerKey();
+            final DateTime measuredAt = DateTime.now().toUtc();
+            await recordsRepo.create(
+              ownerKey: ownerKey,
+              clientRecordId:
+                  'profile-save-${DateTime.now().millisecondsSinceEpoch}',
+              metricType: 'weight',
+              valueNum: weight,
+              unit: weightUnit,
+              measuredAtUtc: measuredAt,
+            );
+          }
+        }
+        // Invalidate dashboard so Home gauge & Insights refresh immediately.
+        ref.invalidate(dashboardControllerProvider);
         return true;
       case ApiErr<ProfileDto>(:final AppFailure failure):
         state = state.copyWith(
@@ -156,6 +188,17 @@ class ProfileController extends Notifier<ProfileState> {
       }
     }
     return diff;
+  }
+
+  Future<String> _ownerKey() async {
+    try {
+      final RecordsOwnerStore store = ref.read(recordsOwnerStoreProvider);
+      final String? stored = await store.readOwner();
+      if (stored != null && stored.isNotEmpty) return stored;
+    } catch (_) {
+      // Fall through to the local fallback.
+    }
+    return 'local';
   }
 }
 

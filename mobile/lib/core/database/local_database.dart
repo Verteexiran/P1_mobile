@@ -14,7 +14,11 @@ class LocalDatabase {
   static final LocalDatabase instance = LocalDatabase._();
 
   /// Current schema version. Bump when [onUpgrade] gains a new step.
-  static const int dbVersion = 3;
+  static const int dbVersion = 4;
+
+  /// F09: hidden reports deleted by the user, scoped per owner.
+  /// Survives restart; never sent to the backend.
+  static const String tableHiddenReports = 'hidden_reports';
 
   /// File name of the on-device database.
   static const String dbFileName = 'testp1.db';

@@ -104,7 +104,6 @@ class InsightTrendController extends Notifier<InsightTrendState> {
       loading: true,
       offline: false,
       clearError: true,
-      clearSeries: true,
     );
 
     final repo = ref.read(analyticsRepositoryProvider);

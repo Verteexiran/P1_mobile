@@ -36,6 +36,9 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
     'weight',
     'spo2',
     'temperature',
+    'steps',
+    'resting_heart_rate',
+    'sleep',
   ];
 
   @override
@@ -58,6 +61,9 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
       'weight' => l.metricWeight,
       'spo2' => l.metricSpo2,
       'temperature' => l.metricTemperature,
+      'steps' => l.metricSteps,
+      'resting_heart_rate' => l.metricRestingHeartRate,
+      'sleep' => l.metricSleep,
       _ => key,
     };
   }
@@ -98,6 +104,7 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
           ),
           const SizedBox(height: AppSpacing.md),
           _TrendCard(state: st),
+          const SizedBox(height: AppSpacing.md),
           const SizedBox(height: AppSpacing.xl),
         ],
       ),
@@ -128,6 +135,15 @@ class _Picker extends StatelessWidget {
   final ValueChanged<String> onMetric;
   final ValueChanged<InsightRange> onRange;
 
+  /// How many metric chips fit in the visible grid (2 rows of 3).
+  static const int _metricSlots = 6;
+
+  /// Columns per grid row. 3 columns keep every chip wide enough for its
+  /// Persian label at 360 dp without overflowing.
+  static const int _metricColumns = 3;
+
+  String _moreLabel(AppLocalizations l) => l.insightsMore;
+
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = context.l10n;
@@ -138,34 +154,115 @@ class _Picker extends StatelessWidget {
         children: <Widget>[
           Text(l.insightsMetricLabel, style: AppTypeScale.caption),
           const SizedBox(height: AppSpacing.sm),
-          Wrap(
-            spacing: AppSpacing.sm,
-            runSpacing: AppSpacing.sm,
-            children: <Widget>[
-              for (final String key in metrics)
+          // Metric grid: 3 equal columns per row, 2 rows (6 slots). The last
+          // slot is "بیشتر" when there are more metrics than fit; the rest
+          // live in a bottom sheet.
+          _ChipGrid(
+            columns: _metricColumns,
+            chips: <Widget>[
+              for (final String key in metrics.take(_metricSlots - 1).toList())
                 _Chip(
                   label: metricLabel(key),
                   selected: key == metricType,
                   onTap: () => onMetric(key),
+                  semanticsLabel:
+                      '${l.insightsMetricLabel}: ${metricLabel(key)}',
+                ),
+              if (metrics.length > _metricSlots - 1)
+                _Chip(
+                  label: _moreLabel(l),
+                  selected: false,
+                  onTap: () => _showMoreMetricBottomSheet(context, l),
+                  semanticsLabel: l.insightsMore,
                 ),
             ],
           ),
           const SizedBox(height: AppSpacing.md),
           Text(l.insightsRangeLabel, style: AppTypeScale.caption),
           const SizedBox(height: AppSpacing.sm),
-          Wrap(
-            spacing: AppSpacing.sm,
-            runSpacing: AppSpacing.sm,
-            children: <Widget>[
-              for (final InsightRange r in InsightRange.values)
+          // Range row: 3 equal columns in a single row. Extra ranges go
+          // behind "بیشتر" in a bottom sheet.
+          _ChipGrid(
+            columns: _metricColumns,
+            chips: <Widget>[
+              for (final InsightRange r in InsightRange.values.take(3).toList())
                 _Chip(
                   label: rangeLabel(r),
                   selected: r == range,
                   onTap: () => onRange(r),
+                  semanticsLabel: '${l.insightsRangeLabel}: ${rangeLabel(r)}',
+                ),
+              if (InsightRange.values.length > 3)
+                _Chip(
+                  label: _moreLabel(l),
+                  selected: false,
+                  onTap: () => _showMoreRangeBottomSheet(context, l),
+                  semanticsLabel: l.insightsMore,
                 ),
             ],
           ),
         ],
+      ),
+    );
+  }
+
+  void _showMoreMetricBottomSheet(BuildContext context, AppLocalizations l) {
+    _showMoreBottomSheet(
+      context,
+      title: l.insightsMetricLabel,
+      items: metrics.skip(_metricSlots - 1).toList(),
+      label: metricLabel,
+      onTap: onMetric,
+    );
+  }
+
+  void _showMoreRangeBottomSheet(BuildContext context, AppLocalizations l) {
+    _showMoreBottomSheet(
+      context,
+      title: l.insightsRangeLabel,
+      items: InsightRange.values
+          .skip(3)
+          .map((InsightRange r) => r.toString())
+          .toList(),
+      label: (String s) => rangeLabel(
+        InsightRange.values.firstWhere((InsightRange e) => e.toString() == s),
+      ),
+      onTap: (String s) => onRange(
+        InsightRange.values.firstWhere((InsightRange e) => e.toString() == s),
+      ),
+    );
+  }
+
+  void _showMoreBottomSheet(
+    BuildContext context, {
+    required String title,
+    required List<String> items,
+    required String Function(String) label,
+    required ValueChanged<String> onTap,
+  }) {
+    showModalBottomSheet<void>(
+      context: context,
+      builder: (BuildContext c) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Padding(
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              child: Text(title, style: AppTypeScale.smallMedium),
+            ),
+            const Divider(height: 1),
+            ...items.map((String item) {
+              return ListTile(
+                title: Text(label(item)),
+                onTap: () {
+                  Navigator.pop(c);
+                  onTap(item);
+                },
+              );
+            }),
+          ],
+        ),
       ),
     );
   }
@@ -176,49 +273,106 @@ class _Chip extends StatelessWidget {
     required this.label,
     required this.selected,
     required this.onTap,
+    this.semanticsLabel,
   });
 
   final String label;
   final bool selected;
   final VoidCallback onTap;
+  final String? semanticsLabel;
 
   @override
   Widget build(BuildContext context) {
+    final bool sel = selected;
     return Semantics(
-      selected: selected,
+      label: semanticsLabel ?? label,
       button: true,
-      child: Material(
-        color: selected
-            ? context.tokens.primarySoft
-            : context.tokens.surfaceElevated,
-        borderRadius: BorderRadius.circular(AppRadii.pill),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Container(
-            constraints: const BoxConstraints(minHeight: AppSizes.minTapTarget),
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(AppRadii.pill),
-              border: Border.all(
-                color: selected
-                    ? context.tokens.primary
-                    : context.tokens.outline,
-                width: AppSizes.borderWidth,
+      selected: sel,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(AppRadii.chip),
+        child: Container(
+          constraints: const BoxConstraints(minHeight: AppSizes.minTapTarget),
+          decoration: BoxDecoration(
+            color: sel ? context.tokens.primary : context.tokens.surface,
+            borderRadius: BorderRadius.circular(AppRadii.chip),
+            border: sel
+                ? null
+                : Border.all(
+                    color: context.tokens.outline,
+                    width: AppSizes.borderWidth,
+                  ),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              if (sel) ...<Widget>[
+                const Icon(Icons.check, size: 20, color: Colors.white),
+                const SizedBox(width: AppSpacing.xs),
+              ],
+              Expanded(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.center,
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypeScale.smallMedium.copyWith(
+                      color: sel ? Colors.white : context.tokens.textMuted,
+                    ),
+                  ),
+                ),
               ),
-            ),
-            child: Text(
-              label,
-              style: AppTypeScale.smallMedium.copyWith(
-                color: selected
-                    ? context.tokens.primary
-                    : context.tokens.textMuted,
-              ),
-            ),
+            ],
           ),
         ),
       ),
+    );
+  }
+}
+
+/// A grid of equal-width selector chips: [columns] chips per row.
+///
+/// Rows are built explicitly (not a [GridView]) so every chip keeps the
+/// 56 px minimum tap target (rule 4) regardless of the label length, and
+/// the labels themselves shrink with [FittedBox] instead of overflowing.
+class _ChipGrid extends StatelessWidget {
+  const _ChipGrid({required this.chips, this.columns = 3});
+
+  final List<Widget> chips;
+  final int columns;
+
+  @override
+  Widget build(BuildContext context) {
+    if (chips.isEmpty) return const SizedBox.shrink();
+    final int cols = columns < 1 ? 1 : columns;
+    final List<List<Widget>> rows = <List<Widget>>[];
+    for (int i = 0; i < chips.length; i += cols) {
+      rows.add(chips.sublist(i, (i + cols).clamp(0, chips.length)));
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        for (int r = 0; r < rows.length; r++) ...<Widget>[
+          if (r > 0) const SizedBox(height: AppSpacing.sm),
+          Row(
+            children: <Widget>[
+              for (int c = 0; c < cols; c++) ...<Widget>[
+                Expanded(
+                  child: Padding(
+                    padding: EdgeInsetsDirectional.only(
+                      end: c == cols - 1 ? 0 : AppSpacing.sm,
+                    ),
+                    child: c < rows[r].length ? rows[r][c] : const SizedBox(),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ],
+      ],
     );
   }
 }
@@ -372,6 +526,7 @@ class _TrendSummary extends ConsumerWidget {
       children: <Widget>[
         StatusPill(label: t.word, icon: t.icon, tone: t.tone),
         const SizedBox(height: AppSpacing.md),
+        _Row(label: l.insightsChange, value: _changeString()),
         _Row(label: l.insightsAvg, value: '${_num(avg)} ${s.unit}'.trim()),
         _Row(label: l.insightsMin, value: '${_num(min)} ${s.unit}'.trim()),
         _Row(label: l.insightsMax, value: '${_num(max)} ${s.unit}'.trim()),
@@ -390,6 +545,16 @@ class _TrendSummary extends ConsumerWidget {
         _Baseline(l: l, baseline: s.baseline),
       ],
     );
+  }
+
+  String _changeString() {
+    if (s.trend.change == null) return '';
+    final double change = s.trend.change!;
+    final String sign = change >= 0 ? '+' : '';
+    final String formatted = PersianNumbers.toPersian(
+      change.abs().toStringAsFixed(1),
+    );
+    return '$sign$formatted';
   }
 }
 

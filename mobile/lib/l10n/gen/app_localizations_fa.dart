@@ -989,6 +989,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get insightsRange90 => '۹۰ روز';
 
   @override
+  String get insightsMore => 'بیشتر';
+
+  @override
   String get insightsNoDataTitle => 'داده‌ای در این بازه نیست';
 
   @override

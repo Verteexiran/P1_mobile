@@ -1930,6 +1930,12 @@ abstract class AppLocalizations {
   /// **'۹۰ روز'**
   String get insightsRange90;
 
+  /// No description provided for @insightsMore.
+  ///
+  /// In fa, this message translates to:
+  /// **'بیشتر'**
+  String get insightsMore;
+
   /// No description provided for @insightsNoDataTitle.
   ///
   /// In fa, this message translates to:

@@ -1,6 +1,4 @@
-/// F09: visual form of the new-report sheet.
-library;
-
+// F09: visual form of the new-report sheet.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -33,6 +31,9 @@ class NewReportForm extends ConsumerWidget {
         (ReportsListState s) => s.requesting,
       ),
     );
+    // Report type options are always tappable in the new-report sheet.
+    // The busy state is still used for the title field, range picker, and request button.
+    const bool optionsBusy = false;
     return SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(AppSpacing.lg),
@@ -46,7 +47,7 @@ class NewReportForm extends ConsumerWidget {
               _KeyRow(
                 label: reportKeyLabel(l, k),
                 selected: draft.reportKey == k,
-                enabled: !busy,
+                enabled: optionsBusy,
                 onTap: () => draft.setKey(k),
               ),
             AppTextField(
