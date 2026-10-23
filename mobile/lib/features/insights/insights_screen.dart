@@ -135,14 +135,9 @@ class _Picker extends StatelessWidget {
   final ValueChanged<String> onMetric;
   final ValueChanged<InsightRange> onRange;
 
-  /// How many metric chips fit in the visible grid (2 rows of 3).
-  static const int _metricSlots = 6;
-
   /// Columns per grid row. 3 columns keep every chip wide enough for its
   /// Persian label at 360 dp without overflowing.
   static const int _metricColumns = 3;
-
-  String _moreLabel(AppLocalizations l) => l.insightsMore;
 
   @override
   Widget build(BuildContext context) {
@@ -160,20 +155,13 @@ class _Picker extends StatelessWidget {
           _ChipGrid(
             columns: _metricColumns,
             chips: <Widget>[
-              for (final String key in metrics.take(_metricSlots - 1).toList())
+              for (final String key in metrics)
                 _Chip(
                   label: metricLabel(key),
                   selected: key == metricType,
                   onTap: () => onMetric(key),
                   semanticsLabel:
                       '${l.insightsMetricLabel}: ${metricLabel(key)}',
-                ),
-              if (metrics.length > _metricSlots - 1)
-                _Chip(
-                  label: _moreLabel(l),
-                  selected: false,
-                  onTap: () => _showMoreMetricBottomSheet(context, l),
-                  semanticsLabel: l.insightsMore,
                 ),
             ],
           ),
@@ -185,84 +173,16 @@ class _Picker extends StatelessWidget {
           _ChipGrid(
             columns: _metricColumns,
             chips: <Widget>[
-              for (final InsightRange r in InsightRange.values.take(3).toList())
+              for (final InsightRange r in InsightRange.values)
                 _Chip(
                   label: rangeLabel(r),
                   selected: r == range,
                   onTap: () => onRange(r),
                   semanticsLabel: '${l.insightsRangeLabel}: ${rangeLabel(r)}',
                 ),
-              if (InsightRange.values.length > 3)
-                _Chip(
-                  label: _moreLabel(l),
-                  selected: false,
-                  onTap: () => _showMoreRangeBottomSheet(context, l),
-                  semanticsLabel: l.insightsMore,
-                ),
             ],
           ),
         ],
-      ),
-    );
-  }
-
-  void _showMoreMetricBottomSheet(BuildContext context, AppLocalizations l) {
-    _showMoreBottomSheet(
-      context,
-      title: l.insightsMetricLabel,
-      items: metrics.skip(_metricSlots - 1).toList(),
-      label: metricLabel,
-      onTap: onMetric,
-    );
-  }
-
-  void _showMoreRangeBottomSheet(BuildContext context, AppLocalizations l) {
-    _showMoreBottomSheet(
-      context,
-      title: l.insightsRangeLabel,
-      items: InsightRange.values
-          .skip(3)
-          .map((InsightRange r) => r.toString())
-          .toList(),
-      label: (String s) => rangeLabel(
-        InsightRange.values.firstWhere((InsightRange e) => e.toString() == s),
-      ),
-      onTap: (String s) => onRange(
-        InsightRange.values.firstWhere((InsightRange e) => e.toString() == s),
-      ),
-    );
-  }
-
-  void _showMoreBottomSheet(
-    BuildContext context, {
-    required String title,
-    required List<String> items,
-    required String Function(String) label,
-    required ValueChanged<String> onTap,
-  }) {
-    showModalBottomSheet<void>(
-      context: context,
-      builder: (BuildContext c) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Padding(
-              padding: const EdgeInsets.all(AppSpacing.lg),
-              child: Text(title, style: AppTypeScale.smallMedium),
-            ),
-            const Divider(height: 1),
-            ...items.map((String item) {
-              return ListTile(
-                title: Text(label(item)),
-                onTap: () {
-                  Navigator.pop(c);
-                  onTap(item);
-                },
-              );
-            }),
-          ],
-        ),
       ),
     );
   }
@@ -294,23 +214,19 @@ class _Chip extends StatelessWidget {
         child: Container(
           constraints: const BoxConstraints(minHeight: AppSizes.minTapTarget),
           decoration: BoxDecoration(
-            color: sel ? context.tokens.primary : context.tokens.surface,
+            color: sel
+                ? context.tokens.primarySoft
+                : context.tokens.surfaceElevated,
             borderRadius: BorderRadius.circular(AppRadii.chip),
-            border: sel
-                ? null
-                : Border.all(
-                    color: context.tokens.outline,
-                    width: AppSizes.borderWidth,
-                  ),
+            border: Border.all(
+              color: sel ? context.tokens.primary : context.tokens.outline,
+              width: AppSizes.borderWidth,
+            ),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
-              if (sel) ...<Widget>[
-                const Icon(Icons.check, size: 20, color: Colors.white),
-                const SizedBox(width: AppSpacing.xs),
-              ],
               Expanded(
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
@@ -320,7 +236,9 @@ class _Chip extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTypeScale.smallMedium.copyWith(
-                      color: sel ? Colors.white : context.tokens.textMuted,
+                      color: sel
+                          ? context.tokens.primary
+                          : context.tokens.textMuted,
                     ),
                   ),
                 ),
