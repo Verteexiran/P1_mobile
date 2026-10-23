@@ -84,15 +84,27 @@ class ManualEntryController extends Notifier<ManualEntryState> {
       valueRaw,
       required: !needSecondary && noteRaw.trim().isEmpty,
     );
+    String? primaryErr = primary.error;
+    if (primary.value != null) {
+      if (state.metricKey == 'steps') {
+        final double v = primary.value!;
+        if (v < 0 || v > 100000 || v != v.roundToDouble()) {
+          primaryErr = 'invalidNumber';
+        }
+      } else if (state.metricKey == 'sleep') {
+        final double v = primary.value!;
+        if (v < 0 || v > 1440) primaryErr = 'invalidNumber';
+      }
+    }
     final secondary = needSecondary
         ? RecordsValidators.number(secondaryRaw, required: true)
         : (value: null, error: null);
     state = state.copyWith(
-      valueError: () => primary.error,
+      valueError: () => primaryErr,
       secondaryError: () => secondary.error,
       formError: () => null,
     );
-    if (primary.error != null || secondary.error != null) return false;
+    if (primaryErr != null || secondary.error != null) return false;
     final String? cleanNote = RecordsValidators.cleanText(noteRaw);
     final String? needsValue = RecordsValidators.requireOneValue(
       a: primary.value,

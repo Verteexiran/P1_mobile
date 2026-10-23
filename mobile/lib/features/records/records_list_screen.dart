@@ -62,6 +62,10 @@ class _RecordsListScreenState extends ConsumerState<RecordsListScreen> {
         return l.metricSpo2;
       case 'temperature':
         return l.metricTemperature;
+      case 'steps':
+        return l.metricSteps;
+      case 'sleep':
+        return l.metricSleep;
       default:
         return key;
     }
@@ -70,6 +74,15 @@ class _RecordsListScreenState extends ConsumerState<RecordsListScreen> {
   /// `120/80` for blood pressure, plain number otherwise, Persian digits.
   String _valueText(HealthRecordLocal r) {
     if (r.valueNum != null) {
+      if (r.metricType == 'sleep') {
+        final int total = r.valueNum!.round();
+        final int h = total ~/ 60;
+        final int m = total % 60;
+        return '$h ساعت و $m دقیقه'.replaceAllMapped(
+          RegExp(r'\d+'),
+          (m) => PersianNumbers.toPersian(m.group(0)!),
+        );
+      }
       final String primary = _num(r.valueNum!);
       if (r.metricType == 'blood_pressure' && r.valueNumSecondary != null) {
         return '$primary/${_num(r.valueNumSecondary!)}';
@@ -332,7 +345,9 @@ class _DaySection extends StatelessWidget {
                         ),
                         const SizedBox(height: AppSpacing.xs),
                         Text(
-                          r.unit == null || r.unit!.isEmpty
+                          r.unit == null ||
+                                  r.unit!.isEmpty ||
+                                  r.metricType == 'sleep'
                               ? valueText(r)
                               : '${valueText(r)} ${r.unit}',
                           style: AppTypeScale.small.copyWith(

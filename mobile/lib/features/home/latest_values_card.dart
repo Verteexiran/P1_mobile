@@ -98,7 +98,9 @@ class LatestValuesCard extends StatelessWidget {
       valueText: _valueText(row),
       unit: _displayUnit(row),
       status: ev.status,
-      bandLabel: _statusLabel(l, ev.status),
+      bandLabel: ev.status == MetricStatus.none
+          ? ''
+          : _statusLabel(l, ev.status),
       onTap: (_) => _openDetails(context, l, row, ev),
     );
   }
@@ -194,6 +196,8 @@ String _metricLabel(AppLocalizations l, String key) {
     'weight' => l.metricWeight,
     'spo2' => l.metricSpo2,
     'temperature' => l.metricTemperature,
+    'steps' => l.metricSteps,
+    'sleep' => l.metricSleep,
     _ => key,
   };
 }
@@ -212,6 +216,7 @@ String _statusLabel(AppLocalizations l, MetricStatus status) {
 String? _displayUnit(HealthRecordLocal row) {
   final String raw = (row.unit ?? '').trim();
   if (raw.isEmpty) return null;
+  if (row.metricType == 'sleep') return null;
   if (row.metricType == 'temperature') {
     final String norm = raw.toLowerCase().replaceAll('°', '').trim();
     if (norm == 'c' || norm == 'celsius' || norm == 'degc') return '°C';
@@ -223,6 +228,12 @@ String? _displayUnit(HealthRecordLocal row) {
 /// `120/80` for blood pressure, plain number otherwise; Persian digits.
 String _valueText(HealthRecordLocal row) {
   if (row.valueNum == null) return row.valueText ?? '';
+  if (row.metricType == 'sleep') {
+    final int total = row.valueNum!.round();
+    final int h = total ~/ 60;
+    final int m = total % 60;
+    return '${PersianNumbers.toPersian(h.toString())} ساعت و ${PersianNumbers.toPersian(m.toString())} دقیقه';
+  }
   final String primary = _num(row.valueNum!);
   if (row.metricType == 'blood_pressure' && row.valueNumSecondary != null) {
     return '$primary/${_num(row.valueNumSecondary!)}';

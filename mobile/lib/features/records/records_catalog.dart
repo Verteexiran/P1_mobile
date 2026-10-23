@@ -28,6 +28,8 @@ class ManualMetrics {
     ManualMetric(key: 'weight', defaultUnit: 'kg', needsSecondary: false),
     ManualMetric(key: 'spo2', defaultUnit: '%', needsSecondary: false),
     ManualMetric(key: 'temperature', defaultUnit: 'C', needsSecondary: false),
+    ManualMetric(key: 'steps', defaultUnit: 'قدم', needsSecondary: false),
+    ManualMetric(key: 'sleep', defaultUnit: 'min', needsSecondary: false),
   ];
 
   static ManualMetric byKey(String key) {

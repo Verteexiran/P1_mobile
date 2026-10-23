@@ -8,6 +8,7 @@ import 'package:test_p1/design_system/tokens.dart';
 import 'package:test_p1/features/home/domain/metric_ranges.dart';
 import 'package:test_p1/features/records/manual_entry_controller.dart';
 import 'package:test_p1/features/records/records_catalog.dart';
+import 'package:test_p1/core/utils/persian_numbers.dart';
 import 'package:test_p1/features/records/records_validators.dart';
 import 'package:test_p1/l10n/l10n.dart';
 
@@ -22,6 +23,8 @@ class ManualEntryScreen extends ConsumerStatefulWidget {
 
 class _ManualEntryScreenState extends ConsumerState<ManualEntryScreen> {
   final TextEditingController _value = TextEditingController();
+  final TextEditingController _hours = TextEditingController();
+  final TextEditingController _minutes = TextEditingController();
   final TextEditingController _secondary = TextEditingController();
   final TextEditingController _unit = TextEditingController();
   final TextEditingController _note = TextEditingController();
@@ -35,6 +38,8 @@ class _ManualEntryScreenState extends ConsumerState<ManualEntryScreen> {
   @override
   void dispose() {
     _value.dispose();
+    _hours.dispose();
+    _minutes.dispose();
     _secondary.dispose();
     _unit.dispose();
     _note.dispose();
@@ -73,6 +78,10 @@ class _ManualEntryScreenState extends ConsumerState<ManualEntryScreen> {
         return l.metricSpo2;
       case 'temperature':
         return l.metricTemperature;
+      case 'steps':
+        return l.metricSteps;
+      case 'sleep':
+        return l.metricSleep;
       default:
         return key;
     }
@@ -80,10 +89,19 @@ class _ManualEntryScreenState extends ConsumerState<ManualEntryScreen> {
 
   Future<void> _save() async {
     FocusScope.of(context).unfocus();
+    final String metricKey = ref.read(manualEntryControllerProvider).metricKey;
+    String valueRaw = _value.text;
+    if (metricKey == 'sleep') {
+      final int h =
+          int.tryParse(PersianNumbers.toLatin(_hours.text.trim())) ?? 0;
+      final int m =
+          int.tryParse(PersianNumbers.toLatin(_minutes.text.trim())) ?? 0;
+      valueRaw = (h * 60 + m).toString();
+    }
     final bool ok = await ref
         .read(manualEntryControllerProvider.notifier)
         .save(
-          valueRaw: _value.text,
+          valueRaw: valueRaw,
           secondaryRaw: _secondary.text,
           unitRaw: _unit.text,
           noteRaw: _note.text,
@@ -167,6 +185,8 @@ class _ManualEntryScreenState extends ConsumerState<ManualEntryScreen> {
         metricLabel: (String key) => _metricLabel(l, key),
         error: (String? code) => _error(l, code),
         valueCtrl: _value,
+        hoursCtrl: _hours,
+        minutesCtrl: _minutes,
         secondaryCtrl: _secondary,
         unitCtrl: _unit,
         noteCtrl: _note,
@@ -190,6 +210,8 @@ class _Body extends StatelessWidget {
     required this.metricLabel,
     required this.error,
     required this.valueCtrl,
+    required this.hoursCtrl,
+    required this.minutesCtrl,
     required this.secondaryCtrl,
     required this.unitCtrl,
     required this.noteCtrl,
@@ -206,6 +228,8 @@ class _Body extends StatelessWidget {
   final String Function(String key) metricLabel;
   final String Function(String? code) error;
   final TextEditingController valueCtrl;
+  final TextEditingController hoursCtrl;
+  final TextEditingController minutesCtrl;
   final TextEditingController secondaryCtrl;
   final TextEditingController unitCtrl;
   final TextEditingController noteCtrl;
@@ -248,12 +272,69 @@ class _Body extends StatelessWidget {
             },
           ),
           const SizedBox(height: AppSpacing.lg),
-          AppTextField(
-            label: metric.needsSecondary ? l.recordsSystolic : l.recordsValue,
-            controller: valueCtrl,
-            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            errorText: st.valueError == null ? null : error(st.valueError),
-          ),
+          if (st.metricKey == 'sleep') ...<Widget>[
+            Row(
+              children: <Widget>[
+                Expanded(
+                  child: AppTextField(
+                    label: 'ساعت',
+                    controller: hoursCtrl,
+                    keyboardType: TextInputType.number,
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.md),
+                Expanded(
+                  child: AppTextField(
+                    label: 'دقیقه',
+                    controller: minutesCtrl,
+                    keyboardType: TextInputType.number,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            Text(
+              'شروع: ' +
+                  JalaliDates.dateTime(
+                    when
+                        .subtract(
+                          Duration(
+                            minutes:
+                                (int.tryParse(
+                                          PersianNumbers.toLatin(
+                                            hoursCtrl.text.trim(),
+                                          ),
+                                        ) ??
+                                        0) *
+                                    60 +
+                                (int.tryParse(
+                                      PersianNumbers.toLatin(
+                                        minutesCtrl.text.trim(),
+                                      ),
+                                    ) ??
+                                    0),
+                          ),
+                        )
+                        .toUtc(),
+                  ),
+              style: AppTypeScale.small,
+            ),
+            if (st.valueError != null) ...<Widget>[
+              const SizedBox(height: AppSpacing.sm),
+              Text(
+                error(st.valueError),
+                style: AppTypeScale.small.copyWith(color: context.tokens.error),
+              ),
+            ],
+          ] else
+            AppTextField(
+              label: metric.needsSecondary ? l.recordsSystolic : l.recordsValue,
+              controller: valueCtrl,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              errorText: st.valueError == null ? null : error(st.valueError),
+            ),
           if (metric.needsSecondary) ...<Widget>[
             const SizedBox(height: AppSpacing.lg),
             AppTextField(
