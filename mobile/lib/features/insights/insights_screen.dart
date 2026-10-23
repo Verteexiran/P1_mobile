@@ -10,6 +10,7 @@ import 'package:test_p1/design_system/components/status_pill.dart';
 import 'package:test_p1/design_system/tokens.dart';
 import 'package:test_p1/features/insights/insight_trend_controller.dart';
 import 'package:test_p1/features/insights/insights_trend_chart.dart';
+import 'package:test_p1/core/constants/visible_metrics.dart';
 import 'package:test_p1/l10n/l10n.dart';
 
 /// F07 Insights tab: a trend card for one metric over a selectable range.
@@ -29,17 +30,7 @@ class InsightsScreen extends ConsumerStatefulWidget {
 class _InsightsScreenState extends ConsumerState<InsightsScreen> {
   /// The metrics the picker offers — exactly the app's own recordable
   /// metrics, each with a Farsi label.
-  static const List<String> _metrics = <String>[
-    'heart_rate',
-    'blood_pressure',
-    'glucose',
-    'weight',
-    'spo2',
-    'temperature',
-    'steps',
-    'resting_heart_rate',
-    'sleep',
-  ];
+  static const List<String> _metrics = kVisibleMetrics;
 
   @override
   void initState() {
@@ -62,7 +53,6 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> {
       'spo2' => l.metricSpo2,
       'temperature' => l.metricTemperature,
       'steps' => l.metricSteps,
-      'resting_heart_rate' => l.metricRestingHeartRate,
       'sleep' => l.metricSleep,
       _ => key,
     };

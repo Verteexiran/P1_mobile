@@ -76,7 +76,6 @@ String _confidenceLabel(AppLocalizations l, String level) {
 String _componentLabel(AppLocalizations l, String key) {
   return switch (key) {
     'sleep' => l.dashCompSleep,
-    'resting_heart_rate' => l.dashCompRestingHeartRate,
     'activity_balance' => l.dashCompActivityBalance,
     'hrv' => l.dashCompHrv,
     'recovery' => l.dashCompRecovery,

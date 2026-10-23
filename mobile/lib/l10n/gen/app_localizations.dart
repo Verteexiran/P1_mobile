@@ -1870,12 +1870,6 @@ abstract class AppLocalizations {
   /// **'خواب'**
   String get dashCompSleep;
 
-  /// No description provided for @dashCompRestingHeartRate.
-  ///
-  /// In fa, this message translates to:
-  /// **'ضربان قلب استراحت'**
-  String get dashCompRestingHeartRate;
-
   /// No description provided for @dashCompActivityBalance.
   ///
   /// In fa, this message translates to:
@@ -2301,12 +2295,6 @@ abstract class AppLocalizations {
   /// In fa, this message translates to:
   /// **'قدم'**
   String get metricSteps;
-
-  /// No description provided for @metricRestingHeartRate.
-  ///
-  /// In fa, this message translates to:
-  /// **'ضربان قلب در استراحت'**
-  String get metricRestingHeartRate;
 
   /// No description provided for @metricSleep.
   ///

@@ -959,9 +959,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get dashCompSleep => 'خواب';
 
   @override
-  String get dashCompRestingHeartRate => 'ضربان قلب استراحت';
-
-  @override
   String get dashCompActivityBalance => 'تعادل فعالیت';
 
   @override
@@ -1180,9 +1177,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get metricSteps => 'قدم';
-
-  @override
-  String get metricRestingHeartRate => 'ضربان قلب در استراحت';
 
   @override
   String get metricSleep => 'خواب';

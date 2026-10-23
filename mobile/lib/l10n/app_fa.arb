@@ -416,7 +416,6 @@
     }
   },
   "dashCompSleep": "خواب",
-  "dashCompRestingHeartRate": "ضربان قلب استراحت",
   "dashCompActivityBalance": "تعادل فعالیت",
   "dashCompHrv": "HRV",
   "dashCompRecovery": "بازیابی",
@@ -488,7 +487,6 @@
   "reportDetailOpen": "مشاهده گزارش",
   "buttonCancel": "انصراف",
   "metricSteps": "قدم",
-  "metricRestingHeartRate": "ضربان قلب در استراحت",
   "metricSleep": "خواب",
   "connectedDevicesTitle": "دستگاه‌های متصل",
   "connectedIntroTitle": "داده‌های سلامت شما",
