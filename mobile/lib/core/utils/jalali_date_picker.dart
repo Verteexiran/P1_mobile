@@ -1,13 +1,12 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 import 'package:test_p1/core/utils/jalali_dates.dart';
 import 'package:test_p1/core/utils/persian_numbers.dart';
-import 'package:test_p1/design_system/tokens.dart';
 
 import 'package:shamsi_date/shamsi_date.dart';
 
-/// Shows a Jalali (Shamsi) date picker and returns the chosen date as a
-/// Gregorian UTC [DateTime] at midnight. Returns null on cancel.
+const List<String> _weekdayShort = <String>['Ø´', 'ÛŒ', 'Ø¯', 'Ø³', 'Ú†', 'Ù¾', 'Ø¬'];
+
 Future<DateTime?> showJalaliDatePicker({
   required BuildContext context,
   DateTime? initialDate,
@@ -22,7 +21,7 @@ Future<DateTime?> showJalaliDatePicker({
   if (seed.isAfter(effectiveLast)) seed = effectiveLast;
   if (seed.isBefore(effectiveFirst)) seed = effectiveFirst;
 
-  Jalali initialJalali = JalaliDates.gregorianToJalali(seed.toUtc());
+  final Jalali initialJalali = JalaliDates.gregorianToJalali(seed.toUtc());
   return showDialog<DateTime>(
     context: context,
     builder: (BuildContext context) {
@@ -30,6 +29,8 @@ Future<DateTime?> showJalaliDatePicker({
         initial: initialJalali,
         firstYear: JalaliDates.gregorianToJalali(effectiveFirst.toUtc()).year,
         lastYear: JalaliDates.gregorianToJalali(effectiveLast.toUtc()).year,
+        firstDate: effectiveFirst,
+        lastDate: effectiveLast,
       );
     },
   );
@@ -40,11 +41,15 @@ class _JalaliDatePickerDialog extends StatefulWidget {
     required this.initial,
     required this.firstYear,
     required this.lastYear,
+    required this.firstDate,
+    required this.lastDate,
   });
 
   final Jalali initial;
   final int firstYear;
   final int lastYear;
+  final DateTime firstDate;
+  final DateTime lastDate;
 
   @override
   State<_JalaliDatePickerDialog> createState() =>
@@ -54,100 +59,146 @@ class _JalaliDatePickerDialog extends StatefulWidget {
 class _JalaliDatePickerDialogState extends State<_JalaliDatePickerDialog> {
   late int _year;
   late int _month;
-  late int _day;
 
   @override
   void initState() {
     super.initState();
     _year = widget.initial.year;
     _month = widget.initial.month;
-    _day = widget.initial.day;
+  }
+
+  bool _inRange(int day) {
+    final DateTime g = JalaliDates.jalaliToGregorian(_year, _month, day);
+    return !g.isBefore(widget.firstDate.toUtc()) &&
+        !g.isAfter(widget.lastDate.toUtc());
+  }
+
+  void _changeMonth(int delta) {
+    int y = _year;
+    int m = _month + delta;
+    while (m < 1) {
+      m += 12;
+      y -= 1;
+    }
+    while (m > 12) {
+      m -= 12;
+      y += 1;
+    }
+    if (y < widget.firstYear || y > widget.lastYear) return;
+    setState(() {
+      _year = y;
+      _month = m;
+    });
   }
 
   int _daysInMonth(int year, int month) {
-    // Jalali month lengths: first 6 months 31, next 5 30, last 29/30.
     if (month <= 6) return 31;
     if (month <= 11) return 30;
-    // Esfand
     final bool leap = Jalali(year, 1, 1).isLeapYear();
     return leap ? 30 : 29;
   }
 
+  int _leadingEmptyCells() {
+    final Jalali first = Jalali(_year, _month, 1);
+    return first.weekDay - 1;
+  }
+
   @override
   Widget build(BuildContext context) {
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final int dim = _daysInMonth(_year, _month);
-    if (_day > dim) _day = dim;
-
-    final List<DropdownMenuItem<int>> years = <DropdownMenuItem<int>>[
-      for (int y = widget.firstYear; y <= widget.lastYear; y++)
-        DropdownMenuItem<int>(
-          value: y,
-          child: Text(PersianNumbers.toPersian(y.toString())),
-        ),
-    ];
-    final List<DropdownMenuItem<int>> months = <DropdownMenuItem<int>>[
-      for (int m = 1; m <= 12; m++)
-        DropdownMenuItem<int>(
-          value: m,
-          child: Text(
-            PersianNumbers.toPersian(Jalali(_year, m, 1).formatter.mN),
-          ),
-        ),
-    ];
-    final List<DropdownMenuItem<int>> days = <DropdownMenuItem<int>>[
-      for (int d = 1; d <= dim; d++)
-        DropdownMenuItem<int>(
-          value: d,
-          child: Text(PersianNumbers.toPersian(d.toString())),
-        ),
-    ];
+    final int leading = _leadingEmptyCells();
+    final int totalCells = leading + dim;
+    final int rows = (totalCells / 7).ceil();
+    final int cellCount = rows * 7;
 
     return AlertDialog(
-      backgroundColor: isDark
-          ? context.tokens.surfaceElevated
-          : context.tokens.surfaceElevated,
-      title: const Icon(Icons.calendar_today),
-      content: Row(
-        children: <Widget>[
-          Expanded(
-            child: DropdownButton<int>(
-              value: _year,
-              items: years,
-              onChanged: (int? v) => setState(() => _year = v ?? _year),
+      content: SizedBox(
+        width: 320,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            Row(
+              children: <Widget>[
+                IconButton(
+                  icon: const Icon(Icons.chevron_right),
+                  onPressed: () => _changeMonth(-1),
+                ),
+                Expanded(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      PersianNumbers.toPersian(
+                        "${Jalali(_year, _month, 1).formatter.mN} $_year",
+                      ),
+                      maxLines: 1,
+                      style: const TextStyle(fontSize: 16),
+                    ),
+                  ),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.chevron_left),
+                  onPressed: () => _changeMonth(1),
+                ),
+              ],
             ),
-          ),
-          const SizedBox(width: AppSpacing.sm),
-          Expanded(
-            child: DropdownButton<int>(
-              value: _month,
-              items: months,
-              onChanged: (int? v) => setState(() => _month = v ?? _month),
+            Row(
+              children: <Widget>[
+                for (final String w in _weekdayShort)
+                  Expanded(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        w,
+                        maxLines: 1,
+                        style: const TextStyle(fontSize: 14),
+                      ),
+                    ),
+                  ),
+              ],
             ),
-          ),
-          const SizedBox(width: AppSpacing.sm),
-          Expanded(
-            child: DropdownButton<int>(
-              value: _day,
-              items: days,
-              onChanged: (int? v) => setState(() => _day = v ?? _day),
+            GridView.count(
+              crossAxisCount: 7,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              children: <Widget>[
+                for (int i = 0; i < cellCount; i++)
+                  if (i < leading || i >= leading + dim)
+                    const SizedBox.shrink()
+                  else
+                    Builder(
+                      builder: (BuildContext context) {
+                        final int day = i - leading + 1;
+                        final bool enabled = _inRange(day);
+                        return InkWell(
+                          onTap: enabled
+                              ? () {
+                                  Navigator.of(context).pop(
+                                    JalaliDates.jalaliToGregorian(
+                                      _year,
+                                      _month,
+                                      day,
+                                    ),
+                                  );
+                                }
+                              : null,
+                          child: Center(
+                            child: Text(
+                              PersianNumbers.toPersian(day.toString()),
+                              maxLines: 1,
+                              style: TextStyle(
+                                fontSize: 14,
+                                color: enabled ? null : Colors.grey,
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+              ],
             ),
-          ),
-        ],
+          ],
+        ),
       ),
-      actions: <Widget>[
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: const Icon(Icons.close),
-        ),
-        TextButton(
-          onPressed: () {
-            Navigator.of(context)
-                .pop(JalaliDates.jalaliToGregorian(_year, _month, _day));
-          },
-          child: const Icon(Icons.check),
-        ),
-      ],
     );
   }
 }
