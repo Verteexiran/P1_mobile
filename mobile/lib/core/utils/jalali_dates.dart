@@ -1,4 +1,4 @@
-import 'package:shamsi_date/shamsi_date.dart';
+﻿import 'package:shamsi_date/shamsi_date.dart';
 
 import 'persian_numbers.dart';
 
@@ -9,7 +9,7 @@ import 'persian_numbers.dart';
 class JalaliDates {
   const JalaliDates._();
 
-  /// Formats [utc] as a Jalali date, e.g. `۱۴۰۴/۰۷/۱۴`.
+  /// Formats [utc] as a Jalali date, e.g. `Û±Û´Û°Û´/Û°Û·/Û±Û´`.
   static String date(DateTime utc) {
     final Jalali jalali = Jalali.fromDateTime(utc.toLocal());
     final StringBuffer out = StringBuffer()
@@ -22,7 +22,7 @@ class JalaliDates {
   }
 
   /// Formats [utc] as a Jalali date with a Persian month name and weekday,
-  /// e.g. `شنبه ۱۴ مهر ۱۴۰۴`.
+  /// e.g. `Ø´Ù†Ø¨Ù‡ Û±Û´ Ù…Ù‡Ø± Û±Û´Û°Û´`.
   static String long(DateTime utc) {
     final Jalali jalali = Jalali.fromDateTime(utc.toLocal());
     final String text =
@@ -31,7 +31,7 @@ class JalaliDates {
     return PersianNumbers.toPersian(text);
   }
 
-  /// Formats [utc] as a Jalali date and 24-hour time, e.g. `۱۴۰۴/۰۷/۱۴ ۰۹:۳۰`.
+  /// Formats [utc] as a Jalali date and 24-hour time, e.g. `Û±Û´Û°Û´/Û°Û·/Û±Û´ Û°Û¹:Û³Û°`.
   static String dateTime(DateTime utc) {
     final Jalali jalali = Jalali.fromDateTime(utc.toLocal());
     final StringBuffer out = StringBuffer()
@@ -73,4 +73,15 @@ class JalaliDates {
 
   /// Alias for [gregorianToJalali].
   static Jalali toJalali(DateTime utc) => gregorianToJalali(utc);
+
+  /// Farsi weekday labels, Saturday..Friday.
+  static const List<String> weekdayLabels = <String>[
+    'شنبه',
+    'یکشنبه',
+    'دوشنبه',
+    'سه‌شنبه',
+    'چهارشنبه',
+    'پنج‌شنبه',
+    'جمعه',
+  ];
 }

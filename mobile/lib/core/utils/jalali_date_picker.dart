@@ -1,11 +1,9 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 import 'package:test_p1/core/utils/jalali_dates.dart';
 import 'package:test_p1/core/utils/persian_numbers.dart';
 
 import 'package:shamsi_date/shamsi_date.dart';
-
-const List<String> _weekdayShort = <String>['Ø´', 'ÛŒ', 'Ø¯', 'Ø³', 'Ú†', 'Ù¾', 'Ø¬'];
 
 Future<DateTime?> showJalaliDatePicker({
   required BuildContext context,
@@ -143,7 +141,7 @@ class _JalaliDatePickerDialogState extends State<_JalaliDatePickerDialog> {
             ),
             Row(
               children: <Widget>[
-                for (final String w in _weekdayShort)
+                for (final String w in JalaliDates.weekdayLabels)
                   Expanded(
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
