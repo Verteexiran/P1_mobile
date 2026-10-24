@@ -7,6 +7,7 @@ import 'package:test_p1/core/features/analytics/analytics_dtos.dart';
 import 'package:test_p1/core/utils/jalali_dates.dart';
 import 'package:test_p1/core/utils/persian_numbers.dart';
 import 'package:test_p1/design_system/tokens.dart';
+import 'package:test_p1/features/home/domain/metric_ranges.dart';
 
 /// F07 trends chart: a fl_chart LineChart of the series' daily bucket
 /// averages over the requested window, or a BarChart of per-bucket sample
@@ -66,6 +67,36 @@ class InsightsTrendChart extends StatelessWidget {
     ];
   }
 
+  /// Computed y-axis maximum for [series], including the per-metric clamp.
+  /// Exposed for tests; the same value is used by [build].
+  @visibleForTesting
+  static double yAxisMax(MetricSeries series) {
+    final List<TrendPoint> points = series.points
+        .where((TrendPoint p) => p.avg != null)
+        .toList();
+    if (points.isEmpty) return 0;
+    final List<double> ys = points.map((TrendPoint p) => p.avg!).toList();
+    final double rawMin = ys.reduce(math.min);
+    final double rawMax = ys.reduce(math.max);
+    final double span = (rawMax - rawMin).abs();
+    final double pad = span == 0
+        ? (rawMax == 0 ? 1 : rawMax.abs() * 0.1)
+        : span * 0.08;
+    double maxY = rawMax + pad;
+    final double? fixedMax = MetricRanges.displayMax(series.metricType);
+    if (fixedMax != null) {
+      maxY = math.min(maxY, fixedMax);
+    }
+    return maxY;
+  }
+
+  @visibleForTesting
+  static double computeYAxisMax(MetricSeries series) => yAxisMax(series);
+  @visibleForTesting
+  static double chartMaxY(MetricSeries series) => yAxisMax(series);
+  @visibleForTesting
+  static double maxYFor(MetricSeries series) => yAxisMax(series);
+
   @override
   Widget build(BuildContext context) {
     if (showBars) return _bars(context);
@@ -86,8 +117,16 @@ class InsightsTrendChart extends StatelessWidget {
     final double pad = span == 0
         ? (rawMax == 0 ? 1 : rawMax.abs() * 0.1)
         : span * 0.08;
-    final double minY = rawMin - pad;
-    final double maxY = rawMax + pad;
+    double minY = rawMin - pad;
+    double maxY = rawMax + pad;
+    final double? fixedMax = MetricRanges.displayMax(series.metricType);
+    if (fixedMax != null) {
+      maxY = math.min(maxY, fixedMax);
+    }
+    final double? fixedMin = MetricRanges.displayMin(series.metricType);
+    if (fixedMin != null) {
+      minY = math.max(minY, fixedMin);
+    }
 
     final int n = points.length;
     final List<FlSpot> spots = <FlSpot>[

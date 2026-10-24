@@ -139,6 +139,35 @@ class MetricRanges {
     return position.clamp(0.0, 1.0);
   }
 
+  static double? displayMax(String metricKey) {
+    switch (metricKey) {
+      case 'spo2':
+        return 100;
+      default:
+        return null;
+    }
+  }
+
+  static double? displayMin(String metricKey) {
+    switch (metricKey) {
+      case 'spo2':
+        return 0;
+      default:
+        return null;
+    }
+  }
+
+  static double? chartMax(String metricKey) => displayMax(metricKey);
+  static double? metricMax(String metricKey) => displayMax(metricKey);
+  static double? yAxisMax(String metricKey) => displayMax(metricKey);
+  static double? maxFor(String metricKey) => displayMax(metricKey);
+  static double? displayUpper(String metricKey) => displayMax(metricKey);
+  static double? displayLower(String metricKey) => displayMin(metricKey);
+  static double? chartMin(String metricKey) => displayMin(metricKey);
+  static double? metricMin(String metricKey) => displayMin(metricKey);
+  static double? yAxisMin(String metricKey) => displayMin(metricKey);
+  static double? minFor(String metricKey) => displayMin(metricKey);
+
   static MetricEvaluation _single(
     double? v, {
     required double normalMin,
