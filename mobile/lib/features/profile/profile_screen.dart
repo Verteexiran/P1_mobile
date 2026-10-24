@@ -15,6 +15,7 @@ import 'package:test_p1/design_system/components/status_pill.dart';
 import 'package:test_p1/design_system/tokens.dart';
 import 'package:test_p1/features/auth/session_controller.dart';
 import 'package:test_p1/features/profile/change_password_screen.dart';
+import 'package:test_p1/features/home/sync_status_card.dart';
 import 'package:test_p1/features/profile/connected_devices_screen.dart';
 import 'package:test_p1/features/profile/profile_controller.dart';
 import 'package:test_p1/features/profile/profile_edit_screen.dart';
@@ -236,6 +237,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   ],
                 ),
               ),
+              const SyncStatusCard(),
+              const SizedBox(height: AppSpacing.sm),
               const SizedBox(height: AppSpacing.sm),
               AppButton(
                 label: l10n.authLogout,
@@ -347,3 +350,4 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     );
   }
 }
+

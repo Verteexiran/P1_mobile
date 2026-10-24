@@ -12,7 +12,6 @@ import 'package:test_p1/design_system/tokens.dart';
 import 'package:test_p1/features/home/dashboard_controller.dart';
 import 'package:test_p1/features/home/latest_values_card.dart';
 import 'package:test_p1/features/home/readiness_card.dart';
-import 'package:test_p1/features/home/sync_status_card.dart';
 import 'package:test_p1/features/insights/insight_trend_controller.dart';
 import 'package:test_p1/l10n/l10n.dart';
 
@@ -79,7 +78,6 @@ class HomeScreen extends ConsumerWidget {
                   _openMetricInsights(context, ref, metricKey),
             ),
             const SizedBox(height: AppSpacing.sm),
-            const SyncStatusCard(),
             const SizedBox(height: AppSpacing.sm),
             AppButton(
               label: l.syncDevice,
