@@ -386,7 +386,7 @@ class _Body extends StatelessWidget {
             SizedBox(
               height: AppSizes.buttonMinHeight,
               child: ElevatedButton(
-                onPressed: onSave,
+                onPressed: st.saving ? null : onSave,
                 child: Text(l.recordsSave),
               ),
             ),
