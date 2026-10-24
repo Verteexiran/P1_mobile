@@ -5,10 +5,10 @@ import 'package:go_router/go_router.dart';
 
 import 'package:test_p1/app/constants.dart';
 import 'package:test_p1/core/features/reports/report_dtos.dart';
+import 'package:test_p1/core/utils/jalali_date_picker.dart';
 import 'package:test_p1/core/utils/jalali_dates.dart';
 import 'package:test_p1/design_system/components/app_button.dart';
 import 'package:test_p1/design_system/components/app_text_field.dart';
-import 'package:test_p1/design_system/theme.dart';
 import 'package:test_p1/design_system/tokens.dart';
 import 'package:test_p1/features/reports/new_report_draft.dart';
 import 'package:test_p1/features/reports/report_day_button.dart';
@@ -145,18 +145,11 @@ class _Range extends ConsumerWidget {
 
   Future<void> _pick(BuildContext context, WidgetRef ref, bool isStart) async {
     final DateTime now = DateTime.now();
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final DateTime? p = await showDatePicker(
+    final DateTime? p = await showJalaliDatePicker(
       context: context,
       initialDate: (isStart ? draft.start : draft.end) ?? now,
       firstDate: DateTime.utc(now.year - 2),
       lastDate: DateTime.utc(now.year, now.month, now.day),
-      builder: (BuildContext context, Widget? child) {
-        return Theme(
-          data: buildAppTheme(isDarkMode: isDark),
-          child: child ?? const SizedBox.shrink(),
-        );
-      },
     );
     if (p == null) return;
     if (isStart) {

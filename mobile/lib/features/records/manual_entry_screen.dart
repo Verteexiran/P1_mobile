@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:test_p1/core/utils/jalali_date_picker.dart';
 import 'package:test_p1/core/utils/jalali_dates.dart';
 import 'package:test_p1/design_system/components/app_scaffold.dart';
 import 'package:test_p1/design_system/components/app_text_field.dart';
@@ -112,18 +113,11 @@ class _ManualEntryScreenState extends ConsumerState<ManualEntryScreen> {
   }
 
   Future<void> _pickDate() async {
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final DateTime? picked = await showDatePicker(
+    final DateTime? picked = await showJalaliDatePicker(
       context: context,
       initialDate: _when,
       firstDate: DateTime(2000),
-      lastDate: DateTime.now().add(const Duration(days: 1)),
-      builder: (BuildContext context, Widget? child) {
-        return Theme(
-          data: buildAppTheme(isDarkMode: isDark),
-          child: child ?? const SizedBox.shrink(),
-        );
-      },
+      lastDate: DateTime.now(),
     );
     if (picked != null && mounted) {
       setState(() {

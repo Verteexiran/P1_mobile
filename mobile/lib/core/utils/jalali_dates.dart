@@ -53,4 +53,24 @@ class JalaliDates {
     final DateTime parsed = DateTime.parse(iso8601Utc);
     return withTime ? dateTime(parsed) : date(parsed);
   }
+
+  /// Converts a Jalali date to the Gregorian UTC DateTime used for storage.
+  static DateTime jalaliToGregorian(int year, int month, int day) {
+    return Jalali(year, month, day).toUtcDateTime();
+  }
+
+  /// Alias for [jalaliToGregorian].
+  static DateTime toGregorian(int year, int month, int day) =>
+      jalaliToGregorian(year, month, day);
+
+  /// Alias for [jalaliToGregorian].
+  static DateTime fromJalali(int year, int month, int day) =>
+      jalaliToGregorian(year, month, day);
+
+  /// Converts a Gregorian (or any) DateTime to its Jalali representation.
+  static Jalali gregorianToJalali(DateTime utc) =>
+      Jalali.fromDateTime(utc.toLocal());
+
+  /// Alias for [gregorianToJalali].
+  static Jalali toJalali(DateTime utc) => gregorianToJalali(utc);
 }
