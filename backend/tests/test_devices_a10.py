@@ -19,7 +19,22 @@ from app.repositories.health_source_repository import KNOWN_SOURCES, HealthSourc
 DEVICES_URL = "/api/v1/devices"
 SOURCES_URL = "/api/v1/devices/sources"
 
-DEVICE_KEYS = {"id", "name", "external_id", "source", "created_at", "updated_at"}
+DEVICE_KEYS = {
+    "id",
+    "name",
+    "external_id",
+    "kind",
+    "brand",
+    "platform",
+    "data_platform",
+    "model",
+    "status",
+    "connected_at",
+    "last_import_at",
+    "source",
+    "created_at",
+    "updated_at",
+}
 SOURCE_KEYS = {"id", "key", "display_name"}
 STATUS_KEYS = {"device_id", "status", "last_sync_at", "source_key", "message"}
 
@@ -278,3 +293,225 @@ def test_token_for_a_deleted_account_is_unauthorized(client):
     headers = {"Authorization": f"Bearer {create_access_token(999_999, 1)}"}
     assert client.get(DEVICES_URL, headers=headers).status_code == 401
     assert _post(client, headers).status_code == 401
+
+
+# --- B1: kind, brand, data platform, status, last import ------------------
+
+
+def _post_full(client, headers, **fields):
+    body = {"source_key": "manual", **fields}
+    return client.post(DEVICES_URL, json=body, headers=headers)
+
+
+def test_register_phone_and_watch_store_b1_fields(client, db):
+    _, headers = _register(client, "b1phone@example.com")
+    phone = _post_full(
+        client,
+        headers,
+        name="Pixel 9",
+        external_id="px-1",
+        kind="phone",
+        platform="android",
+        data_platform="health_connect",
+        model="Pixel 9",
+        status="active",
+    ).json()
+    assert phone["kind"] == "phone"
+    assert phone["brand"] is None
+    assert phone["platform"] == "android"
+    assert phone["data_platform"] == "health_connect"
+    assert phone["model"] == "Pixel 9"
+    assert phone["status"] == "active"
+    assert phone["connected_at"] is not None
+    assert phone["last_import_at"] is None
+
+    watch = _post_full(
+        client,
+        headers,
+        name="Galaxy Watch 6",
+        external_id="gw-1",
+        kind="watch",
+        brand="samsung",
+        platform="android",
+        data_platform="health_connect",
+        model="Galaxy Watch 6",
+        status="active",
+    ).json()
+    assert watch["kind"] == "watch"
+    assert watch["brand"] == "samsung"
+    assert watch["platform"] == "android"
+    assert watch["data_platform"] == "health_connect"
+    assert watch["model"] == "Galaxy Watch 6"
+    assert watch["id"] != phone["id"]
+
+
+def test_register_same_watch_identity_returns_same_row(client):
+    _, headers = _register(client, "b1upsert@example.com")
+    first = _post_full(
+        client,
+        headers,
+        name="Galaxy Watch 6",
+        external_id="gw-1",
+        kind="watch",
+        brand="samsung",
+        platform="android",
+        data_platform="health_connect",
+        model="Galaxy Watch 6",
+        status="active",
+    ).json()
+    second = _post_full(
+        client,
+        headers,
+        name="Galaxy Watch 6",
+        external_id="gw-1",
+        kind="watch",
+        brand="samsung",
+        platform="android",
+        data_platform="health_connect",
+        model="Galaxy Watch 6",
+        status="active",
+    ).json()
+    assert second["id"] == first["id"]
+    assert second["status"] == "active"
+
+
+def test_register_invalid_brand_rejected(client):
+    _, headers = _register(client, "b1bad@example.com")
+    response = _post_full(
+        client,
+        headers,
+        name="Watch",
+        external_id="w-1",
+        kind="watch",
+        brand="notabrand",
+        platform="android",
+        data_platform="health_connect",
+    )
+    assert response.status_code == 422, response.text
+    assert response.json()["error"]["code"] == "validation_error"
+
+
+def test_register_invalid_kind_rejected(client):
+    _, headers = _register(client, "b1badkind@example.com")
+    response = _post_full(
+        client,
+        headers,
+        name="Watch",
+        external_id="w-1",
+        kind="tablet",
+        brand="samsung",
+        platform="android",
+        data_platform="health_connect",
+    )
+    assert response.status_code == 422, response.text
+    assert response.json()["error"]["code"] == "validation_error"
+
+
+def test_register_invalid_platform_rejected(client):
+    _, headers = _register(client, "b1badplatform@example.com")
+    response = _post_full(
+        client,
+        headers,
+        name="Watch",
+        external_id="w-1",
+        kind="watch",
+        brand="samsung",
+        platform="windows",
+        data_platform="health_connect",
+    )
+    assert response.status_code == 422, response.text
+    assert response.json()["error"]["code"] == "validation_error"
+
+
+def test_patch_disconnect_keeps_record(client, db):
+    _, headers = _register(client, "b1patch@example.com")
+    device = _post_full(
+        client,
+        headers,
+        name="Pixel 9",
+        external_id="px-1",
+        kind="phone",
+        platform="android",
+        data_platform="health_connect",
+        model="Pixel 9",
+        status="active",
+    ).json()
+    response = client.patch(
+        f"{DEVICES_URL}/{device['id']}",
+        json={"status": "disconnected"},
+        headers=headers,
+    )
+    assert response.status_code == 200, response.text
+    payload = response.json()
+    assert payload["status"] == "disconnected"
+    assert payload["id"] == device["id"]
+    row = db.scalar(
+        select(Device).where(Device.id == device["id"], Device.user_id == _user_id(db, "b1patch@example.com"))
+    )
+    assert row is not None
+
+
+def test_patch_last_import_at(client):
+    _, headers = _register(client, "b1import@example.com")
+    device = _post_full(
+        client,
+        headers,
+        name="Pixel 9",
+        external_id="px-1",
+        kind="phone",
+        platform="android",
+        data_platform="health_connect",
+        model="Pixel 9",
+        status="active",
+    ).json()
+    when = "2026-10-25T10:30:00Z"
+    response = client.patch(
+        f"{DEVICES_URL}/{device['id']}",
+        json={"last_import_at": when},
+        headers=headers,
+    )
+    assert response.status_code == 200, response.text
+    assert response.json()["last_import_at"] == "2026-10-25T10:30:00"
+
+
+def test_old_register_call_still_works(client):
+    _, headers = _register(client, "b1old@example.com")
+    response = _post(client, headers, name="Pixel 9", external_id="px-1")
+    assert response.status_code == 201, response.text
+    payload = response.json()
+    assert payload["kind"] is None
+    assert payload["brand"] is None
+    assert payload["platform"] is None
+    assert payload["data_platform"] is None
+    assert payload["status"] == "active"
+    assert payload["connected_at"] is not None
+
+
+def test_devices_isolated_per_user(client):
+    _, headers_a = _register(client, "isolated_a@example.com")
+    _, headers_b = _register(client, "isolated_b@example.com")
+    dev_a = _post_full(
+        client,
+        headers_a,
+        name="Pixel 9",
+        external_id="px-1",
+        kind="phone",
+        platform="android",
+        data_platform="health_connect",
+        model="Pixel 9",
+    ).json()
+    dev_b = _post_full(
+        client,
+        headers_b,
+        name="Pixel 9",
+        external_id="px-1",
+        kind="phone",
+        platform="android",
+        data_platform="health_connect",
+        model="Pixel 9",
+    ).json()
+    items_a = client.get(DEVICES_URL, headers=headers_a).json()["items"]
+    items_b = client.get(DEVICES_URL, headers=headers_b).json()["items"]
+    assert len(items_a) == 1 and items_a[0]["id"] == dev_a["id"]
+    assert len(items_b) == 1 and items_b[0]["id"] == dev_b["id"]
+    assert client.get(f"{DEVICES_URL}/{dev_b['id']}", headers=headers_a).status_code == 404

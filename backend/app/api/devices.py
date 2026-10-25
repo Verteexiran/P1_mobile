@@ -6,9 +6,10 @@ thin adapters that pass ``user_id`` to ``DeviceService``. No vendor
 logic lives here: every source reduces to a stable ``source_key``.
 """
 
+from datetime import datetime
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Path, Query, Response, status
+from fastapi import APIRouter, Body, Depends, Path, Query, Response, status
 from sqlalchemy.orm import Session as DbSession
 
 from app.api.deps import require_user
@@ -45,23 +46,69 @@ DEVICE_RESPONSES: dict[int, dict[str, object]] = {
     summary="Register a device",
     description=(
         "Registers the calling device under a health source. Re-registering "
-        "the same external_id for the same user is idempotent (returns the "
-        "existing device)."
+        "the same identity for the same user is idempotent (returns the "
+        "existing device). Identity is ``(user_id, kind, brand, data_platform)`` "
+        "when ``kind`` is provided, otherwise the existing ``external_id`` rule."
     ),
     responses={**DEVICE_RESPONSES, **CONFLICT},
 )
 def register_device(
-    current_user: UserDep, payload: DeviceRegisterRequest, db: DbDep, response: Response
+    current_user: UserDep,
+    payload: DeviceRegisterRequest,
+    db: DbDep,
+    response: Response,
 ) -> DeviceRead:
     read, created = DeviceService(db).register(
         user_id=current_user,
         name=payload.name,
         external_id=payload.external_id,
         source_key=payload.source_key,
+        kind=payload.kind,
+        brand=payload.brand,
+        platform=payload.platform,
+        data_platform=payload.data_platform,
+        model=payload.model,
+        status=payload.status,
     )
     if not created:
         response.status_code = status.HTTP_200_OK
     return read
+
+
+@router.patch(
+    "/{device_id}",
+    response_model=DeviceRead,
+    summary="Update a device",
+    description=(
+        "Partially updates a device owned by the authenticated user. Accepts "
+        "``status`` (active | disconnected) and/or ``last_import_at`` "
+        "(UTC ISO-8601). Disconnecting sets status ``disconnected`` and never "
+        "deletes records."
+    ),
+    responses={**DEVICE_RESPONSES, **NOT_FOUND, **CONFLICT},
+)
+def patch_device(
+    current_user: UserDep,
+    device_id: Annotated[int, Path(description="Server id of the device.")],
+    payload: Annotated[dict, Body(description="Fields to update: status and/or last_import_at.")],
+    db: DbDep,
+) -> DeviceRead:
+    status_value = payload.get("status")
+    last_import_at = payload.get("last_import_at")
+    # Convert ISO-8601 string to datetime if needed
+    if last_import_at is not None and isinstance(last_import_at, str):
+        last_import_at = datetime.fromisoformat(last_import_at)
+    service = DeviceService(db)
+    if status_value is not None:
+        return service.set_status(
+            user_id=current_user, device_id=device_id, status_value=status_value
+        )
+    if last_import_at is not None:
+        return service.set_last_import_at(
+            user_id=current_user, device_id=device_id, when=last_import_at
+        )
+    # Nothing to update: return the stored row unchanged.
+    return service.get_device(user_id=current_user, device_id=device_id)
 
 
 @router.get(

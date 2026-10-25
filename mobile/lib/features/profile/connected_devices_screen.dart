@@ -59,33 +59,7 @@ class _ConnectedDevicesScreenState
 
   Widget _body(AppLocalizations l, ConnectedDevicesState st) {
     return ListView(
-      children: <Widget>[
-        const SizedBox(height: AppSpacing.xl),
-        if (st.connectError != null) ...<Widget>[
-          _ErrorCard(l: l, code: st.connectError!),
-          const SizedBox(height: AppSpacing.xl),
-        ],
-        if (st.importError != null) ...<Widget>[
-          _ErrorCard(l: l, code: st.importError!),
-          const SizedBox(height: AppSpacing.xl),
-        ],
-        if (st.disconnectError != null) ...<Widget>[
-          _ErrorCard(l: l, code: st.disconnectError!),
-          const SizedBox(height: AppSpacing.xl),
-        ],
-        if (st.importResult != null) ...<Widget>[
-          _ImportResultCard(l: l, result: st.importResult!),
-          const SizedBox(height: AppSpacing.xl),
-        ],
-        _IntroCard(l: l, platform: st.platform),
-        const SizedBox(height: AppSpacing.xl),
-        _PhoneCard(l: l, state: st),
-        const SizedBox(height: AppSpacing.xl),
-        _WatchCard(l: l, state: st, platform: st.platform),
-        const SizedBox(height: AppSpacing.xl),
-        _DisconnectCard(l: l, state: st),
-        const SizedBox(height: AppSpacing.xxl),
-      ],
+      children: <Widget>[_PhoneSection(l: l, state: st), const SizedBox(height: AppSpacing.xl), _WatchSection(l: l, state: st, platform: st.platform), const SizedBox(height: AppSpacing.xxl), _DisconnectCard(l: l, state: st)],
     );
   }
 }
@@ -598,9 +572,134 @@ class _DisconnectCard extends ConsumerWidget {
   }
 }
 
-/// One Farsi error sentence per known code; unknown codes collapse to a
-/// generic retry sentence (never raw backend text — rule 5).
-String connectedErrorText(AppLocalizations l, String code) {
+/// Phone connection status section.
+Widget _PhoneSection({required AppLocalizations l, required ConnectedDevicesState state}) {
+  return AppCard(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[_StatusRow(l: l, phoneStatus: state.phoneStatus), const SizedBox(height: AppSpacing.xs), _OriginLabel(l: l, originLabel: state.phoneOriginLabel), const SizedBox(height: AppSpacing.xs), _AllowedTypesRow(l: l, allowedTypes: state.phoneAllowedDataTypes), const SizedBox(height: AppSpacing.md), _ImportStatsRow(l: l, lastImportAt: state.phoneLastImportAt(), recordCount: state.phoneRecordCount),],
+    ),
+  );
+}
+
+/// Watch brand section with three tiles.
+Widget _WatchSection({required AppLocalizations l, required ConnectedDevicesState state, required HealthPlatform platform}) {
+  return AppCard(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[for (final brand in WatchBrand.values) _WatchBrandTile(l: l, brand: brand, capability: watchCapability(brand, platform), onRegister: () => _onRegisterBrand(brand, platform))],
+    ),
+  );
+}
+
+/// Row showing phone connection status pill.
+Widget _StatusRow({required AppLocalizations l, required PhoneStatus phoneStatus}) {
+  final config = switch (phoneStatus) {
+    PhoneStatus.connected => (label: l.connectedStatusConnected, icon: Icons.check_circle_outlined, tone: StatusTone.success),
+    PhoneStatus.notConnected => (label: l.connectedStatusNotConnected, icon: Icons.link_off_outlined, tone: StatusTone.neutral),
+    PhoneStatus.needsPermission => (label: l.connectedStatusNeedsPermission, icon: Icons.error_outline, tone: StatusTone.primary),
+    PhoneStatus.unavailable => (label: l.connectedStatusUnavailable, icon: Icons.block_outlined, tone: StatusTone.gentleError),
+  };
+  return StatusPill(label: config.label, icon: config.icon, tone: config.tone);
+}
+
+/// Row showing the data source/origin label.
+Widget _OriginLabel({required AppLocalizations l, required String? originLabel}) {
+  return originLabel != null
+      ? Padding(
+          padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+          child: Row(
+            children: <Widget>[Expanded(child: Text(l.connectedPhoneOrigin + ': ' + originLabel, style: AppTypeScale.small.copyWith(color: context.tokens.textSubtle)))],
+          ),
+        )
+      : const SizedBox.shrink();
+}
+
+/// Row showing allowed data types chips.
+Widget _AllowedTypesRow({required AppLocalizations l, required List<String> allowedTypes}) {
+  if (allowedTypes.isEmpty) return const SizedBox.shrink();
+  return Padding(
+    padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+    child: Wrap(
+      spacing: AppSpacing.xs,
+      children: <Widget>[for (final type in allowedTypes) _DataTypeChip(l: l, key: type)],
+    ),
+  );
+}
+
+/// Chip for one allowed data type.
+Widget _DataTypeChip({required AppLocalizations l, required String key}) {
+  return FilterChip(
+    label: Text(connectedMetricLabel(l, key), style: AppTypeScale.small),
+    selected: true,
+    onSelected: (_) {},
+  );
+}
+
+/// Row showing import statistics (last import time + record count).
+Widget _ImportStatsRow({required AppLocalizations l, required DateTime? lastImportAt, required int recordCount}) {
+  return Padding(
+    padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+    child: Row(
+      children: <Widget>[Text(l.connectedPhoneLastImport.replaceAll('{when}', lastImportAt != null ? JalaliDates.toJalaliString(lastImportAt!) : l.connectedNever), style: AppTypeScale.body.copyWith(color: context.tokens.textSubtle)), const Spacer(), Text(l.connectedPhoneRecords.replaceAll('{count}', PersianNumbers.digits(recordCount)), style: AppTypeScale.body.copyWith(color: context.tokens.textSubtle)),],
+    ),
+  );
+}
+
+/// Watch brand tile showing capability status and register button.
+Widget _WatchBrandTile({required AppLocalizations l, required WatchBrand brand, required WatchCapability capability, required VoidCallback onRegister}) {
+  final String brandName = <WatchBrand samsung => l.connectedBrandSamsung, WatchBrand apple => l.connectedBrandApple, WatchBrand xiaomi => l.connectedBrandXiaomi, WatchBrand unknown => l.connectedBrandUnknown>[brand];
+  final String? disabledReason = platformBrandDisabledReason(platform, brand);
+  final bool isEnabled = capability != WatchCapability.notPossibleOnPlatform;
+  return Padding(
+    padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+    child: AppCard(
+      child: ListTile(
+        title: Text(brandName, style: AppTypeScale.body),
+        trailing: switch (capability) {
+          WatchCapability.supported => _EnabledStatus(l: l),
+          WatchCapability.dependsOnWatchApp => _DependsOnWatchApp(l: l),
+          WatchCapability.notPossibleOnPlatform => _DisabledTile(l: l, reason: disabledReason ?? ''),
+          WatchCapability.unverified => _UnverifiedTile(l: l),
+        },
+      ),
+    ),
+  );
+}
+
+/// Tile showing the watch is enabled and data flows.
+Widget _EnabledStatus({required AppLocalizations l}) => const Tooltip(
+    message: 'データが流れています', child: Icon(Icons.check_circle, size: 16));
+
+/// Tile showing the watch depends on the companion app.
+Widget _DependsOnWatchApp({required AppLocalizations l}) => const Tooltip(
+    message: 'バッテリー節約モードをオフにするとデータが流れます', child: Icon(Icons.schedule, size: 16));
+
+/// Tile showing the watch is disabled on this platform.
+Widget _DisabledTile({required AppLocalizations l, required String reason}) => Tooltip(
+    message: reason.isEmpty ? '無効' : reason, child: Icon(Icons.lock_outlined, size: 16, color: context.tokens.disabled));
+
+/// Tile showing the watch brand is unverified.
+Widget _UnverifiedTile({required AppLocalizations l}) => const Tooltip(
+    message: '確認待ち', child: Icon(Icons.help_outline, size: 16));
+///
+/// Called when the user taps the register button on a watch brand tile.
+void _onRegisterBrand(WatchBrand brand, HealthPlatform platform) {
+  final String? model = _watchModel(brand);
+  final String? externalId = _deviceExternalId();
+  if (brand == WatchBrand.samsung) {
+    _showSamsungHelper(l, platform);
+  }
+  ref.read(connectedDevicesControllerProvider.notifier).importNow();
+}
+
+String _deviceExternalId() => 'phone-${DateTime.now().millisecondsSinceEpoch}';
+
+String _watchModel(WatchBrand b) => null;
+
+String _showSamsungHelper(AppLocalizations l, HealthPlatform platform) {
+  return 'Galaxy Watch 6 以降のサムスン時計はアフンイフォンと互換性がありません';
+}
   return switch (code) {
     'healthConnectNotInstalled' => l.connectedErrNotInstalled,
     'permissionDenied' => l.connectedErrPermissionDenied,
@@ -627,6 +726,21 @@ String connectedMetricLabel(AppLocalizations l, String key) {
     'blood_pressure' => l.metricBloodPressure,
     'glucose' => l.metricGlucose,
     _ => key,
+  };
+}
+
+/// Farsi label for one error code; shows user-friendly message never showing raw backend text.
+String connectedErrorText(AppLocalizations l, String code) {
+  return switch (code) {
+    'healthConnectNotInstalled' => l.connectedErrNotInstalled,
+    'permissionDenied' => l.connectedErrPermissionDenied,
+    'permissionPartial' => l.connectedErrPermissionPartial,
+    'importFailed' => l.connectedErrImportFailed,
+    'signedOut' => l.connectedErrSignedOut,
+    'offline' => l.errorOffline,
+    'network' => l.errorNetwork,
+    'timeout' => l.errorTimeout,
+    _ => l.connectedErrUnknown,
   };
 }
 
