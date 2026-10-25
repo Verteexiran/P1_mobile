@@ -11,6 +11,9 @@ import 'package:test_p1/features/auth/login_screen.dart';
 import 'package:test_p1/features/auth/session_controller.dart';
 import 'package:test_p1/features/auth/welcome_screen.dart';
 import 'package:test_p1/features/onboarding/onboarding_store.dart';
+import 'package:test_p1/features/profile/profile_repository.dart';
+
+import 'fake_profile_repository.dart';
 
 /// Pumps the whole app with [router] installed.
 Future<void> pumpWithRouter(WidgetTester tester, GoRouter router) async {
@@ -108,6 +111,19 @@ void main() {
           // Signed-in boot must land on the tabs (F04 flag already set).
           onboardingStoreProvider.overrideWithValue(
             InMemoryOnboardingStore()..setCompletedSync(true),
+          ),
+          profileRepositoryProvider.overrideWithValue(
+            FakeProfileRepository(
+              initial: makeProfile(
+                name: 'Salar',
+                age: 30,
+                gender: 'male',
+                height: 175,
+                heightUnit: 'cm',
+                weight: 70,
+                weightUnit: 'kg',
+              ),
+            ),
           ),
         ],
       );

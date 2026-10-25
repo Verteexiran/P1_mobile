@@ -288,29 +288,7 @@ class _Body extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.sm),
             Text(
-              'شروع: ' +
-                  JalaliDates.dateTime(
-                    when
-                        .subtract(
-                          Duration(
-                            minutes:
-                                (int.tryParse(
-                                          PersianNumbers.toLatin(
-                                            hoursCtrl.text.trim(),
-                                          ),
-                                        ) ??
-                                        0) *
-                                    60 +
-                                (int.tryParse(
-                                      PersianNumbers.toLatin(
-                                        minutesCtrl.text.trim(),
-                                      ),
-                                    ) ??
-                                    0),
-                          ),
-                        )
-                        .toUtc(),
-                  ),
+              'شروع: ${JalaliDates.dateTime(when.subtract(Duration(minutes: (int.tryParse(PersianNumbers.toLatin(hoursCtrl.text.trim())) ?? 0) * 60 + (int.tryParse(PersianNumbers.toLatin(minutesCtrl.text.trim())) ?? 0))).toUtc())}',
               style: AppTypeScale.small,
             ),
             if (st.valueError != null) ...<Widget>[

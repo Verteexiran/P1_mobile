@@ -49,6 +49,14 @@ class Device(Base, TimestampMixin):
     )
     name: Mapped[str | None] = mapped_column(String(120), nullable=True)
     external_id: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    kind: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    brand: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    platform: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    data_platform: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    model: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    status: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    connected_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    last_import_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
     user: Mapped[User] = relationship("User", back_populates="devices")
     health_source: Mapped[HealthSource | None] = relationship(back_populates="devices")
@@ -58,6 +66,7 @@ class Device(Base, TimestampMixin):
         UniqueConstraint("user_id", "external_id", name="uq_devices_user_external"),
         Index("ix_devices_user_id", "user_id"),
         Index("ix_devices_source_id", "source_id"),
+        Index("ix_devices_kind_brand_data_platform", "kind", "brand", "data_platform"),
     )
 
 

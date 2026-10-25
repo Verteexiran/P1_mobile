@@ -619,7 +619,8 @@ def test_context_never_exposes_unrequested_metrics(client, db):
                 "metric_type": "glucose",
                 "value_num": 95.0,
                 "unit": "mg/dL",
-                "measured_at": datetime(2026, 10, 3, 9),
+                "measured_at": datetime(utc_today().year, utc_today().month, utc_today().day, 9)
+                - timedelta(days=1),
             }
         ],
     )
@@ -1149,8 +1150,12 @@ def test_the_backend_never_names_a_specific_model_or_runtime():
         "llamacpp",
     )
     app_root = Path(app.__file__).resolve().parent
+    providers_root = app_root / "services" / "ai_providers"
     offenders: list[str] = []
     for path in sorted(app_root.rglob("*.py")):
+        # ADR-0010 carve-out: this package is the ONE place vendors may be named.
+        if providers_root in path.parents or path == providers_root:
+            continue
         text = path.read_text(encoding="utf-8").lower()
         for name in forbidden:
             if name in text:

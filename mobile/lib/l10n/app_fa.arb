@@ -590,5 +590,9 @@
   "reportDeleteConfirmTitle": "حذف گزارش؟",
   "reportDeleteConfirmBody": "این گزارش از این گوشی حذف می‌شود.",
   "reportDeleteConfirm": "حذف",
-  "reportDeleteSemantic": "حذف گزارش"
+  "reportDeleteSemantic": "حذف گزارش",
+  "sleepStartLabel": "شروع خواب",
+  "sleepEndLabel": "پایان خواب",
+  "sleepDurationLabel": "مدت خواب",
+  "recordsErrorBadRange": "زمان پایان باید بعد از شروع باشد"
 }

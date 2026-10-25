@@ -97,3 +97,21 @@ class ProfileDto {
     return null;
   }
 }
+
+/// Returns true when every REQUIRED contract profile field is set.
+bool isProfileComplete(ProfileDto profile) {
+  final String? name = profile.name?.trim();
+  if (name == null || name.isEmpty) return false;
+  if (profile.age == null) return false;
+  if (profile.gender == null ||
+      !const <String>["female", "male"].contains(profile.gender)) {
+    return false;
+  }
+  if (profile.height == null || profile.heightUnit == null) return false;
+  if (profile.weight == null || profile.weightUnit == null) return false;
+  return true;
+}
+
+extension ProfileCompleteness on ProfileDto {
+  bool get isComplete => isProfileComplete(this);
+}

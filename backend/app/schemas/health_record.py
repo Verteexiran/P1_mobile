@@ -20,6 +20,8 @@ MANUAL_METRICS = (
     "weight",
     "spo2",
     "temperature",
+    "steps",
+    "sleep",
 )
 
 # Value slots: at least one must carry the measurement.
@@ -41,6 +43,28 @@ def _check_finite(value: float | None) -> float | None:
     if isinstance(value, bool) or not math.isfinite(value):
         raise ValueError("must be a finite number")
     return value
+
+
+def _check_metric_specific(values: dict[str, Any]) -> None:
+    """Metric-specific technical bounds for the two new backend metrics."""
+    metric_type = values.get("metric_type")
+    value_num = values.get("value_num")
+    if metric_type == "steps":
+        if value_num is None:
+            raise ValueError("steps requires value_num")
+        if isinstance(value_num, bool) or not isinstance(value_num, int | float):
+            raise ValueError("steps value_num must be a number")
+        if not float(value_num).is_integer():
+            raise ValueError("steps value_num must be an integer")
+        if value_num < 0 or value_num > 100000:
+            raise ValueError("steps value_num must be between 0 and 100000")
+    elif metric_type == "sleep":
+        if value_num is None:
+            raise ValueError("sleep requires value_num")
+        if isinstance(value_num, bool) or not isinstance(value_num, int | float):
+            raise ValueError("sleep value_num must be a number")
+        if value_num <= 0 or value_num > 1440:
+            raise ValueError("sleep value_num must be between 0 and 1440 minutes")
 
 
 def _check_has_value(values: dict[str, Any]) -> None:
@@ -76,6 +100,7 @@ class HealthRecordCreate(BaseModel):
     @model_validator(mode="after")
     def _value_required(self) -> "HealthRecordCreate":
         _check_has_value(self.__dict__)
+        _check_metric_specific(self.__dict__)
         return self
 
 
@@ -121,6 +146,7 @@ class HealthRecordCreateRequest(BaseModel):
     @model_validator(mode="after")
     def _value_required(self) -> "HealthRecordCreateRequest":
         _check_has_value(self.__dict__)
+        _check_metric_specific(self.__dict__)
         return self
 
 

@@ -39,11 +39,15 @@ def test_clean_sqlite_created_through_alembic_migration():
         rows = connection.execute("SELECT name FROM sqlite_master WHERE type='table'")
         tables = sorted(row[0] for row in rows)
         version = connection.execute("SELECT version_num FROM alembic_version").fetchone()[0]
+        device_columns = {
+            row[1] for row in connection.execute("PRAGMA table_info(devices)").fetchall()
+        }
     finally:
         connection.close()
     assert "users" in tables
     assert "health_records" in tables
-    assert version == "a8b7c6d5e4f3"  # A8 snapshot metadata on top of the A7 sync metadata
+    assert version == "b1c2d3e4f5a6"  # Latest migration: device metadata fields
+    assert {"kind", "brand", "platform", "data_platform", "last_import_at"} <= device_columns
 
 
 def test_user_insert_update_delete(db):

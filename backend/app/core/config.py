@@ -39,6 +39,15 @@ class Settings(BaseSettings):
     login_window_seconds: int = 900  # 15 minutes
     signup_max_per_hour: int = 5
 
+    # --- AI provider (ADR-0010) ----------------------------------------------
+    # Empty / "local" => local mode (phone generates). Any other value selects a
+    # server-side provider from app/services/ai_providers/.
+    ai_provider: str = ""
+    ai_provider_model: str | None = None
+    ai_provider_base_url: str | None = None
+    ai_provider_api_key: str | None = None
+    ai_provider_timeout_seconds: int = 30
+
     # Social identity verification (dev HMAC verifiers; production interfaces
     # are configured the same way — issuer/audience from environment).
     google_client_id: str = "dev-google-client-id"

@@ -197,6 +197,7 @@ class DeviceRegistrationRequest {
 
   /// `connected` or `disconnected`.
   final String? status;
+
   /// UTC ISO-8601 of the last successful import.
   final DateTime? lastImportAt;
 
@@ -210,7 +211,8 @@ class DeviceRegistrationRequest {
     if (dataPlatform != null) 'data_platform': dataPlatform,
     if (model != null) 'model': model,
     if (status != null) 'status': status,
-    if (lastImportAt != null) 'last_import_at': lastImportAt!.toUtc().toIso8601String(),
+    if (lastImportAt != null)
+      'last_import_at': lastImportAt!.toUtc().toIso8601String(),
   };
 }
 

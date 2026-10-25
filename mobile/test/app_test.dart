@@ -9,7 +9,10 @@ import 'package:test_p1/core/network/token_store.dart';
 import 'package:test_p1/design_system/tokens.dart';
 import 'package:test_p1/features/ai/ai_controller.dart';
 import 'package:test_p1/features/onboarding/onboarding_store.dart';
+import 'package:test_p1/features/profile/profile_repository.dart';
 import 'package:test_p1/l10n/l10n.dart';
+
+import 'fake_profile_repository.dart';
 
 /// Pumps the whole app with a signed-in session inside a fresh container.
 ///
@@ -27,6 +30,19 @@ Future<void> pumpApp(WidgetTester tester) async {
         tokenStoreProvider.overrideWithValue(tokens),
         onboardingStoreProvider.overrideWithValue(
           InMemoryOnboardingStore()..setCompletedSync(true),
+        ),
+        profileRepositoryProvider.overrideWithValue(
+          FakeProfileRepository(
+            initial: makeProfile(
+              name: 'آزمون',
+              age: 30,
+              gender: 'female',
+              height: 170,
+              heightUnit: 'cm',
+              weight: 70,
+              weightUnit: 'kg',
+            ),
+          ),
         ),
         aiChatControllerProvider.overrideWith(_FakeAiChatController.new),
       ],

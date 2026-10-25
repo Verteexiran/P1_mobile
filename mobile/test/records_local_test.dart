@@ -296,6 +296,200 @@ void main() {
     });
   });
 
+  group('applyServerRecord client_record_id re-link (F11)', () {
+    final DateTime recordedAt = DateTime.utc(2026, 1, 10, 8, 0, 0);
+
+    test('server-returned client_record_id matches existing local row: updates in place, no duplicate', () async {
+      await repo.create(
+        ownerKey: 'u',
+        clientRecordId: 'abc-123-4f05-manual-local',
+        metricType: 'heart_rate',
+        valueNum: 72,
+        unit: 'bpm',
+        measuredAtUtc: recordedAt,
+        sourceKey: 'manual',
+      );
+
+      final ApplyServerRecord result = await repo.applyServerRecord(
+        ownerKey: 'u',
+        serverId: 9001,
+        metricType: 'heart_rate',
+        valueNum: 72,
+        valueNumSecondary: null,
+        valueText: null,
+        unit: 'bpm',
+        measuredAtUtc: recordedAt,
+        sourceKey: 'manual',
+        sourceRecordId: null,
+        extra: null,
+        clientRecordId: 'abc-123-4f05-manual-local',
+        remoteCreatedAtUtc: recordedAt,
+        remoteUpdatedAtUtc: recordedAt,
+      );
+
+      expect(result, ApplyServerRecord.matchedOurs);
+
+      final RecordsPage page = await repo.list(ownerKey: 'u');
+      expect(page.items, hasLength(1));
+      expect(page.items.single.syncState, SyncState.synced);
+      expect(page.items.single.serverRecordId, 9001);
+      expect(page.items.single.clientRecordId, 'abc-123-4f05-manual-local');
+    });
+
+    test('server-returned client_record_id missing: falls back to dedup tuple (no regression)', () async {
+      await repo.create(
+        ownerKey: 'u',
+        clientRecordId: 'local-gen-id',
+        metricType: 'heart_rate',
+        valueNum: 72,
+        unit: 'bpm',
+        measuredAtUtc: recordedAt,
+        sourceKey: 'manual',
+        sourceRecordId: null,
+      );
+
+      final ApplyServerRecord result = await repo.applyServerRecord(
+        ownerKey: 'u',
+        serverId: 9002,
+        metricType: 'heart_rate',
+        valueNum: 72,
+        valueNumSecondary: null,
+        valueText: null,
+        unit: 'bpm',
+        measuredAtUtc: recordedAt,
+        sourceKey: 'manual',
+        sourceRecordId: null,
+        extra: null,
+        clientRecordId: null,
+        remoteCreatedAtUtc: recordedAt,
+        remoteUpdatedAtUtc: recordedAt,
+      );
+
+      expect(result, ApplyServerRecord.matchedOurs);
+
+      final RecordsPage page = await repo.list(ownerKey: 'u');
+      expect(page.items, hasLength(1));
+      expect(page.items.single.syncState, SyncState.synced);
+    });
+
+    test(
+      'server-returned client_record_id with no local match: inserts new row',
+      () async {
+        final ApplyServerRecord result = await repo.applyServerRecord(
+          ownerKey: 'u',
+          serverId: 9003,
+          metricType: 'heart_rate',
+          valueNum: 80,
+          valueNumSecondary: null,
+          valueText: null,
+          unit: 'bpm',
+          measuredAtUtc: recordedAt,
+          sourceKey: 'manual',
+          sourceRecordId: null,
+          extra: null,
+          clientRecordId: 'server-9003',
+          remoteCreatedAtUtc: recordedAt,
+          remoteUpdatedAtUtc: recordedAt,
+        );
+
+        expect(result, ApplyServerRecord.inserted);
+
+        final RecordsPage page = await repo.list(ownerKey: 'u');
+        expect(page.items, hasLength(1));
+        expect(page.items.single.clientRecordId, 'server-9003');
+        expect(page.items.single.serverRecordId, 9003);
+      },
+    );
+  });
+
+  group('v5 migration: collapse duplicate rows (F11)', () {
+    final DateTime at = DateTime.utc(2026, 1, 10, 8);
+
+    test(
+      'removes exact-content duplicates, keeps row with server_record_id',
+      () async {
+        await repo.create(
+          ownerKey: 'u',
+          clientRecordId: 'local-1',
+          metricType: 'heart_rate',
+          valueNum: 72,
+          unit: 'bpm',
+          measuredAtUtc: at,
+          sourceKey: 'manual',
+        );
+        await repo.create(
+          ownerKey: 'u',
+          clientRecordId: 'server-100',
+          metricType: 'heart_rate',
+          valueNum: 72,
+          unit: 'bpm',
+          measuredAtUtc: at,
+          sourceKey: 'manual',
+        );
+        await db.update(
+          LocalDatabase.tableRecords,
+          <String, Object?>{'server_record_id': 100, 'sync_state': 'synced'},
+          where: 'client_record_id = ?',
+          whereArgs: <Object?>['server-100'],
+        );
+
+        expect(await repo.count(ownerKey: 'u'), 2);
+
+        await LocalDatabase.onUpgrade(db, 4, 5);
+
+        final RecordsPage after = await repo.list(ownerKey: 'u');
+        expect(after.items, hasLength(1));
+        expect(after.items.single.serverRecordId, 100);
+        expect(after.items.single.syncState, SyncState.synced);
+      },
+    );
+
+    test('never deletes rows that differ in any content field', () async {
+      await repo.create(
+        ownerKey: 'u',
+        clientRecordId: 'a',
+        metricType: 'heart_rate',
+        valueNum: 72,
+        unit: 'bpm',
+        measuredAtUtc: at,
+        sourceKey: 'manual',
+      );
+      await repo.create(
+        ownerKey: 'u',
+        clientRecordId: 'b',
+        metricType: 'heart_rate',
+        valueNum: 80,
+        unit: 'bpm',
+        measuredAtUtc: at,
+        sourceKey: 'manual',
+      );
+
+      expect(await repo.count(ownerKey: 'u'), 2);
+
+      await LocalDatabase.onUpgrade(db, 4, 5);
+
+      final RecordsPage after = await repo.list(ownerKey: 'u');
+      expect(after.items, hasLength(2));
+    });
+
+    test('no-op when there are no duplicates', () async {
+      await repo.create(
+        ownerKey: 'u',
+        clientRecordId: 'a',
+        metricType: 'heart_rate',
+        valueNum: 72,
+        unit: 'bpm',
+        measuredAtUtc: at,
+        sourceKey: 'manual',
+      );
+
+      await LocalDatabase.onUpgrade(db, 4, 5);
+
+      final RecordsPage after = await repo.list(ownerKey: 'u');
+      expect(after.items, hasLength(1));
+    });
+  });
+
   group('records validators (technical only, no medical judgement)', () {
     test('accepts Latin, Persian and Arabic-Indic digits', () {
       expect(RecordsValidators.number('72', required: true).value, 72);

@@ -170,14 +170,31 @@ class AiService:
         one.
         """
         self._require_user(user_id)
+        from app.core.config import get_settings
+
+        settings = get_settings()
+        from app.services.ai_providers.factory import build_provider
+
+        provider = None
+        try:
+            provider = build_provider(
+                kind=settings.ai_provider,
+                model=settings.ai_provider_model,
+                base_url=settings.ai_provider_base_url,
+                api_key=settings.ai_provider_api_key,
+                timeout_seconds=float(settings.ai_provider_timeout_seconds),
+            )
+        except Exception:  # pragma: no cover - defensive; misconfig reported as local
+            provider = None
+        server_mode = provider is not None
         return AiStatusResponse(
             available=True,
-            provider=None,
-            model=None,
+            provider=provider.kind if provider is not None else None,
+            model=settings.ai_provider_model if server_mode else None,
             capabilities=["chat", "insight"],
             limits=_limits(),
             contract_version=contract.CONTRACT_VERSION,
-            server_generates_content=False,
+            server_generates_content=server_mode,
             supported_operations=list(contract.ANALYSIS_OPERATIONS),
             supported_intents=list(contract.CHAT_INTENTS),
             required_model_capabilities=contract.MINIMUM_MODEL_CAPABILITIES,

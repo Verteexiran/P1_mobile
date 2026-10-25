@@ -35,6 +35,14 @@ from app.schemas.device import (
 # A device whose latest record is older than this is reported stale.
 STALE_AFTER_DAYS = 7
 
+# Closed sets validated client-side by the schema Literals and re-checked
+# server-side for defense in depth.
+_KINDS = {"phone", "watch"}
+_BRANDS = {"samsung", "apple", "xiaomi", "other", "unknown"}
+_PLATFORMS = {"android", "ios"}
+_DATA_PLATFORMS = {"health_connect", "healthkit", "manual"}
+_STATUSES = {"active", "disconnected"}
+
 
 def _require_user(db: Session, user_id: int) -> User:
     user = db.get(User, user_id)
@@ -49,6 +57,14 @@ def _to_read(device: Device) -> DeviceRead:
         id=device.id,
         name=device.name,
         external_id=device.external_id,
+        kind=device.kind,
+        brand=device.brand,
+        platform=device.platform,
+        data_platform=device.data_platform,
+        model=device.model,
+        status=device.status,
+        connected_at=device.connected_at,
+        last_import_at=device.last_import_at,
         source=(
             HealthSourceRef(id=source.id, key=source.key, display_name=source.display_name)
             if source is not None
@@ -57,6 +73,29 @@ def _to_read(device: Device) -> DeviceRead:
         created_at=device.created_at,
         updated_at=device.updated_at,
     )
+
+
+def _validate_optional(
+    kind: str | None,
+    brand: str | None,
+    platform: str | None,
+    data_platform: str | None,
+    status: str | None,
+) -> None:
+    if kind is not None and kind not in _KINDS:
+        raise ApiException(422, "validation_error", f"kind must be one of {sorted(_KINDS)}.")
+    if brand is not None and brand not in _BRANDS:
+        raise ApiException(422, "validation_error", f"brand must be one of {sorted(_BRANDS)}.")
+    if platform is not None and platform not in _PLATFORMS:
+        raise ApiException(
+            422, "validation_error", f"platform must be one of {sorted(_PLATFORMS)}."
+        )
+    if data_platform is not None and data_platform not in _DATA_PLATFORMS:
+        raise ApiException(
+            422, "validation_error", f"data_platform must be one of {sorted(_DATA_PLATFORMS)}."
+        )
+    if status is not None and status not in _STATUSES:
+        raise ApiException(422, "validation_error", f"status must be one of {sorted(_STATUSES)}.")
 
 
 class DeviceService:
@@ -68,10 +107,27 @@ class DeviceService:
         self.sources = HealthSourceRepository(db)
 
     def register(
-        self, *, user_id: int, name: str | None, external_id: str | None, source_key: str
+        self,
+        *,
+        user_id: int,
+        name: str | None,
+        external_id: str | None,
+        source_key: str,
+        kind: str | None = None,
+        brand: str | None = None,
+        platform: str | None = None,
+        data_platform: str | None = None,
+        model: str | None = None,
+        status: str | None = None,
     ) -> tuple[DeviceRead, bool]:
-        """Register a device; same external_id replays the stored row."""
+        """Register a device; same external_id replays the stored row.
+
+        When ``kind`` is provided the upsert identity is
+        ``(user_id, kind, brand, data_platform)``; otherwise the existing
+        ``external_id`` rule applies. Old clients (no ``kind``) are unchanged.
+        """
         _require_user(self.db, user_id)
+        _validate_optional(kind, brand, platform, data_platform, status)
         key = (source_key or "").strip()
         if not key:
             raise ApiException(422, "validation_error", "source_key must not be blank.")
@@ -85,18 +141,47 @@ class DeviceService:
                 raise ApiException(422, "validation_error", "Unknown source_key.")
             source = self.sources.get_or_create(key, known[key])
             self.db.flush()
+        now = datetime.now(UTC)
         external = external_id.strip() if external_id else None
-        if external:
+
+        if kind is not None:
+            existing = self.db.scalar(
+                select(Device).where(
+                    Device.user_id == user_id,
+                    Device.kind == kind,
+                    Device.brand == brand,
+                    Device.data_platform == data_platform,
+                )
+            )
+            if existing is not None:
+                # Idempotent re-register: refresh the row's mutable fields.
+                existing.name = name.strip() or None if name else None
+                existing.external_id = external
+                existing.platform = platform
+                existing.model = model
+                existing.status = status or existing.status
+                self.db.commit()
+                self.db.refresh(existing)
+                return _to_read(existing), False
+        elif external:
             existing = self.db.scalar(
                 select(Device).where(Device.user_id == user_id, Device.external_id == external)
             )
             if existing is not None:
                 return _to_read(existing), False
+
         device = Device(
             user_id=user_id,
             source_id=source.id,
             name=name.strip() or None if name else None,
             external_id=external,
+            kind=kind,
+            brand=brand,
+            platform=platform,
+            data_platform=data_platform,
+            model=model,
+            status=status or "active",
+            connected_at=now if (status or "active") == "active" else None,
         )
         self.db.add(device)
         try:
@@ -106,6 +191,32 @@ class DeviceService:
             raise ApiException(409, "conflict", "external_id already registered.") from exc
         self.db.refresh(device)
         return _to_read(device), True
+
+    def set_status(self, *, user_id: int, device_id: int, status_value: str) -> DeviceRead:
+        """Set a device's status (active | disconnected). Owner-scoped; never deletes."""
+        _require_user(self.db, user_id)
+        if status_value not in _STATUSES:
+            raise ApiException(
+                422, "validation_error", f"status must be one of {sorted(_STATUSES)}."
+            )
+        device = self.db.get(Device, device_id)
+        if device is None or device.user_id != user_id:
+            raise ApiException(404, "not_found", "Device not found.")
+        device.status = status_value
+        self.db.commit()
+        self.db.refresh(device)
+        return _to_read(device)
+
+    def set_last_import_at(self, *, user_id: int, device_id: int, when: datetime) -> DeviceRead:
+        """Set last_import_at (UTC ISO-8601). Owner-scoped."""
+        _require_user(self.db, user_id)
+        device = self.db.get(Device, device_id)
+        if device is None or device.user_id != user_id:
+            raise ApiException(404, "not_found", "Device not found.")
+        device.last_import_at = when
+        self.db.commit()
+        self.db.refresh(device)
+        return _to_read(device)
 
     def list_devices(self, *, user_id: int, limit: int, offset: int) -> DeviceListResponse:
         """One bounded page of the caller's devices ordered by id."""

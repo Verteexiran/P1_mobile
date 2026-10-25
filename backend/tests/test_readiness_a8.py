@@ -65,8 +65,8 @@ def _full_dataset() -> ReadinessInputs:
         cfg.METRIC_SLEEP: _series(baseline_start, 6, 7.0, "h") + _series(recent_start, 4, 6.0, "h"),
         cfg.METRIC_RESTING_HEART_RATE: _series(baseline_start, 6, 60.0, "bpm")
         + _series(recent_start, 3, 66.0, "bpm"),
-        cfg.METRIC_STEPS: _series(baseline_start, 6, 8000.0, "steps")
-        + _series(recent_start, 3, 4000.0, "steps"),
+        cfg.METRIC_STEPS: _series(baseline_start, 6, 8000.0, "count")
+        + _series(recent_start, 3, 4000.0, "count"),
         cfg.METRIC_HRV: _series(baseline_start, 6, 50.0, "ms")
         + _series(recent_start, 3, 50.0, "ms"),
         cfg.METRIC_RECOVERY: _series(recent_start, 3, 4.0, None),
@@ -254,7 +254,7 @@ def test_insights_for_the_full_dataset_are_exact_and_ordered():
     assert [item.title for item in insights[:3]] == [
         "Resting heart rate is 6 bpm above your prior 30-day baseline",
         "Sleep is 1 h below your prior 30-day baseline",
-        "Activity is 4000 steps below your prior 30-day baseline",
+        "Activity is 4000 count below your prior 30-day baseline",
     ]
     assert insights[0].severity == "attention"  # rising resting heart rate
     assert insights[0].evidence == {

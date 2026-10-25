@@ -136,6 +136,8 @@ def test_manual_metrics_need_no_schema_change():
         "weight",
         "spo2",
         "temperature",
+        "steps",
+        "sleep",
     }
     column = HealthRecord.__table__.c.metric_type
     assert str(column.type) == "VARCHAR(64)"

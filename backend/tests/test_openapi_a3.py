@@ -80,9 +80,11 @@ RECORD_OPERATIONS = {
 DEVICE_OPERATIONS = {
     ("/api/v1/devices", "get"),
     ("/api/v1/devices", "post"),
+    ("/api/v1/devices", "patch"),
     ("/api/v1/devices/sources", "get"),
     ("/api/v1/devices/{device_id}", "get"),
     ("/api/v1/devices/{device_id}/status", "get"),
+    ("/api/v1/devices/{device_id}", "patch"),
 }
 SYNC_OPERATIONS = {
     ("/api/v1/sync/status", "get"),
@@ -140,9 +142,11 @@ CREDENTIAL_OPERATIONS = {
     ("/api/v1/ai/messages", "post"),
     ("/api/v1/devices", "get"),
     ("/api/v1/devices", "post"),
+    ("/api/v1/devices", "patch"),
     ("/api/v1/devices/sources", "get"),
     ("/api/v1/devices/{device_id}", "get"),
     ("/api/v1/devices/{device_id}/status", "get"),
+    ("/api/v1/devices/{device_id}", "patch"),
     ("/api/v1/reports", "get"),
     ("/api/v1/reports", "post"),
     ("/api/v1/reports/{report_id}", "get"),
@@ -158,6 +162,7 @@ RECORD_404_OPERATIONS = {
     ("/api/v1/ai/messages", "post"),
     ("/api/v1/devices/{device_id}", "get"),
     ("/api/v1/devices/{device_id}/status", "get"),
+    ("/api/v1/devices/{device_id}", "patch"),
     ("/api/v1/reports/{report_id}", "get"),
 }
 

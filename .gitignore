@@ -53,3 +53,8 @@ Thumbs.db
 !.vscode/extensions.json
 *.swp
 
+# Junk / build artifacts
+analyze_output*.txt
+*.tar.gz
+*.bak
+

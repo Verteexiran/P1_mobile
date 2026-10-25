@@ -358,8 +358,10 @@ void main() {
 
           await pumpHost(tester);
           await pushScreen(tester, const RecordsListScreen());
-          final AppLocalizations lList =
-              l10nOf(tester, find.byType(RecordsListScreen));
+          final AppLocalizations lList = l10nOf(
+            tester,
+            find.byType(RecordsListScreen),
+          );
           expect(find.text(lList.recordsTitle), findsOneWidget);
           expect(find.byType(StatusPill), findsOneWidget);
 
@@ -418,63 +420,60 @@ void main() {
         },
       );
 
-      test(
-        'existing records survive the initial schema build (UNIQUE(client_record_id) keeps distinct ids)',
-        () async {
-          sqfliteFfiInit();
-          final Database dbOld = await databaseFactoryFfiNoIsolate.openDatabase(
-            inMemoryDatabasePath,
-            options: OpenDatabaseOptions(
-              version: 1,
-              onConfigure: LocalDatabase.onConfigure,
-              onCreate: (Database d, int v) => LocalDatabase.createSchema(d),
-              onUpgrade: LocalDatabase.onUpgrade,
-            ),
+      test('existing records survive the initial schema build (UNIQUE(client_record_id) keeps distinct ids)', () async {
+        sqfliteFfiInit();
+        final Database dbOld = await databaseFactoryFfiNoIsolate.openDatabase(
+          inMemoryDatabasePath,
+          options: OpenDatabaseOptions(
+            version: 1,
+            onConfigure: LocalDatabase.onConfigure,
+            onCreate: (Database d, int v) => LocalDatabase.createSchema(d),
+            onUpgrade: LocalDatabase.onUpgrade,
+          ),
+        );
+        try {
+          final HealthRecordRepository repoOld = HealthRecordRepository(dbOld);
+          await repoOld.create(
+            ownerKey: 'tester',
+            clientRecordId: 'id-A',
+            metricType: 'heart_rate',
+            valueNum: 72,
+            unit: 'bpm',
+            measuredAtUtc: DateTime.utc(2026, 1, 10, 8),
           );
-          try {
-            final HealthRecordRepository repoOld = HealthRecordRepository(dbOld);
-            await repoOld.create(
+          await repoOld.create(
+            ownerKey: 'tester',
+            clientRecordId: 'id-B',
+            metricType: 'heart_rate',
+            valueNum: 72,
+            unit: 'bpm',
+            measuredAtUtc: DateTime.utc(2026, 1, 10, 9),
+          );
+
+          // The v1 schema already carries UNIQUE(owner_key, client_record_id),
+          // so two rows with different client ids are both kept.
+          expect((await repoOld.list(ownerKey: 'tester')).items, hasLength(2));
+
+          // Inserting a row with the same client id must be rejected:
+          // nothing is deleted, and no duplicate row is created.
+          expect(
+            () => repoOld.create(
               ownerKey: 'tester',
               clientRecordId: 'id-A',
               metricType: 'heart_rate',
-              valueNum: 72,
+              valueNum: 99,
               unit: 'bpm',
-              measuredAtUtc: DateTime.utc(2026, 1, 10, 8),
-            );
-            await repoOld.create(
-              ownerKey: 'tester',
-              clientRecordId: 'id-B',
-              metricType: 'heart_rate',
-              valueNum: 72,
-              unit: 'bpm',
-              measuredAtUtc: DateTime.utc(2026, 1, 10, 9),
-            );
+              measuredAtUtc: DateTime.utc(2026, 1, 10, 10),
+            ),
+            throwsA(isA<DatabaseException>()),
+          );
 
-            // The v1 schema already carries UNIQUE(owner_key, client_record_id),
-            // so two rows with different client ids are both kept.
-            expect((await repoOld.list(ownerKey: 'tester')).items, hasLength(2));
-
-            // Inserting a row with the same client id must be rejected:
-            // nothing is deleted, and no duplicate row is created.
-            expect(
-              () => repoOld.create(
-                ownerKey: 'tester',
-                clientRecordId: 'id-A',
-                metricType: 'heart_rate',
-                valueNum: 99,
-                unit: 'bpm',
-                measuredAtUtc: DateTime.utc(2026, 1, 10, 10),
-              ),
-              throwsA(isA<DatabaseException>()),
-            );
-
-            final RecordsPage after = await repoOld.list(ownerKey: 'tester');
-            expect(after.items, hasLength(2));
-          } finally {
-            await dbOld.close();
-          }
-        },
-      );
+          final RecordsPage after = await repoOld.list(ownerKey: 'tester');
+          expect(after.items, hasLength(2));
+        } finally {
+          await dbOld.close();
+        }
+      });
     });
   });
 }

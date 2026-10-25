@@ -446,7 +446,10 @@ def test_patch_disconnect_keeps_record(client, db):
     assert payload["status"] == "disconnected"
     assert payload["id"] == device["id"]
     row = db.scalar(
-        select(Device).where(Device.id == device["id"], Device.user_id == _user_id(db, "b1patch@example.com"))
+        select(Device).where(
+            Device.id == device["id"],
+            Device.user_id == _user_id(db, "b1patch@example.com"),
+        )
     )
     assert row is not None
 

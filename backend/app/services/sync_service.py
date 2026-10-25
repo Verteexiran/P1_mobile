@@ -134,6 +134,36 @@ def _invalid_record(item: SyncRecordInput) -> SyncRejectedItem | None:
             code="invalid_value",
             message="At least one of value_num, value_num_secondary, value_text is required.",
         )
+    if item.metric_type == "steps":
+        if (
+            item.value_num is None
+            or isinstance(item.value_num, bool)
+            or not float(item.value_num).is_integer()
+        ):
+            return SyncRejectedItem(
+                client_record_id=item.client_record_id,
+                code="invalid_value",
+                message="steps requires an integer value_num.",
+            )
+        if item.value_num < 0 or item.value_num > 100000:
+            return SyncRejectedItem(
+                client_record_id=item.client_record_id,
+                code="invalid_value",
+                message="steps value_num must be between 0 and 100000.",
+            )
+    elif item.metric_type == "sleep":
+        if item.value_num is None or isinstance(item.value_num, bool):
+            return SyncRejectedItem(
+                client_record_id=item.client_record_id,
+                code="invalid_value",
+                message="sleep requires a numeric value_num.",
+            )
+        if item.value_num <= 0 or item.value_num > 1440:
+            return SyncRejectedItem(
+                client_record_id=item.client_record_id,
+                code="invalid_value",
+                message="sleep value_num must be between 0 and 1440 minutes.",
+            )
     return None
 
 

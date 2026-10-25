@@ -5,6 +5,10 @@ import 'package:test_p1/core/errors/app_failure.dart';
 import 'package:test_p1/core/network/api_client.dart';
 import 'package:test_p1/core/network/profile_dtos.dart';
 import 'package:test_p1/core/utils/persian_numbers.dart';
+import 'package:test_p1/features/home/dashboard_controller.dart';
+import 'package:test_p1/features/records/data/records_owner.dart';
+import 'package:test_p1/features/records/data/health_record_repository.dart';
+import 'package:test_p1/features/records/data/records_providers.dart';
 import 'package:test_p1/features/onboarding/onboarding_store.dart';
 import 'package:test_p1/features/profile/profile_repository.dart';
 import 'package:test_p1/features/profile/profile_validators.dart';
@@ -184,6 +188,10 @@ class OnboardingController extends Notifier<OnboardingState> {
         .updateProfile(patch);
     switch (result) {
       case ApiOk<ProfileDto>():
+        await _createWeightRecordIfNeeded();
+        try {
+          ref.invalidate(dashboardControllerProvider);
+        } catch (_) {}
         await _markCompleted();
         state = const OnboardingState(status: OnboardingStatus.completed);
         return true;
@@ -193,6 +201,38 @@ class OnboardingController extends Notifier<OnboardingState> {
           failure: () => failure,
         );
         return false;
+    }
+  }
+
+  /// Mirrors ProfileController: a weight captured during onboarding also
+  /// becomes the first weight record so Home's latest-weight card is not
+  /// empty on day one.
+  Future<void> _createWeightRecordIfNeeded() async {
+    final String? raw = state.answers[4];
+    if (raw == null || raw.trim().isEmpty) return;
+    final double? value = double.tryParse(raw);
+    if (value == null) return;
+    try {
+      final HealthRecordRepository repo = await ref.read(
+        healthRecordRepositoryProvider,
+      );
+      final RecordsOwnerStore ownerStore = ref.read(recordsOwnerStoreProvider);
+      String ownerKey = 'local';
+      try {
+        ownerKey = await ownerStore.readOwner() ?? ownerKey;
+      } catch (_) {
+        // ignore
+      }
+      await repo.create(
+        ownerKey: ownerKey,
+        clientRecordId: 'onboarding-${DateTime.now().millisecondsSinceEpoch}',
+        metricType: 'weight',
+        valueNum: value,
+        unit: state.units[4] ?? 'kg',
+        measuredAtUtc: DateTime.now(),
+      );
+    } catch (_) {
+      // Local storage may be unavailable in tests; never block completion.
     }
   }
 

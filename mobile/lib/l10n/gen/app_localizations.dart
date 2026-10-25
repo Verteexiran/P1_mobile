@@ -2619,6 +2619,30 @@ abstract class AppLocalizations {
   /// In fa, this message translates to:
   /// **'حذف گزارش'**
   String get reportDeleteSemantic;
+
+  /// No description provided for @sleepStartLabel.
+  ///
+  /// In fa, this message translates to:
+  /// **'شروع خواب'**
+  String get sleepStartLabel;
+
+  /// No description provided for @sleepEndLabel.
+  ///
+  /// In fa, this message translates to:
+  /// **'پایان خواب'**
+  String get sleepEndLabel;
+
+  /// No description provided for @sleepDurationLabel.
+  ///
+  /// In fa, this message translates to:
+  /// **'مدت خواب'**
+  String get sleepDurationLabel;
+
+  /// No description provided for @recordsErrorBadRange.
+  ///
+  /// In fa, this message translates to:
+  /// **'زمان پایان باید بعد از شروع باشد'**
+  String get recordsErrorBadRange;
 }
 
 class _AppLocalizationsDelegate

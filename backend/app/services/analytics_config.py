@@ -113,13 +113,14 @@ METRIC_LABELS: Final = {
 CANONICAL_UNITS: Final = {
     METRIC_SLEEP: "h",
     METRIC_RESTING_HEART_RATE: "bpm",
-    METRIC_STEPS: "steps",
+    METRIC_STEPS: "count",
     METRIC_HRV: "ms",
     METRIC_RECOVERY: "",  # dimensionless 1-5 scale
 }
 
 UNIT_FACTORS: Final = {
     METRIC_SLEEP: {"h": 1.0, "min": 1.0 / 60.0},
+    METRIC_STEPS: {"count": 1.0, "steps": 1.0},
 }
 
 # --- Readiness weights (the ONE place weights exist) --------------------------

@@ -14,7 +14,7 @@ class LocalDatabase {
   static final LocalDatabase instance = LocalDatabase._();
 
   /// Current schema version. Bump when [onUpgrade] gains a new step.
-  static const int dbVersion = 4;
+  static const int dbVersion = 5;
 
   /// F09: hidden reports deleted by the user, scoped per owner.
   /// Survives restart; never sent to the backend.
@@ -191,6 +191,29 @@ CREATE TABLE $tableReports(
         'CREATE INDEX idx_reports_owner_updated ON $tableReports'
         '(owner_key, updated_at_utc DESC, id DESC)',
       );
+    } else if (oldVersion < 5) {
+      // v5 (F11): collapse duplicate rows that sync re-inserted before the
+      // client_record_id re-link fix. For each group of rows sharing the same
+      // content fields (owner_key, metric_type, value_num, value_num_secondary,
+      // value_text, unit, measured_at_utc, source_key, source_record_id),
+      // keep the row linked to a server id if any (highest id wins as tiebreak),
+      // otherwise keep the newest row (highest id). Delete the rest.
+      // Rows that differ in any content field are never deleted.
+      await db.execute('''
+DELETE FROM $tableRecords
+WHERE id NOT IN (
+  SELECT id FROM (
+    SELECT id,
+      ROW_NUMBER() OVER (
+        PARTITION BY owner_key, metric_type, value_num, value_num_secondary,
+                     value_text, unit, measured_at_utc, source_key, source_record_id
+        ORDER BY CASE WHEN server_record_id IS NOT NULL THEN 0 ELSE 1 END,
+                 id DESC
+      ) AS rn
+    FROM $tableRecords
+  ) WHERE rn = 1
+)
+''');
     }
   }
 

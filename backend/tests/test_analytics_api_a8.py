@@ -115,7 +115,7 @@ def _readiness_dataset():
             {
                 "metric_type": cfg.METRIC_STEPS,
                 "value_num": 8000.0,
-                "unit": "steps",
+                "unit": "count",
                 "measured_at": _at(day, 18),
             },
             {
@@ -143,7 +143,7 @@ def _readiness_dataset():
             {
                 "metric_type": cfg.METRIC_STEPS,
                 "value_num": 8000.0,
-                "unit": "steps",
+                "unit": "count",
                 "measured_at": _at(day, 18),
             },
             {
@@ -333,7 +333,7 @@ def test_trends_monthly_buckets_are_labelled_by_month_start(client, db):
         TRENDS_URL,
         params={
             "metric_type": "weight",
-            "start": (today - timedelta(days=45)).isoformat(),
+            "start": (today - timedelta(days=60)).isoformat(),
             "end": today.isoformat(),
             "granularity": "month",
         },

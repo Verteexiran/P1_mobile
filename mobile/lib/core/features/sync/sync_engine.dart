@@ -360,6 +360,7 @@ class SyncEngine {
                   valueText: change.record['value_text'] as String?,
                   unit: change.record['unit'] as String?,
                   sourceRecordId: change.record['source_record_id'] as String?,
+                  clientRecordId: change.record['client_record_id'] as String?,
                   remoteCreatedAtUtc:
                       _asDateTime(change.record['created_at']) ??
                       change.changedAt.toUtc(),

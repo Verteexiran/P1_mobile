@@ -1361,4 +1361,16 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get reportDeleteSemantic => 'حذف گزارش';
+
+  @override
+  String get sleepStartLabel => 'شروع خواب';
+
+  @override
+  String get sleepEndLabel => 'پایان خواب';
+
+  @override
+  String get sleepDurationLabel => 'مدت خواب';
+
+  @override
+  String get recordsErrorBadRange => 'زمان پایان باید بعد از شروع باشد';
 }

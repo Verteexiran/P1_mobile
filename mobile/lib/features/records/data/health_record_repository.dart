@@ -272,12 +272,14 @@ class HealthRecordRepository {
 
   /// F06: applies one `/sync/changes` record idempotently and reports what
   /// happened. Matches in order: known `server_record_id`, the
-  /// `server-<id>` fallback client id from an earlier delivery, then the
-  /// backend dedup tuple (metric, measured_at, source key, source record
-  /// id) of an identical row. Anything else is inserted; `delete` ops are
-  /// ignored (the backend never emits them, per its own docs). Rows already
-  /// linked to a different server id never tuple-match (they are different
-  /// server rows).
+  /// `server-<id>` fallback client id from an earlier delivery, the
+  /// server-returned `client_record_id` (so a locally-saved row that was
+  /// uploaded successfully re-links to its server counterpart instead of
+  /// being inserted twice), then the backend dedup tuple (metric, measured_at,
+  /// source key, source record id) of an identical row. Anything else is
+  /// inserted; `delete` ops are ignored (the backend never emits them, per
+  /// its own docs). Rows already linked to a different server id never
+  /// tuple-match (they are different server rows).
   Future<ApplyServerRecord> applyServerRecord({
     required String ownerKey,
     required int serverId,
@@ -291,6 +293,7 @@ class HealthRecordRepository {
     int? deviceId,
     String? sourceRecordId,
     String? extra,
+    String? clientRecordId,
     required DateTime remoteCreatedAtUtc,
     required DateTime remoteUpdatedAtUtc,
   }) async {
@@ -340,6 +343,24 @@ class HealthRecordRepository {
         whereArgs: <Object?>[byClient.first['id']],
       );
       return ApplyServerRecord.updated;
+    }
+    if (clientRecordId != null && clientRecordId.isNotEmpty) {
+      final List<Map<String, Object?>> byOwnClient = await _executor.query(
+        table,
+        columns: <String>['id'],
+        where: 'owner_key = ? AND client_record_id = ?',
+        whereArgs: <Object?>[ownerKey, clientRecordId],
+        limit: 1,
+      );
+      if (byOwnClient.isNotEmpty) {
+        await _executor.update(
+          table,
+          values,
+          where: 'id = ?',
+          whereArgs: <Object?>[byOwnClient.first['id']],
+        );
+        return ApplyServerRecord.matchedOurs;
+      }
     }
     final List<Map<String, Object?>> twins = await _executor.rawQuery(
       'SELECT * FROM $table WHERE owner_key = ? AND metric_type = ? '

@@ -73,7 +73,9 @@ class RecordsListController extends Notifier<RecordsListState> {
       final page = await _firstPage();
       state = state.copyWith(
         items: page.items
-            .where((HealthRecordLocal r) => r.metricType != 'resting_heart_rate')
+            .where(
+              (HealthRecordLocal r) => r.metricType != 'resting_heart_rate',
+            )
             .toList(),
         total: page.total,
         hasMore: page.hasMore,

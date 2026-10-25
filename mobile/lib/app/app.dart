@@ -10,8 +10,10 @@ import 'package:test_p1/core/features/sync/sync_controller.dart';
 import 'package:test_p1/core/features/sync/sync_lifecycle.dart';
 import 'package:test_p1/core/theme/theme_controller.dart';
 import 'package:test_p1/design_system/theme.dart';
+import 'package:test_p1/core/network/api_client.dart';
+import 'package:test_p1/core/network/profile_dtos.dart';
 import 'package:test_p1/features/auth/session_controller.dart';
-import 'package:test_p1/features/onboarding/onboarding_store.dart';
+import 'package:test_p1/features/profile/profile_repository.dart';
 import 'package:test_p1/l10n/l10n.dart';
 
 void main() {
@@ -61,14 +63,22 @@ final Provider<GoRouter> routerProvider = Provider<GoRouter>((Ref ref) {
 /// carries the tokens, so a device that cannot read the flag could not
 /// have opened a session either (this is only a guard).
 Future<void> _enterApp(Ref ref, GoRouter router) async {
-  bool completed = true;
+  // Profile is the source of truth for whether onboarding is done.
   try {
-    completed = await ref.read(onboardingStoreProvider).isCompleted();
+    final ApiResult<ProfileDto> result = await ref
+        .read(profileRepositoryProvider)
+        .getProfile();
+    if (!ref.mounted) return;
+    switch (result) {
+      case ApiOk<ProfileDto>(:final ProfileDto data):
+        router.go(data.isComplete ? AppRoutes.home : AppRoutes.onboarding);
+      case ApiErr<ProfileDto>():
+        router.go(AppRoutes.profileLoadError);
+    }
   } catch (_) {
-    completed = true;
+    if (!ref.mounted) return;
+    router.go(AppRoutes.profileLoadError);
   }
-  if (!ref.mounted) return;
-  router.go(completed ? AppRoutes.home : AppRoutes.onboarding);
 }
 
 /// Root widget. Exposed so widget tests can pump the whole app.
