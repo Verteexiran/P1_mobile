@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:test_p1/app/app_shell.dart';
+import 'package:test_p1/core/network/api_client.dart';
+import 'package:test_p1/core/network/profile_dtos.dart';
 import 'package:test_p1/app/constants.dart';
 import 'package:test_p1/design_system/components/app_button.dart';
 import 'package:test_p1/design_system/components/app_scaffold.dart';
 import 'package:test_p1/design_system/components/empty_state.dart';
+import 'package:test_p1/design_system/components/friendly_error.dart';
 import 'package:test_p1/features/ai/ai_screen.dart';
 import 'package:test_p1/features/auth/login_screen.dart';
 import 'package:test_p1/features/auth/otp_screen.dart';
@@ -13,10 +17,10 @@ import 'package:test_p1/features/auth/sign_up_screen.dart';
 import 'package:test_p1/features/auth/welcome_screen.dart';
 import 'package:test_p1/features/dev_gallery/gallery_screen.dart';
 import 'package:test_p1/features/dev_server_check/server_check_screen.dart';
-import 'package:test_p1/features/home/devices_screen.dart';
 import 'package:test_p1/features/home/home_screen.dart';
 import 'package:test_p1/features/insights/insights_screen.dart';
 import 'package:test_p1/features/onboarding/onboarding_screen.dart';
+import 'package:test_p1/features/profile/profile_repository.dart';
 import 'package:test_p1/features/profile/profile_screen.dart';
 import 'package:test_p1/features/records/manual_entry_screen.dart';
 import 'package:test_p1/features/records/records_list_screen.dart';
@@ -72,6 +76,11 @@ GoRouter createRouter({
         builder: (BuildContext context, GoRouterState state) =>
             OnboardingScreen(onCompleted: () => context.go(AppRoutes.home)),
       ),
+      GoRoute(
+        path: AppRoutes.profileLoadError,
+        builder: (BuildContext context, GoRouterState state) =>
+            const _ProfileLoadErrorScreen(),
+      ),
       StatefulShellRoute.indexedStack(
         builder:
             (
@@ -109,11 +118,7 @@ GoRouter createRouter({
                       ),
                     ],
                   ),
-                  GoRoute(
-                    path: 'devices',
-                    builder: (BuildContext context, GoRouterState state) =>
-                        const DevicesScreen(),
-                  ),
+                  // DevicesScreen route removed
                 ],
               ),
             ],
@@ -210,6 +215,42 @@ bool _isAuthLocation(String? location) {
       location == AppRoutes.authSignUp ||
       location == AppRoutes.authVerify ||
       location == AppRoutes.authLogin;
+}
+
+/// Shown when the profile could not be loaded after sign-in. Never shows Home.
+class _ProfileLoadErrorScreen extends ConsumerWidget {
+  const _ProfileLoadErrorScreen();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final AppLocalizations l10n = context.l10n;
+    return AppScaffold(
+      body: FriendlyError(
+        title: l10n.errorTitle,
+        message: l10n.errorBody,
+        retryLabel: l10n.errorRetry,
+        onRetry: () async {
+          try {
+            final ApiResult<ProfileDto> result = await ref
+                .read(profileRepositoryProvider)
+                .getProfile();
+            if (!context.mounted) return;
+            switch (result) {
+              case ApiOk<ProfileDto>(:final ProfileDto data):
+                GoRouter.of(
+                  context,
+                ).go(data.isComplete ? AppRoutes.home : AppRoutes.onboarding);
+              case ApiErr<ProfileDto>():
+                // stay on error screen
+                break;
+            }
+          } catch (_) {
+            // stay on error screen
+          }
+        },
+      ),
+    );
+  }
 }
 
 /// Shown when no route matches. The path is never rendered: a URL is not

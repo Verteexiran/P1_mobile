@@ -648,7 +648,21 @@ Widget _ImportStatsRow({required AppLocalizations l, required DateTime? lastImpo
 
 /// Watch brand tile showing capability status and register button.
 Widget _WatchBrandTile({required AppLocalizations l, required WatchBrand brand, required WatchCapability capability, required VoidCallback onRegister}) {
-  final String brandName = <WatchBrand samsung => l.connectedBrandSamsung, WatchBrand apple => l.connectedBrandApple, WatchBrand xiaomi => l.connectedBrandXiaomi, WatchBrand unknown => l.connectedBrandUnknown>[brand];
+  final String brandName;
+  switch (brand) {
+    case WatchBrand.samsung:
+      brandName = l.connectedBrandSamsung;
+      break;
+    case WatchBrand.apple:
+      brandName = l.connectedBrandApple;
+      break;
+    case WatchBrand.xiaomi:
+      brandName = l.connectedBrandXiaomi;
+      break;
+    case WatchBrand.unknown:
+      brandName = l.connectedBrandUnknown;
+      break;
+  }
   final String? disabledReason = platformBrandDisabledReason(platform, brand);
   final bool isEnabled = capability != WatchCapability.notPossibleOnPlatform;
   return Padding(
@@ -668,19 +682,49 @@ Widget _WatchBrandTile({required AppLocalizations l, required WatchBrand brand, 
 }
 
 /// Tile showing the watch is enabled and data flows.
-Widget _EnabledStatus({required AppLocalizations l}) => const Tooltip(
+class _EnabledStatus extends StatelessWidget {
+  const _EnabledStatus();
+  @override
+  Widget build(BuildContext context) => Tooltip(
+    message: l.connectedCapSupported,
+    child: Icon(Icons.check_circle, size: 16),
+  );
+}
     message: 'データが流れています', child: Icon(Icons.check_circle, size: 16));
 
 /// Tile showing the watch depends on the companion app.
-Widget _DependsOnWatchApp({required AppLocalizations l}) => const Tooltip(
+class _DependsOnWatchApp extends StatelessWidget {
+  const _DependsOnWatchApp();
+  @override
+  Widget build(BuildContext context) => Tooltip(
+    message: l.connectedCapDependsOnWatchApp,
+    child: Icon(Icons.schedule, size: 16),
+  );
+}
     message: 'バッテリー節約モードをオフにするとデータが流れます', child: Icon(Icons.schedule, size: 16));
 
 /// Tile showing the watch is disabled on this platform.
-Widget _DisabledTile({required AppLocalizations l, required String reason}) => Tooltip(
+class _DisabledTile extends StatelessWidget {
+  const _DisabledTile({required this.l, required this.reason});
+  final AppLocalizations l;
+  final String reason;
+  @override
+  Widget build(BuildContext context) => Tooltip(
+    message: reason.isEmpty ? l.connectedCapNotPossible : reason,
+    child: Icon(Icons.lock_outlined, size: 16, color: context.tokens.disabled),
+  );
+}
     message: reason.isEmpty ? '無効' : reason, child: Icon(Icons.lock_outlined, size: 16, color: context.tokens.disabled));
 
 /// Tile showing the watch brand is unverified.
-Widget _UnverifiedTile({required AppLocalizations l}) => const Tooltip(
+class _UnverifiedTile extends StatelessWidget {
+  const _UnverifiedTile();
+  @override
+  Widget build(BuildContext context) => Tooltip(
+    message: l.connectedCapUnverified,
+    child: Icon(Icons.help_outline, size: 16),
+  );
+}
     message: '確認待ち', child: Icon(Icons.help_outline, size: 16));
 ///
 /// Called when the user taps the register button on a watch brand tile.
@@ -698,7 +742,7 @@ String _deviceExternalId() => 'phone-${DateTime.now().millisecondsSinceEpoch}';
 String _watchModel(WatchBrand b) => null;
 
 String _showSamsungHelper(AppLocalizations l, HealthPlatform platform) {
-  return 'Galaxy Watch 6 以降のサムスン時計はアフンイフォンと互換性がありません';
+  return 'سامسونگ HawcWatch 6 روی این آیфон پشتیبانی نمی‌شود';
 }
   return switch (code) {
     'healthConnectNotInstalled' => l.connectedErrNotInstalled,
