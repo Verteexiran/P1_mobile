@@ -1,7 +1,5 @@
 path,lines,first_heading,last_commit_date,kind,referenced_by_count,current_or_history
-.pytest_cache/README.md,8,# pytest cache directory #,,other,16,current
 README.md,38,# Test-P1,2026-10-05,other,15,current
-backend/.pytest_cache/README.md,8,# pytest cache directory #,,other,16,current
 backend/README.md,40,# Test-P1 Backend Foundation,2026-10-05,other,16,current
 docs/adr/ADR-0001-error-envelope.md,41,# ADR-0001: One API Error Envelope with Request IDs,2026-10-05,adr,4,current
 docs/adr/ADR-0002-auth-context.md,36,# ADR-0002: Identity Comes Only from the Authentication Context,2026-10-05,adr,5,current
@@ -92,30 +90,6 @@ docs/engineering/task-a9-report.md,177,# Task A9 Report — Model-independent AI
 docs/engineering/task-one-device-area-report.md,78,# Task One Device Area Report,2026-10-25,other,2,current
 docs/engineering/task-problems-16-report.md,41,# Resolution Report: 16 IDE Problems,2026-10-25,task-report,3,current
 docs/security/authentication.md,215,# Authentication Security — Design and Rationale (Task A4),2026-10-12,adr,10,current
-mobile/.dart_tool/hooks_runner/objective_c/337ce265dc/stderr.txt,0,,,other,0,current
-mobile/.dart_tool/hooks_runner/objective_c/337ce265dc/stdout.txt,1,,,other,0,current
-mobile/.dart_tool/hooks_runner/objective_c/5aa76a63e5/stderr.txt,0,,,other,0,current
-mobile/.dart_tool/hooks_runner/objective_c/5aa76a63e5/stdout.txt,1,,,other,0,current
-mobile/.dart_tool/hooks_runner/objective_c/8e04c28b44/stderr.txt,0,,,other,0,current
-mobile/.dart_tool/hooks_runner/objective_c/8e04c28b44/stdout.txt,1,,,other,0,current
-mobile/.dart_tool/hooks_runner/objective_c/bc5bbf4f95/stderr.txt,0,,,other,0,current
-mobile/.dart_tool/hooks_runner/objective_c/bc5bbf4f95/stdout.txt,1,,,other,0,current
-mobile/.dart_tool/hooks_runner/objective_c/fbc781a56a/stderr.txt,0,,,other,0,current
-mobile/.dart_tool/hooks_runner/objective_c/fbc781a56a/stdout.txt,1,,,other,0,current
-mobile/.dart_tool/hooks_runner/sqlite3/337ce265dc/stderr.txt,0,,,other,0,current
-mobile/.dart_tool/hooks_runner/sqlite3/337ce265dc/stdout.txt,1,,,other,0,current
-mobile/.dart_tool/hooks_runner/sqlite3/5aa76a63e5/stderr.txt,0,,,other,0,current
-mobile/.dart_tool/hooks_runner/sqlite3/5aa76a63e5/stdout.txt,1,,,other,0,current
-mobile/.dart_tool/hooks_runner/sqlite3/8e04c28b44/stderr.txt,0,,,other,0,current
-mobile/.dart_tool/hooks_runner/sqlite3/8e04c28b44/stdout.txt,1,,,other,0,current
-mobile/.dart_tool/hooks_runner/sqlite3/bc5bbf4f95/stderr.txt,0,,,other,0,current
-mobile/.dart_tool/hooks_runner/sqlite3/bc5bbf4f95/stdout.txt,1,,,other,0,current
-mobile/.dart_tool/hooks_runner/sqlite3/fbc781a56a/stderr.txt,0,,,other,0,current
-mobile/.dart_tool/hooks_runner/sqlite3/fbc781a56a/stdout.txt,1,,,other,0,current
-mobile/.widget_preview/.dart_tool/hooks_runner/objective_c/337ce265dc/stderr.txt,0,,,other,0,current
-mobile/.widget_preview/.dart_tool/hooks_runner/objective_c/337ce265dc/stdout.txt,1,,,other,0,current
-mobile/.widget_preview/README.md,4,# Widget Preview Scaffold,,other,16,current
 mobile/README.md,122,# test_p1 (mobile),2026-10-15,other,16,current
-mobile/analyze_output.txt,295,,,other,2,current
 mobile/docs/engineering/mobile/dev-setup.md,105,# Development setup: showing the verification code during local testing,2026-10-07,adr,3,current
 task-devices-to-profile-report.md,17,# Device status moved to Profile,2026-10-24,other,2,current

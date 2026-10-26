@@ -40,3 +40,9 @@ TESTS: 2 big functions, 8 big files
   520  backend/tests/test_health_records_a6.py
   506  backend/tests/test_reports_a10.py
   477  backend/tests/test_profile_a5.py
+
+=== ALEMBIC ===
+alembic/versions/ files are EXCLUDED from APP counts above (migrations, not app code).
+Long functions in alembic/versions/:
+  132  backend/alembic/versions/d67dc254f790_a2_canonical_domain_model.py :: upgrade
+  108  backend/alembic/versions/d67dc254f790_a2_canonical_domain_model.py :: downgrade
