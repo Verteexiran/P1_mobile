@@ -1,0 +1,43 @@
+ALEMBIC MIGRATIONS
+
+Total revisions: 7
+
+72ffbe210b19_a7_sync_batches_and_client_record_id.py
+  revision: 72ffbe210b19
+  message: a7 sync batches and client record id
+  down_revision: 'c73afa41d209'
+
+a41c9f3d5e67_a4_auth_behavior.py
+  revision: a41c9f3d5e67
+  message: a4 auth behavior
+  down_revision: 'd67dc254f790'
+
+a8b7c6d5e4f3_a8_readiness_snapshot_metadata.py
+  revision: a8b7c6d5e4f3
+  message: a8 readiness snapshot metadata
+  down_revision: '72ffbe210b19'
+
+b1c2d3e4f5a6_b1_device_kind_brand_data_platform.py
+  revision: b1c2d3e4f5a6
+  message: b1 device kind brand data platform
+  down_revision: 'a8b7c6d5e4f3'
+
+b52d0e4f6a78_a5_profile_data.py
+  revision: b52d0e4f6a78
+  message: a5 profile data
+  down_revision: 'a41c9f3d5e67'
+
+c73afa41d209_a6_health_source_seed.py
+  revision: c73afa41d209
+  message: a6 health source seed
+  down_revision: 'b52d0e4f6a78'
+
+d67dc254f790_a2_canonical_domain_model.py
+  revision: d67dc254f790
+  message: a2 canonical domain model
+  down_revision: None
+
+HEADS (1):
+  b1c2d3e4f5a6  b1c2d3e4f5a6_b1_device_kind_brand_data_platform.py
+
+DB alembic_version: NOT MEASURED (name 'rows' is not defined)
