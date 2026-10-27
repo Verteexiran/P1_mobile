@@ -7,6 +7,7 @@ venv/
 .pytest_cache/
 .ruff_cache/
 *.db
+backend/testp1.db
 *.sqlite
 .env
 .env.*
@@ -23,6 +24,7 @@ build/
 .gradle/
 local.properties
 key.properties
+mobile/android/key.properties
 *.jks
 *.keystore
 *.iml

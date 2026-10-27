@@ -1,0 +1,787 @@
+TASK 4 MEASUREMENTS
+============================================================
+
+D4 LAYERING — features/**/*.dart importing dio, sqflite, or *_repository.dart directly
+  VIOLATIONS (38):
+  mobile/lib/core/features/ai/ai_providers.dart: import 'package:test_p1/core/features/ai/ai_repository.dart';
+  mobile/lib/core/features/analytics/analytics_providers.dart: import 'package:test_p1/core/features/analytics/analytics_repository.dart';
+  mobile/lib/core/features/connected_devices/connected_devices_controller.dart: import 'package:test_p1/core/features/connected_devices/connected_devices_repository.dart';
+  mobile/lib/core/features/connected_devices/connected_devices_providers.dart: import 'package:test_p1/core/features/connected_devices/connected_devices_repository.dart';
+  mobile/lib/core/features/connected_devices/connected_devices_repository.dart: import 'package:test_p1/core/features/devices/devices_repository.dart';
+  mobile/lib/core/features/devices/devices_controller.dart: import 'package:test_p1/core/features/devices/devices_repository.dart';
+  mobile/lib/core/features/health/health_import_providers.dart: import 'package:test_p1/features/records/data/health_record_repository.dart';
+  mobile/lib/core/features/health/health_import_service.dart: import 'package:sqflite/sqflite.dart';
+  mobile/lib/core/features/health/health_import_service_impl.dart: import 'package:test_p1/features/records/data/health_record_repository.dart';
+  mobile/lib/core/features/health/platform_health_bridge_impl.dart: import 'package:test_p1/features/records/data/health_record_repository.dart';
+  mobile/lib/core/features/reports/report_cache.dart: import 'package:sqflite/sqflite.dart';
+  mobile/lib/core/features/reports/reports_providers.dart: import 'package:test_p1/core/features/reports/reports_repository.dart';
+  mobile/lib/core/features/sync/sync_controller.dart: import 'package:test_p1/core/features/devices/devices_repository.dart';
+  mobile/lib/core/features/sync/sync_controller.dart: import 'package:test_p1/core/features/sync/sync_repository.dart';
+  mobile/lib/core/features/sync/sync_controller.dart: import 'package:test_p1/features/records/data/health_record_repository.dart';
+  mobile/lib/core/features/sync/sync_engine.dart: import 'package:test_p1/core/features/devices/devices_repository.dart';
+  mobile/lib/core/features/sync/sync_engine.dart: import 'package:test_p1/core/features/sync/sync_repository.dart';
+  mobile/lib/core/features/sync/sync_engine.dart: import 'package:test_p1/features/records/data/health_record_repository.dart';
+  mobile/lib/core/features/sync/sync_providers.dart: import 'package:sqflite/sqflite.dart';
+  mobile/lib/core/features/sync/sync_providers.dart: import 'package:test_p1/core/features/devices/devices_repository.dart';
+  mobile/lib/core/features/sync/sync_providers.dart: import 'package:test_p1/core/features/sync/sync_repository.dart';
+  mobile/lib/features/ai/ai_controller.dart: import 'package:test_p1/core/features/ai/ai_repository.dart';
+  mobile/lib/features/auth/auth_controller.dart: import 'package:test_p1/features/auth/auth_repository.dart';
+  mobile/lib/features/auth/session_controller.dart: import 'package:test_p1/features/auth/auth_repository.dart';
+  mobile/lib/features/home/dashboard_controller.dart: import 'package:test_p1/core/features/analytics/analytics_repository.dart';
+  mobile/lib/features/home/dashboard_controller.dart: import 'package:test_p1/features/records/data/health_record_repository.dart';
+  mobile/lib/features/onboarding/onboarding_controller.dart: import 'package:test_p1/features/records/data/health_record_repository.dart';
+  mobile/lib/features/onboarding/onboarding_controller.dart: import 'package:test_p1/features/profile/profile_repository.dart';
+  mobile/lib/features/profile/change_password_controller.dart: import 'package:test_p1/features/auth/auth_repository.dart';
+  mobile/lib/features/profile/profile_controller.dart: import 'package:test_p1/features/profile/profile_repository.dart';
+  mobile/lib/features/profile/profile_controller.dart: import 'package:test_p1/features/records/data/health_record_repository.dart';
+  mobile/lib/features/records/data/health_record_repository.dart: import 'package:sqflite/sqflite.dart';
+  mobile/lib/features/records/data/records_providers.dart: import 'package:test_p1/features/records/data/health_record_repository.dart';
+  mobile/lib/features/records/manual_entry_controller.dart: import 'package:test_p1/features/records/data/health_record_repository.dart';
+  mobile/lib/features/records/records_list_controller.dart: import 'package:test_p1/features/records/data/health_record_repository.dart';
+  mobile/lib/features/reports/report_detail_controller.dart: import 'package:test_p1/core/features/reports/reports_repository.dart';
+  mobile/lib/features/reports/reports_controller.dart: import 'package:test_p1/core/features/reports/reports_repository.dart';
+  mobile/lib/features/reports/reports_controller.dart: import 'package:sqflite/sqflite.dart';
+
+D5 ENUMS — every enum in mobile/lib with file + members
+  Total enums: 34
+  mobile/lib/core/features/connected_devices/connected_devices_repository.dart :: enum ConnectedDeviceKind { phone, watch }
+  mobile/lib/core/features/connected_devices/connected_devices_repository.dart :: enum ConnectedWatchBrand { samsung, apple, xiaomi }
+  mobile/lib/core/features/connected_devices/connected_devices_state.dart :: enum PhoneStatus { connected, notConnected, needsPermission, unavailable }
+  mobile/lib/core/features/devices/device_status.dart :: enum DeviceStatus { neverSynced, synced, stale, error, unknown }
+  mobile/lib/core/features/health/health_bridge.dart :: enum HealthAvailability {  }
+  mobile/lib/core/features/health/health_platform.dart :: enum HealthPlatform { android, ios }
+  mobile/lib/core/features/health/health_platform.dart :: enum WatchBrand { samsung, apple, xiaomi, unknown }
+  mobile/lib/core/features/health/health_platform.dart :: enum WatchCapability { supported, dependsOnWatchApp, notPossibleOnPlatform, unverified }
+  mobile/lib/core/features/health/health_sample.dart :: enum DeviceKindName { phone, watch, unknown }
+  mobile/lib/core/features/health/platform_health_bridge.dart :: enum HealthPermission { granted, denied, partial, notInstalled, unsupported }
+  mobile/lib/core/features/health/platform_health_bridge.dart :: enum DeviceKind { phone, watch, unknown }
+  mobile/lib/core/features/health/watch_capabilities.dart :: enum BrandMatrixStatus {  }
+  mobile/lib/core/features/reports/report_status.dart :: enum ReportStatus { pending, running, ready, failed, unknown }
+  mobile/lib/core/features/sync/sync_controller.dart :: enum SyncRunTrigger { none, open, signIn, foreground, manualEntry, manual }
+  mobile/lib/core/features/sync/sync_engine.dart :: enum SyncStep { alreadyRunning, register, upload, download, complete }
+  mobile/lib/design_system/components/app_button.dart :: enum AppButtonVariant { primary, secondary, text }
+  mobile/lib/design_system/components/status_pill.dart :: enum StatusTone { neutral, primary, success, gentleError, berry }
+  mobile/lib/features/ai/ai_controller.dart :: enum AiBubbleRole { user, assistant }
+  mobile/lib/features/ai/ai_controller.dart :: enum AiGate { loading, unavailable, ready }
+  mobile/lib/features/auth/auth_failure.dart :: enum AuthEndpoint { signUp, verify, resend, login, social, changePassword }
+  mobile/lib/features/auth/auth_failure.dart :: enum AuthFailureKind { never a server error).
+  notConfigured, wrong password, or unverified account.
+  invalidCredentials, expired, used or locked-out code - one message, ADR-0008).
+  socialConflict }
+  mobile/lib/features/auth/auth_validators.dart :: enum AuthValidationError { empty, invalidEmail, emailTooLong, invalidPhone, phoneTooLong, passwordTooShort, passwordTooLong, invalidCode }
+  mobile/lib/features/auth/session_controller.dart :: enum SessionStatus {  }
+  mobile/lib/features/auth/social_auth_provider.dart :: enum SocialProviderKind { google, apple }
+  mobile/lib/features/home/domain/metric_ranges.dart :: enum MetricStatus { normal, attention, danger, none }
+  mobile/lib/features/home/metric_bands.dart :: enum MetricBand { normal, caution, danger, unknown }
+  mobile/lib/features/insights/insight_trend_controller.dart :: enum InsightRange { days7(7), days30(30), days90(90);
+
+  const InsightRange(this.days);
+
+  final int days; }
+  mobile/lib/features/insights/insight_trend_controller.dart :: enum InsightChartType { line, bar }
+  mobile/lib/features/onboarding/onboarding_controller.dart :: enum OnboardingStatus { collecting, saving, completed }
+  mobile/lib/features/profile/profile_controller.dart :: enum ProfileStatus { initial, loading, loaded, saving }
+  mobile/lib/features/profile/profile_validators.dart :: enum ProfileValidationError { nameEmpty, nameTooLong, ageNotANumber, ageOutOfRange, heightNotANumber, heightOutOfRange, weightNotANumber, weightOutOfRange, genderInvalid }
+  mobile/lib/features/records/data/health_record_local.dart :: enum SyncState { pending, synced, rejected }
+  mobile/lib/features/records/data/health_record_repository.dart :: enum RecordsOrder { newestFirst, oldestFirst }
+  mobile/lib/features/records/data/health_record_repository.dart :: enum ApplyServerRecord { matchedOurs, updated, inserted }
+
+  OVERLAPPING MEMBERS (16):
+    apple: [('mobile/lib/core/features/connected_devices/connected_devices_repository.dart', 'ConnectedWatchBrand'), ('mobile/lib/core/features/health/health_platform.dart', 'WatchBrand'), ('mobile/lib/features/auth/social_auth_provider.dart', 'SocialProviderKind')]
+    danger: [('mobile/lib/features/home/domain/metric_ranges.dart', 'MetricStatus'), ('mobile/lib/features/home/metric_bands.dart', 'MetricBand')]
+    loading: [('mobile/lib/features/ai/ai_controller.dart', 'AiGate'), ('mobile/lib/features/profile/profile_controller.dart', 'ProfileStatus')]
+    none: [('mobile/lib/core/features/sync/sync_controller.dart', 'SyncRunTrigger'), ('mobile/lib/features/home/domain/metric_ranges.dart', 'MetricStatus')]
+    normal: [('mobile/lib/features/home/domain/metric_ranges.dart', 'MetricStatus'), ('mobile/lib/features/home/metric_bands.dart', 'MetricBand')]
+    pending: [('mobile/lib/core/features/reports/report_status.dart', 'ReportStatus'), ('mobile/lib/features/records/data/health_record_local.dart', 'SyncState')]
+    phone: [('mobile/lib/core/features/connected_devices/connected_devices_repository.dart', 'ConnectedDeviceKind'), ('mobile/lib/core/features/health/health_sample.dart', 'DeviceKindName'), ('mobile/lib/core/features/health/platform_health_bridge.dart', 'DeviceKind')]
+    primary: [('mobile/lib/design_system/components/app_button.dart', 'AppButtonVariant'), ('mobile/lib/design_system/components/status_pill.dart', 'StatusTone')]
+    ready: [('mobile/lib/core/features/reports/report_status.dart', 'ReportStatus'), ('mobile/lib/features/ai/ai_controller.dart', 'AiGate')]
+    samsung: [('mobile/lib/core/features/connected_devices/connected_devices_repository.dart', 'ConnectedWatchBrand'), ('mobile/lib/core/features/health/health_platform.dart', 'WatchBrand')]
+    saving: [('mobile/lib/features/onboarding/onboarding_controller.dart', 'OnboardingStatus'), ('mobile/lib/features/profile/profile_controller.dart', 'ProfileStatus')]
+    synced: [('mobile/lib/core/features/devices/device_status.dart', 'DeviceStatus'), ('mobile/lib/features/records/data/health_record_local.dart', 'SyncState')]
+    unavailable: [('mobile/lib/core/features/connected_devices/connected_devices_state.dart', 'PhoneStatus'), ('mobile/lib/features/ai/ai_controller.dart', 'AiGate')]
+    unknown: [('mobile/lib/core/features/devices/device_status.dart', 'DeviceStatus'), ('mobile/lib/core/features/health/health_platform.dart', 'WatchBrand'), ('mobile/lib/core/features/health/health_sample.dart', 'DeviceKindName'), ('mobile/lib/core/features/health/platform_health_bridge.dart', 'DeviceKind'), ('mobile/lib/core/features/reports/report_status.dart', 'ReportStatus'), ('mobile/lib/features/home/metric_bands.dart', 'MetricBand')]
+    watch: [('mobile/lib/core/features/connected_devices/connected_devices_repository.dart', 'ConnectedDeviceKind'), ('mobile/lib/core/features/health/health_sample.dart', 'DeviceKindName'), ('mobile/lib/core/features/health/platform_health_bridge.dart', 'DeviceKind')]
+    xiaomi: [('mobile/lib/core/features/connected_devices/connected_devices_repository.dart', 'ConnectedWatchBrand'), ('mobile/lib/core/features/health/health_platform.dart', 'WatchBrand')]
+
+D6 UNUSED MEASUREMENTS
+D6a Dart files never imported/parted elsewhere (excl. main.dart): 144
+  mobile/lib/app/app.dart
+  mobile/lib/app/app_shell.dart
+  mobile/lib/app/constants.dart
+  mobile/lib/app/router.dart
+  mobile/lib/core/constants/visible_metrics.dart
+  mobile/lib/core/database/local_database.dart
+  mobile/lib/core/database/sync_meta_store.dart
+  mobile/lib/core/errors/app_failure.dart
+  mobile/lib/core/features/ai/ai_dtos.dart
+  mobile/lib/core/features/ai/ai_providers.dart
+  mobile/lib/core/features/ai/ai_repository.dart
+  mobile/lib/core/features/analytics/analytics_dtos.dart
+  mobile/lib/core/features/analytics/analytics_providers.dart
+  mobile/lib/core/features/analytics/analytics_repository.dart
+  mobile/lib/core/features/connected_devices/connected_devices_controller.dart
+  mobile/lib/core/features/connected_devices/connected_devices_providers.dart
+  mobile/lib/core/features/connected_devices/connected_devices_repository.dart
+  mobile/lib/core/features/connected_devices/connected_devices_state.dart
+  mobile/lib/core/features/devices/device_status.dart
+  mobile/lib/core/features/devices/device_store.dart
+  mobile/lib/core/features/devices/devices_controller.dart
+  mobile/lib/core/features/devices/devices_repository.dart
+  mobile/lib/core/features/health/fake_health_bridge.dart
+  mobile/lib/core/features/health/health_aggregation.dart
+  mobile/lib/core/features/health/health_aggregation_b.dart
+  mobile/lib/core/features/health/health_aggregation_c.dart
+  mobile/lib/core/features/health/health_bridge.dart
+  mobile/lib/core/features/health/health_import_helpers.dart
+  mobile/lib/core/features/health/health_import_providers.dart
+  mobile/lib/core/features/health/health_import_service.dart
+  mobile/lib/core/features/health/health_import_service_impl.dart
+  mobile/lib/core/features/health/health_metric_mapping.dart
+  mobile/lib/core/features/health/health_package_bridge.dart
+  mobile/lib/core/features/health/health_package_bridge_impl.dart
+  mobile/lib/core/features/health/health_platform.dart
+  mobile/lib/core/features/health/health_providers.dart
+  mobile/lib/core/features/health/health_sample.dart
+  mobile/lib/core/features/health/platform_health_bridge.dart
+  mobile/lib/core/features/health/platform_health_bridge_impl.dart
+  mobile/lib/core/features/health/watch_brand_rules.dart
+  mobile/lib/core/features/health/watch_capabilities.dart
+  mobile/lib/core/features/reports/report_cache.dart
+  mobile/lib/core/features/reports/report_dtos.dart
+  mobile/lib/core/features/reports/report_status.dart
+  mobile/lib/core/features/reports/reports_providers.dart
+  mobile/lib/core/features/reports/reports_repository.dart
+  mobile/lib/core/features/sync/sync_controller.dart
+  mobile/lib/core/features/sync/sync_engine.dart
+  mobile/lib/core/features/sync/sync_lifecycle.dart
+  mobile/lib/core/features/sync/sync_providers.dart
+  mobile/lib/core/features/sync/sync_repository.dart
+  mobile/lib/core/network/api_client.dart
+  mobile/lib/core/network/api_config.dart
+  mobile/lib/core/network/auth_dtos.dart
+  mobile/lib/core/network/dtos.dart
+  mobile/lib/core/network/profile_dtos.dart
+  mobile/lib/core/network/providers.dart
+  mobile/lib/core/network/sign_out_bus.dart
+  mobile/lib/core/network/sync_dtos.dart
+  mobile/lib/core/network/token_store.dart
+  mobile/lib/core/theme/theme_controller.dart
+  mobile/lib/core/theme/theme_store.dart
+  mobile/lib/core/utils/jalali_date_picker.dart
+  mobile/lib/core/utils/jalali_dates.dart
+  mobile/lib/core/utils/persian_numbers.dart
+  mobile/lib/design_system/components/app_button.dart
+  mobile/lib/design_system/components/app_card.dart
+  mobile/lib/design_system/components/app_progress_bar.dart
+  mobile/lib/design_system/components/app_scaffold.dart
+  mobile/lib/design_system/components/app_text_field.dart
+  mobile/lib/design_system/components/empty_state.dart
+  mobile/lib/design_system/components/friendly_error.dart
+  mobile/lib/design_system/components/health_gauge.dart
+  mobile/lib/design_system/components/status_pill.dart
+  mobile/lib/design_system/gallery/gallery_sections.dart
+  mobile/lib/design_system/theme.dart
+  mobile/lib/design_system/tokens.dart
+  mobile/lib/features/ai/ai_controller.dart
+  mobile/lib/features/ai/ai_screen.dart
+  mobile/lib/features/auth/auth_controller.dart
+  mobile/lib/features/auth/auth_failure.dart
+  mobile/lib/features/auth/auth_form_widgets.dart
+  mobile/lib/features/auth/auth_repository.dart
+  mobile/lib/features/auth/auth_validators.dart
+  mobile/lib/features/auth/login_screen.dart
+  mobile/lib/features/auth/otp_screen.dart
+  mobile/lib/features/auth/session_controller.dart
+  mobile/lib/features/auth/sign_up_screen.dart
+  mobile/lib/features/auth/social_auth_provider.dart
+  mobile/lib/features/auth/welcome_screen.dart
+  mobile/lib/features/dev_gallery/gallery_screen.dart
+  mobile/lib/features/dev_server_check/server_check_controller.dart
+  mobile/lib/features/dev_server_check/server_check_screen.dart
+  mobile/lib/features/home/dashboard_controller.dart
+  mobile/lib/features/home/domain/metric_ranges.dart
+  mobile/lib/features/home/home_screen.dart
+  mobile/lib/features/home/latest_values_card.dart
+  mobile/lib/features/home/metric_bands.dart
+  mobile/lib/features/home/readiness_card.dart
+  mobile/lib/features/home/sync_status_card.dart
+  mobile/lib/features/insights/insight_trend_controller.dart
+  mobile/lib/features/insights/insights_screen.dart
+  mobile/lib/features/insights/insights_trend_chart.dart
+  mobile/lib/features/onboarding/onboarding_controller.dart
+  mobile/lib/features/onboarding/onboarding_screen.dart
+  mobile/lib/features/onboarding/onboarding_store.dart
+  mobile/lib/features/profile/change_password_controller.dart
+  mobile/lib/features/profile/change_password_screen.dart
+  mobile/lib/features/profile/connected_devices_screen.dart
+  mobile/lib/features/profile/profile_controller.dart
+  mobile/lib/features/profile/profile_edit_screen.dart
+  mobile/lib/features/profile/profile_repository.dart
+  mobile/lib/features/profile/profile_screen.dart
+  mobile/lib/features/profile/profile_validators.dart
+  mobile/lib/features/profile/theme_toggle_button.dart
+  mobile/lib/features/records/data/health_record_local.dart
+  mobile/lib/features/records/data/health_record_repository.dart
+  mobile/lib/features/records/data/records_owner.dart
+  mobile/lib/features/records/data/records_providers.dart
+  mobile/lib/features/records/manual_entry_controller.dart
+  mobile/lib/features/records/manual_entry_screen.dart
+  mobile/lib/features/records/records_catalog.dart
+  mobile/lib/features/records/records_list_controller.dart
+  mobile/lib/features/records/records_list_screen.dart
+  mobile/lib/features/records/records_validators.dart
+  mobile/lib/features/reports/new_report_draft.dart
+  mobile/lib/features/reports/new_report_form.dart
+  mobile/lib/features/reports/new_report_sheet.dart
+  mobile/lib/features/reports/report_day_button.dart
+  mobile/lib/features/reports/report_detail_controller.dart
+  mobile/lib/features/reports/report_detail_screen.dart
+  mobile/lib/features/reports/report_detail_state.dart
+  mobile/lib/features/reports/report_limitations_card.dart
+  mobile/lib/features/reports/report_markdown.dart
+  mobile/lib/features/reports/report_ready_body.dart
+  mobile/lib/features/reports/report_row.dart
+  mobile/lib/features/reports/report_status_view.dart
+  mobile/lib/features/reports/report_window.dart
+  mobile/lib/features/reports/reports_controller.dart
+  mobile/lib/features/reports/reports_screen.dart
+  mobile/lib/features/reports/reports_state.dart
+  mobile/lib/l10n/gen/app_localizations.dart
+  mobile/lib/l10n/gen/app_localizations_fa.dart
+  mobile/lib/l10n/l10n.dart
+
+D6b ARB keys in app_fa.arb never referenced outside lib/l10n/gen/: 150 / 524
+  appTitle
+  homeEmptyTitle
+  homeEmptyBody
+  insightsEmptyTitle
+  insightsEmptyBody
+  statusAi
+  @serverCheckLatency
+  placeholders
+  ms
+  type
+  @serverCheckRequestId
+  placeholders
+  id
+  type
+  @authOtpSentEmail
+  placeholders
+  target
+  type
+  @authOtpSentPhone
+  placeholders
+  target
+  type
+  @authResendCooldown
+  placeholders
+  seconds
+  type
+  @authErrorRateLimited
+  placeholders
+  seconds
+  type
+  @authErrorSocialNotConfigured
+  placeholders
+  provider
+  type
+  @onboardingProgressSteps
+  placeholders
+  type
+  total
+  type
+  syncSyncNow
+  syncSyncErrorBody
+  syncLastSync
+  @syncPendingRecords
+  placeholders
+  type
+  @syncRejectedRecords
+  placeholders
+  type
+  syncDevicePill
+  @syncDevicePill
+  placeholders
+  name
+  type
+  syncNoDevice
+  syncUploading
+  syncDownloading
+  syncUploadAccepted
+  syncUploadDuplicates
+  syncUploadRejected
+  syncUploadFailed
+  syncUploadRetryable
+  syncSyncStepRegister
+  syncSyncStepUpload
+  syncSyncStepDownload
+  syncDeviceStatus
+  syncDeviceStatusSynced
+  syncDeviceStatusStale
+  syncDeviceStatusError
+  syncDeviceStatusUnknown
+  devicesTitle
+  devicesEmptyTitle
+  devicesEmptyBody
+  devicesRegisterTitle
+  devicesNameLabel
+  devicesNameHint
+  devicesSourceLabel
+  devicesRegisterAction
+  devicesNameRequired
+  devicesRegisterConflict
+  devicesStatusLabel
+  devicesSourcesTitle
+  devicesRetry
+  @dashCoverageValue
+  placeholders
+  observed
+  type
+  expected
+  type
+  timeJustNow
+  timeAgoMinutes
+  @timeAgoMinutes
+  description
+  placeholders
+  type
+  timeAgoHours
+  @timeAgoHours
+  description
+  placeholders
+  type
+  dashUpdated
+  @dashUpdated
+  placeholders
+  time
+  type
+  @dashSummary7
+  placeholders
+  count
+  type
+  insightsMore
+  insightsBarLegend
+  reportDetailOpen
+  buttonCancel
+  connectedIntroTitle
+  @connectedIntroBody
+  description
+  placeholders
+  platform
+  type
+  @connectedPhoneOrigin
+  placeholders
+  label
+  type
+  @connectedPhoneLastImport
+  placeholders
+  when
+  type
+  @connectedPhoneRecords
+  placeholders
+  count
+  type
+  connectedSheetBody
+  @connectedWatchOrigin
+  placeholders
+  label
+  type
+  @connectedWatchLastImport
+  placeholders
+  when
+  type
+  @connectedImportDone
+  placeholders
+  count
+  type
+  connectedDisconnectTitle
+  connectedDisconnectBody
+  connectedOpenSettings
+  sleepStartLabel
+  sleepEndLabel
+  sleepDurationLabel
+  recordsErrorBadRange
+
+D6c pubspec assets/ entries never referenced in Dart: 3 / 5
+  asset: assets/fonts/Vazirmatn-Regular.ttf
+  asset: assets/fonts/Vazirmatn-Medium.ttf
+  asset: assets/fonts/Vazirmatn-Bold.ttf
+
+D6d pubspec dependencies never imported in Dart (excl. tool-only ['cupertino_icons', 'flutter_launcher_icons', 'flutter_native_splash', 'sqflite_common_ffi']): 2 / 4
+  sdk
+  sdk
+
+D7 SMELLS
+D7a // ignore (single-line): 6
+D7b // ignore_for_file: 2
+D7c TODO/FIXME: 0
+D7d print()/debugPrint(): 0
+D7e Color(0x/Colors. outside lib/design_system: 4
+  mobile/lib/core/utils/jalali_date_picker.dart: color: enabled ? null : Colors.grey,
+  mobile/lib/features/ai/ai_screen.dart: : Colors.transparent,
+  mobile/lib/features/auth/auth_form_widgets.dart: color: selected ? context.tokens.primarySoft : Colors.transparent,
+  mobile/lib/l10n/gen/app_localizations.dart: /// No description provided for @gallerySectionColors.
+D7f Persian literals outside lib/l10n: 43
+  mobile/lib/core/features/connected_devices/connected_devices_controller.dart: String _deviceName() => 'این گوشی';
+  mobile/lib/core/features/connected_devices/connected_devices_controller.dart: Future<String> _deviceModel() async => 'این گوشی';
+  mobile/lib/core/features/connected_devices/connected_devices_controller.dart: WatchBrand.samsung => 'سامسونگ',
+  mobile/lib/core/features/connected_devices/connected_devices_controller.dart: WatchBrand.apple => 'اپل',
+  mobile/lib/core/features/connected_devices/connected_devices_controller.dart: WatchBrand.xiaomi => 'شیائومی',
+  mobile/lib/core/features/connected_devices/connected_devices_controller.dart: WatchBrand.unknown => 'نامشخص',
+  mobile/lib/core/features/connected_devices/connected_devices_state.dart: final DateTime? lastImportAt; // \"داده دریافت شد\" time when samples exist
+  mobile/lib/core/features/devices/device_status.dart: DeviceStatus.neverSynced: 'هیچ‌وقت همگام‌سازی نشده',
+  mobile/lib/core/features/devices/device_status.dart: DeviceStatus.synced: 'همگام‌سازی‌شده',
+  mobile/lib/core/features/devices/device_status.dart: DeviceStatus.stale: 'فرسوده',
+  mobile/lib/core/features/devices/device_status.dart: DeviceStatus.error: 'خطا',
+  mobile/lib/core/features/devices/device_status.dart: DeviceStatus.unknown: 'نآشکار',
+  mobile/lib/core/features/health/health_platform.dart: /// - supported            -> row enabled, \"پشتیبانی می‌شود\"
+  mobile/lib/core/features/health/health_platform.dart: /// - dependsOnWatchApp    -> row enabled, \"بسته به اپ ساعت\"
+  mobile/lib/core/features/health/health_platform.dart: /// - unverified           -> row enabled, \"تأیید نشده\"
+  mobile/lib/core/features/health/health_platform.dart: /// the pill shows \"داده دریافت شد\" + last import time.
+  mobile/lib/core/features/health/health_platform.dart: 'مدل‌های ۴ و جدیدتر ساعت سامسونگ با آیفون سازگار نیستند.',
+  mobile/lib/core/features/health/health_platform.dart: 'ساعت هوشمند اپل فقط با آیفون کار می‌کند.',
+  mobile/lib/core/utils/jalali_dates.dart: 'شنبه',
+  mobile/lib/core/utils/jalali_dates.dart: 'یکشنبه',
+D7g Numeric size literals used 3+ times in one file: 3
+  mobile/lib/design_system/tokens.dart: 24px used 3x
+  mobile/lib/design_system/tokens.dart: 28px used 3x
+  mobile/lib/features/insights/insights_trend_chart.dart: 240px used 4x
+
+D8 TEST COVERAGE MAPPING
+  Mobile test files: 37
+  mobile/test/ai_chat_test.dart
+    -> mobile/lib/core/errors/app_failure.dart [OK]
+    -> mobile/lib/core/features/ai/ai_providers.dart [OK]
+    -> mobile/lib/core/features/ai/ai_repository.dart [OK]
+    -> mobile/lib/core/network/api_client.dart [OK]
+    -> mobile/lib/core/network/token_store.dart [OK]
+    -> mobile/lib/features/ai/ai_controller.dart [OK]
+    proposed test path: mobile/test/ai_chat_test.dart (already under mobile/test/)
+  mobile/test/ai_repository_test.dart
+    -> mobile/lib/core/errors/app_failure.dart [OK]
+    -> mobile/lib/core/features/ai/ai_dtos.dart [OK]
+    -> mobile/lib/core/features/ai/ai_repository.dart [OK]
+    -> mobile/lib/core/network/api_client.dart [OK]
+    proposed test path: mobile/test/ai_repository_test.dart (already under mobile/test/)
+  mobile/test/ai_screens_test.dart
+    -> mobile/lib/app/constants.dart [OK]
+    -> mobile/lib/core/features/ai/ai_providers.dart [OK]
+    -> mobile/lib/core/features/ai/ai_repository.dart [OK]
+    -> mobile/lib/core/network/api_client.dart [OK]
+    -> mobile/lib/core/network/token_store.dart [OK]
+    -> mobile/lib/design_system/tokens.dart [OK]
+    -> mobile/lib/features/ai/ai_screen.dart [OK]
+    -> mobile/lib/l10n/l10n.dart [OK]
+    proposed test path: mobile/test/ai_screens_test.dart (already under mobile/test/)
+  mobile/test/api_client_test.dart
+    -> mobile/lib/core/errors/app_failure.dart [OK]
+    -> mobile/lib/core/network/api_client.dart [OK]
+    -> mobile/lib/core/network/dtos.dart [OK]
+    -> mobile/lib/core/network/token_store.dart [OK]
+    proposed test path: mobile/test/api_client_test.dart (already under mobile/test/)
+  mobile/test/app_test.dart
+    -> mobile/lib/app/app.dart [OK]
+    -> mobile/lib/app/app_shell.dart [OK]
+    -> mobile/lib/app/constants.dart [OK]
+    -> mobile/lib/core/network/providers.dart [OK]
+    -> mobile/lib/core/network/token_store.dart [OK]
+    -> mobile/lib/design_system/tokens.dart [OK]
+    -> mobile/lib/features/ai/ai_controller.dart [OK]
+    -> mobile/lib/features/onboarding/onboarding_store.dart [OK]
+    -> mobile/lib/features/profile/profile_repository.dart [OK]
+    -> mobile/lib/l10n/l10n.dart [OK]
+    proposed test path: mobile/test/app_test.dart (already under mobile/test/)
+  mobile/test/auth_controller_test.dart
+    -> mobile/lib/core/errors/app_failure.dart [OK]
+    -> mobile/lib/core/network/api_client.dart [OK]
+    -> mobile/lib/core/network/auth_dtos.dart [OK]
+    -> mobile/lib/core/network/dtos.dart [OK]
+    -> mobile/lib/core/network/providers.dart [OK]
+    -> mobile/lib/core/network/token_store.dart [OK]
+    -> mobile/lib/features/auth/auth_controller.dart [OK]
+    -> mobile/lib/features/auth/auth_failure.dart [OK]
+    -> mobile/lib/features/auth/auth_repository.dart [OK]
+    -> mobile/lib/features/auth/session_controller.dart [OK]
+    -> mobile/lib/features/auth/social_auth_provider.dart [OK]
+    proposed test path: mobile/test/auth_controller_test.dart (already under mobile/test/)
+  mobile/test/auth_repository_test.dart
+    -> mobile/lib/core/errors/app_failure.dart [OK]
+    -> mobile/lib/core/network/api_client.dart [OK]
+    -> mobile/lib/core/network/auth_dtos.dart [OK]
+    -> mobile/lib/core/network/token_store.dart [OK]
+    -> mobile/lib/features/auth/auth_repository.dart [OK]
+    proposed test path: mobile/test/auth_repository_test.dart (already under mobile/test/)
+  mobile/test/auth_screens_test.dart
+    -> mobile/lib/app/app.dart [OK]
+    -> mobile/lib/app/constants.dart [OK]
+    -> mobile/lib/app/router.dart [OK]
+    -> mobile/lib/core/errors/app_failure.dart [OK]
+    -> mobile/lib/core/network/api_client.dart [OK]
+    -> mobile/lib/core/network/auth_dtos.dart [OK]
+    -> mobile/lib/core/network/providers.dart [OK]
+    -> mobile/lib/core/network/token_store.dart [OK]
+    -> mobile/lib/core/utils/persian_numbers.dart [OK]
+    -> mobile/lib/design_system/components/app_button.dart [OK]
+    -> mobile/lib/design_system/components/app_text_field.dart [OK]
+    -> mobile/lib/features/auth/auth_controller.dart [OK]
+    -> mobile/lib/features/auth/auth_repository.dart [OK]
+    -> mobile/lib/features/auth/login_screen.dart [OK]
+    -> mobile/lib/features/auth/otp_screen.dart [OK]
+    -> mobile/lib/features/auth/session_controller.dart [OK]
+    -> mobile/lib/features/auth/sign_up_screen.dart [OK]
+    -> mobile/lib/features/auth/welcome_screen.dart [OK]
+    -> mobile/lib/l10n/l10n.dart [OK]
+    proposed test path: mobile/test/auth_screens_test.dart (already under mobile/test/)
+  mobile/test/auth_validation_test.dart
+    -> mobile/lib/features/auth/auth_validators.dart [OK]
+    proposed test path: mobile/test/auth_validation_test.dart (already under mobile/test/)
+  mobile/test/core_test.dart
+    -> mobile/lib/core/errors/app_failure.dart [OK]
+    -> mobile/lib/core/utils/jalali_dates.dart [OK]
+    -> mobile/lib/core/utils/persian_numbers.dart [OK]
+    -> mobile/lib/l10n/gen/app_localizations.dart [OK]
+    proposed test path: mobile/test/core_test.dart (already under mobile/test/)
+  mobile/test/design_system_test.dart
+    -> mobile/lib/design_system/components/app_button.dart [OK]
+    -> mobile/lib/design_system/components/app_card.dart [OK]
+    -> mobile/lib/design_system/components/app_progress_bar.dart [OK]
+    -> mobile/lib/design_system/components/app_scaffold.dart [OK]
+    -> mobile/lib/design_system/components/app_text_field.dart [OK]
+    -> mobile/lib/design_system/components/empty_state.dart [OK]
+    -> mobile/lib/design_system/components/friendly_error.dart [OK]
+    -> mobile/lib/design_system/components/status_pill.dart [OK]
+    -> mobile/lib/design_system/theme.dart [OK]
+    -> mobile/lib/design_system/tokens.dart [OK]
+    proposed test path: mobile/test/design_system_test.dart (already under mobile/test/)
+  mobile/test/devices_repository_test.dart
+    -> mobile/lib/core/errors/app_failure.dart [OK]
+    -> mobile/lib/core/features/devices/device_status.dart [OK]
+    -> mobile/lib/core/features/devices/device_store.dart [OK]
+    -> mobile/lib/core/features/devices/devices_repository.dart [OK]
+    -> mobile/lib/core/network/api_client.dart [OK]
+    -> mobile/lib/core/network/sync_dtos.dart [OK]
+    -> mobile/lib/core/network/token_store.dart [OK]
+    proposed test path: mobile/test/devices_repository_test.dart (already under mobile/test/)
+  mobile/test/fake_adapter.dart
+    proposed test path: mobile/test/fake_adapter.dart (already under mobile/test/)
+  mobile/test/fake_auth_repository.dart
+    -> mobile/lib/core/errors/app_failure.dart [OK]
+    -> mobile/lib/core/network/api_client.dart [OK]
+    -> mobile/lib/core/network/auth_dtos.dart [OK]
+    -> mobile/lib/core/network/sign_out_bus.dart [OK]
+    -> mobile/lib/features/auth/auth_repository.dart [OK]
+    proposed test path: mobile/test/fake_auth_repository.dart (already under mobile/test/)
+  mobile/test/fake_profile_repository.dart
+    -> mobile/lib/core/errors/app_failure.dart [OK]
+    -> mobile/lib/core/network/api_client.dart [OK]
+    -> mobile/lib/core/network/profile_dtos.dart [OK]
+    -> mobile/lib/features/profile/profile_repository.dart [OK]
+    proposed test path: mobile/test/fake_profile_repository.dart (already under mobile/test/)
+  mobile/test/gallery_test.dart
+    -> mobile/lib/app/app.dart [OK]
+    -> mobile/lib/app/constants.dart [OK]
+    -> mobile/lib/app/router.dart [OK]
+    -> mobile/lib/design_system/components/app_button.dart [OK]
+    -> mobile/lib/design_system/components/empty_state.dart [OK]
+    -> mobile/lib/features/auth/session_controller.dart [OK]
+    -> mobile/lib/features/dev_gallery/gallery_screen.dart [OK]
+    -> mobile/lib/l10n/l10n.dart [OK]
+    proposed test path: mobile/test/gallery_test.dart (already under mobile/test/)
+  mobile/test/health_bridge_test.dart
+    -> mobile/lib/core/features/health/fake_health_bridge.dart [OK]
+    -> mobile/lib/core/features/health/health_aggregation.dart [OK]
+    -> mobile/lib/core/features/health/health_bridge.dart [OK]
+    -> mobile/lib/core/features/health/health_import_helpers.dart [OK]
+    -> mobile/lib/core/features/health/health_import_service.dart [OK]
+    -> mobile/lib/core/features/health/health_import_service_impl.dart [OK]
+    -> mobile/lib/core/features/health/health_metric_mapping.dart [OK]
+    -> mobile/lib/core/features/health/health_platform.dart [OK]
+    -> mobile/lib/core/features/health/health_sample.dart [OK]
+    -> mobile/lib/core/features/health/watch_brand_rules.dart [OK]
+    -> mobile/lib/core/features/health/watch_capabilities.dart [OK]
+    -> mobile/lib/features/records/data/health_record_repository.dart [OK]
+    proposed test path: mobile/test/health_bridge_test.dart (already under mobile/test/)
+  mobile/test/health_gauge_test.dart
+    -> mobile/lib/core/utils/jalali_dates.dart [OK]
+    -> mobile/lib/design_system/components/health_gauge.dart [OK]
+    -> mobile/lib/design_system/theme.dart [OK]
+    -> mobile/lib/design_system/tokens.dart [OK]
+    -> mobile/lib/features/home/latest_values_card.dart [OK]
+    -> mobile/lib/features/home/metric_bands.dart [OK]
+    -> mobile/lib/features/records/data/health_record_local.dart [OK]
+    -> mobile/lib/l10n/l10n.dart [OK]
+    proposed test path: mobile/test/health_gauge_test.dart (already under mobile/test/)
+  mobile/test/home_device_remove_test.dart
+    -> mobile/lib/app/constants.dart [OK]
+    -> mobile/lib/features/home/dashboard_controller.dart [OK]
+    -> mobile/lib/features/home/home_screen.dart [OK]
+    -> mobile/lib/l10n/l10n.dart [OK]
+    proposed test path: mobile/test/home_device_remove_test.dart (already under mobile/test/)
+  mobile/test/latest_values_invalidation_test.dart
+    -> mobile/lib/core/features/analytics/analytics_providers.dart [OK]
+    -> mobile/lib/core/features/analytics/analytics_repository.dart [OK]
+    -> mobile/lib/core/network/api_client.dart [OK]
+    -> mobile/lib/core/network/providers.dart [OK]
+    -> mobile/lib/core/network/token_store.dart [OK]
+    -> mobile/lib/features/home/dashboard_controller.dart [OK]
+    -> mobile/lib/features/records/data/health_record_repository.dart [OK]
+    -> mobile/lib/features/records/data/records_owner.dart [OK]
+    -> mobile/lib/features/records/data/records_providers.dart [OK]
+    -> mobile/lib/features/records/manual_entry_controller.dart [OK]
+    -> mobile/lib/features/records/records_list_controller.dart [OK]
+    proposed test path: mobile/test/latest_values_invalidation_test.dart (already under mobile/test/)
+  mobile/test/light_mode_tokens_test.dart
+    -> mobile/lib/design_system/theme.dart [OK]
+    -> mobile/lib/design_system/tokens.dart [OK]
+    proposed test path: mobile/test/light_mode_tokens_test.dart (already under mobile/test/)
+  mobile/test/metric_ranges_test.dart
+    -> mobile/lib/features/home/domain/metric_ranges.dart [OK]
+    proposed test path: mobile/test/metric_ranges_test.dart (already under mobile/test/)
+  mobile/test/onboarding_controller_test.dart
+    -> mobile/lib/core/errors/app_failure.dart [OK]
+    -> mobile/lib/features/onboarding/onboarding_controller.dart [OK]
+    -> mobile/lib/features/onboarding/onboarding_store.dart [OK]
+    -> mobile/lib/features/profile/profile_repository.dart [OK]
+    -> mobile/lib/features/profile/profile_validators.dart [OK]
+    proposed test path: mobile/test/onboarding_controller_test.dart (already under mobile/test/)
+  mobile/test/profile_actions_test.dart
+    -> mobile/lib/core/errors/app_failure.dart [OK]
+    -> mobile/lib/core/network/api_client.dart [OK]
+    -> mobile/lib/core/network/auth_dtos.dart [OK]
+    -> mobile/lib/core/network/providers.dart [OK]
+    -> mobile/lib/core/network/token_store.dart [OK]
+    -> mobile/lib/features/auth/auth_repository.dart [OK]
+    -> mobile/lib/features/auth/session_controller.dart [OK]
+    -> mobile/lib/features/profile/change_password_controller.dart [OK]
+    proposed test path: mobile/test/profile_actions_test.dart (already under mobile/test/)
+  mobile/test/profile_controller_test.dart
+    -> mobile/lib/core/errors/app_failure.dart [OK]
+    -> mobile/lib/core/network/profile_dtos.dart [OK]
+    -> mobile/lib/features/profile/profile_controller.dart [OK]
+    -> mobile/lib/features/profile/profile_repository.dart [OK]
+    proposed test path: mobile/test/profile_controller_test.dart (already under mobile/test/)
+  mobile/test/profile_screens_test.dart
+    -> mobile/lib/app/constants.dart [OK]
+    -> mobile/lib/core/errors/app_failure.dart [OK]
+    -> mobile/lib/core/network/api_client.dart [OK]
+    -> mobile/lib/core/network/auth_dtos.dart [OK]
+    -> mobile/lib/core/network/profile_dtos.dart [OK]
+    -> mobile/lib/core/network/providers.dart [OK]
+    -> mobile/lib/core/network/token_store.dart [OK]
+    -> mobile/lib/core/utils/jalali_dates.dart [OK]
+    -> mobile/lib/design_system/components/app_button.dart [OK]
+    -> mobile/lib/design_system/components/app_text_field.dart [OK]
+    -> mobile/lib/design_system/components/friendly_error.dart [OK]
+    -> mobile/lib/features/auth/auth_repository.dart [OK]
+    -> mobile/lib/features/auth/session_controller.dart [OK]
+    -> mobile/lib/features/onboarding/onboarding_screen.dart [OK]
+    -> mobile/lib/features/onboarding/onboarding_store.dart [OK]
+    -> mobile/lib/features/profile/change_password_screen.dart [OK]
+    -> mobile/lib/features/profile/profile_controller.dart [OK]
+    -> mobile/lib/features/profile/profile_edit_screen.dart [OK]
+    -> mobile/lib/features/profile/profile_repository.dart [OK]
+    -> mobile/lib/features/profile/profile_screen.dart [OK]
+    -> mobile/lib/l10n/l10n.dart [OK]
+    proposed test path: mobile/test/profile_screens_test.dart (already under mobile/test/)
+  mobile/test/profile_validation_test.dart
+    -> mobile/lib/features/profile/profile_validators.dart [OK]
+    proposed test path: mobile/test/profile_validation_test.dart (already under mobile/test/)
+  mobile/test/records_local_test.dart
+    -> mobile/lib/core/database/local_database.dart [OK]
+    -> mobile/lib/features/records/data/health_record_local.dart [OK]
+    -> mobile/lib/features/records/data/health_record_repository.dart [OK]
+    -> mobile/lib/features/records/records_validators.dart [OK]
+    proposed test path: mobile/test/records_local_test.dart (already under mobile/test/)
+  mobile/test/records_screens_test.dart
+    -> mobile/lib/app/constants.dart [OK]
+    -> mobile/lib/core/database/local_database.dart [OK]
+    -> mobile/lib/core/utils/jalali_dates.dart [OK]
+    -> mobile/lib/design_system/components/app_button.dart [OK]
+    -> mobile/lib/design_system/components/app_text_field.dart [OK]
+    -> mobile/lib/design_system/components/status_pill.dart [OK]
+    -> mobile/lib/features/records/data/health_record_local.dart [OK]
+    -> mobile/lib/features/records/data/health_record_repository.dart [OK]
+    -> mobile/lib/features/records/data/records_owner.dart [OK]
+    -> mobile/lib/features/records/data/records_providers.dart [OK]
+    -> mobile/lib/features/records/manual_entry_screen.dart [OK]
+    -> mobile/lib/features/records/records_list_screen.dart [OK]
+    -> mobile/lib/l10n/l10n.dart [OK]
+    proposed test path: mobile/test/records_screens_test.dart (already under mobile/test/)
+  mobile/test/records_test_support.dart
+    -> mobile/lib/core/database/local_database.dart [OK]
+    proposed test path: mobile/test/records_test_support.dart (already under mobile/test/)
+  mobile/test/reports_flow_test.dart
+    -> mobile/lib/core/features/reports/report_cache.dart [OK]
+    -> mobile/lib/core/features/reports/reports_providers.dart [OK]
+    -> mobile/lib/core/features/reports/reports_repository.dart [OK]
+    -> mobile/lib/core/network/api_client.dart [OK]
+    -> mobile/lib/core/network/token_store.dart [OK]
+    -> mobile/lib/features/records/data/records_owner.dart [OK]
+    -> mobile/lib/features/reports/report_detail_controller.dart [OK]
+    -> mobile/lib/features/reports/report_detail_state.dart [OK]
+    -> mobile/lib/features/reports/reports_controller.dart [OK]
+    -> mobile/lib/features/reports/reports_state.dart [OK]
+    proposed test path: mobile/test/reports_flow_test.dart (already under mobile/test/)
+  mobile/test/reports_markdown_test.dart
+    -> mobile/lib/app/constants.dart [OK]
+    -> mobile/lib/design_system/theme.dart [OK]
+    -> mobile/lib/features/reports/report_limitations_card.dart [OK]
+    -> mobile/lib/features/reports/report_markdown.dart [OK]
+    -> mobile/lib/l10n/l10n.dart [OK]
+    proposed test path: mobile/test/reports_markdown_test.dart (already under mobile/test/)
+  mobile/test/reports_repository_test.dart
+    -> mobile/lib/core/errors/app_failure.dart [OK]
+    -> mobile/lib/core/features/reports/report_dtos.dart [OK]
+    -> mobile/lib/core/features/reports/report_status.dart [OK]
+    -> mobile/lib/core/features/reports/reports_repository.dart [OK]
+    -> mobile/lib/core/network/api_client.dart [OK]
+    proposed test path: mobile/test/reports_repository_test.dart (already under mobile/test/)
+  mobile/test/reports_request_button_test.dart
+    -> mobile/lib/app/constants.dart [OK]
+    -> mobile/lib/design_system/components/app_button.dart [OK]
+    -> mobile/lib/design_system/theme.dart [OK]
+    -> mobile/lib/features/reports/new_report_draft.dart [OK]
+    -> mobile/lib/features/reports/new_report_form.dart [OK]
+    -> mobile/lib/l10n/l10n.dart [OK]
+    proposed test path: mobile/test/reports_request_button_test.dart (already under mobile/test/)
+  mobile/test/reports_status_test.dart
+    -> mobile/lib/app/constants.dart [OK]
+    -> mobile/lib/core/features/reports/report_status.dart [OK]
+    -> mobile/lib/design_system/components/status_pill.dart [OK]
+    -> mobile/lib/features/reports/report_status_view.dart [OK]
+    -> mobile/lib/features/reports/report_window.dart [OK]
+    -> mobile/lib/l10n/l10n.dart [OK]
+    proposed test path: mobile/test/reports_status_test.dart (already under mobile/test/)
+  mobile/test/router_redirect_test.dart
+    -> mobile/lib/app/app.dart [OK]
+    -> mobile/lib/app/constants.dart [OK]
+    -> mobile/lib/app/router.dart [OK]
+    -> mobile/lib/core/network/providers.dart [OK]
+    -> mobile/lib/core/network/token_store.dart [OK]
+    -> mobile/lib/features/auth/login_screen.dart [OK]
+    -> mobile/lib/features/auth/session_controller.dart [OK]
+    -> mobile/lib/features/auth/welcome_screen.dart [OK]
+    -> mobile/lib/features/onboarding/onboarding_store.dart [OK]
+    -> mobile/lib/features/profile/profile_repository.dart [OK]
+    proposed test path: mobile/test/router_redirect_test.dart (already under mobile/test/)
+  mobile/test/visible_metrics_test.dart
+    -> mobile/lib/core/constants/visible_metrics.dart [OK]
+    proposed test path: mobile/test/visible_metrics_test.dart (already under mobile/test/)
+
+  Backend functions in backend/app referenced exactly once across backend/ (certain unreferenced):
+    backend/app/api/ai.py :: ai_status
+    backend/app/api/ai.py :: ai_context
+    backend/app/api/ai.py :: ai_analysis
+    backend/app/api/ai.py :: send_message
+    backend/app/api/devices.py :: register_device
+    backend/app/api/devices.py :: patch_device
+    backend/app/api/devices.py :: get_device_status
+    backend/app/api/profile.py :: replace_profile
+    backend/app/api/sync.py :: sync_status
+    backend/app/api/sync.py :: sync_upload
+    backend/app/api/sync.py :: sync_changes
+    backend/app/core/security.py :: is_password_hashed
+    backend/app/repositories/readiness_result_repository.py :: latest_for_user
+    backend/app/services/analytics_config.py :: pipeline_ref
+

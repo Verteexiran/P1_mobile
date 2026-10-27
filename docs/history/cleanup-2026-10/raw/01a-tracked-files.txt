@@ -1,4 +1,4 @@
-TRACKED FILES (472)
+TRACKED FILES (497)
 ========================================
 .gitignore
 README.md
@@ -135,7 +135,32 @@ docs/api/sync.md
 docs/cleanup/00-baseline.md
 docs/cleanup/01-inventory.md
 docs/cleanup/01-project-map.md
+docs/cleanup/raw/01a-tracked-files.txt
+docs/cleanup/raw/01b-doc-inventory.csv
+docs/cleanup/raw/01c-backend-functions.txt
+docs/cleanup/raw/01c-backend-modules.txt
+docs/cleanup/raw/01c-env-vars.csv
+docs/cleanup/raw/01c-migrations.txt
+docs/cleanup/raw/01c-unreferenced.txt
+docs/cleanup/raw/01d-import-graph.txt
+docs/cleanup/raw/01d-measurements.txt
 docs/cleanup/raw/01d-mobile-lib-tree.txt
+docs/cleanup/scripts/01_overview.py
+docs/cleanup/scripts/01a_tracked.py
+docs/cleanup/scripts/01b_doc_inventory.py
+docs/cleanup/scripts/01b_repair.py
+docs/cleanup/scripts/01c_backend_functions.py
+docs/cleanup/scripts/01c_backend_modules.py
+docs/cleanup/scripts/01c_env_vars.py
+docs/cleanup/scripts/01c_migrations.py
+docs/cleanup/scripts/01c_migrations_chain.py
+docs/cleanup/scripts/01d_import_graph.py
+docs/cleanup/scripts/dputils.py
+docs/cleanup/scripts/m1.py
+docs/cleanup/scripts/mplaceholder.py
+docs/cleanup/scripts/mrest.py
+docs/cleanup/scripts/tmp_append.py
+docs/cleanup/scripts/u.py
 docs/design/DESIGN.md
 docs/domain/health-data.md
 docs/domain/overview.md
@@ -475,5 +500,5 @@ task-devices-to-profile-report.md
 
 UNTRACKED NOT-IGNORED FILES (2)
 ========================================
-docs/cleanup/scripts/01a_tracked.py
-docs/cleanup/scripts/dputils.py
+docs/cleanup/scripts/01d_mobile_lib_tree.py
+docs/cleanup/scripts/audit.py
