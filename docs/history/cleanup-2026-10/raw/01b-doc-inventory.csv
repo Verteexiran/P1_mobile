@@ -1,0 +1,97 @@
+path,lines,first_heading,last_commit_date,kind,referenced_by_count,current_or_history
+README.md,39,Test-P1,2026-10-05,living-doc,0,current
+backend/README.md,41,Test-P1 Backend Foundation,2026-10-05,living-doc,0,current
+docs/adr/ADR-0001-error-envelope.md,42,ADR-0001: One API Error Envelope with Request IDs,2026-10-05,adr,0,current
+docs/adr/ADR-0002-auth-context.md,37,ADR-0002: Identity Comes Only from the Authentication Context,2026-10-05,adr,0,current
+docs/adr/ADR-0003-local-first-boundary.md,43,ADR-0003: Local-First Boundary — Explicit Server Operations Only,2026-10-05,adr,0,history
+docs/adr/ADR-0004-contract-freeze.md,40,"ADR-0004: Freeze Contracts First, Implement Later (501 Stubs)",2026-10-05,adr,0,current
+docs/adr/ADR-0005-pagination.md,36,"ADR-0005: Offset Pagination for History, Cursors for Sync",2026-10-05,adr,0,history
+docs/adr/ADR-0006-stdlib-crypto.md,40,ADR-0006: Hash Everything Replayable with Stdlib Crypto,2026-10-05,adr,0,current
+docs/adr/ADR-0007-otp-provider-seam.md,38,ADR-0007: OTP Delivery Behind a Provider Interface (No Hard-Coded Vendor),2026-10-05,adr,0,current
+docs/adr/ADR-0008-social-identity-boundary.md,44,ADR-0008: Social Sign-In Is Verified Server-Side and Never Auto-Links,2026-10-05,adr,0,current
+docs/adr/ADR-0009-profile-name-and-separation.md,43,ADR-0009: Profile Name Lives in `users.display_name`; Profile Data Stays Out of Credentials,2026-10-05,adr,0,current
+docs/adr/ADR-0010-ai-provider-seam.md,49,ADR-0010: AI Provider Seam (Optional Server-Side Generation),2026-10-25,adr,0,current
+docs/api/ai.md,95,AI API — `/api/v1/ai` (Task A9),2026-10-05,other,0,current
+docs/api/analytics.md,227,Analytics API — `/api/v1/analytics`,2026-10-05,other,0,current
+docs/api/auth.md,294,Authentication API — `/api/v1/auth` (Task A4),2026-10-05,other,0,current
+docs/api/health.md,185,Health Records API — `/api/v1/health` (Task A6),2026-10-05,other,0,current
+docs/api/mobile-contract.md,279,Mobile Contract — Test-P1 Backend v1,2026-10-05,other,0,current
+docs/api/openapi-notes.md,124,"OpenAPI Notes — Test-P1 Backend v1 (Task A3 contracts; every domain live: auth, profile, records, devices, sync, analytics, ai, reports)",2026-10-05,other,0,current
+docs/api/profile.md,136,Profile API — `/api/v1/profile` (Task A5),2026-10-05,other,0,current
+docs/api/reports.md,117,Reports API — `/api/v1/reports` (Tasks A3 + A10),2026-10-05,task-report,0,current
+docs/api/sync.md,238,Synchronization API — `/api/v1/sync` (Tasks A3 + A7),2026-10-05,other,0,history
+docs/cleanup/00-baseline.md,270,Cleanup Phase 0 — Baseline,2026-10-25,other,0,current
+docs/cleanup/01-inventory.md,943,Cleanup Phase 1 — Inventory and Project Map,2026-10-25,other,0,current
+docs/cleanup/01-project-map.md,188,Project Map — Test-P1,2026-10-25,other,0,current
+docs/cleanup/raw/01a-tracked-files.txt,505,,2026-10-26,other,0,current
+docs/cleanup/raw/01c-backend-functions.txt,49,,2026-10-26,other,0,current
+docs/cleanup/raw/01c-backend-modules.txt,97,,2026-10-26,other,0,current
+docs/cleanup/raw/01c-migrations.txt,42,,2026-10-26,other,0,current
+docs/cleanup/raw/01c-unreferenced.txt,4,,2026-10-26,other,0,current
+docs/cleanup/raw/01d-import-graph.txt,1072,,2026-10-26,other,0,current
+docs/cleanup/raw/01d-measurements.txt,122,,2026-10-26,other,0,current
+docs/cleanup/raw/01d-mobile-lib-tree.txt,144,,2026-10-25,other,0,current
+docs/design/DESIGN.md,103,Skylearn,2026-10-05,other,0,current
+docs/domain/health-data.md,119,"Health Data Domain — Canonical, Source-Agnostic Records (Tasks A6–A7)",2026-10-05,other,0,current
+docs/domain/overview.md,119,Domain Model — Test-P1 Backend (Tasks A2–A7),2026-10-05,other,0,current
+docs/engineering/ai-contract.md,109,AI Contract — Test-P1 Backend v1 (Task A9),2026-10-05,other,0,history
+docs/engineering/analytics.md,199,"Analytics Engine (Task A8) — deterministic readiness, trends, summaries",2026-10-05,other,0,current
+docs/engineering/backend-freeze.md,75,Backend Freeze — Test-P1 v1 (Task A10),2026-10-05,other,0,current
+docs/engineering/backend-full-description.txt,1236,TEST-P1 BACKEND — COMPLETE PROJECT DESCRIPTION,2026-10-05,other,0,current
+docs/engineering/development.md,113,Development Guide — Test-P1 Backend (Task A1),2026-10-12,other,0,current
+docs/engineering/mobile/ai-architecture-assessment.md,84,AI Architecture Assessment — Local Model + External API (READ-ONLY),2026-10-25,other,0,current
+docs/engineering/mobile/connected-devices-test-checklist.md,53,Connected devices — test checklist (M3),2026-10-25,checklist,0,current
+docs/engineering/mobile/dev-setup.md,74,Mobile dev setup,2026-10-06,other,0,current
+docs/engineering/mobile/ios-handoff.md,256,iOS handoff — building Test-P1 on a Mac,2026-10-21,other,0,current
+docs/engineering/mobile/rules.md,39,Mobile rules (apply to every task),2026-10-05,other,0,current
+docs/engineering/mobile/task-analyze-zero-report.md,100,Task Analyze Zero Report: Resolve All Analyzer Errors and Restore flutter run,2026-10-22,task-report,0,current
+docs/engineering/mobile/task-build-fix-report.md,60,Summary,2026-10-22,task-report,0,current
+docs/engineering/mobile/task-duplicate-record-fix-report.md,88,TEST P1: Duplicate Health Record in History — Fix Report,2026-10-25,task-report,0,current
+docs/engineering/mobile/task-f00-report.md,59,F00 report — Flutter project and rules,2026-10-05,task-report,0,current
+docs/engineering/mobile/task-f01-report.md,242,"F01 report — App skeleton, dark theme, Farsi/RTL, design system, navigation",2026-10-05,task-report,0,current
+docs/engineering/mobile/task-f02-report.md,274,"F02 report — API client, token storage, error handling, server check",2026-10-06,task-report,0,current
+docs/engineering/mobile/task-f03-report.md,133,F03: Authentication flow,2026-10-25,task-report,0,current
+docs/engineering/mobile/task-f05-report.md,239,F05: Local health records (offline SQLite),2026-10-25,task-report,0,current
+docs/engineering/mobile/task-f06-report.md,131,"F06 report — Device registry UI (screen, route, controller, widget tests)",2026-10-25,task-report,0,current
+docs/engineering/mobile/task-f08-report.md,108,F08 report — AI chat screen (backend contract only),2026-10-10,task-report,0,current
+docs/engineering/mobile/task-f10-report.md,196,"F10 report — branding, release signing, builds, iOS handoff",2026-10-15,task-report,0,current
+docs/engineering/mobile/task-f11-report.md,92,F11: Fix duplicate history rows after sync (client_record_id re-link),2026-10-25,task-report,0,current
+docs/engineering/mobile/task-gauge-redesign-report.md,85,TEST P1 report — minimal latest-values gauges on Home,2026-10-15,task-report,0,current
+docs/engineering/mobile/task-health-gauges.md,135,Feature: Circular Health Gauges Replacing Latest Values Box,2026-10-12,task-report,0,current
+docs/engineering/mobile/task-home-device-remove-report.md,19,Remove device entry from Home screen,2026-10-25,task-report,0,current
+docs/engineering/mobile/task-hotfix-latest-values-cache.md,78,Hotfix: Latest Values Cache Invalidation on Record Add,2026-10-12,task-report,0,current
+docs/engineering/mobile/task-insights-selector-3x3-report.md,21,Insights 3x3 Metric Selector,2026-10-23,task-report,0,current
+docs/engineering/mobile/task-jalali-picker-overflow-report.md,23,Evidence,2026-10-24,task-report,0,current
+docs/engineering/mobile/task-jalali-picker-report.md,30,Task: Jalali calendar for all date inputs,2026-10-24,task-report,0,current
+docs/engineering/mobile/task-jalali-weekday-labels-report.md,25,Evidence,2026-10-24,task-report,0,current
+docs/engineering/mobile/task-light-mode-fixes.md,91,Task — Light Mode Color Fixes,2026-10-14,task-report,0,current
+docs/engineering/mobile/task-m1-health-bridge-report.md,88,M1 report — health platform bridge layer (read-only),2026-10-25,task-report,0,current
+docs/engineering/mobile/task-m3-report.md,48,M3 report — connected devices verification and handoff,2026-10-25,task-report,0,current
+docs/engineering/mobile/task-p1-report.md,65,P1 report: shorten reports request button label,2026-10-17,task-report,0,current
+docs/engineering/mobile/task-profile-cleanup-report.md,96,"Task: Profile cleanup — card layout, gender options removal, password hint removal",2026-10-25,task-report,0,current
+docs/engineering/mobile/task-profile-layout.md,56,"Task: Profile layout — move connect/import actions, show theme toggle",2026-10-21,task-report,0,current
+docs/engineering/mobile/task-remove-resting-heart-rate-report.md,21,Task report — remove resting heart rate from mobile UI/import,2026-10-23,task-report,0,current
+docs/engineering/mobile/task-report-delete-persist-report.md,87,F09: Persist local report deletion,2026-10-25,task-report,0,current
+docs/engineering/mobile/task-report-delete-report.md,30,Files created,2026-10-21,task-report,0,current
+docs/engineering/mobile/task-report-options-fix-report.md,75,Fix: Report type options are tappable,2026-10-25,task-report,0,current
+docs/engineering/mobile/task-report-request-buttons.md,34,Report — equal width report sheet buttons,2026-10-21,task-report,0,current
+docs/engineering/mobile/task-screen-repair-report.md,83,Task Screen Repair Report,2026-10-25,task-report,0,current
+docs/engineering/mobile/task-spo2-chart-max-report.md,30,Evidence,2026-10-24,task-report,0,current
+docs/engineering/stack.md,40,Engineering Stack — Test-P1 Backend Foundation (Task A1),2026-10-05,living-doc,0,current
+docs/engineering/synchronization.md,150,Synchronization Design — Test-P1 Backend (Task A7),2026-10-05,other,0,current
+docs/engineering/task-a1-report.md,127,Files created,2026-10-05,task-report,0,current
+docs/engineering/task-a10-final-report.md,202,"Task A10 — Final Report: devices, reports, API/security review, backend freeze",2026-10-05,task-report,0,current
+docs/engineering/task-a2-report.md,119,Files created,2026-10-05,task-report,0,current
+docs/engineering/task-a3-report.md,172,Task A3 Report — API Contracts and System Boundaries,2026-10-05,task-report,0,current
+docs/engineering/task-a4-report.md,229,Task A4 Report — Backend Authentication System,2026-10-05,task-report,0,current
+docs/engineering/task-a5-report.md,101,Task A5 Report — User Profile System,2026-10-05,task-report,0,current
+docs/engineering/task-a6-report.md,191,Task A6 Report — Health-Data API (records create/read/filter/paginate/dedupe),2026-10-05,task-report,0,current
+docs/engineering/task-a7-report.md,226,"Task A7 Report — Synchronization API (status/upload/changes, retry-safe)",2026-10-05,task-report,0,current
+docs/engineering/task-a8-report.md,169,"Task A8 Report — Analytics engine (readiness, trends, summary, insights)",2026-10-05,task-report,0,current
+docs/engineering/task-a9-report.md,178,Task A9 Report — Model-independent AI contract,2026-10-05,task-report,0,current
+docs/engineering/task-one-device-area-report.md,78,Task One Device Area Report,2026-10-25,task-report,0,current
+docs/engineering/task-problems-16-report.md,41,Resolution Report: 16 IDE Problems,2026-10-25,task-report,0,current
+docs/security/authentication.md,215,Authentication Security — Design and Rationale (Task A4),2026-10-12,other,0,current
+mobile/README.md,123,test_p1 (mobile),2026-10-15,living-doc,0,current
+mobile/docs/engineering/mobile/dev-setup.md,106,Development setup: showing the verification code during local testing,2026-10-07,other,0,current
+task-devices-to-profile-report.md,17,Device status moved to Profile,2026-10-24,task-report,0,current

@@ -1,0 +1,41 @@
+BACKEND FUNCTIONS >60 LINES AND FILES >400 LINES
+APP: 13 big functions, 7 big files
+TESTS: 2 big functions, 8 big files
+
+=== APP BIG FUNCTIONS (>60 lines) ===
+  122  backend/app/services/sync_service.py :: upload
+  108  backend/app/services/ai_service.py :: _records_context
+  102  backend/app/services/report_service.py :: _payload_sections
+   88  backend/app/services/ai_service.py :: _readiness_context
+   85  backend/app/services/device_service.py :: register
+   81  backend/app/services/health_record_service.py :: create_record
+   77  backend/app/services/readiness.py :: compute_readiness
+   70  backend/app/services/auth_service.py :: issue_otp
+   70  backend/app/services/ai_service.py :: analysis
+   69  backend/app/services/auth_service.py :: social_login
+   68  backend/app/services/ai_service.py :: _metric_facts
+   63  backend/app/services/ai_service.py :: prepare_context
+   62  backend/app/services/readiness.py :: _baseline_component
+
+=== APP BIG FILES (>400 lines) ===
+  761  backend/app/services/ai_service.py
+  603  backend/app/services/readiness.py
+  472  backend/app/services/auth_service.py
+  461  backend/app/services/sync_service.py
+  445  backend/app/services/analytics_service.py
+  429  backend/app/services/report_service.py
+  419  backend/app/schemas/ai.py
+
+=== TESTS BIG FUNCTIONS (>60 lines) ===
+   70  backend/tests/test_analytics_api_a8.py :: _readiness_dataset
+   62  backend/tests/test_reports_a10.py :: test_payload_numbers_match_the_analytics_engine
+
+=== TESTS BIG FILES (>400 lines) ===
+ 1203  backend/tests/test_ai_a9.py
+ 1056  backend/tests/contract_examples.py
+  836  backend/tests/test_analytics_api_a8.py
+  525  backend/tests/test_sync_a7.py
+  521  backend/tests/test_devices_a10.py
+  520  backend/tests/test_health_records_a6.py
+  506  backend/tests/test_reports_a10.py
+  477  backend/tests/test_profile_a5.py
