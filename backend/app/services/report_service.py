@@ -1,4 +1,4 @@
-"""Report application service (Task A10): deterministic, versioned, explicit.
+﻿"""Report application service (Task A10): deterministic, versioned, explicit.
 
 Thin orchestration between the API and the pure builders: it resolves a
 window, loads exactly the rows a report needs (bounded), reuses the A8
@@ -10,7 +10,7 @@ No LLM anywhere in this module or its dependencies.
 
 from __future__ import annotations
 
-from datetime import UTC, date, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta, timezone
 
 from sqlalchemy.orm import Session
 
@@ -127,13 +127,6 @@ def build_narrative(
         lines.append(f"Readiness score: {readiness_score}.")
     if missing:
         lines.append(f"Missing components: {', '.join(missing)}.")
-    lines.extend(
-        [
-            "",
-            "Numbers above come from the analytics engine; narrative text "
-            "attached by the AI contract must quote them verbatim.",
-        ]
-    )
     return "\n".join(lines)
 
 
@@ -183,12 +176,14 @@ def _metadata(stored: Report) -> ReportMetadata:
 
 def _window(key: str, start: date | None, end: date | None) -> tuple[date, date]:
     """Resolve the report window (explicit dates or per-kind default)."""
-    today = datetime.now(UTC).date()
     if key == REPORT_WEEKLY:
+        today = datetime.now(timezone(timedelta(hours=3, minutes=30))).date()
         span = WEEKLY_DAYS
     elif key == REPORT_MONTHLY:
+        today = datetime.now(UTC).date()
         span = MONTHLY_DAYS
     else:
+        today = datetime.now(UTC).date()
         span = WEEKLY_DAYS
     if start is None or end is None:
         if start is not None or end is not None:
