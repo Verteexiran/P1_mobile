@@ -114,7 +114,7 @@ def build_narrative(
 ) -> str:
     """Deterministic Markdown body: facts only, no diagnosis, no invented values."""
     lines = [
-        f"# {key.replace(chr(95), chr(32)).title()}",
+        "# گزارش هفتگی",
         "",
         f"بازه: {start} تا {end}.",
         f"رکوردهای ذخیره شده در این بازه: {record_count} در {metric_count} متریک.",

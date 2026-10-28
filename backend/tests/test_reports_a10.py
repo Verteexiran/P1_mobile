@@ -125,7 +125,7 @@ def test_retrieve_returns_body_and_structured_payload(client):
     assert payload["status"] == "ready" and payload["title"] == "Week 40"
 
     body = payload["body"]
-    assert body and body.startswith("# Weekly Summary")
+    assert body and body.startswith("# گزارش هفتگی")
     assert "بازه:" in body and "رکوردهای ذخیره شده در این بازه:" in body
 
     report = payload["payload"]
