@@ -910,7 +910,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get gaugeCaution => 'نیازمند توجه';
 
   @override
-  String get gaugeDanger => 'خطر';
+  String get gaugeDanger => 'خارج از محدوده مرجع';
 
   @override
   String get gaugeNone => 'بدون محدوده';
@@ -924,6 +924,10 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get recordsImplausibleHint =>
       'این مقدار غیرعادی به نظر می‌رسد؛ در صورت اطمینان ذخیره کنید.';
+
+  @override
+  String get gaugeRecheckHint =>
+      'اگر این مقدار دوباره تکرار شد، با پزشک خود مشورت کنید.';
 
   @override
   String get gaugeDisclaimer =>

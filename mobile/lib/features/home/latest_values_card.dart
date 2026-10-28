@@ -152,6 +152,15 @@ class LatestValuesCard extends StatelessWidget {
                     color: sheetContext.tokens.textMuted,
                   ),
                 ),
+                if (ev.status == MetricStatus.danger) ...<Widget>[
+                  const SizedBox(height: AppSpacing.xs),
+                  Text(
+                    sl.gaugeRecheckHint,
+                    style: AppTypeScale.small.copyWith(
+                      color: sheetContext.tokens.textMuted,
+                    ),
+                  ),
+                ],
                 const SizedBox(height: AppSpacing.xs),
                 Text(
                   JalaliDates.dateTime(row.measuredAtUtc),

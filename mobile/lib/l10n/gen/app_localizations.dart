@@ -1795,7 +1795,7 @@ abstract class AppLocalizations {
   /// No description provided for @gaugeDanger.
   ///
   /// In fa, this message translates to:
-  /// **'خطر'**
+  /// **'خارج از محدوده مرجع'**
   String get gaugeDanger;
 
   /// No description provided for @gaugeNone.
@@ -1821,6 +1821,12 @@ abstract class AppLocalizations {
   /// In fa, this message translates to:
   /// **'این مقدار غیرعادی به نظر می‌رسد؛ در صورت اطمینان ذخیره کنید.'**
   String get recordsImplausibleHint;
+
+  /// No description provided for @gaugeRecheckHint.
+  ///
+  /// In fa, this message translates to:
+  /// **'اگر این مقدار دوباره تکرار شد، با پزشک خود مشورت کنید.'**
+  String get gaugeRecheckHint;
 
   /// No description provided for @gaugeDisclaimer.
   ///

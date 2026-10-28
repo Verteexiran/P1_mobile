@@ -297,7 +297,7 @@ void main() {
                 valueText: '۸',
                 unit: 'mg/dL',
                 status: MetricStatus.danger,
-                bandLabel: 'خطر',
+                bandLabel: 'خارج از محدوده مرجع',
               );
             },
           ),
@@ -524,7 +524,7 @@ void main() {
       await tester.tap(find.text('قند خون'));
       await tester.pumpAndSettle();
       expect(find.text('مقدار را بررسی کنید'), findsOneWidget);
-      expect(find.text('خطر'), findsOneWidget);
+      expect(find.text('خارج از محدوده مرجع'), findsOneWidget);
     });
   });
 
