@@ -1,10 +1,10 @@
-"""Task A10: reports over the frozen A3 contract.
+﻿"""Task A10: reports over the frozen A3 contract.
 
 Reports are deterministic, versioned, and model-independent:
 
 - every number in the structured payload comes from the A8 analytics engine
   (the AI narrative may quote those numbers, never author them);
-- the body is factual Markdown — facts only, no diagnosis, no invented values;
+- the body is factual Markdown â€” facts only, no diagnosis, no invented values;
 - one row per ``(user, key)``: re-requesting regenerates it, never duplicates;
 - windows are validated (partial/reversed/over-long are explicit 422s) and
   hard-bounded so a report never becomes an unbounded scan.
@@ -126,7 +126,7 @@ def test_retrieve_returns_body_and_structured_payload(client):
 
     body = payload["body"]
     assert body and body.startswith("# Weekly Summary")
-    assert "Period:" in body and "Records stored in this window:" in body
+    assert "بازه:" in body and "رکوردهای ذخیره شده در این بازه:" in body
 
     report = payload["payload"]
     assert set(report) == PAYLOAD_KEYS
@@ -156,11 +156,11 @@ def test_empty_account_withholds_readiness_but_explains_it(client):
     assert full["readiness"] is None  # no records at all: 404 inside generation
     assert full["readiness_notes"]  # ... and the report says why, not silently
     body = client.get(f"{REPORTS_URL}/{report['id']}", headers=headers).json()["body"]
-    assert "insufficient data for a score" in body
+    assert "readiness" not in body.lower() and "Missing components" not in body
 
 
 def test_payload_numbers_match_the_analytics_engine(client, db):
-    """The report is a projection of A8 output — same numbers, same window."""
+    """The report is a projection of A8 output â€” same numbers, same window."""
     _, headers = _register(client, "numbers@example.com")
     _store(
         db,

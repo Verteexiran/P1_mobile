@@ -111,24 +111,16 @@ def build_narrative(
     end: str,
     metric_count: int,
     record_count: int,
-    readiness_score: float | None,
-    missing: list[str],
 ) -> str:
     """Deterministic Markdown body: facts only, no diagnosis, no invented values."""
     lines = [
-        f"# {key.replace('_', ' ').title()}",
+        f"# {key.replace(chr(95), chr(32)).title()}",
         "",
-        f"Period: {start} to {end}.",
-        f"Records stored in this window: {record_count} across {metric_count} metrics.",
+        f"بازه: {start} تا {end}.",
+        f"رکوردهای ذخیره شده در این بازه: {record_count} در {metric_count} متریک.",
+        "",
     ]
-    if readiness_score is None:
-        lines.append("Readiness: insufficient data for a score.")
-    else:
-        lines.append(f"Readiness score: {readiness_score}.")
-    if missing:
-        lines.append(f"Missing components: {', '.join(missing)}.")
-    return "\n".join(lines)
-
+    return chr(10).join(lines)
 
 def build_limitations(*, coverage_ratio: float | None, truncated: bool) -> list[str]:
     """Explicit limits the mobile app must show next to the numbers."""
@@ -373,15 +365,12 @@ class ReportService:
             raise ApiException(422, "validation_error", f"Unknown report key: {key}.")
         window = _window(normalized, start, end)
         payload = _payload_sections(self.db, user_id=user_id, key=normalized, window=window)
-        readiness = payload.get("readiness") or {}
         body = build_narrative(
             key=normalized,
             start=window[0].isoformat(),
             end=window[1].isoformat(),
             metric_count=len(payload["metrics"]),
             record_count=payload["record_count"],
-            readiness_score=readiness.get("score"),
-            missing=list(readiness.get("missing_components", [])),
         )
         stored = self.reports.upsert(
             user_id=user_id,
