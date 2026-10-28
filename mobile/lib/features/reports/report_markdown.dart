@@ -1,10 +1,8 @@
 /// F09: theme-aware, RTL-safe Markdown rendering of a report body.
 ///
-/// Thin wrapper over `flutter_markdown_plus` (the maintained continuation
-/// of the discontinued `flutter_markdown`). Uses `MarkdownBody` inside the
-/// parent scroll view (`noScroll` equivalent): one RTL scroll, with the
-/// limitations card staying above the body. Tables scroll horizontally so
-/// wide reports never overflow a narrow phone.
+/// Thin wrapper over `flutter_markdown_plus`. Uses `MarkdownBody` inside
+/// the parent scroll view. Tables scroll horizontally so wide reports
+/// never overflow a narrow phone.
 library;
 
 import 'package:flutter/material.dart';
@@ -45,18 +43,11 @@ class ReportMarkdown extends StatelessWidget {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: SelectionArea(
-        child: SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              maxWidth: MediaQuery.maybeOf(context)?.size.width ?? 360,
-            ),
-            child: MarkdownBody(
-              data: data,
-              selectable: false,
-              styleSheet: sheet,
-            ),
-          ),
+        child: MarkdownBody(
+          data: data,
+          selectable: false,
+          softLineBreak: true,
+          styleSheet: sheet,
         ),
       ),
     );
