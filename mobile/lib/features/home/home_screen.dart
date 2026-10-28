@@ -11,16 +11,10 @@ import 'package:test_p1/design_system/components/status_pill.dart';
 import 'package:test_p1/design_system/tokens.dart';
 import 'package:test_p1/features/home/dashboard_controller.dart';
 import 'package:test_p1/features/home/latest_values_card.dart';
-import 'package:test_p1/features/home/readiness_card.dart';
 import 'package:test_p1/features/insights/insight_trend_controller.dart';
 import 'package:test_p1/l10n/l10n.dart';
 
-/// Home tab: the F07 dashboard (readiness + latest local values) above the
-/// F06 sync card, then the F05 record entry points.
-///
-/// The surface is offline-first: local values always render, the backend
-/// cards keep stale data on screen and an offline pill says so. The sync
-/// card stays visible and rebuilds off [syncControllerProvider].
+/// Home tab: latest local values above the record entry points.
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -49,7 +43,7 @@ class HomeScreen extends ConsumerWidget {
                 ),
               ),
             ],
-            if (st.errorCode != null && st.readiness == null) ...<Widget>[
+            if (st.errorCode != null) ...<Widget>[
               const SizedBox(height: AppSpacing.sm),
               FriendlyError(
                 title: l.errorTitle,
@@ -69,8 +63,6 @@ class HomeScreen extends ConsumerWidget {
                 textAlign: TextAlign.center,
               ),
             ],
-            const SizedBox(height: AppSpacing.sm),
-            ReadinessCard(state: st),
             const SizedBox(height: AppSpacing.sm),
             LatestValuesCard(
               values: st.latestValues,
@@ -99,8 +91,6 @@ class HomeScreen extends ConsumerWidget {
     );
   }
 
-  /// Opens Insights pre-selected to [metricKey]'s history: the controller
-  /// loads that metric first, then the shell switches to the Insights tab.
   void _openMetricInsights(
     BuildContext context,
     WidgetRef ref,
