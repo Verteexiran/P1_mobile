@@ -328,7 +328,10 @@ class _Body extends StatelessWidget {
             text: l.recordsImplausibleHint,
           ),
           const SizedBox(height: AppSpacing.lg),
-          AppTextField(label: l.recordsUnit, controller: unitCtrl),
+          InputDecorator(
+            decoration: InputDecoration(labelText: l.recordsUnit),
+            child: Text(metric.defaultUnit),
+          ),
           const SizedBox(height: AppSpacing.lg),
           _WhenRow(
             when: when,
