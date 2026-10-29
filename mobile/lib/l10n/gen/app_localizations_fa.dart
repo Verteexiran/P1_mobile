@@ -1377,4 +1377,11 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get recordsErrorBadRange => 'زمان پایان باید بعد از شروع باشد';
+
+  @override
+  String get reportReasonNoMetricBlocks =>
+      'برای این بازه تحلیل ریز شاخی ساخته نشد.';
+
+  @override
+  String get reportReasonUnknown => 'دلیل این موضوع مشخص نیست.';
 }

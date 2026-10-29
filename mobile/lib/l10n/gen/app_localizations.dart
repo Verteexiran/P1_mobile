@@ -2649,6 +2649,18 @@ abstract class AppLocalizations {
   /// In fa, this message translates to:
   /// **'زمان پایان باید بعد از شروع باشد'**
   String get recordsErrorBadRange;
+
+  /// No description provided for @reportReasonNoMetricBlocks.
+  ///
+  /// In fa, this message translates to:
+  /// **'برای این بازه تحلیل ریز شاخی ساخته نشد.'**
+  String get reportReasonNoMetricBlocks;
+
+  /// No description provided for @reportReasonUnknown.
+  ///
+  /// In fa, this message translates to:
+  /// **'دلیل این موضوع مشخص نیست.'**
+  String get reportReasonUnknown;
 }
 
 class _AppLocalizationsDelegate

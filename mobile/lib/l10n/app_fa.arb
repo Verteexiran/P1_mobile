@@ -595,5 +595,7 @@
   "sleepStartLabel": "شروع خواب",
   "sleepEndLabel": "پایان خواب",
   "sleepDurationLabel": "مدت خواب",
-  "recordsErrorBadRange": "زمان پایان باید بعد از شروع باشد"
+  "recordsErrorBadRange": "زمان پایان باید بعد از شروع باشد",
+  "reportReasonNoMetricBlocks": "برای این بازه تحلیل ریز شاخی ساخته نشد.",
+  "reportReasonUnknown": "دلیل این موضوع مشخص نیست."
 }

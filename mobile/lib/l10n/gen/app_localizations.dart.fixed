@@ -1,0 +1,2684 @@
+﻿import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_fa.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'gen/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, youâ€™ll need to edit this
+/// file.
+///
+/// First, open your projectâ€™s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// projectâ€™s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[Locale('fa')];
+
+  /// No description provided for @appTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Test-P1'**
+  String get appTitle;
+
+  /// No description provided for @navHome.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø®Ø§Ù†Ù‡'**
+  String get navHome;
+
+  /// No description provided for @navInsights.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨ÛŒÙ†Ø´â€ŒÙ‡Ø§'**
+  String get navInsights;
+
+  /// No description provided for @navAi.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ'**
+  String get navAi;
+
+  /// No description provided for @navReports.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ú¯Ø²Ø§Ø±Ø´â€ŒÙ‡Ø§'**
+  String get navReports;
+
+  /// No description provided for @navProfile.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù¾Ø±ÙˆÙØ§ÛŒÙ„'**
+  String get navProfile;
+
+  /// No description provided for @homeTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø®Ø§Ù†Ù‡'**
+  String get homeTitle;
+
+  /// No description provided for @homeEmptyTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù‡Ù†ÙˆØ² Ø¯Ø§Ø¯Ù‡â€ŒØ§ÛŒ Ø«Ø¨Øª Ù†Ø´Ø¯Ù‡'**
+  String get homeEmptyTitle;
+
+  /// No description provided for @homeEmptyBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨Ù‡â€ŒÙ…Ø­Ø¶ Ø«Ø¨Øª Ø§ÙˆÙ„ÛŒÙ† Ø¯Ø§Ø¯Ù‡ØŒ Ø®Ù„Ø§ØµÙ‡â€ŒÛŒ Ø¢Ù† Ø§ÛŒÙ†Ø¬Ø§ Ù†Ù…Ø§ÛŒØ´ Ø¯Ø§Ø¯Ù‡ Ù…ÛŒâ€ŒØ´ÙˆØ¯.'**
+  String get homeEmptyBody;
+
+  /// No description provided for @insightsTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨ÛŒÙ†Ø´â€ŒÙ‡Ø§'**
+  String get insightsTitle;
+
+  /// No description provided for @insightsEmptyTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨ÛŒÙ†Ø´ÛŒ Ø¨Ø±Ø§ÛŒ Ù†Ù…Ø§ÛŒØ´ Ù†ÛŒØ³Øª'**
+  String get insightsEmptyTitle;
+
+  /// No description provided for @insightsEmptyBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨Ø±Ø§ÛŒ Ø¯ÛŒØ¯Ù† Ø§Ù„Ú¯ÙˆÙ‡Ø§ Ùˆ Ø±ÙˆÙ†Ø¯Ù‡Ø§ØŒ Ú†Ù†Ø¯ Ø±ÙˆØ² Ø¯Ø§Ø¯Ù‡ Ø«Ø¨Øª Ú©Ù†ÛŒØ¯.'**
+  String get insightsEmptyBody;
+
+  /// No description provided for @aiTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ'**
+  String get aiTitle;
+
+  /// No description provided for @aiEmptyTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù‡Ù†ÙˆØ² Ù¾Ø±Ø³Ø´ÛŒ Ù†Ù¾Ø±Ø³ÛŒØ¯Ù‡â€ŒØ§ÛŒØ¯'**
+  String get aiEmptyTitle;
+
+  /// No description provided for @aiEmptyBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…ÛŒâ€ŒØªÙˆØ§Ù†ÛŒØ¯ Ø¯Ø±Ø¨Ø§Ø±Ù‡â€ŒÛŒ Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§ÛŒ Ø®ÙˆØ¯ØªØ§Ù† Ø¨Ù¾Ø±Ø³ÛŒØ¯Ø› Ù¾Ø§Ø³Ø®â€ŒÙ‡Ø§ ÙÙ‚Ø· Ø¨Ø± Ù¾Ø§ÛŒÙ‡â€ŒÛŒ Ù‡Ù…ÛŒÙ† Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§Ø³Øª.'**
+  String get aiEmptyBody;
+
+  /// No description provided for @reportsTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ú¯Ø²Ø§Ø±Ø´â€ŒÙ‡Ø§'**
+  String get reportsTitle;
+
+  /// No description provided for @reportsEmptyTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ú¯Ø²Ø§Ø±Ø´ÛŒ Ø¢Ù…Ø§Ø¯Ù‡ Ù†ÛŒØ³Øª'**
+  String get reportsEmptyTitle;
+
+  /// No description provided for @reportsEmptyBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ú¯Ø²Ø§Ø±Ø´â€ŒÙ‡Ø§ÛŒ Ø¯ÙˆØ±Ù‡â€ŒØ§ÛŒ Ù¾Ø³ Ø§Ø² Ø¬Ù…Ø¹â€ŒØ¢ÙˆØ±ÛŒ Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§ÛŒ Ú©Ø§ÙÛŒ Ø³Ø§Ø®ØªÙ‡ Ù…ÛŒâ€ŒØ´ÙˆÙ†Ø¯.'**
+  String get reportsEmptyBody;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù¾Ø±ÙˆÙØ§ÛŒÙ„'**
+  String get profileTitle;
+
+  /// No description provided for @themeToggleTooltip.
+  ///
+  /// In fa, this message translates to:
+  /// **'ØªØºÛŒÛŒØ± ØªÙ…'**
+  String get themeToggleTooltip;
+
+  /// No description provided for @profileEmptyTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù¾Ø±ÙˆÙØ§ÛŒÙ„ÛŒ ØªÙ†Ø¸ÛŒÙ… Ù†Ø´Ø¯Ù‡'**
+  String get profileEmptyTitle;
+
+  /// No description provided for @profileEmptyBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨Ø±Ø§ÛŒ Ø´Ø±ÙˆØ¹ØŒ Ù†Ø§Ù… Ùˆ Ú†Ù†Ø¯ Ø§Ø·Ù„Ø§Ø¹Ø§Øª Ù¾Ø§ÛŒÙ‡ Ø±Ø§ ÙˆØ§Ø±Ø¯ Ú©Ù†ÛŒØ¯.'**
+  String get profileEmptyBody;
+
+  /// No description provided for @galleryTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ú¯Ø§Ù„Ø±ÛŒ Ø·Ø±Ø§Ø­ÛŒ'**
+  String get galleryTitle;
+
+  /// No description provided for @galleryBack.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨Ø§Ø²Ú¯Ø´Øª'**
+  String get galleryBack;
+
+  /// No description provided for @gallerySectionColors.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø±Ù†Ú¯â€ŒÙ‡Ø§'**
+  String get gallerySectionColors;
+
+  /// No description provided for @gallerySectionButtons.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ú©Ù…Ù‡â€ŒÙ‡Ø§'**
+  String get gallerySectionButtons;
+
+  /// No description provided for @gallerySectionCards.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ú©Ø§Ø±Øªâ€ŒÙ‡Ø§'**
+  String get gallerySectionCards;
+
+  /// No description provided for @gallerySectionInputs.
+  ///
+  /// In fa, this message translates to:
+  /// **'ÙˆØ±ÙˆØ¯ÛŒâ€ŒÙ‡Ø§'**
+  String get gallerySectionInputs;
+
+  /// No description provided for @gallerySectionFeedback.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨Ø§Ø²Ø®ÙˆØ±Ø¯ Ùˆ ÙˆØ¶Ø¹ÛŒØª'**
+  String get gallerySectionFeedback;
+
+  /// No description provided for @gallerySectionEmptyState.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø­Ø§Ù„Øª Ø®Ø§Ù„ÛŒ'**
+  String get gallerySectionEmptyState;
+
+  /// No description provided for @gallerySectionTypography.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…ØªÙ†â€ŒÙ‡Ø§'**
+  String get gallerySectionTypography;
+
+  /// No description provided for @gallerySectionFormatters.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù‚Ø§Ù„Ø¨â€ŒØ¨Ù†Ø¯ÛŒ Ø§Ø¹Ø¯Ø§Ø¯ Ùˆ ØªØ§Ø±ÛŒØ®'**
+  String get gallerySectionFormatters;
+
+  /// No description provided for @buttonPrimary.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§Ø¯Ø§Ù…Ù‡'**
+  String get buttonPrimary;
+
+  /// No description provided for @buttonSecondary.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§Ù†ØµØ±Ø§Ù'**
+  String get buttonSecondary;
+
+  /// No description provided for @buttonText.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¬Ø²Ø¦ÛŒØ§Øª Ø¨ÛŒØ´ØªØ±'**
+  String get buttonText;
+
+  /// No description provided for @fieldLabel.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¹Ù†ÙˆØ§Ù† Ú¯Ø²Ø§Ø±Ø´'**
+  String get fieldLabel;
+
+  /// No description provided for @fieldHint.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…Ø«Ù„Ø§Ù‹ Ø®Ù„Ø§ØµÙ‡â€ŒÛŒ Ù‡ÙØªÙ‡'**
+  String get fieldHint;
+
+  /// No description provided for @fieldHelper.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…ÛŒâ€ŒØªÙˆØ§Ù†ÛŒØ¯ Ø¨Ø¹Ø¯Ø§Ù‹ Ø§ÛŒÙ† Ø¹Ù†ÙˆØ§Ù† Ø±Ø§ ØªØºÛŒÛŒØ± Ø¯Ù‡ÛŒØ¯.'**
+  String get fieldHelper;
+
+  /// No description provided for @fieldError.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù„Ø·ÙØ§Ù‹ Ø¹Ù†ÙˆØ§Ù†ÛŒ Ø¨Ù†ÙˆÛŒØ³ÛŒØ¯.'**
+  String get fieldError;
+
+  /// No description provided for @statusSynced.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù‡Ù…Ú¯Ø§Ù…â€ŒØ³Ø§Ø²ÛŒâ€ŒØ´Ø¯Ù‡'**
+  String get statusSynced;
+
+  /// No description provided for @statusPending.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø± Ø§Ù†ØªØ¸Ø§Ø±'**
+  String get statusPending;
+
+  /// No description provided for @statusFailed.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù†ÛŒØ§Ø²Ù…Ù†Ø¯ Ø¨Ø±Ø±Ø³ÛŒ'**
+  String get statusFailed;
+
+  /// No description provided for @statusPaused.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…ØªÙˆÙ‚Ù'**
+  String get statusPaused;
+
+  /// No description provided for @statusAi.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ'**
+  String get statusAi;
+
+  /// No description provided for @progressLabel.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…ÛŒØ²Ø§Ù† ØªÚ©Ù…ÛŒÙ„'**
+  String get progressLabel;
+
+  /// No description provided for @errorTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…Ø´Ú©Ù„ÛŒ Ù¾ÛŒØ´ Ø¢Ù…Ø¯'**
+  String get errorTitle;
+
+  /// No description provided for @errorBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§Ø·Ù„Ø§Ø¹Ø§Øª Ø§ÛŒÙ† Ø¨Ø®Ø´ Ø¨Ø§Ø±Ú¯Ø°Ø§Ø±ÛŒ Ù†Ø´Ø¯. Ø¨ÛŒØ§ÛŒÛŒØ¯ Ø¯ÙˆØ¨Ø§Ø±Ù‡ ØªÙ„Ø§Ø´ Ú©Ù†ÛŒÙ….'**
+  String get errorBody;
+
+  /// No description provided for @errorRetry.
+  ///
+  /// In fa, this message translates to:
+  /// **'ØªÙ„Ø§Ø´ Ø¯ÙˆØ¨Ø§Ø±Ù‡'**
+  String get errorRetry;
+
+  /// No description provided for @emptyGenericTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù‡Ù†ÙˆØ² Ú†ÛŒØ²ÛŒ Ø§ÛŒÙ†Ø¬Ø§ Ù†ÛŒØ³Øª'**
+  String get emptyGenericTitle;
+
+  /// No description provided for @emptyGenericBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'ÙˆÙ‚ØªÛŒ Ø¯Ø§Ø¯Ù‡â€ŒØ§ÛŒ Ø§Ø¶Ø§ÙÙ‡ Ø´ÙˆØ¯ØŒ Ù‡Ù…ÛŒÙ†â€ŒØ¬Ø§ Ù†Ù…Ø§ÛŒØ´ Ø¯Ø§Ø¯Ù‡ Ù…ÛŒâ€ŒØ´ÙˆØ¯.'**
+  String get emptyGenericBody;
+
+  /// No description provided for @routeNotFoundTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§ÛŒÙ† ØµÙØ­Ù‡ Ù¾ÛŒØ¯Ø§ Ù†Ø´Ø¯'**
+  String get routeNotFoundTitle;
+
+  /// No description provided for @routeNotFoundBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø´Ø§ÛŒØ¯ Ù†Ø´Ø§Ù†ÛŒ Ø¹ÙˆØ¶ Ø´Ø¯Ù‡ Ø¨Ø§Ø´Ø¯. Ø§Ø² Ø®Ø§Ù†Ù‡ Ø¯ÙˆØ¨Ø§Ø±Ù‡ Ø´Ø±ÙˆØ¹ Ú©Ù†ÛŒÙ….'**
+  String get routeNotFoundBody;
+
+  /// No description provided for @backToHome.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨Ø§Ø²Ú¯Ø´Øª Ø¨Ù‡ Ø®Ø§Ù†Ù‡'**
+  String get backToHome;
+
+  /// No description provided for @gallerySampleDate.
+  ///
+  /// In fa, this message translates to:
+  /// **'Û±Û´ Ù…Ù‡Ø± Û±Û´Û°Û´'**
+  String get gallerySampleDate;
+
+  /// No description provided for @gallerySampleNumber.
+  ///
+  /// In fa, this message translates to:
+  /// **'Û±Ù¬Û²ÛµÛ°'**
+  String get gallerySampleNumber;
+
+  /// No description provided for @errorNetwork.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§Ø±ØªØ¨Ø§Ø· Ø¨Ø§ Ø³Ø±ÙˆØ± Ø¨Ø±Ù‚Ø±Ø§Ø± Ù†Ø´Ø¯.'**
+  String get errorNetwork;
+
+  /// No description provided for @errorTimeout.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù¾Ø§Ø³Ø®ÛŒ Ø¨Ù‡â€ŒÙ…ÙˆÙ‚Ø¹ Ù†Ø±Ø³ÛŒØ¯.'**
+  String get errorTimeout;
+
+  /// No description provided for @errorUnauthorized.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù†Ø´Ø³Øª Ø´Ù…Ø§ Ù…Ù†Ù‚Ø¶ÛŒ Ø´Ø¯Ù‡ Ø§Ø³Øª.'**
+  String get errorUnauthorized;
+
+  /// No description provided for @errorForbidden.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨Ù‡ Ø§ÛŒÙ† Ø¨Ø®Ø´ Ø¯Ø³ØªØ±Ø³ÛŒ Ù†Ø¯Ø§Ø±ÛŒØ¯.'**
+  String get errorForbidden;
+
+  /// No description provided for @errorNotFound.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…ÙˆØ±Ø¯ÛŒ Ú©Ù‡ Ø¯Ù†Ø¨Ø§Ù„Ø´ Ø¨ÙˆØ¯ÛŒØ¯ Ù¾ÛŒØ¯Ø§ Ù†Ø´Ø¯.'**
+  String get errorNotFound;
+
+  /// No description provided for @errorValidation.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨Ø¹Ø¶ÛŒ Ø§Ø·Ù„Ø§Ø¹Ø§Øª Ú©Ø§Ù…Ù„ Ù†ÛŒØ³Øª.'**
+  String get errorValidation;
+
+  /// No description provided for @errorConflict.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§ÛŒÙ† Ø§Ø·Ù„Ø§Ø¹Ø§Øª Ø¨Ø§ Ù†Ø³Ø®Ù‡â€ŒÛŒ Ø¯ÛŒÚ¯Ø±ÛŒ Ù‡Ù…Ø§Ù‡Ù†Ú¯ Ù†ÛŒØ³Øª.'**
+  String get errorConflict;
+
+  /// No description provided for @errorRateLimited.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø±Ø®ÙˆØ§Ø³Øªâ€ŒÙ‡Ø§ Ø¨ÛŒØ´ Ø§Ø² Ø­Ø¯ Ø¨ÙˆØ¯Ø› Ú©Ù…ÛŒ Ø¨Ø¹Ø¯ Ø¯ÙˆØ¨Ø§Ø±Ù‡ ØªÙ„Ø§Ø´ Ú©Ù†ÛŒØ¯.'**
+  String get errorRateLimited;
+
+  /// No description provided for @errorServer.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø®Ø·Ø§ÛŒÛŒ Ø¯Ø± Ø³Ø±ÙˆØ± Ø±Ø® Ø¯Ø§Ø¯.'**
+  String get errorServer;
+
+  /// No description provided for @errorUnknown.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø®Ø·Ø§ÛŒ Ù†Ø§Ø´Ù†Ø§Ø®ØªÙ‡â€ŒØ§ÛŒ Ø±Ø® Ø¯Ø§Ø¯.'**
+  String get errorUnknown;
+
+  /// No description provided for @errorOffline.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø³ØªÚ¯Ø§Ù‡ Ø¢ÙÙ„Ø§ÛŒÙ† Ø§Ø³Øª.'**
+  String get errorOffline;
+
+  /// No description provided for @serverCheckTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨Ø±Ø±Ø³ÛŒ Ø§ØªØµØ§Ù„ Ø¨Ù‡ Ø³Ø±ÙˆØ±'**
+  String get serverCheckTitle;
+
+  /// No description provided for @serverCheckBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'ÙˆØ¶Ø¹ÛŒØª Ø³Ø±ÙˆØ± Ùˆ Ø¢Ù…Ø§Ø¯Ú¯ÛŒ Ù¾Ø§ÛŒÚ¯Ø§Ù‡ Ø¯Ø§Ø¯Ù‡ Ø±Ø§ Ø¨Ø±Ø±Ø³ÛŒ Ù…ÛŒâ€ŒÚ©Ù†Ø¯. Ø§ÛŒÙ† ØµÙØ­Ù‡ ÙÙ‚Ø· Ø¨Ø±Ø§ÛŒ ØªÙˆØ³Ø¹Ù‡ Ø§Ø³Øª.'**
+  String get serverCheckBody;
+
+  /// No description provided for @serverCheckRun.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨Ø±Ø±Ø³ÛŒ Ø§ØªØµØ§Ù„'**
+  String get serverCheckRun;
+
+  /// No description provided for @serverCheckHealth.
+  ///
+  /// In fa, this message translates to:
+  /// **'ÙˆØ¶Ø¹ÛŒØª Ø³Ø±ÙˆØ±'**
+  String get serverCheckHealth;
+
+  /// No description provided for @serverCheckReady.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¢Ù…Ø§Ø¯Ú¯ÛŒ'**
+  String get serverCheckReady;
+
+  /// No description provided for @serverCheckOk.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø³Ø§Ù„Ù…'**
+  String get serverCheckOk;
+
+  /// No description provided for @serverCheckFailed.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù†Ø§Ù…ÙˆÙÙ‚'**
+  String get serverCheckFailed;
+
+  /// No description provided for @serverCheckNotRun.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§Ø¬Ø±Ø§ Ù†Ø´Ø¯Ù‡'**
+  String get serverCheckNotRun;
+
+  /// No description provided for @serverCheckLatency.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø²Ù…Ø§Ù† Ù¾Ø§Ø³Ø®: {ms} Ù…ÛŒÙ„ÛŒâ€ŒØ«Ø§Ù†ÛŒÙ‡'**
+  String serverCheckLatency(String ms);
+
+  /// No description provided for @serverCheckRequestId.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø´Ù†Ø§Ø³Ù‡ Ø¯Ø±Ø®ÙˆØ§Ø³Øª: {id}'**
+  String serverCheckRequestId(String id);
+
+  /// No description provided for @authWelcomeTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø®ÙˆØ´ Ø¢Ù…Ø¯ÛŒØ¯'**
+  String get authWelcomeTitle;
+
+  /// No description provided for @authWelcomeBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨Ø±Ø§ÛŒ Ø§Ø¯Ø§Ù…Ù‡ ÙˆØ§Ø±Ø¯ Ø´ÙˆÛŒØ¯ ÛŒØ§ Ø­Ø³Ø§Ø¨ Ø¬Ø¯ÛŒØ¯ Ø¨Ø³Ø§Ø²ÛŒØ¯.'**
+  String get authWelcomeBody;
+
+  /// No description provided for @authSignUpButton.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§ÛŒØ¬Ø§Ø¯ Ø­Ø³Ø§Ø¨'**
+  String get authSignUpButton;
+
+  /// No description provided for @authLoginButton.
+  ///
+  /// In fa, this message translates to:
+  /// **'ÙˆØ±ÙˆØ¯'**
+  String get authLoginButton;
+
+  /// No description provided for @authOrContinueWith.
+  ///
+  /// In fa, this message translates to:
+  /// **'ÛŒØ§ Ø§Ø¯Ø§Ù…Ù‡ Ø¨Ø§'**
+  String get authOrContinueWith;
+
+  /// No description provided for @authGoogle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ú¯ÙˆÚ¯Ù„'**
+  String get authGoogle;
+
+  /// No description provided for @authApple.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§Ù¾Ù„'**
+  String get authApple;
+
+  /// No description provided for @authSignUpTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§ÛŒØ¬Ø§Ø¯ Ø­Ø³Ø§Ø¨'**
+  String get authSignUpTitle;
+
+  /// No description provided for @authSignUpSubtitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§ÛŒÙ…ÛŒÙ„ ÛŒØ§ Ø´Ù…Ø§Ø±Ù‡ Ù…ÙˆØ¨Ø§ÛŒÙ„ Ùˆ ÛŒÚ© Ú¯Ø°Ø±ÙˆØ§Ú˜Ù‡ Ø§Ù†ØªØ®Ø§Ø¨ Ú©Ù†ÛŒØ¯.'**
+  String get authSignUpSubtitle;
+
+  /// No description provided for @authLoginTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'ÙˆØ±ÙˆØ¯'**
+  String get authLoginTitle;
+
+  /// No description provided for @authLoginSubtitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨Ø§ Ø§ÛŒÙ…ÛŒÙ„ ÛŒØ§ Ø´Ù…Ø§Ø±Ù‡ Ù…ÙˆØ¨Ø§ÛŒÙ„ Ø®ÙˆØ¯ ÙˆØ§Ø±Ø¯ Ø´ÙˆÛŒØ¯.'**
+  String get authLoginSubtitle;
+
+  /// No description provided for @authHaveAccount.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù‚Ø¨Ù„Ø§Ù‹ Ø«Ø¨Øªâ€ŒÙ†Ø§Ù… Ú©Ø±Ø¯Ù‡â€ŒØ§ÛŒØ¯ØŸ'**
+  String get authHaveAccount;
+
+  /// No description provided for @authNoAccount.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø­Ø³Ø§Ø¨ Ù†Ø¯Ø§Ø±ÛŒØ¯ØŸ'**
+  String get authNoAccount;
+
+  /// No description provided for @authModeEmail.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§ÛŒÙ…ÛŒÙ„'**
+  String get authModeEmail;
+
+  /// No description provided for @authModePhone.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø´Ù…Ø§Ø±Ù‡ Ù…ÙˆØ¨Ø§ÛŒÙ„'**
+  String get authModePhone;
+
+  /// No description provided for @authEmailField.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§ÛŒÙ…ÛŒÙ„'**
+  String get authEmailField;
+
+  /// No description provided for @authPhoneField.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø´Ù…Ø§Ø±Ù‡ Ù…ÙˆØ¨Ø§ÛŒÙ„'**
+  String get authPhoneField;
+
+  /// No description provided for @authPasswordField.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ú¯Ø°Ø±ÙˆØ§Ú˜Ù‡'**
+  String get authPasswordField;
+
+  /// No description provided for @authShowPassword.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù†Ù…Ø§ÛŒØ´ Ú¯Ø°Ø±ÙˆØ§Ú˜Ù‡'**
+  String get authShowPassword;
+
+  /// No description provided for @authHidePassword.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù¾Ù†Ù‡Ø§Ù† Ú©Ø±Ø¯Ù† Ú¯Ø°Ø±ÙˆØ§Ú˜Ù‡'**
+  String get authHidePassword;
+
+  /// No description provided for @authContinue.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§Ø¯Ø§Ù…Ù‡'**
+  String get authContinue;
+
+  /// No description provided for @authBack.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨Ø§Ø²Ú¯Ø´Øª'**
+  String get authBack;
+
+  /// No description provided for @authOtpTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ú©Ø¯ ØªØ§ÛŒÛŒØ¯'**
+  String get authOtpTitle;
+
+  /// No description provided for @authOtpSentEmail.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ú©Ø¯ Û¶ Ø±Ù‚Ù…ÛŒ Ø¨Ù‡ Ø§ÛŒÙ…ÛŒÙ„ {target} Ø§Ø±Ø³Ø§Ù„ Ø´Ø¯.'**
+  String authOtpSentEmail(String target);
+
+  /// No description provided for @authOtpSentPhone.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ú©Ø¯ Û¶ Ø±Ù‚Ù…ÛŒ Ø¨Ù‡ Ø´Ù…Ø§Ø±Ù‡ {target} Ø§Ø±Ø³Ø§Ù„ Ø´Ø¯.'**
+  String authOtpSentPhone(String target);
+
+  /// No description provided for @authOtpValidFor.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§ÛŒÙ† Ú©Ø¯ ØªØ§ Ûµ Ø¯Ù‚ÛŒÙ‚Ù‡ Ù…Ø¹ØªØ¨Ø± Ø§Ø³Øª.'**
+  String get authOtpValidFor;
+
+  /// No description provided for @authOtpField.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ú©Ø¯ Û¶ Ø±Ù‚Ù…ÛŒ'**
+  String get authOtpField;
+
+  /// No description provided for @authVerifyButton.
+  ///
+  /// In fa, this message translates to:
+  /// **'ØªØ§ÛŒÛŒØ¯ Ú©Ø¯'**
+  String get authVerifyButton;
+
+  /// No description provided for @authResend.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§Ø±Ø³Ø§Ù„ Ø¯ÙˆØ¨Ø§Ø±Ù‡ Ú©Ø¯'**
+  String get authResend;
+
+  /// No description provided for @authResendCooldown.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§Ø±Ø³Ø§Ù„ Ø¯ÙˆØ¨Ø§Ø±Ù‡ ({seconds} Ø«Ø§Ù†ÛŒÙ‡)'**
+  String authResendCooldown(String seconds);
+
+  /// No description provided for @authOtpEditInfo.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§Ø·Ù„Ø§Ø¹Ø§Øª Ø§Ø´ØªØ¨Ø§Ù‡ Ø§Ø³ØªØŸ ÙˆÛŒØ±Ø§ÛŒØ´'**
+  String get authOtpEditInfo;
+
+  /// No description provided for @authErrorEmpty.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§ÛŒÙ† Ù‚Ø³Ù…Øª Ø±Ø§ Ù¾Ø± Ú©Ù†ÛŒØ¯.'**
+  String get authErrorEmpty;
+
+  /// No description provided for @authErrorInvalidEmail.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù„Ø·ÙØ§Ù‹ Ø§ÛŒÙ…ÛŒÙ„ Ù…Ø¹ØªØ¨Ø± ÙˆØ§Ø±Ø¯ Ú©Ù†ÛŒØ¯Ø› Ù…Ø«Ø§Ù„: sara@example.com'**
+  String get authErrorInvalidEmail;
+
+  /// No description provided for @authErrorEmailTooLong.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§ÛŒÙ…ÛŒÙ„ Ù†Ù…ÛŒâ€ŒØªÙˆØ§Ù†Ø¯ Ø¨ÛŒØ´ Ø§Ø² Û³Û²Û° Ú©Ø§Ø±Ø§Ú©ØªØ± Ø¨Ø§Ø´Ø¯.'**
+  String get authErrorEmailTooLong;
+
+  /// No description provided for @authErrorInvalidPhone.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø´Ù…Ø§Ø±Ù‡ Ø±Ø§ Ø¨Ø§ Ú©Ø¯ Ú©Ø´ÙˆØ± ÙˆØ§Ø±Ø¯ Ú©Ù†ÛŒØ¯Ø› Ù…Ø«Ø§Ù„: +989121234567'**
+  String get authErrorInvalidPhone;
+
+  /// No description provided for @authErrorPhoneTooLong.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø´Ù…Ø§Ø±Ù‡ Ù…ÙˆØ¨Ø§ÛŒÙ„ Ø®ÛŒÙ„ÛŒ Ø·ÙˆÙ„Ø§Ù†ÛŒ Ø§Ø³Øª.'**
+  String get authErrorPhoneTooLong;
+
+  /// No description provided for @authErrorPasswordShort.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ú¯Ø°Ø±ÙˆØ§Ú˜Ù‡ Ø¨Ø§ÛŒØ¯ Ø¯Ø³Øªâ€ŒÚ©Ù… Û¸ Ú©Ø§Ø±Ø§Ú©ØªØ± Ø¨Ø§Ø´Ø¯.'**
+  String get authErrorPasswordShort;
+
+  /// No description provided for @authErrorPasswordLong.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ú¯Ø°Ø±ÙˆØ§Ú˜Ù‡ Ù†Ù…ÛŒâ€ŒØªÙˆØ§Ù†Ø¯ Ø¨ÛŒØ´ Ø§Ø² Û±Û²Û¸ Ú©Ø§Ø±Ø§Ú©ØªØ± Ø¨Ø§Ø´Ø¯.'**
+  String get authErrorPasswordLong;
+
+  /// No description provided for @authErrorInvalidCode.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ú©Ø¯ Ø¨Ø§ÛŒØ¯ Û¶ Ø±Ù‚Ù… Ø¨Ø§Ø´Ø¯.'**
+  String get authErrorInvalidCode;
+
+  /// No description provided for @authErrorWrongCode.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ú©Ø¯ ØªØ§ÛŒÛŒØ¯ Ø¯Ø±Ø³Øª Ù†ÛŒØ³Øª ÛŒØ§ Ù…Ù†Ù‚Ø¶ÛŒ Ø´Ø¯Ù‡ Ø§Ø³ØªØ› Ù„Ø·ÙØ§Ù‹ Ø¯ÙˆØ¨Ø§Ø±Ù‡ Ø¨Ø±Ø±Ø³ÛŒ Ú©Ù†ÛŒØ¯.'**
+  String get authErrorWrongCode;
+
+  /// No description provided for @authErrorInvalidCredentials.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§Ø·Ù„Ø§Ø¹Ø§Øª ÙˆØ±ÙˆØ¯ Ø¯Ø±Ø³Øª Ù†ÛŒØ³Øª ÛŒØ§ Ø­Ø³Ø§Ø¨ Ù‡Ù†ÙˆØ² ØªØ§ÛŒÛŒØ¯ Ù†Ø´Ø¯Ù‡ Ø§Ø³Øª.'**
+  String get authErrorInvalidCredentials;
+
+  /// No description provided for @authErrorRateLimited.
+  ///
+  /// In fa, this message translates to:
+  /// **'{seconds} Ø«Ø§Ù†ÛŒÙ‡ Ø¯ÛŒÚ¯Ø± Ù…ÛŒâ€ŒØªÙˆØ§Ù†ÛŒØ¯ Ø¯ÙˆØ¨Ø§Ø±Ù‡ ØªÙ„Ø§Ø´ Ú©Ù†ÛŒØ¯.'**
+  String authErrorRateLimited(String seconds);
+
+  /// No description provided for @authErrorRateLimitedNow.
+  ///
+  /// In fa, this message translates to:
+  /// **'ØªÙ„Ø§Ø´â€ŒÙ‡Ø§ Ø¨ÛŒØ´ Ø§Ø² Ø­Ø¯ Ø²ÛŒØ§Ø¯ Ø¨ÙˆØ¯Ø› Ú©Ù…ÛŒ Ø¨Ø¹Ø¯ Ø¯ÙˆØ¨Ø§Ø±Ù‡ ØªÙ„Ø§Ø´ Ú©Ù†ÛŒØ¯.'**
+  String get authErrorRateLimitedNow;
+
+  /// No description provided for @authErrorConflict.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§ÛŒÙ† Ø§ÛŒÙ…ÛŒÙ„ ÛŒØ§ Ø´Ù…Ø§Ø±Ù‡ Ù‚Ø¨Ù„Ø§Ù‹ Ø«Ø¨Øª Ø´Ø¯Ù‡ Ø§Ø³ØªØ› Ø§Ú¯Ø± Ø­Ø³Ø§Ø¨ Ø¯Ø§Ø±ÛŒØ¯ØŒ ÙˆØ§Ø±Ø¯ Ø´ÙˆÛŒØ¯.'**
+  String get authErrorConflict;
+
+  /// No description provided for @authErrorAlreadyVerified.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§ÛŒÙ† Ø­Ø³Ø§Ø¨ Ù‚Ø¨Ù„Ø§Ù‹ ØªØ§ÛŒÛŒØ¯ Ø´Ø¯Ù‡ Ø§Ø³ØªØ› Ú©Ø§ÙÛŒ Ø§Ø³Øª ÙˆØ§Ø±Ø¯ Ø´ÙˆÛŒØ¯.'**
+  String get authErrorAlreadyVerified;
+
+  /// No description provided for @authErrorNotFound.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨Ø±Ø§ÛŒ Ø§ÛŒÙ† Ø§ÛŒÙ…ÛŒÙ„ ÛŒØ§ Ø´Ù…Ø§Ø±Ù‡ØŒ Ø­Ø³Ø§Ø¨ Ø¯Ø± Ø§Ù†ØªØ¸Ø§Ø±ÛŒ ÙˆØ¬ÙˆØ¯ Ù†Ø¯Ø§Ø±Ø¯.'**
+  String get authErrorNotFound;
+
+  /// No description provided for @authErrorSocialConflict.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø­Ø³Ø§Ø¨ÛŒ Ø¨Ø§ Ø§ÛŒÙ† Ø§ÛŒÙ…ÛŒÙ„ ÙˆØ¬ÙˆØ¯ Ø¯Ø§Ø±Ø¯Ø› Ø¨Ø±Ø§ÛŒ Ø§Ø¯Ø§Ù…Ù‡ Ø¨Ø§ Ú¯Ø°Ø±ÙˆØ§Ú˜Ù‡ ÙˆØ§Ø±Ø¯ Ø´ÙˆÛŒØ¯.'**
+  String get authErrorSocialConflict;
+
+  /// No description provided for @authErrorSocialNotConfigured.
+  ///
+  /// In fa, this message translates to:
+  /// **'ÙˆØ±ÙˆØ¯ Ø¨Ø§ {provider} Ù‡Ù†ÙˆØ² Ø±Ø§Ù‡â€ŒØ§Ù†Ø¯Ø§Ø²ÛŒ Ù†Ø´Ø¯Ù‡ Ø§Ø³ØªØ› Ø¨Ù‡â€ŒØ²ÙˆØ¯ÛŒ Ø¯Ø± Ø¯Ø³ØªØ±Ø³ Ù…ÛŒâ€ŒØ´ÙˆØ¯.'**
+  String authErrorSocialNotConfigured(String provider);
+
+  /// No description provided for @authLogout.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø®Ø±ÙˆØ¬ Ø§Ø² Ø­Ø³Ø§Ø¨'**
+  String get authLogout;
+
+  /// No description provided for @profileEditTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'ÙˆÛŒØ±Ø§ÛŒØ´ Ù¾Ø±ÙˆÙØ§ÛŒÙ„'**
+  String get profileEditTitle;
+
+  /// No description provided for @profileName.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù†Ø§Ù…'**
+  String get profileName;
+
+  /// No description provided for @profileAge.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø³Ù†'**
+  String get profileAge;
+
+  /// No description provided for @profileGender.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¬Ù†Ø³ÛŒØª'**
+  String get profileGender;
+
+  /// No description provided for @profileHeight.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù‚Ø¯'**
+  String get profileHeight;
+
+  /// No description provided for @profileWeight.
+  ///
+  /// In fa, this message translates to:
+  /// **'ÙˆØ²Ù†'**
+  String get profileWeight;
+
+  /// No description provided for @profileHeightUnit.
+  ///
+  /// In fa, this message translates to:
+  /// **'ÙˆØ§Ø­Ø¯ Ù‚Ø¯'**
+  String get profileHeightUnit;
+
+  /// No description provided for @profileWeightUnit.
+  ///
+  /// In fa, this message translates to:
+  /// **'ÙˆØ§Ø­Ø¯ ÙˆØ²Ù†'**
+  String get profileWeightUnit;
+
+  /// No description provided for @profileEmail.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§ÛŒÙ…ÛŒÙ„'**
+  String get profileEmail;
+
+  /// No description provided for @profilePhone.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø´Ù…Ø§Ø±Ù‡ Ù…ÙˆØ¨Ø§ÛŒÙ„'**
+  String get profilePhone;
+
+  /// No description provided for @profileUpdated.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¢Ø®Ø±ÛŒÙ† Ø¨Ù‡â€ŒØ±ÙˆØ²Ø±Ø³Ø§Ù†ÛŒ'**
+  String get profileUpdated;
+
+  /// No description provided for @profileNotSet.
+  ///
+  /// In fa, this message translates to:
+  /// **'ØªÙ†Ø¸ÛŒÙ… Ù†Ø´Ø¯Ù‡'**
+  String get profileNotSet;
+
+  /// No description provided for @profileEdit.
+  ///
+  /// In fa, this message translates to:
+  /// **'ÙˆÛŒØ±Ø§ÛŒØ´ Ø§Ø·Ù„Ø§Ø¹Ø§Øª'**
+  String get profileEdit;
+
+  /// No description provided for @profileChangePassword.
+  ///
+  /// In fa, this message translates to:
+  /// **'ØªØºÛŒÛŒØ± Ú¯Ø°Ø±ÙˆØ§Ú˜Ù‡'**
+  String get profileChangePassword;
+
+  /// No description provided for @profileLogoutTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§Ø² Ø­Ø³Ø§Ø¨ Ø®Ø§Ø±Ø¬ Ù…ÛŒâ€ŒØ´ÙˆÛŒØ¯ØŸ'**
+  String get profileLogoutTitle;
+
+  /// No description provided for @profileLogoutBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨Ø±Ø§ÛŒ Ø§Ø¯Ø§Ù…Ù‡ Ú©Ø§Ø± Ø¨Ø§ÛŒØ¯ Ø¯ÙˆØ¨Ø§Ø±Ù‡ ÙˆØ§Ø±Ø¯ Ø´ÙˆÛŒØ¯.'**
+  String get profileLogoutBody;
+
+  /// No description provided for @profileLogoutConfirm.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø®Ø±ÙˆØ¬ Ø§Ø² Ø­Ø³Ø§Ø¨'**
+  String get profileLogoutConfirm;
+
+  /// No description provided for @profileErrorNameEmpty.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù†Ø§Ù… Ù†Ù…ÛŒâ€ŒØªÙˆØ§Ù†Ø¯ Ø®Ø§Ù„ÛŒ Ø¨Ø§Ø´Ø¯.'**
+  String get profileErrorNameEmpty;
+
+  /// No description provided for @profileErrorNameTooLong.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù†Ø§Ù… Ù†Ù…ÛŒâ€ŒØªÙˆØ§Ù†Ø¯ Ø¨ÛŒØ´ Ø§Ø² Û±Û²Û° Ú©Ø§Ø±Ø§Ú©ØªØ± Ø¨Ø§Ø´Ø¯.'**
+  String get profileErrorNameTooLong;
+
+  /// No description provided for @profileErrorNotANumber.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù„Ø·ÙØ§Ù‹ ÛŒÚ© Ø¹Ø¯Ø¯ ÙˆØ§Ø±Ø¯ Ú©Ù†ÛŒØ¯.'**
+  String get profileErrorNotANumber;
+
+  /// No description provided for @profileErrorAgeRange.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø³Ù† Ø¨Ø§ÛŒØ¯ Ø¨ÛŒÙ† Û° ØªØ§ Û±Û³Û° Ø³Ø§Ù„ Ø¨Ø§Ø´Ø¯.'**
+  String get profileErrorAgeRange;
+
+  /// No description provided for @profileErrorHeightRange.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù‚Ø¯ Ø¨Ø±Ø§ÛŒ Ø§ÛŒÙ† ÙˆØ§Ø­Ø¯ Ù…Ø¹ØªØ¨Ø± Ù†ÛŒØ³Øª.'**
+  String get profileErrorHeightRange;
+
+  /// No description provided for @profileErrorWeightRange.
+  ///
+  /// In fa, this message translates to:
+  /// **'ÙˆØ²Ù† Ø¨Ø±Ø§ÛŒ Ø§ÛŒÙ† ÙˆØ§Ø­Ø¯ Ù…Ø¹ØªØ¨Ø± Ù†ÛŒØ³Øª.'**
+  String get profileErrorWeightRange;
+
+  /// No description provided for @profileErrorGender.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¬Ù†Ø³ÛŒØª Ø§Ù†ØªØ®Ø§Ø¨â€ŒØ´Ø¯Ù‡ Ù…Ø¹ØªØ¨Ø± Ù†ÛŒØ³Øª.'**
+  String get profileErrorGender;
+
+  /// No description provided for @editName.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù†Ø§Ù… Ø¬Ø¯ÛŒØ¯'**
+  String get editName;
+
+  /// No description provided for @editAge.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø³Ù† Ø¬Ø¯ÛŒØ¯'**
+  String get editAge;
+
+  /// No description provided for @genderFemale.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø²Ù†'**
+  String get genderFemale;
+
+  /// No description provided for @genderMale.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…Ø±Ø¯'**
+  String get genderMale;
+
+  /// No description provided for @authSave.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø°Ø®ÛŒØ±Ù‡'**
+  String get authSave;
+
+  /// No description provided for @authCancel.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§Ù†ØµØ±Ø§Ù'**
+  String get authCancel;
+
+  /// No description provided for @authSkip.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø±Ø¯ Ø´Ø¯Ù†'**
+  String get authSkip;
+
+  /// No description provided for @authDone.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù¾Ø§ÛŒØ§Ù†'**
+  String get authDone;
+
+  /// No description provided for @onboardingTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø´Ø±ÙˆØ¹ Ú©Ø§Ø±'**
+  String get onboardingTitle;
+
+  /// No description provided for @onboardingProgressTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ú†Ù†Ø¯ Ù¾Ø±Ø³Ø´ Ú©ÙˆØªØ§Ù‡ Ù…Ø§Ù†Ø¯Ù‡ Ø§Ø³Øª'**
+  String get onboardingProgressTitle;
+
+  /// No description provided for @onboardingProgressSteps.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù‚Ø¯Ù…Øª {current} Ø§Ø² {total}'**
+  String onboardingProgressSteps(int current, int total);
+
+  /// No description provided for @onboardingName.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù†Ø§Ù… Ø´Ù…Ø§ Ú†ÛŒØ³ØªØŸ'**
+  String get onboardingName;
+
+  /// No description provided for @onboardingNameField.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù†Ø§Ù…'**
+  String get onboardingNameField;
+
+  /// No description provided for @onboardingAge.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø³Ù† Ø´Ù…Ø§ Ú†Ù†Ø¯ Ø³Ø§Ù„ Ø§Ø³ØªØŸ'**
+  String get onboardingAge;
+
+  /// No description provided for @onboardingAgeField.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø³Ù† (Ø³Ø§Ù„)'**
+  String get onboardingAgeField;
+
+  /// No description provided for @onboardingGender.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¬Ù†Ø³ÛŒØª Ø®ÙˆØ¯ Ø±Ø§ Ø§Ù†ØªØ®Ø§Ø¨ Ú©Ù†ÛŒØ¯'**
+  String get onboardingGender;
+
+  /// No description provided for @onboardingHeight.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù‚Ø¯ Ø´Ù…Ø§ Ú†Ù‚Ø¯Ø± Ø§Ø³ØªØŸ'**
+  String get onboardingHeight;
+
+  /// No description provided for @onboardingHeightUnit.
+  ///
+  /// In fa, this message translates to:
+  /// **'ÙˆØ§Ø­Ø¯ Ù‚Ø¯'**
+  String get onboardingHeightUnit;
+
+  /// No description provided for @onboardingWeight.
+  ///
+  /// In fa, this message translates to:
+  /// **'ÙˆØ²Ù† Ø´Ù…Ø§ Ú†Ù‚Ø¯Ø± Ø§Ø³ØªØŸ'**
+  String get onboardingWeight;
+
+  /// No description provided for @onboardingWeightUnit.
+  ///
+  /// In fa, this message translates to:
+  /// **'ÙˆØ§Ø­Ø¯ ÙˆØ²Ù†'**
+  String get onboardingWeightUnit;
+
+  /// No description provided for @authChangePasswordTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'ØªØºÛŒÛŒØ± Ú¯Ø°Ø±ÙˆØ§Ú˜Ù‡'**
+  String get authChangePasswordTitle;
+
+  /// No description provided for @authCurrentPassword.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ú¯Ø°Ø±ÙˆØ§Ú˜Ù‡ ÙØ¹Ù„ÛŒ'**
+  String get authCurrentPassword;
+
+  /// No description provided for @authNewPassword.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ú¯Ø°Ø±ÙˆØ§Ú˜Ù‡ Ø¬Ø¯ÛŒØ¯'**
+  String get authNewPassword;
+
+  /// No description provided for @authConfirmPassword.
+  ///
+  /// In fa, this message translates to:
+  /// **'ØªÚ©Ø±Ø§Ø± Ú¯Ø°Ø±ÙˆØ§Ú˜Ù‡ Ø¬Ø¯ÛŒØ¯'**
+  String get authConfirmPassword;
+
+  /// No description provided for @authChangePasswordButton.
+  ///
+  /// In fa, this message translates to:
+  /// **'ØªØºÛŒÛŒØ± Ú¯Ø°Ø±ÙˆØ§Ú˜Ù‡'**
+  String get authChangePasswordButton;
+
+  /// No description provided for @authErrorPasswordMismatch.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ú¯Ø°Ø±ÙˆØ§Ú˜Ù‡â€ŒÙ‡Ø§ÛŒ Ø¬Ø¯ÛŒØ¯ ÛŒÚ©Ø³Ø§Ù† Ù†ÛŒØ³ØªÙ†Ø¯.'**
+  String get authErrorPasswordMismatch;
+
+  /// No description provided for @authErrorWrongCurrent.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ú¯Ø°Ø±ÙˆØ§Ú˜Ù‡ ÙØ¹Ù„ÛŒ Ø¯Ø±Ø³Øª Ù†ÛŒØ³Øª.'**
+  String get authErrorWrongCurrent;
+
+  /// No description provided for @recordsTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø³ÙˆØ§Ø¨Ù‚ Ø³Ù„Ø§Ù…Øª'**
+  String get recordsTitle;
+
+  /// No description provided for @recordsEmptyTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù‡Ù†ÙˆØ² Ø±Ú©ÙˆØ±Ø¯ÛŒ Ø«Ø¨Øª Ù†Ø´Ø¯Ù‡'**
+  String get recordsEmptyTitle;
+
+  /// No description provided for @recordsEmptyBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§ÙˆÙ„ÛŒÙ† Ø±Ú©ÙˆØ±Ø¯ Ø®ÙˆØ¯ Ø±Ø§ Ø«Ø¨Øª Ú©Ù†ÛŒØ¯.'**
+  String get recordsEmptyBody;
+
+  /// No description provided for @recordsAddFirst.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø«Ø¨Øª Ø§ÙˆÙ„ÛŒÙ† Ø±Ú©ÙˆØ±Ø¯'**
+  String get recordsAddFirst;
+
+  /// No description provided for @recordsNew.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø«Ø¨Øª Ø±Ú©ÙˆØ±Ø¯ Ø¬Ø¯ÛŒØ¯'**
+  String get recordsNew;
+
+  /// No description provided for @recordsMetric.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø´Ø§Ø®Øµ'**
+  String get recordsMetric;
+
+  /// No description provided for @recordsValue.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…Ù‚Ø¯Ø§Ø±'**
+  String get recordsValue;
+
+  /// No description provided for @recordsSystolic.
+  ///
+  /// In fa, this message translates to:
+  /// **'ÙØ´Ø§Ø± Ø³ÛŒØ³ØªÙˆÙ„ÛŒÚ©'**
+  String get recordsSystolic;
+
+  /// No description provided for @recordsDiastolic.
+  ///
+  /// In fa, this message translates to:
+  /// **'ÙØ´Ø§Ø± Ø¯ÛŒØ§Ø³ØªÙˆÙ„ÛŒÚ©'**
+  String get recordsDiastolic;
+
+  /// No description provided for @recordsUnit.
+  ///
+  /// In fa, this message translates to:
+  /// **'ÙˆØ§Ø­Ø¯'**
+  String get recordsUnit;
+
+  /// No description provided for @recordsNote.
+  ///
+  /// In fa, this message translates to:
+  /// **'ÛŒØ§Ø¯Ø¯Ø§Ø´Øª'**
+  String get recordsNote;
+
+  /// No description provided for @recordsNoteHint.
+  ///
+  /// In fa, this message translates to:
+  /// **'ØªÙˆØ¶ÛŒØ­ Ú©ÙˆØªØ§Ù‡'**
+  String get recordsNoteHint;
+
+  /// No description provided for @recordsPickDate.
+  ///
+  /// In fa, this message translates to:
+  /// **'ØªØ§Ø±ÛŒØ®'**
+  String get recordsPickDate;
+
+  /// No description provided for @recordsPickTime.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø³Ø§Ø¹Øª'**
+  String get recordsPickTime;
+
+  /// No description provided for @recordsSave.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø°Ø®ÛŒØ±Ù‡ Ø±Ú©ÙˆØ±Ø¯'**
+  String get recordsSave;
+
+  /// No description provided for @recordsFilter.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù¾Ø§Ù„Ø§ÛŒØ´'**
+  String get recordsFilter;
+
+  /// No description provided for @recordsAllMetrics.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù‡Ù…Ù‡ Ø´Ø§Ø®Øµâ€ŒÙ‡Ø§'**
+  String get recordsAllMetrics;
+
+  /// No description provided for @recordsApply.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§Ø¹Ù…Ø§Ù„'**
+  String get recordsApply;
+
+  /// No description provided for @recordsViewAll.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…Ø´Ø§Ù‡Ø¯Ù‡ Ø³ÙˆØ§Ø¨Ù‚'**
+  String get recordsViewAll;
+
+  /// No description provided for @recordsAddNew.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø«Ø¨Øª Ø±Ú©ÙˆØ±Ø¯'**
+  String get recordsAddNew;
+
+  /// No description provided for @metricHeartRate.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¶Ø±Ø¨Ø§Ù† Ù‚Ù„Ø¨'**
+  String get metricHeartRate;
+
+  /// No description provided for @metricBloodPressure.
+  ///
+  /// In fa, this message translates to:
+  /// **'ÙØ´Ø§Ø± Ø®ÙˆÙ†'**
+  String get metricBloodPressure;
+
+  /// No description provided for @metricGlucose.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù‚Ù†Ø¯ Ø®ÙˆÙ†'**
+  String get metricGlucose;
+
+  /// No description provided for @metricWeight.
+  ///
+  /// In fa, this message translates to:
+  /// **'ÙˆØ²Ù†'**
+  String get metricWeight;
+
+  /// No description provided for @metricSpo2.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§Ú©Ø³ÛŒÚ˜Ù† Ø®ÙˆÙ†'**
+  String get metricSpo2;
+
+  /// No description provided for @metricTemperature.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ù…Ø§'**
+  String get metricTemperature;
+
+  /// No description provided for @recordsErrorRequired.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§ÛŒÙ† Ù‚Ø³Ù…Øª Ø±Ø§ Ù¾Ø± Ú©Ù†ÛŒØ¯.'**
+  String get recordsErrorRequired;
+
+  /// No description provided for @recordsErrorTooLong.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…ØªÙ† Ø¨ÛŒØ´ Ø§Ø² Ø­Ø¯ Ø·ÙˆÙ„Ø§Ù†ÛŒ Ø§Ø³Øª.'**
+  String get recordsErrorTooLong;
+
+  /// No description provided for @recordsErrorInvalidNumber.
+  ///
+  /// In fa, this message translates to:
+  /// **'ÛŒÚ© Ø¹Ø¯Ø¯ Ù…Ø¹ØªØ¨Ø± ÙˆØ§Ø±Ø¯ Ú©Ù†ÛŒØ¯.'**
+  String get recordsErrorInvalidNumber;
+
+  /// No description provided for @recordsErrorNeedsValue.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø³Øªâ€ŒÚ©Ù… ÛŒÚ© Ù…Ù‚Ø¯Ø§Ø± ÙˆØ§Ø±Ø¯ Ú©Ù†ÛŒØ¯.'**
+  String get recordsErrorNeedsValue;
+
+  /// No description provided for @recordsErrorSaveFailed.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø°Ø®ÛŒØ±Ù‡ Ù†Ø§Ù…ÙˆÙÙ‚ Ø¨ÙˆØ¯.'**
+  String get recordsErrorSaveFailed;
+
+  /// No description provided for @syncSyncNow.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù‡Ù…Ú¯Ø§Ù…â€ŒØ³Ø§Ø²ÛŒ Ø§Ú©Ù†ÙˆÙ†'**
+  String get syncSyncNow;
+
+  /// No description provided for @syncSyncing.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø± Ø­Ø§Ù„ Ù‡Ù…Ú¯Ø§Ù…â€ŒØ³Ø§Ø²ÛŒâ€¦'**
+  String get syncSyncing;
+
+  /// No description provided for @syncSyncCompleted.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù‡Ù…Ú¯Ø§Ù…â€ŒØ³Ø§Ø²ÛŒ Ø¨Ù‡ Ù¾Ø§ÛŒØ§Ù† Ø±Ø³ÛŒØ¯'**
+  String get syncSyncCompleted;
+
+  /// No description provided for @syncSyncError.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…Ø´Ú©Ù„ÛŒ Ø¯Ø± Ù‡Ù…Ú¯Ø§Ù…â€ŒØ³Ø§Ø²ÛŒ Ù¾ÛŒØ´ Ø¢Ù…Ø¯'**
+  String get syncSyncError;
+
+  /// No description provided for @syncSyncErrorBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø±Ø®ÙˆØ§Ø³Øª Ù‡Ù…Ú¯Ø§Ù…â€ŒØ³Ø§Ø²ÛŒ Ù†Ø§Ù…ÙˆÙÙ‚ Ø¨ÙˆØ¯Ø› Ø¯ÙˆØ¨Ø§Ø±Ù‡ ØªÙ„Ø§Ø´ Ú©Ù†ÛŒØ¯.'**
+  String get syncSyncErrorBody;
+
+  /// No description provided for @syncSyncErrorRetry.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯ÙˆØ¨Ø§Ø±Ù‡ Ù‡Ù…Ú¯Ø§Ù…â€ŒØ³Ø§Ø²ÛŒ'**
+  String get syncSyncErrorRetry;
+
+  /// No description provided for @syncLastSync.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¢Ø®Ø±ÛŒÙ† Ù‡Ù…Ú¯Ø§Ù…â€ŒØ³Ø§Ø²ÛŒ'**
+  String get syncLastSync;
+
+  /// No description provided for @syncNeverSynced.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù‡ÛŒÚ†â€ŒÙˆÙ‚Øª Ù‡Ù…Ú¯Ø§Ù…â€ŒÙ†Ø´Ø¯Ù‡'**
+  String get syncNeverSynced;
+
+  /// No description provided for @syncPending.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø± Ø§Ù†ØªØ¸Ø§Ø±'**
+  String get syncPending;
+
+  /// No description provided for @syncRejected.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø±Ø¯ Ø´Ø¯Ù‡'**
+  String get syncRejected;
+
+  /// No description provided for @syncPendingRecords.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø±Ú©ÙˆØ±Ø¯ Ø¯Ø± Ø§Ù†ØªØ¸Ø§Ø± ({n})'**
+  String syncPendingRecords(String n);
+
+  /// No description provided for @syncRejectedRecords.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø±Ú©ÙˆØ±Ø¯ Ø±Ø¯ Ø´Ø¯Ù‡ ({n})'**
+  String syncRejectedRecords(String n);
+
+  /// No description provided for @syncDevicePill.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø³ØªÚ¯Ø§Ù‡: {name}'**
+  String syncDevicePill(String name);
+
+  /// No description provided for @syncNoDevice.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø³ØªÚ¯Ø§Ù‡â€ŒØ§ÛŒ Ø«Ø¨Øªâ€ŒÙ†Ú©Ø±Ø¯Ù‡'**
+  String get syncNoDevice;
+
+  /// No description provided for @syncUploading.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø± Ø­Ø§Ù„ Ø§Ø±Ø³Ø§Ù„ Ø±Ú©ÙˆØ±Ø¯Ù‡Ø§â€¦'**
+  String get syncUploading;
+
+  /// No description provided for @syncDownloading.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø± Ø­Ø§Ù„ Ø¯Ø±ÛŒØ§ÙØª Ø¨Ù‡â€ŒØ±ÙˆØ²Ø±Ø³Ø§Ù†ÛŒâ€ŒÙ‡Ø§â€¦'**
+  String get syncDownloading;
+
+  /// No description provided for @syncUploadAccepted.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù¾Ø°ÛŒØ±ÙØªÙ‡'**
+  String get syncUploadAccepted;
+
+  /// No description provided for @syncUploadDuplicates.
+  ///
+  /// In fa, this message translates to:
+  /// **'ØªÚ©Ø±Ø§Ø±ÛŒ'**
+  String get syncUploadDuplicates;
+
+  /// No description provided for @syncUploadRejected.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø±Ø¯ Ø´Ø¯Ù‡'**
+  String get syncUploadRejected;
+
+  /// No description provided for @syncUploadFailed.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù†Ø§Ù…ÙˆÙÙ‚'**
+  String get syncUploadFailed;
+
+  /// No description provided for @syncUploadRetryable.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù‚Ø§Ø¨Ù„ Ø§Ù…ØªØ­Ø§Ù† Ù…Ø¬Ø¯Ø¯'**
+  String get syncUploadRetryable;
+
+  /// No description provided for @syncDevice.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø³ØªÚ¯Ø§Ù‡'**
+  String get syncDevice;
+
+  /// No description provided for @syncSyncStepRegister.
+  ///
+  /// In fa, this message translates to:
+  /// **'ÛŒÚ©Ø¬Ù‡â€ŒØ³Ø§Ø²ÛŒ Ø¯Ø³ØªÚ¯Ø§Ù‡â€¦'**
+  String get syncSyncStepRegister;
+
+  /// No description provided for @syncSyncStepUpload.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø± Ø­Ø§Ù„ Ø§Ø±Ø³Ø§Ù„â€¦'**
+  String get syncSyncStepUpload;
+
+  /// No description provided for @syncSyncStepDownload.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø± Ø­Ø§Ù„ Ø¯Ø±ÛŒØ§ÙØªâ€¦'**
+  String get syncSyncStepDownload;
+
+  /// No description provided for @syncDeviceStatus.
+  ///
+  /// In fa, this message translates to:
+  /// **'ÙˆØ¶Ø¹ÛŒØª Ø¯Ø³ØªÚ¯Ø§Ù‡'**
+  String get syncDeviceStatus;
+
+  /// No description provided for @syncDeviceConnected.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…ØªØµÙ„'**
+  String get syncDeviceConnected;
+
+  /// No description provided for @syncCardTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù‡Ù…Ú¯Ø§Ù…â€ŒØ³Ø§Ø²ÛŒ'**
+  String get syncCardTitle;
+
+  /// No description provided for @syncNow.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù‡Ù…Ú¯Ø§Ù…â€ŒØ³Ø§Ø²ÛŒ'**
+  String get syncNow;
+
+  /// No description provided for @syncSignedOut.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨Ø±Ø§ÛŒ Ù‡Ù…Ú¯Ø§Ù…â€ŒØ³Ø§Ø²ÛŒ ÙˆØ§Ø±Ø¯ Ø´ÙˆÛŒØ¯.'**
+  String get syncSignedOut;
+
+  /// No description provided for @syncOffline.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø³ØªÚ¯Ø§Ù‡ Ø¢ÙÙ„Ø§ÛŒÙ† Ø§Ø³ØªØ› Ø±Ú©ÙˆØ±Ø¯Ù‡Ø§ ÙØ¹Ù„Ø§ Ù…Ø­Ù„ÛŒ Ù…ÛŒâ€ŒÙ…Ø§Ù†Ù†Ø¯.'**
+  String get syncOffline;
+
+  /// No description provided for @syncAllSynced.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù‡Ù…Ù‡ Ø±Ú©ÙˆØ±Ø¯Ù‡Ø§ Ù‡Ù…Ú¯Ø§Ù… Ø´Ø¯Ù‡â€ŒØ§Ù†Ø¯.'**
+  String get syncAllSynced;
+
+  /// No description provided for @syncRejectInvalidMetric.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù‚Ø§Ù„Ø¨ Ø´Ø§Ø®Øµ Ù¾Ø°ÛŒØ±ÙØªÙ‡ Ù†Ø´Ø¯.'**
+  String get syncRejectInvalidMetric;
+
+  /// No description provided for @syncRejectInvalidValue.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…Ù‚Ø¯Ø§Ø± Ø±Ú©ÙˆØ±Ø¯ Ù¾Ø°ÛŒØ±ÙØªÙ‡ Ù†Ø´Ø¯.'**
+  String get syncRejectInvalidValue;
+
+  /// No description provided for @syncRejectUnknownSource.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…Ù†Ø¨Ø¹ Ø±Ú©ÙˆØ±Ø¯ Ø´Ù†Ø§Ø®ØªÙ‡ Ù†Ø´Ø¯.'**
+  String get syncRejectUnknownSource;
+
+  /// No description provided for @syncRejectDuplicate.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§ÛŒÙ† Ø±Ú©ÙˆØ±Ø¯ Ù‚Ø¨Ù„Ø§ Ø«Ø¨Øª Ø´Ø¯Ù‡ Ø§Ø³Øª.'**
+  String get syncRejectDuplicate;
+
+  /// No description provided for @syncRejectOutOfOrder.
+  ///
+  /// In fa, this message translates to:
+  /// **'ØªØ±ØªÛŒØ¨ Ø±Ú©ÙˆØ±Ø¯ Ù¾Ø°ÛŒØ±ÙØªÙ‡ Ù†Ø´Ø¯.'**
+  String get syncRejectOutOfOrder;
+
+  /// No description provided for @syncRejectStorageError.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø±Ú©ÙˆØ±Ø¯ ÙØ¹Ù„Ø§ Ø°Ø®ÛŒØ±Ù‡ Ù†Ø´Ø¯Ø› Ø¯Ø± ØªÙ„Ø§Ø´ Ø¨Ø¹Ø¯ÛŒ Ø¯ÙˆØ¨Ø§Ø±Ù‡ Ø§Ø±Ø³Ø§Ù„ Ù…ÛŒâ€ŒØ´ÙˆØ¯.'**
+  String get syncRejectStorageError;
+
+  /// No description provided for @syncRejectUnknown.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø±Ú©ÙˆØ±Ø¯ Ù¾Ø°ÛŒØ±ÙØªÙ‡ Ù†Ø´Ø¯.'**
+  String get syncRejectUnknown;
+
+  /// No description provided for @syncLastUpload.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¢Ø®Ø±ÛŒÙ† Ø§Ø±Ø³Ø§Ù„'**
+  String get syncLastUpload;
+
+  /// No description provided for @syncDeviceStatusSynced.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù‡Ù…Ú¯Ø§Ù…â€ŒØ´Ø¯Ù‡'**
+  String get syncDeviceStatusSynced;
+
+  /// No description provided for @syncDeviceStatusStale.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…Ú©Ø±Ù‘Ø±'**
+  String get syncDeviceStatusStale;
+
+  /// No description provided for @syncDeviceStatusError.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø®Ø·Ø§'**
+  String get syncDeviceStatusError;
+
+  /// No description provided for @syncDeviceStatusUnknown.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù†Ø§Ø´Ù†Ø§Ø®ØªÙ‡'**
+  String get syncDeviceStatusUnknown;
+
+  /// No description provided for @devicesTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø³ØªÚ¯Ø§Ù‡â€ŒÙ‡Ø§'**
+  String get devicesTitle;
+
+  /// No description provided for @devicesEmptyTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø³ØªÚ¯Ø§Ù‡ÛŒ Ø«Ø¨Øª Ù†Ø´Ø¯Ù‡ Ø§Ø³Øª'**
+  String get devicesEmptyTitle;
+
+  /// No description provided for @devicesEmptyBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨Ø±Ø§ÛŒ Ù‡Ù…Ú¯Ø§Ù…â€ŒØ³Ø§Ø²ÛŒØŒ Ù‡Ù…ÛŒÙ† Ø¯Ø³ØªÚ¯Ø§Ù‡ Ø±Ø§ Ø«Ø¨Øª Ú©Ù†ÛŒØ¯.'**
+  String get devicesEmptyBody;
+
+  /// No description provided for @devicesRegisterTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø«Ø¨Øª Ø¯Ø³ØªÚ¯Ø§Ù‡'**
+  String get devicesRegisterTitle;
+
+  /// No description provided for @devicesNameLabel.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù†Ø§Ù… Ø¯Ø³ØªÚ¯Ø§Ù‡'**
+  String get devicesNameLabel;
+
+  /// No description provided for @devicesNameHint.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…Ø«Ù„Ø§Ù‹ Ú¯ÙˆØ´ÛŒ Ù…Ù†'**
+  String get devicesNameHint;
+
+  /// No description provided for @devicesSourceLabel.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…Ù†Ø¨Ø¹ Ø¯Ø§Ø¯Ù‡'**
+  String get devicesSourceLabel;
+
+  /// No description provided for @devicesRegisterAction.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø«Ø¨Øª Ø¯Ø³ØªÚ¯Ø§Ù‡'**
+  String get devicesRegisterAction;
+
+  /// No description provided for @devicesNameRequired.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù†Ø§Ù… Ø¯Ø³ØªÚ¯Ø§Ù‡ Ø±Ø§ ÙˆØ§Ø±Ø¯ Ú©Ù†ÛŒØ¯.'**
+  String get devicesNameRequired;
+
+  /// No description provided for @devicesRegisterConflict.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§ÛŒÙ† Ø¯Ø³ØªÚ¯Ø§Ù‡ Ù‚Ø¨Ù„Ø§Ù‹ Ø«Ø¨Øª Ø´Ø¯Ù‡ Ø§Ø³Øª.'**
+  String get devicesRegisterConflict;
+
+  /// No description provided for @devicesStatusLabel.
+  ///
+  /// In fa, this message translates to:
+  /// **'ÙˆØ¶Ø¹ÛŒØª'**
+  String get devicesStatusLabel;
+
+  /// No description provided for @devicesSourcesTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…Ù†Ø§Ø¨Ø¹ Ø¯Ø§Ø¯Ù‡'**
+  String get devicesSourcesTitle;
+
+  /// No description provided for @devicesRetry.
+  ///
+  /// In fa, this message translates to:
+  /// **'ØªÙ„Ø§Ø´ Ø¯ÙˆØ¨Ø§Ø±Ù‡'**
+  String get devicesRetry;
+
+  /// No description provided for @dashReadinessTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¢Ù…Ø§Ø¯Ú¯ÛŒ'**
+  String get dashReadinessTitle;
+
+  /// No description provided for @dashOutOf.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§Ø² Û±Û°Û°'**
+  String get dashOutOf;
+
+  /// No description provided for @dashConfidence.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§Ø·Ù…ÛŒÙ†Ø§Ù†'**
+  String get dashConfidence;
+
+  /// No description provided for @dashConfidenceNone.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù†Ø§Ù…ÙˆØ¬ÙˆØ¯'**
+  String get dashConfidenceNone;
+
+  /// No description provided for @dashConfidenceLow.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ú©Ù…'**
+  String get dashConfidenceLow;
+
+  /// No description provided for @dashConfidenceMedium.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…ØªÙˆØ³Ø·'**
+  String get dashConfidenceMedium;
+
+  /// No description provided for @dashConfidenceHigh.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø²ÛŒØ§Ø¯'**
+  String get dashConfidenceHigh;
+
+  /// No description provided for @dashCoverage.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù¾ÙˆØ´Ø´ Ø±ÙˆØ²Ù‡Ø§'**
+  String get dashCoverage;
+
+  /// No description provided for @dashCoverageValue.
+  ///
+  /// In fa, this message translates to:
+  /// **'{observed} Ø§Ø² {expected} Ø±ÙˆØ²'**
+  String dashCoverageValue(String observed, String expected);
+
+  /// No description provided for @dashInsufficientTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø§Ø¯Ù‡ Ú©Ø§ÙÛŒ Ù†ÛŒØ³Øª'**
+  String get dashInsufficientTitle;
+
+  /// No description provided for @dashInsufficientBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨Ø±Ø§ÛŒ Ù…Ø­Ø§Ø³Ø¨Ù‡ Ø¢Ù…Ø§Ø¯Ú¯ÛŒØŒ Ø±Ú©ÙˆØ±Ø¯ Ø¨ÛŒØ´ØªØ±ÛŒ Ø«Ø¨Øª Ú©Ù†ÛŒØ¯.'**
+  String get dashInsufficientBody;
+
+  /// No description provided for @dashMissingTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…ÙˆØ§Ø±Ø¯ Ù†Ø§Ù‚Øµ'**
+  String get dashMissingTitle;
+
+  /// No description provided for @dashNoRecordsTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù‡Ù†ÙˆØ² Ø±Ú©ÙˆØ±Ø¯ÛŒ Ø«Ø¨Øª Ù†Ø´Ø¯Ù‡'**
+  String get dashNoRecordsTitle;
+
+  /// No description provided for @dashNoRecordsBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨Ø§ Ø«Ø¨Øª Ø§ÙˆÙ„ÛŒÙ† Ø±Ú©ÙˆØ±Ø¯ØŒ Ø¢Ù…Ø§Ø¯Ú¯ÛŒ Ø´Ù…Ø§ Ù†Ù…Ø§ÛŒØ´ Ø¯Ø§Ø¯Ù‡ Ù…ÛŒâ€ŒØ´ÙˆØ¯.'**
+  String get dashNoRecordsBody;
+
+  /// No description provided for @dashLoading.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø± Ø­Ø§Ù„ Ø¯Ø±ÛŒØ§ÙØª Ø§Ø·Ù„Ø§Ø¹Ø§Øªâ€¦'**
+  String get dashLoading;
+
+  /// No description provided for @dashLatestTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¢Ø®Ø±ÛŒÙ† Ù…Ù‚Ø§Ø¯ÛŒØ±'**
+  String get dashLatestTitle;
+
+  /// No description provided for @dashLatestEmpty.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù‡Ù†ÙˆØ² Ù…Ù‚Ø¯Ø§Ø±ÛŒ Ø«Ø¨Øª Ù†Ø´Ø¯Ù‡ Ø§Ø³Øª.'**
+  String get dashLatestEmpty;
+
+  /// No description provided for @gaugeNormal.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø·Ø¨ÛŒØ¹ÛŒ'**
+  String get gaugeNormal;
+
+  /// No description provided for @gaugeCaution.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù†ÛŒØ§Ø²Ù…Ù†Ø¯ ØªÙˆØ¬Ù‡'**
+  String get gaugeCaution;
+
+  /// No description provided for @gaugeDanger.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø®Ø§Ø±Ø¬ Ø§Ø² Ù…Ø­Ø¯ÙˆØ¯Ù‡ Ù…Ø±Ø¬Ø¹'**
+  String get gaugeDanger;
+
+  /// No description provided for @gaugeNone.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨Ø¯ÙˆÙ† Ù…Ø­Ø¯ÙˆØ¯Ù‡'**
+  String get gaugeNone;
+
+  /// No description provided for @gaugeCheckValue.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…Ù‚Ø¯Ø§Ø± Ø±Ø§ Ø¨Ø±Ø±Ø³ÛŒ Ú©Ù†ÛŒØ¯'**
+  String get gaugeCheckValue;
+
+  /// No description provided for @gaugeViewTrend.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…Ø´Ø§Ù‡Ø¯Ù‡ Ø±ÙˆÙ†Ø¯'**
+  String get gaugeViewTrend;
+
+  /// No description provided for @recordsImplausibleHint.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§ÛŒÙ† Ù…Ù‚Ø¯Ø§Ø± ØºÛŒØ±Ø¹Ø§Ø¯ÛŒ Ø¨Ù‡ Ù†Ø¸Ø± Ù…ÛŒâ€ŒØ±Ø³Ø¯Ø› Ø¯Ø± ØµÙˆØ±Øª Ø§Ø·Ù…ÛŒÙ†Ø§Ù† Ø°Ø®ÛŒØ±Ù‡ Ú©Ù†ÛŒØ¯.'**
+  String get recordsImplausibleHint;
+
+  /// No description provided for @gaugeRecheckHint.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§Ú¯Ø± Ø§ÛŒÙ† Ù…Ù‚Ø¯Ø§Ø± Ø¯ÙˆØ¨Ø§Ø±Ù‡ ØªÚ©Ø±Ø§Ø± Ø´Ø¯ØŒ Ø¨Ø§ Ù¾Ø²Ø´Ú© Ø®ÙˆØ¯ Ù…Ø´ÙˆØ±Øª Ú©Ù†ÛŒØ¯.'**
+  String get gaugeRecheckHint;
+
+  /// No description provided for @gaugeDisclaimer.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø±Ø§Ù‡Ù†Ù…Ø§ Ø¨Ø± Ø§Ø³Ø§Ø³ Ù…Ø­Ø¯ÙˆØ¯Ù‡â€ŒÙ‡Ø§ÛŒ Ù…Ø±Ø¬Ø¹ Ø¹Ù…ÙˆÙ…ÛŒ Ø§Ø³Øª Ùˆ ØªØ´Ø®ÛŒØµ Ù¾Ø²Ø´Ú©ÛŒ Ù†ÛŒØ³Øª.'**
+  String get gaugeDisclaimer;
+
+  /// No description provided for @timeJustNow.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù‡Ù…ÛŒÙ† Ø­Ø§Ù„Ø§'**
+  String get timeJustNow;
+
+  /// Relative record age; n is already in Persian digits
+  ///
+  /// In fa, this message translates to:
+  /// **'{n} Ø¯Ù‚ÛŒÙ‚Ù‡ Ù¾ÛŒØ´'**
+  String timeAgoMinutes(String n);
+
+  /// Relative record age; n is already in Persian digits
+  ///
+  /// In fa, this message translates to:
+  /// **'{n} Ø³Ø§Ø¹Øª Ù¾ÛŒØ´'**
+  String timeAgoHours(String n);
+
+  /// No description provided for @dashUpdated.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨Ù‡â€ŒØ±ÙˆØ²Ø±Ø³Ø§Ù†ÛŒ: {time}'**
+  String dashUpdated(String time);
+
+  /// No description provided for @dashOffline.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¢ÙÙ„Ø§ÛŒÙ†'**
+  String get dashOffline;
+
+  /// No description provided for @dashSummary7.
+  ///
+  /// In fa, this message translates to:
+  /// **'{count} Ø±Ú©ÙˆØ±Ø¯ Ø¯Ø± Û· Ø±ÙˆØ² Ø§Ø®ÛŒØ±'**
+  String dashSummary7(String count);
+
+  /// No description provided for @dashCompSleep.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø®ÙˆØ§Ø¨'**
+  String get dashCompSleep;
+
+  /// No description provided for @dashCompActivityBalance.
+  ///
+  /// In fa, this message translates to:
+  /// **'ØªØ¹Ø§Ø¯Ù„ ÙØ¹Ø§Ù„ÛŒØª'**
+  String get dashCompActivityBalance;
+
+  /// No description provided for @dashCompHrv.
+  ///
+  /// In fa, this message translates to:
+  /// **'HRV'**
+  String get dashCompHrv;
+
+  /// No description provided for @dashCompRecovery.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨Ø§Ø²ÛŒØ§Ø¨ÛŒ'**
+  String get dashCompRecovery;
+
+  /// No description provided for @dashCompCompleteness.
+  ///
+  /// In fa, this message translates to:
+  /// **'ØªÚ©Ù…ÛŒÙ„ Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§'**
+  String get dashCompCompleteness;
+
+  /// No description provided for @insightsMetricLabel.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø´Ø§Ø®Øµ'**
+  String get insightsMetricLabel;
+
+  /// No description provided for @insightsRangeLabel.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨Ø§Ø²Ù‡ Ø²Ù…Ø§Ù†ÛŒ'**
+  String get insightsRangeLabel;
+
+  /// No description provided for @insightsRange7.
+  ///
+  /// In fa, this message translates to:
+  /// **'Û· Ø±ÙˆØ²'**
+  String get insightsRange7;
+
+  /// No description provided for @insightsRange30.
+  ///
+  /// In fa, this message translates to:
+  /// **'Û³Û° Ø±ÙˆØ²'**
+  String get insightsRange30;
+
+  /// No description provided for @insightsRange90.
+  ///
+  /// In fa, this message translates to:
+  /// **'Û¹Û° Ø±ÙˆØ²'**
+  String get insightsRange90;
+
+  /// No description provided for @insightsMore.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨ÛŒØ´ØªØ±'**
+  String get insightsMore;
+
+  /// No description provided for @insightsNoDataTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø§Ø¯Ù‡â€ŒØ§ÛŒ Ø¯Ø± Ø§ÛŒÙ† Ø¨Ø§Ø²Ù‡ Ù†ÛŒØ³Øª'**
+  String get insightsNoDataTitle;
+
+  /// No description provided for @insightsNoDataBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨Ø±Ø§ÛŒ Ø§ÛŒÙ† Ø´Ø§Ø®Øµ Ø¯Ø± Ø§ÛŒÙ† Ø¨Ø§Ø²Ù‡ Ø±Ú©ÙˆØ±Ø¯ÛŒ Ø«Ø¨Øª Ù†Ø´Ø¯Ù‡ Ø§Ø³Øª.'**
+  String get insightsNoDataBody;
+
+  /// No description provided for @insightsTrendUp.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø±Ùˆ Ø¨Ù‡ Ø§ÙØ²Ø§ÛŒØ´'**
+  String get insightsTrendUp;
+
+  /// No description provided for @insightsTrendDown.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø±Ùˆ Ø¨Ù‡ Ú©Ø§Ù‡Ø´'**
+  String get insightsTrendDown;
+
+  /// No description provided for @insightsTrendFlat.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨Ø¯ÙˆÙ† ØªØºÛŒÛŒØ± Ù…Ø­Ø³ÙˆØ³'**
+  String get insightsTrendFlat;
+
+  /// No description provided for @insightsTrendUnknown.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø§Ø¯Ù‡ Ø¨Ø±Ø§ÛŒ Ø±ÙˆÙ†Ø¯ Ú©Ø§ÙÛŒ Ù†ÛŒØ³Øª'**
+  String get insightsTrendUnknown;
+
+  /// No description provided for @insightsChange.
+  ///
+  /// In fa, this message translates to:
+  /// **'ØªØºÛŒÛŒØ± Ù†Ø³Ø¨Øª Ø¨Ù‡ Ø§Ø¨ØªØ¯Ø§'**
+  String get insightsChange;
+
+  /// No description provided for @insightsAvg.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…ÛŒØ§Ù†Ú¯ÛŒÙ†'**
+  String get insightsAvg;
+
+  /// No description provided for @insightsMin.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ú©Ù…ÛŒÙ†Ù‡'**
+  String get insightsMin;
+
+  /// No description provided for @insightsMax.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨ÛŒØ´ÛŒÙ†Ù‡'**
+  String get insightsMax;
+
+  /// No description provided for @insightsCount.
+  ///
+  /// In fa, this message translates to:
+  /// **'ØªØ¹Ø¯Ø§Ø¯ Ù†Ù…ÙˆÙ†Ù‡'**
+  String get insightsCount;
+
+  /// No description provided for @insightsCoverage.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù¾ÙˆØ´Ø´'**
+  String get insightsCoverage;
+
+  /// No description provided for @insightsBaseline.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…ÛŒØ§Ù†Ú¯ÛŒÙ† Ù¾ÛŒØ´ÛŒÙ†'**
+  String get insightsBaseline;
+
+  /// No description provided for @insightsNoBaseline.
+  ///
+  /// In fa, this message translates to:
+  /// **'ØªØ§Ø±ÛŒØ®Ú†Ù‡ Ú©Ø§ÙÛŒ Ø¨Ø±Ø§ÛŒ Ù…Ù‚Ø§ÛŒØ³Ù‡ Ù†ÛŒØ³Øª'**
+  String get insightsNoBaseline;
+
+  /// No description provided for @insightsLineLegend.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…ÛŒØ§Ù†Ú¯ÛŒÙ† Ø±ÙˆØ²Ø§Ù†Ù‡'**
+  String get insightsLineLegend;
+
+  /// No description provided for @insightsBarLegend.
+  ///
+  /// In fa, this message translates to:
+  /// **'ØªØ¹Ø¯Ø§Ø¯ Ù†Ù…ÙˆÙ†Ù‡'**
+  String get insightsBarLegend;
+
+  /// No description provided for @aiUnavailableTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø³ØªÛŒØ§Ø± ÙØ¹Ù„Ø§Ù‹ Ø¯Ø± Ø¯Ø³ØªØ±Ø³ Ù†ÛŒØ³Øª'**
+  String get aiUnavailableTitle;
+
+  /// No description provided for @aiUnavailableBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù‡Ø± ÙˆÙ‚Øª Ø¢Ù…Ø§Ø¯Ù‡ Ø´Ø¯ØŒ Ù‡Ù…ÛŒÙ†â€ŒØ¬Ø§ Ú¯ÙØªâ€ŒÙˆÚ¯Ùˆ Ø±Ø§ Ø´Ø±ÙˆØ¹ Ù…ÛŒâ€ŒÚ©Ù†ÛŒÙ….'**
+  String get aiUnavailableBody;
+
+  /// No description provided for @aiLoading.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø± Ø­Ø§Ù„ Ø¢Ù…Ø§Ø¯Ù‡â€ŒØ³Ø§Ø²ÛŒ Ú¯ÙØªâ€ŒÙˆÚ¯Ùˆâ€¦'**
+  String get aiLoading;
+
+  /// No description provided for @aiInputHint.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù¾ÛŒØ§Ù… Ø®ÙˆØ¯ Ø±Ø§ Ø¨Ù†ÙˆÛŒØ³ÛŒØ¯â€¦'**
+  String get aiInputHint;
+
+  /// No description provided for @aiSend.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§Ø±Ø³Ø§Ù„'**
+  String get aiSend;
+
+  /// No description provided for @aiTyping.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø³ØªÛŒØ§Ø± Ø¯Ø± Ø­Ø§Ù„ Ù†ÙˆØ´ØªÙ† Ø§Ø³Øªâ€¦'**
+  String get aiTyping;
+
+  /// No description provided for @aiQuotaTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø³Ù‡Ù… Ø§Ù…Ø±ÙˆØ² ØªÙ…Ø§Ù… Ø´Ø¯'**
+  String get aiQuotaTitle;
+
+  /// No description provided for @aiQuotaBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø³Ù‡Ù… Ú¯ÙØªâ€ŒÙˆÚ¯ÙˆÛŒ Ø§Ù…Ø±ÙˆØ² Ø´Ù…Ø§ ØªÙ…Ø§Ù… Ø´Ø¯Ù‡ Ø§Ø³ØªØ› Ù„Ø·ÙØ§Ù‹ ÙØ±Ø¯Ø§ Ø¯ÙˆØ¨Ø§Ø±Ù‡ ØªÙ„Ø§Ø´ Ú©Ù†ÛŒØ¯.'**
+  String get aiQuotaBody;
+
+  /// No description provided for @aiDisclaimer.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§ÛŒÙ† Ø¯Ø³ØªÛŒØ§Ø± ÙÙ‚Ø· Ø§Ø·Ù„Ø§Ø¹Ø§Øª Ø¹Ù…ÙˆÙ…ÛŒ Ù…ÛŒâ€ŒØ¯Ù‡Ø¯ Ùˆ Ù¾Ø²Ø´Ú© Ù†ÛŒØ³Øª.'**
+  String get aiDisclaimer;
+
+  /// No description provided for @aiTooLong.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù¾ÛŒØ§Ù… Ø´Ù…Ø§ Ø§Ø² Ø­Ø¯ Ù…Ø¬Ø§Ø² Ø·ÙˆÙ„Ø§Ù†ÛŒâ€ŒØªØ± Ø§Ø³Øª.'**
+  String get aiTooLong;
+
+  /// No description provided for @aiStatusFailedTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ú¯ÙØªâ€ŒÙˆÚ¯Ùˆ Ø¢Ù…Ø§Ø¯Ù‡ Ù†Ø´Ø¯'**
+  String get aiStatusFailedTitle;
+
+  /// No description provided for @aiConversationReset.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ú¯ÙØªâ€ŒÙˆÚ¯Ùˆ ØªØ§Ø²Ù‡ Ø´Ø¯Ø› Ù„Ø·ÙØ§Ù‹ Ù¾ÛŒØ§Ù… Ø®ÙˆØ¯ Ø±Ø§ Ø¯ÙˆØ¨Ø§Ø±Ù‡ Ø¨ÙØ±Ø³ØªÛŒØ¯.'**
+  String get aiConversationReset;
+
+  /// No description provided for @reportsNew.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ú¯Ø²Ø§Ø±Ø´ Ø¬Ø¯ÛŒØ¯'**
+  String get reportsNew;
+
+  /// No description provided for @reportsRetry.
+  ///
+  /// In fa, this message translates to:
+  /// **'ØªÙ„Ø§Ø´ Ø¯ÙˆØ¨Ø§Ø±Ù‡'**
+  String get reportsRetry;
+
+  /// No description provided for @reportsOffline.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¢ÙÙ„Ø§ÛŒÙ† â€” Ø¢Ø®Ø±ÛŒÙ† ÙÙ‡Ø±Ø³Øª Ù†Ù…Ø§ÛŒØ´ Ø¯Ø§Ø¯Ù‡ Ù…ÛŒâ€ŒØ´ÙˆØ¯.'**
+  String get reportsOffline;
+
+  /// No description provided for @reportKeyWeekly.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø®Ù„Ø§ØµÙ‡ Ù‡ÙØªÚ¯ÛŒ'**
+  String get reportKeyWeekly;
+
+  /// No description provided for @reportKeyMonthly.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø®Ù„Ø§ØµÙ‡ Ù…Ø§Ù‡Ø§Ù†Ù‡'**
+  String get reportKeyMonthly;
+
+  /// No description provided for @reportKeyCustom.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨Ø§Ø²Ù‡ Ø¯Ù„Ø®ÙˆØ§Ù‡'**
+  String get reportKeyCustom;
+
+  /// No description provided for @reportKeyDoctor.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø®Ù„Ø§ØµÙ‡ Ù¾Ø²Ø´Ú©ÛŒ'**
+  String get reportKeyDoctor;
+
+  /// No description provided for @reportStatusPending.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø± Ø§Ù†ØªØ¸Ø§Ø± Ø¢Ù…Ø§Ø¯Ù‡â€ŒØ³Ø§Ø²ÛŒ'**
+  String get reportStatusPending;
+
+  /// No description provided for @reportStatusRunning.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø± Ø­Ø§Ù„ Ø¢Ù…Ø§Ø¯Ù‡â€ŒØ³Ø§Ø²ÛŒ'**
+  String get reportStatusRunning;
+
+  /// No description provided for @reportStatusReady.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¢Ù…Ø§Ø¯Ù‡'**
+  String get reportStatusReady;
+
+  /// No description provided for @reportStatusFailed.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù†Ø§Ù…ÙˆÙÙ‚'**
+  String get reportStatusFailed;
+
+  /// No description provided for @reportStatusUnknown.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù†Ø§Ù…Ø´Ø®Øµ'**
+  String get reportStatusUnknown;
+
+  /// No description provided for @reportNewTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ú¯Ø²Ø§Ø±Ø´ Ø¬Ø¯ÛŒØ¯'**
+  String get reportNewTitle;
+
+  /// No description provided for @reportNewKeyLabel.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù†ÙˆØ¹ Ú¯Ø²Ø§Ø±Ø´'**
+  String get reportNewKeyLabel;
+
+  /// No description provided for @reportNewTitleLabel.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¹Ù†ÙˆØ§Ù† (Ø§Ø®ØªÛŒØ§Ø±ÛŒ)'**
+  String get reportNewTitleLabel;
+
+  /// No description provided for @reportNewTitleHint.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…Ø«Ù„Ø§Ù‹ Ø®Ù„Ø§ØµÙ‡ Ù‡ÙØªÙ‡'**
+  String get reportNewTitleHint;
+
+  /// No description provided for @reportNewStart.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§Ø² ØªØ§Ø±ÛŒØ®'**
+  String get reportNewStart;
+
+  /// No description provided for @reportNewEnd.
+  ///
+  /// In fa, this message translates to:
+  /// **'ØªØ§ ØªØ§Ø±ÛŒØ®'**
+  String get reportNewEnd;
+
+  /// No description provided for @reportNewPickDate.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§Ù†ØªØ®Ø§Ø¨ ØªØ§Ø±ÛŒØ®'**
+  String get reportNewPickDate;
+
+  /// No description provided for @reportNewRequest.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø±Ø®ÙˆØ§Ø³Øª'**
+  String get reportNewRequest;
+
+  /// No description provided for @reportNewRequestSemantic.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø±Ø®ÙˆØ§Ø³Øª Ú¯Ø²Ø§Ø±Ø´'**
+  String get reportNewRequestSemantic;
+
+  /// No description provided for @reportNewCancel.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§Ù†ØµØ±Ø§Ù'**
+  String get reportNewCancel;
+
+  /// No description provided for @reportWindowError.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨Ø§Ø²Ù‡ Ù…Ø¹ØªØ¨Ø± Ù†ÛŒØ³ØªØ› Ù‡Ø± Ø¯Ùˆ ØªØ§Ø±ÛŒØ® Ù„Ø§Ø²Ù… Ø§Ø³Øª Ùˆ Ø³Ù‚Ù Û¹Û° Ø±ÙˆØ² Ø§Ø³Øª.'**
+  String get reportWindowError;
+
+  /// No description provided for @reportDetailLimitations.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…Ø­Ø¯ÙˆØ¯ÛŒØªâ€ŒÙ‡Ø§ÛŒ Ú¯Ø²Ø§Ø±Ø´'**
+  String get reportDetailLimitations;
+
+  /// No description provided for @reportDetailNotReadyTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ú¯Ø²Ø§Ø±Ø´ Ù‡Ù†ÙˆØ² Ø¢Ù…Ø§Ø¯Ù‡ Ù†ÛŒØ³Øª'**
+  String get reportDetailNotReadyTitle;
+
+  /// No description provided for @reportDetailNotReadyBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ú¯Ø²Ø§Ø±Ø´ Ø¯Ø± Ø­Ø§Ù„ Ø¢Ù…Ø§Ø¯Ù‡â€ŒØ³Ø§Ø²ÛŒ Ø§Ø³ØªØ› Ú©Ù…ÛŒ Ø¨Ø¹Ø¯ Ø¯ÙˆØ¨Ø§Ø±Ù‡ ØªÙ„Ø§Ø´ Ú©Ù†ÛŒØ¯.'**
+  String get reportDetailNotReadyBody;
+
+  /// No description provided for @reportDetailFailedTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø³Ø§Ø®Øª Ú¯Ø²Ø§Ø±Ø´ Ù†Ø§Ù…ÙˆÙÙ‚ Ø¨ÙˆØ¯'**
+  String get reportDetailFailedTitle;
+
+  /// No description provided for @reportDetailFailedBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨Ø§ Ù‡Ù…Ø§Ù† Ù†ÙˆØ¹ Ú¯Ø²Ø§Ø±Ø´ Ø¯ÙˆØ¨Ø§Ø±Ù‡ Ø¯Ø±Ø®ÙˆØ§Ø³Øª Ú©Ù†ÛŒØ¯.'**
+  String get reportDetailFailedBody;
+
+  /// No description provided for @reportDetailRetryRequest.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø±Ø®ÙˆØ§Ø³Øª Ø¯ÙˆØ¨Ø§Ø±Ù‡'**
+  String get reportDetailRetryRequest;
+
+  /// No description provided for @reportDetailOffline.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¢ÙÙ„Ø§ÛŒÙ† â€” Ù†Ø³Ø®Ù‡ Ø°Ø®ÛŒØ±Ù‡â€ŒØ´Ø¯Ù‡ Ù†Ù…Ø§ÛŒØ´ Ø¯Ø§Ø¯Ù‡ Ù…ÛŒâ€ŒØ´ÙˆØ¯.'**
+  String get reportDetailOffline;
+
+  /// No description provided for @reportDetailOpen.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…Ø´Ø§Ù‡Ø¯Ù‡ Ú¯Ø²Ø§Ø±Ø´'**
+  String get reportDetailOpen;
+
+  /// No description provided for @buttonCancel.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§Ù†ØµØ±Ø§Ù'**
+  String get buttonCancel;
+
+  /// No description provided for @metricSteps.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù‚Ø¯Ù…'**
+  String get metricSteps;
+
+  /// No description provided for @metricSleep.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø®ÙˆØ§Ø¨'**
+  String get metricSleep;
+
+  /// No description provided for @connectedDevicesTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø³ØªÚ¯Ø§Ù‡â€ŒÙ‡Ø§ÛŒ Ù…ØªØµÙ„'**
+  String get connectedDevicesTitle;
+
+  /// No description provided for @connectedIntroTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§ÛŒ Ø³Ù„Ø§Ù…Øª Ø´Ù…Ø§'**
+  String get connectedIntroTitle;
+
+  /// Name of the platform health store.
+  ///
+  /// In fa, this message translates to:
+  /// **'{platform} Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§ÛŒ Ø³Ù„Ø§Ù…Øª Ø´Ù…Ø§ Ø±Ø§ Ù†Ú¯Ù‡ Ù…ÛŒâ€ŒØ¯Ø§Ø±Ø¯Ø› Ø§ÛŒÙ† Ø¨Ø±Ù†Ø§Ù…Ù‡ ÙÙ‚Ø· Ø¢Ù†â€ŒÙ‡Ø§ Ø±Ø§ Ù…ÛŒâ€ŒØ®ÙˆØ§Ù†Ø¯ Ùˆ Ø±ÙˆÛŒ Ù‡Ù…ÛŒÙ† Ú¯ÙˆØ´ÛŒ Ø°Ø®ÛŒØ±Ù‡ Ù…ÛŒâ€ŒÚ©Ù†Ø¯.'**
+  String connectedIntroBody(String platform);
+
+  /// No description provided for @connectedIntroReadOnly.
+  ///
+  /// In fa, this message translates to:
+  /// **'ÙÙ‚Ø· Ø®ÙˆØ§Ù†Ø¯Ù†Ø› Ù‡ÛŒÚ† Ø¯Ø§Ø¯Ù‡â€ŒØ§ÛŒ Ø¯Ø± Ø³ÛŒØ³ØªÙ… Ø³Ù„Ø§Ù…Øª Ú¯ÙˆØ´ÛŒ ØªØºÛŒÛŒØ± Ù†Ù…ÛŒâ€ŒÚ©Ù†Ø¯.'**
+  String get connectedIntroReadOnly;
+
+  /// No description provided for @connectedPlatformAndroid.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø³Ù„Ø§Ù…Øª Ú¯ÙˆØ´ÛŒ (Health Connect)'**
+  String get connectedPlatformAndroid;
+
+  /// No description provided for @connectedPlatformIos.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø³Ù„Ø§Ù…Øª Ú¯ÙˆØ´ÛŒ (HealthKit)'**
+  String get connectedPlatformIos;
+
+  /// No description provided for @connectedPhoneTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§ÛŒÙ† Ú¯ÙˆØ´ÛŒ'**
+  String get connectedPhoneTitle;
+
+  /// No description provided for @connectedPhoneOrigin.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…Ù†Ø¨Ø¹ Ø¯Ø§Ø¯Ù‡: {label}'**
+  String connectedPhoneOrigin(String label);
+
+  /// No description provided for @connectedPhoneLastImport.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¢Ø®Ø±ÛŒÙ† Ø¯Ø±ÛŒØ§ÙØª: {when}'**
+  String connectedPhoneLastImport(String when);
+
+  /// No description provided for @connectedPhoneRecords.
+  ///
+  /// In fa, this message translates to:
+  /// **'{count} Ø±Ú©ÙˆØ±Ø¯ Ø¯Ø±ÛŒØ§ÙØªâ€ŒØ´Ø¯Ù‡'**
+  String connectedPhoneRecords(String count);
+
+  /// No description provided for @connectedStatusConnected.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…ØªØµÙ„'**
+  String get connectedStatusConnected;
+
+  /// No description provided for @connectedStatusNotConnected.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù‚Ø·Ø¹ Ø§Ø³Øª'**
+  String get connectedStatusNotConnected;
+
+  /// No description provided for @connectedStatusNeedsPermission.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù†ÛŒØ§Ø² Ø¨Ù‡ Ù…Ø¬ÙˆØ²'**
+  String get connectedStatusNeedsPermission;
+
+  /// No description provided for @connectedStatusUnavailable.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø± Ø¯Ø³ØªØ±Ø³ Ù†ÛŒØ³Øª'**
+  String get connectedStatusUnavailable;
+
+  /// No description provided for @connectedConnect.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§ØªØµØ§Ù„'**
+  String get connectedConnect;
+
+  /// No description provided for @connectedAlreadyConnected.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…ØªØµÙ„ Ø§Ø³Øª'**
+  String get connectedAlreadyConnected;
+
+  /// No description provided for @connectedConnectSemantic.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§ØªØµØ§Ù„ Ø¨Ù‡ Ø³Ù„Ø§Ù…Øª Ú¯ÙˆØ´ÛŒ'**
+  String get connectedConnectSemantic;
+
+  /// No description provided for @connectedSheetTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§ØªØµØ§Ù„ Ø¨Ù‡ Ø³Ù„Ø§Ù…Øª Ú¯ÙˆØ´ÛŒ'**
+  String get connectedSheetTitle;
+
+  /// No description provided for @connectedSheetBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§ÛŒÙ† Ø¨Ø±Ù†Ø§Ù…Ù‡ ÙÙ‚Ø· Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§ÛŒ Ø³Ù„Ø§Ù…Øª Ø±Ø§ Ù…ÛŒâ€ŒØ®ÙˆØ§Ù†Ø¯Ø› Ù‡ÛŒÚ† Ú†ÛŒØ²ÛŒ Ø¯Ø± Ø³ÛŒØ³ØªÙ… Ø³Ù„Ø§Ù…Øª Ú¯ÙˆØ´ÛŒ ØªØºÛŒÛŒØ± Ù†Ù…ÛŒâ€ŒÚ©Ù†Ø¯ ÛŒØ§ Ø«Ø¨Øª Ù†Ù…ÛŒâ€ŒØ´ÙˆØ¯.'**
+  String get connectedSheetBody;
+
+  /// No description provided for @connectedSheetLocalNote.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§ÛŒ Ø¯Ø±ÛŒØ§ÙØªâ€ŒØ´Ø¯Ù‡ Ø±ÙˆÛŒ Ù‡Ù…ÛŒÙ† Ú¯ÙˆØ´ÛŒ Ù…ÛŒâ€ŒÙ…Ø§Ù†Ù†Ø¯ Ùˆ ÙÙ‚Ø· Ø¨Ø§ Ø­Ø³Ø§Ø¨ Ø´Ù…Ø§ Ù‡Ù…Ú¯Ø§Ù…â€ŒØ³Ø§Ø²ÛŒ Ù…ÛŒâ€ŒØ´ÙˆÙ†Ø¯.'**
+  String get connectedSheetLocalNote;
+
+  /// No description provided for @connectedSheetConfirm.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§Ø¯Ø§Ù…Ù‡ Ùˆ Ø¯Ø±Ø®ÙˆØ§Ø³Øª Ù…Ø¬ÙˆØ²'**
+  String get connectedSheetConfirm;
+
+  /// No description provided for @connectedWatchTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø³Ø§Ø¹Øª Ù‡ÙˆØ´Ù…Ù†Ø¯'**
+  String get connectedWatchTitle;
+
+  /// No description provided for @connectedWatchIntro.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨Ø±Ù†Ø§Ù…Ù‡ ÛŒÚ© Ø³Ø§Ø¹Øª Ù‡ÙˆØ´Ù…Ù†Ø¯ ÙÙ‚Ø· ÙˆÙ‚ØªÛŒ Ù†Ù…Ø§ÛŒØ´ Ø¯Ø§Ø¯Ù‡ Ù…ÛŒâ€ŒØ´ÙˆØ¯ Ú©Ù‡ Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§ÛŒÛŒ Ø¨Ø§ Ù…Ù†Ø¨Ø¹ Ù‡Ù…Ø§Ù† Ø¨Ø±Ù†Ø¯ Ø¯Ø± Ø³ÛŒØ³ØªÙ… Ø³Ù„Ø§Ù…Øª Ú¯ÙˆØ´ÛŒ Ù¾ÛŒØ¯Ø§ Ø´ÙˆØ¯.'**
+  String get connectedWatchIntro;
+
+  /// No description provided for @connectedWatchOrigin.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…Ù†Ø¨Ø¹ Ø¯Ø§Ø¯Ù‡: {label}'**
+  String connectedWatchOrigin(String label);
+
+  /// No description provided for @connectedWatchLastImport.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¢Ø®Ø±ÛŒÙ† Ø¯Ø±ÛŒØ§ÙØª: {when}'**
+  String connectedWatchLastImport(String when);
+
+  /// No description provided for @connectedCapSupported.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù¾Ø´ØªÛŒØ¨Ø§Ù†ÛŒ Ù…ÛŒâ€ŒØ´ÙˆØ¯'**
+  String get connectedCapSupported;
+
+  /// No description provided for @connectedCapDependsOnWatchApp.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨Ø³ØªÙ‡ Ø¨Ù‡ Ø¨Ø±Ù†Ø§Ù…Ù‡ Ø³Ø§Ø¹Øª'**
+  String get connectedCapDependsOnWatchApp;
+
+  /// No description provided for @connectedCapUnverified.
+  ///
+  /// In fa, this message translates to:
+  /// **'ØªØ£ÛŒÛŒØ¯ Ù†Ø´Ø¯Ù‡ Ø§Ø³Øª'**
+  String get connectedCapUnverified;
+
+  /// No description provided for @connectedCapNotPossible.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø± Ø§ÛŒÙ† Ø³ÛŒØ³ØªÙ…â€ŒØ¹Ø§Ù…Ù„ Ù…Ù…Ú©Ù† Ù†ÛŒØ³Øª'**
+  String get connectedCapNotPossible;
+
+  /// No description provided for @connectedBrandSamsung.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø³Ø§Ù…Ø³ÙˆÙ†Ú¯'**
+  String get connectedBrandSamsung;
+
+  /// No description provided for @connectedBrandApple.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§Ù¾Ù„'**
+  String get connectedBrandApple;
+
+  /// No description provided for @connectedBrandXiaomi.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø´ÛŒØ§Ø¦ÙˆÙ…ÛŒ'**
+  String get connectedBrandXiaomi;
+
+  /// No description provided for @connectedBrandUnknown.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù†Ø§Ù…Ø´Ø®Øµ'**
+  String get connectedBrandUnknown;
+
+  /// No description provided for @connectedImportNow.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø±ÛŒØ§ÙØª Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§'**
+  String get connectedImportNow;
+
+  /// No description provided for @connectedImportNowSemantic.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø±ÛŒØ§ÙØª Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§ÛŒ Ø³Ù„Ø§Ù…Øª Ø§Ø² Ú¯ÙˆØ´ÛŒ'**
+  String get connectedImportNowSemantic;
+
+  /// No description provided for @connectedImportDone.
+  ///
+  /// In fa, this message translates to:
+  /// **'{count} Ø±Ú©ÙˆØ±Ø¯ Ø¬Ø¯ÛŒØ¯ Ø¯Ø±ÛŒØ§ÙØª Ø´Ø¯.'**
+  String connectedImportDone(String count);
+
+  /// No description provided for @connectedImportNone.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø§Ø¯Ù‡ Ø¬Ø¯ÛŒØ¯ÛŒ Ø¨Ø±Ø§ÛŒ Ø¯Ø±ÛŒØ§ÙØª Ù†Ø¨ÙˆØ¯.'**
+  String get connectedImportNone;
+
+  /// No description provided for @connectedDisconnectTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù‚Ø·Ø¹ Ø§Ø±ØªØ¨Ø§Ø·'**
+  String get connectedDisconnectTitle;
+
+  /// No description provided for @connectedDisconnectBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨Ø§ Ù‚Ø·Ø¹ Ø§Ø±ØªØ¨Ø§Ø·ØŒ Ø¯Ø±ÛŒØ§ÙØª Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§ÛŒ Ø¬Ø¯ÛŒØ¯ Ù…ØªÙˆÙ‚Ù Ù…ÛŒâ€ŒØ´ÙˆØ¯Ø› Ø±Ú©ÙˆØ±Ø¯Ù‡Ø§ÛŒ Ø¯Ø±ÛŒØ§ÙØªâ€ŒØ´Ø¯Ù‡ Ù‚Ø¨Ù„ÛŒ Ù¾Ø§Ø¨Ø±Ø¬Ø§ Ù…ÛŒâ€ŒÙ…Ø§Ù†Ù†Ø¯.'**
+  String get connectedDisconnectBody;
+
+  /// No description provided for @connectedDisconnectAction.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù‚Ø·Ø¹ Ø§Ø±ØªØ¨Ø§Ø·'**
+  String get connectedDisconnectAction;
+
+  /// No description provided for @connectedOpenSettings.
+  ///
+  /// In fa, this message translates to:
+  /// **'ØªÙ†Ø¸ÛŒÙ…Ø§Øª Ø³ÛŒØ³ØªÙ…'**
+  String get connectedOpenSettings;
+
+  /// No description provided for @connectedErrNotInstalled.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨Ø±Ù†Ø§Ù…Ù‡ Ø³Ù„Ø§Ù…Øª Ú¯ÙˆØ´ÛŒ (Health Connect) Ø±ÙˆÛŒ Ø§ÛŒÙ† Ø¯Ø³ØªÚ¯Ø§Ù‡ Ù†ØµØ¨ Ù†ÛŒØ³Øª.'**
+  String get connectedErrNotInstalled;
+
+  /// No description provided for @connectedErrPermissionDenied.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…Ø¬ÙˆØ² Ø®ÙˆØ§Ù†Ø¯Ù† Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§ÛŒ Ø³Ù„Ø§Ù…Øª Ø¯Ø§Ø¯Ù‡ Ù†Ø´Ø¯.'**
+  String get connectedErrPermissionDenied;
+
+  /// No description provided for @connectedErrPermissionPartial.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…Ø¬ÙˆØ² Ø¨Ù‡â€ŒØ·ÙˆØ± Ú©Ø§Ù…Ù„ Ø¯Ø§Ø¯Ù‡ Ù†Ø´Ø¯Ø› Ø¨Ø±Ø§ÛŒ Ù‡Ù…Ù‡ Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§ Ø¯ÙˆØ¨Ø§Ø±Ù‡ ØªÙ„Ø§Ø´ Ú©Ù†ÛŒØ¯.'**
+  String get connectedErrPermissionPartial;
+
+  /// No description provided for @connectedErrUnknown.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…Ø´Ú©Ù„ÛŒ Ù¾ÛŒØ´ Ø¢Ù…Ø¯Ø› Ø¯ÙˆØ¨Ø§Ø±Ù‡ ØªÙ„Ø§Ø´ Ú©Ù†ÛŒØ¯.'**
+  String get connectedErrUnknown;
+
+  /// No description provided for @connectedErrImportFailed.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¯Ø±ÛŒØ§ÙØª Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§ÛŒ Ø³Ù„Ø§Ù…Øª Ø§Ù†Ø¬Ø§Ù… Ù†Ø´Ø¯.'**
+  String get connectedErrImportFailed;
+
+  /// No description provided for @connectedErrSignedOut.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø¨Ø±Ø§ÛŒ Ø¯Ø±ÛŒØ§ÙØª Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§ ÙˆØ§Ø±Ø¯ Ø­Ø³Ø§Ø¨ Ø´ÙˆÛŒØ¯.'**
+  String get connectedErrSignedOut;
+
+  /// No description provided for @reportDeleteAction.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø­Ø°Ù Ú¯Ø²Ø§Ø±Ø´'**
+  String get reportDeleteAction;
+
+  /// No description provided for @reportDeleteCancel.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§Ù†ØµØ±Ø§Ù'**
+  String get reportDeleteCancel;
+
+  /// No description provided for @reportDeleteConfirmTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø­Ø°Ù Ú¯Ø²Ø§Ø±Ø´ØŸ'**
+  String get reportDeleteConfirmTitle;
+
+  /// No description provided for @reportDeleteConfirmBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø§ÛŒÙ† Ú¯Ø²Ø§Ø±Ø´ Ø§Ø² Ø§ÛŒÙ† Ú¯ÙˆØ´ÛŒ Ø­Ø°Ù Ù…ÛŒâ€ŒØ´ÙˆØ¯.'**
+  String get reportDeleteConfirmBody;
+
+  /// No description provided for @reportDeleteConfirm.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø­Ø°Ù'**
+  String get reportDeleteConfirm;
+
+  /// No description provided for @reportDeleteSemantic.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø­Ø°Ù Ú¯Ø²Ø§Ø±Ø´'**
+  String get reportDeleteSemantic;
+
+  /// No description provided for @sleepStartLabel.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø´Ø±ÙˆØ¹ Ø®ÙˆØ§Ø¨'**
+  String get sleepStartLabel;
+
+  /// No description provided for @sleepEndLabel.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù¾Ø§ÛŒØ§Ù† Ø®ÙˆØ§Ø¨'**
+  String get sleepEndLabel;
+
+  /// No description provided for @sleepDurationLabel.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ù…Ø¯Øª Ø®ÙˆØ§Ø¨'**
+  String get sleepDurationLabel;
+
+  /// No description provided for @recordsErrorBadRange.
+  ///
+  /// In fa, this message translates to:
+  /// **'Ø²Ù…Ø§Ù† Ù¾Ø§ÛŒØ§Ù† Ø¨Ø§ÛŒØ¯ Ø¨Ø¹Ø¯ Ø§Ø² Ø´Ø±ÙˆØ¹ Ø¨Ø§Ø´Ø¯'**
+  String get recordsErrorBadRange;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['fa'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'fa':
+      return AppLocalizationsFa();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}
