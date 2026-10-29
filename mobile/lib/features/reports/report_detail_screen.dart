@@ -1,4 +1,4 @@
-/// F09: report detail — Markdown body, limitations first, not-ready/offline.
+/// F09: report detail — Markdown body, not-ready/offline.
 library;
 
 import 'package:flutter/material.dart';

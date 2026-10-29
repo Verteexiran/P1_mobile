@@ -597,5 +597,10 @@
   "sleepDurationLabel": "مدت خواب",
   "recordsErrorBadRange": "زمان پایان باید بعد از شروع باشد",
   "reportReasonNoMetricBlocks": "برای این بازه تحلیل ریز شاخی ساخته نشد.",
-  "reportReasonUnknown": "دلیل این موضوع مشخص نیست."
+  "reportReasonUnknown": "دلیل این موضوع مشخص نیست.",
+  "reportMetricsTitle": "مربوط به شاخی‌ها",
+  "reportLimitationCoveragePartial": "پوشش داده‌ها ناتمام است",
+  "reportLimitationMetricListTruncated": "فهرست شاخی‌ها کامل نیست",
+  "reportLimitationInformationalOnly": "این گزارش فقط برای اطلاع‌رسانی است و تشخیص پزشکی نیست.",
+  "reportLimitationUnknown": "نامشخص"
 }

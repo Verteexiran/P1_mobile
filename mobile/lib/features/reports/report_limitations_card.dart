@@ -2,7 +2,6 @@
 library;
 
 import 'package:flutter/material.dart';
-
 import 'package:test_p1/design_system/tokens.dart';
 import 'package:test_p1/l10n/l10n.dart';
 

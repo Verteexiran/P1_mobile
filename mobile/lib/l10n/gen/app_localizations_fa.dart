@@ -1384,4 +1384,20 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get reportReasonUnknown => 'دلیل این موضوع مشخص نیست.';
+
+  @override
+  String get reportMetricsTitle => 'مربوط به شاخی‌ها';
+
+  @override
+  String get reportLimitationCoveragePartial => 'پوشش داده‌ها ناتمام است';
+
+  @override
+  String get reportLimitationMetricListTruncated => 'فهرست شاخی‌ها کامل نیست';
+
+  @override
+  String get reportLimitationInformationalOnly =>
+      'این گزارش فقط برای اطلاع‌رسانی است و تشخیص پزشکی نیست.';
+
+  @override
+  String get reportLimitationUnknown => 'نامشخص';
 }

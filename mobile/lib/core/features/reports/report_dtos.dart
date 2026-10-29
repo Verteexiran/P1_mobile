@@ -1,9 +1,4 @@
 /// F09: DTOs for the frozen `/reports` contract (docs/api/reports.md).
-///
-/// Parsing is tolerant: unknown keys are ignored (rules 4 additive-only
-/// v1), every missing value becomes a documented default. Display code
-/// decides what "empty" means, never the DTO. Report bodies are never
-/// logged.
 library;
 
 import 'dart:convert';
@@ -63,6 +58,7 @@ class ReportReadDto {
     required this.updatedAt,
     this.body,
     this.payload,
+    this.metrics,
   });
 
   factory ReportReadDto.fromJson(Map<String, Object?> json) {
@@ -74,6 +70,15 @@ class ReportReadDto {
         payload[e.key.toString()] = e.value;
       }
     }
+    final List<dynamic>? metricsRaw = json['metrics'] as List<dynamic>?;
+    final List<Map<String, Object?>?> metrics =
+        metricsRaw?.map<Map<String, Object?>?>((m) {
+          if (m is Map<String, Object?>) return m;
+          if (m is Map) return Map<String, Object?>.from(m);
+          return null;
+        }).whereType<Map<String, Object?>>().toList() ??
+            <Map<String, Object?>?>[];
+
     return ReportReadDto(
       id: (json['id'] as num?)?.toInt() ?? 0,
       key: json['key'] as String? ?? '',
@@ -83,6 +88,7 @@ class ReportReadDto {
       updatedAt: json['updated_at'] as String? ?? '',
       body: json['body'] as String?,
       payload: payload,
+      metrics: metrics,
     );
   }
 
@@ -94,6 +100,7 @@ class ReportReadDto {
   final String updatedAt;
   final String? body;
   final Map<String, Object?>? payload;
+  final List<Map<String, Object?>?>? metrics;
 
   /// Explicit limits the app must show next to the numbers
   /// (`payload.limitations[]`). Unknown shapes become an empty list.

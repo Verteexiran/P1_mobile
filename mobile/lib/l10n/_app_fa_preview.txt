@@ -1,0 +1,601 @@
+﻿{
+  "@@locale": "fa",
+  "appTitle": "Test-P1",
+  "navHome": "Ø®Ø§Ù†Ù‡",
+  "navInsights": "Ø¨ÛŒÙ†Ø´â€ŒÙ‡Ø§",
+  "navAi": "Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ",
+  "navReports": "Ú¯Ø²Ø§Ø±Ø´â€ŒÙ‡Ø§",
+  "navProfile": "Ù¾Ø±ÙˆÙØ§ÛŒÙ„",
+  "homeTitle": "Ø®Ø§Ù†Ù‡",
+  "homeEmptyTitle": "Ù‡Ù†ÙˆØ² Ø¯Ø§Ø¯Ù‡â€ŒØ§ÛŒ Ø«Ø¨Øª Ù†Ø´Ø¯Ù‡",
+  "homeEmptyBody": "Ø¨Ù‡â€ŒÙ…Ø­Ø¶ Ø«Ø¨Øª Ø§ÙˆÙ„ÛŒÙ† Ø¯Ø§Ø¯Ù‡ØŒ Ø®Ù„Ø§ØµÙ‡â€ŒÛŒ Ø¢Ù† Ø§ÛŒÙ†Ø¬Ø§ Ù†Ù…Ø§ÛŒØ´ Ø¯Ø§Ø¯Ù‡ Ù…ÛŒâ€ŒØ´ÙˆØ¯.",
+  "insightsTitle": "Ø¨ÛŒÙ†Ø´â€ŒÙ‡Ø§",
+  "insightsEmptyTitle": "Ø¨ÛŒÙ†Ø´ÛŒ Ø¨Ø±Ø§ÛŒ Ù†Ù…Ø§ÛŒØ´ Ù†ÛŒØ³Øª",
+  "insightsEmptyBody": "Ø¨Ø±Ø§ÛŒ Ø¯ÛŒØ¯Ù† Ø§Ù„Ú¯ÙˆÙ‡Ø§ Ùˆ Ø±ÙˆÙ†Ø¯Ù‡Ø§ØŒ Ú†Ù†Ø¯ Ø±ÙˆØ² Ø¯Ø§Ø¯Ù‡ Ø«Ø¨Øª Ú©Ù†ÛŒØ¯.",
+  "aiTitle": "Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ",
+  "aiEmptyTitle": "Ù‡Ù†ÙˆØ² Ù¾Ø±Ø³Ø´ÛŒ Ù†Ù¾Ø±Ø³ÛŒØ¯Ù‡â€ŒØ§ÛŒØ¯",
+  "aiEmptyBody": "Ù…ÛŒâ€ŒØªÙˆØ§Ù†ÛŒØ¯ Ø¯Ø±Ø¨Ø§Ø±Ù‡â€ŒÛŒ Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§ÛŒ Ø®ÙˆØ¯ØªØ§Ù† Ø¨Ù¾Ø±Ø³ÛŒØ¯Ø› Ù¾Ø§Ø³Ø®â€ŒÙ‡Ø§ ÙÙ‚Ø· Ø¨Ø± Ù¾Ø§ÛŒÙ‡â€ŒÛŒ Ù‡Ù…ÛŒÙ† Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§Ø³Øª.",
+  "reportsTitle": "Ú¯Ø²Ø§Ø±Ø´â€ŒÙ‡Ø§",
+  "reportsEmptyTitle": "Ú¯Ø²Ø§Ø±Ø´ÛŒ Ø¢Ù…Ø§Ø¯Ù‡ Ù†ÛŒØ³Øª",
+  "reportsEmptyBody": "Ú¯Ø²Ø§Ø±Ø´â€ŒÙ‡Ø§ÛŒ Ø¯ÙˆØ±Ù‡â€ŒØ§ÛŒ Ù¾Ø³ Ø§Ø² Ø¬Ù…Ø¹â€ŒØ¢ÙˆØ±ÛŒ Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§ÛŒ Ú©Ø§ÙÛŒ Ø³Ø§Ø®ØªÙ‡ Ù…ÛŒâ€ŒØ´ÙˆÙ†Ø¯.",
+  "profileTitle": "Ù¾Ø±ÙˆÙØ§ÛŒÙ„",
+  "themeToggleTooltip": "ØªØºÛŒÛŒØ± ØªÙ…",
+  "profileEmptyTitle": "Ù¾Ø±ÙˆÙØ§ÛŒÙ„ÛŒ ØªÙ†Ø¸ÛŒÙ… Ù†Ø´Ø¯Ù‡",
+  "profileEmptyBody": "Ø¨Ø±Ø§ÛŒ Ø´Ø±ÙˆØ¹ØŒ Ù†Ø§Ù… Ùˆ Ú†Ù†Ø¯ Ø§Ø·Ù„Ø§Ø¹Ø§Øª Ù¾Ø§ÛŒÙ‡ Ø±Ø§ ÙˆØ§Ø±Ø¯ Ú©Ù†ÛŒØ¯.",
+  "galleryTitle": "Ú¯Ø§Ù„Ø±ÛŒ Ø·Ø±Ø§Ø­ÛŒ",
+  "galleryBack": "Ø¨Ø§Ø²Ú¯Ø´Øª",
+  "gallerySectionColors": "Ø±Ù†Ú¯â€ŒÙ‡Ø§",
+  "gallerySectionButtons": "Ø¯Ú©Ù…Ù‡â€ŒÙ‡Ø§",
+  "gallerySectionCards": "Ú©Ø§Ø±Øªâ€ŒÙ‡Ø§",
+  "gallerySectionInputs": "ÙˆØ±ÙˆØ¯ÛŒâ€ŒÙ‡Ø§",
+  "gallerySectionFeedback": "Ø¨Ø§Ø²Ø®ÙˆØ±Ø¯ Ùˆ ÙˆØ¶Ø¹ÛŒØª",
+  "gallerySectionEmptyState": "Ø­Ø§Ù„Øª Ø®Ø§Ù„ÛŒ",
+  "gallerySectionTypography": "Ù…ØªÙ†â€ŒÙ‡Ø§",
+  "gallerySectionFormatters": "Ù‚Ø§Ù„Ø¨â€ŒØ¨Ù†Ø¯ÛŒ Ø§Ø¹Ø¯Ø§Ø¯ Ùˆ ØªØ§Ø±ÛŒØ®",
+  "buttonPrimary": "Ø§Ø¯Ø§Ù…Ù‡",
+  "buttonSecondary": "Ø§Ù†ØµØ±Ø§Ù",
+  "buttonText": "Ø¬Ø²Ø¦ÛŒØ§Øª Ø¨ÛŒØ´ØªØ±",
+  "fieldLabel": "Ø¹Ù†ÙˆØ§Ù† Ú¯Ø²Ø§Ø±Ø´",
+  "fieldHint": "Ù…Ø«Ù„Ø§Ù‹ Ø®Ù„Ø§ØµÙ‡â€ŒÛŒ Ù‡ÙØªÙ‡",
+  "fieldHelper": "Ù…ÛŒâ€ŒØªÙˆØ§Ù†ÛŒØ¯ Ø¨Ø¹Ø¯Ø§Ù‹ Ø§ÛŒÙ† Ø¹Ù†ÙˆØ§Ù† Ø±Ø§ ØªØºÛŒÛŒØ± Ø¯Ù‡ÛŒØ¯.",
+  "fieldError": "Ù„Ø·ÙØ§Ù‹ Ø¹Ù†ÙˆØ§Ù†ÛŒ Ø¨Ù†ÙˆÛŒØ³ÛŒØ¯.",
+  "statusSynced": "Ù‡Ù…Ú¯Ø§Ù…â€ŒØ³Ø§Ø²ÛŒâ€ŒØ´Ø¯Ù‡",
+  "statusPending": "Ø¯Ø± Ø§Ù†ØªØ¸Ø§Ø±",
+  "statusFailed": "Ù†ÛŒØ§Ø²Ù…Ù†Ø¯ Ø¨Ø±Ø±Ø³ÛŒ",
+  "statusPaused": "Ù…ØªÙˆÙ‚Ù",
+  "statusAi": "Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ",
+  "progressLabel": "Ù…ÛŒØ²Ø§Ù† ØªÚ©Ù…ÛŒÙ„",
+  "errorTitle": "Ù…Ø´Ú©Ù„ÛŒ Ù¾ÛŒØ´ Ø¢Ù…Ø¯",
+  "errorBody": "Ø§Ø·Ù„Ø§Ø¹Ø§Øª Ø§ÛŒÙ† Ø¨Ø®Ø´ Ø¨Ø§Ø±Ú¯Ø°Ø§Ø±ÛŒ Ù†Ø´Ø¯. Ø¨ÛŒØ§ÛŒÛŒØ¯ Ø¯ÙˆØ¨Ø§Ø±Ù‡ ØªÙ„Ø§Ø´ Ú©Ù†ÛŒÙ….",
+  "errorRetry": "ØªÙ„Ø§Ø´ Ø¯ÙˆØ¨Ø§Ø±Ù‡",
+  "emptyGenericTitle": "Ù‡Ù†ÙˆØ² Ú†ÛŒØ²ÛŒ Ø§ÛŒÙ†Ø¬Ø§ Ù†ÛŒØ³Øª",
+  "emptyGenericBody": "ÙˆÙ‚ØªÛŒ Ø¯Ø§Ø¯Ù‡â€ŒØ§ÛŒ Ø§Ø¶Ø§ÙÙ‡ Ø´ÙˆØ¯ØŒ Ù‡Ù…ÛŒÙ†â€ŒØ¬Ø§ Ù†Ù…Ø§ÛŒØ´ Ø¯Ø§Ø¯Ù‡ Ù…ÛŒâ€ŒØ´ÙˆØ¯.",
+  "routeNotFoundTitle": "Ø§ÛŒÙ† ØµÙØ­Ù‡ Ù¾ÛŒØ¯Ø§ Ù†Ø´Ø¯",
+  "routeNotFoundBody": "Ø´Ø§ÛŒØ¯ Ù†Ø´Ø§Ù†ÛŒ Ø¹ÙˆØ¶ Ø´Ø¯Ù‡ Ø¨Ø§Ø´Ø¯. Ø§Ø² Ø®Ø§Ù†Ù‡ Ø¯ÙˆØ¨Ø§Ø±Ù‡ Ø´Ø±ÙˆØ¹ Ú©Ù†ÛŒÙ….",
+  "backToHome": "Ø¨Ø§Ø²Ú¯Ø´Øª Ø¨Ù‡ Ø®Ø§Ù†Ù‡",
+  "gallerySampleDate": "Û±Û´ Ù…Ù‡Ø± Û±Û´Û°Û´",
+  "gallerySampleNumber": "Û±Ù¬Û²ÛµÛ°",
+  "errorNetwork": "Ø§Ø±ØªØ¨Ø§Ø· Ø¨Ø§ Ø³Ø±ÙˆØ± Ø¨Ø±Ù‚Ø±Ø§Ø± Ù†Ø´Ø¯.",
+  "errorTimeout": "Ù¾Ø§Ø³Ø®ÛŒ Ø¨Ù‡â€ŒÙ…ÙˆÙ‚Ø¹ Ù†Ø±Ø³ÛŒØ¯.",
+  "errorUnauthorized": "Ù†Ø´Ø³Øª Ø´Ù…Ø§ Ù…Ù†Ù‚Ø¶ÛŒ Ø´Ø¯Ù‡ Ø§Ø³Øª.",
+  "errorForbidden": "Ø¨Ù‡ Ø§ÛŒÙ† Ø¨Ø®Ø´ Ø¯Ø³ØªØ±Ø³ÛŒ Ù†Ø¯Ø§Ø±ÛŒØ¯.",
+  "errorNotFound": "Ù…ÙˆØ±Ø¯ÛŒ Ú©Ù‡ Ø¯Ù†Ø¨Ø§Ù„Ø´ Ø¨ÙˆØ¯ÛŒØ¯ Ù¾ÛŒØ¯Ø§ Ù†Ø´Ø¯.",
+  "errorValidation": "Ø¨Ø¹Ø¶ÛŒ Ø§Ø·Ù„Ø§Ø¹Ø§Øª Ú©Ø§Ù…Ù„ Ù†ÛŒØ³Øª.",
+  "errorConflict": "Ø§ÛŒÙ† Ø§Ø·Ù„Ø§Ø¹Ø§Øª Ø¨Ø§ Ù†Ø³Ø®Ù‡â€ŒÛŒ Ø¯ÛŒÚ¯Ø±ÛŒ Ù‡Ù…Ø§Ù‡Ù†Ú¯ Ù†ÛŒØ³Øª.",
+  "errorRateLimited": "Ø¯Ø±Ø®ÙˆØ§Ø³Øªâ€ŒÙ‡Ø§ Ø¨ÛŒØ´ Ø§Ø² Ø­Ø¯ Ø¨ÙˆØ¯Ø› Ú©Ù…ÛŒ Ø¨Ø¹Ø¯ Ø¯ÙˆØ¨Ø§Ø±Ù‡ ØªÙ„Ø§Ø´ Ú©Ù†ÛŒØ¯.",
+  "errorServer": "Ø®Ø·Ø§ÛŒÛŒ Ø¯Ø± Ø³Ø±ÙˆØ± Ø±Ø® Ø¯Ø§Ø¯.",
+  "errorUnknown": "Ø®Ø·Ø§ÛŒ Ù†Ø§Ø´Ù†Ø§Ø®ØªÙ‡â€ŒØ§ÛŒ Ø±Ø® Ø¯Ø§Ø¯.",
+  "errorOffline": "Ø¯Ø³ØªÚ¯Ø§Ù‡ Ø¢ÙÙ„Ø§ÛŒÙ† Ø§Ø³Øª.",
+  "serverCheckTitle": "Ø¨Ø±Ø±Ø³ÛŒ Ø§ØªØµØ§Ù„ Ø¨Ù‡ Ø³Ø±ÙˆØ±",
+  "serverCheckBody": "ÙˆØ¶Ø¹ÛŒØª Ø³Ø±ÙˆØ± Ùˆ Ø¢Ù…Ø§Ø¯Ú¯ÛŒ Ù¾Ø§ÛŒÚ¯Ø§Ù‡ Ø¯Ø§Ø¯Ù‡ Ø±Ø§ Ø¨Ø±Ø±Ø³ÛŒ Ù…ÛŒâ€ŒÚ©Ù†Ø¯. Ø§ÛŒÙ† ØµÙØ­Ù‡ ÙÙ‚Ø· Ø¨Ø±Ø§ÛŒ ØªÙˆØ³Ø¹Ù‡ Ø§Ø³Øª.",
+  "serverCheckRun": "Ø¨Ø±Ø±Ø³ÛŒ Ø§ØªØµØ§Ù„",
+  "serverCheckHealth": "ÙˆØ¶Ø¹ÛŒØª Ø³Ø±ÙˆØ±",
+  "serverCheckReady": "Ø¢Ù…Ø§Ø¯Ú¯ÛŒ",
+  "serverCheckOk": "Ø³Ø§Ù„Ù…",
+  "serverCheckFailed": "Ù†Ø§Ù…ÙˆÙÙ‚",
+  "serverCheckNotRun": "Ø§Ø¬Ø±Ø§ Ù†Ø´Ø¯Ù‡",
+  "serverCheckLatency": "Ø²Ù…Ø§Ù† Ù¾Ø§Ø³Ø®: {ms} Ù…ÛŒÙ„ÛŒâ€ŒØ«Ø§Ù†ÛŒÙ‡",
+  "@serverCheckLatency": {
+    "placeholders": {
+      "ms": {
+        "type": "String"
+      }
+    }
+  },
+  "serverCheckRequestId": "Ø´Ù†Ø§Ø³Ù‡ Ø¯Ø±Ø®ÙˆØ§Ø³Øª: {id}",
+  "@serverCheckRequestId": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "authWelcomeTitle": "Ø®ÙˆØ´ Ø¢Ù…Ø¯ÛŒØ¯",
+  "authWelcomeBody": "Ø¨Ø±Ø§ÛŒ Ø§Ø¯Ø§Ù…Ù‡ ÙˆØ§Ø±Ø¯ Ø´ÙˆÛŒØ¯ ÛŒØ§ Ø­Ø³Ø§Ø¨ Ø¬Ø¯ÛŒØ¯ Ø¨Ø³Ø§Ø²ÛŒØ¯.",
+  "authSignUpButton": "Ø§ÛŒØ¬Ø§Ø¯ Ø­Ø³Ø§Ø¨",
+  "authLoginButton": "ÙˆØ±ÙˆØ¯",
+  "authOrContinueWith": "ÛŒØ§ Ø§Ø¯Ø§Ù…Ù‡ Ø¨Ø§",
+  "authGoogle": "Ú¯ÙˆÚ¯Ù„",
+  "authApple": "Ø§Ù¾Ù„",
+  "authSignUpTitle": "Ø§ÛŒØ¬Ø§Ø¯ Ø­Ø³Ø§Ø¨",
+  "authSignUpSubtitle": "Ø§ÛŒÙ…ÛŒÙ„ ÛŒØ§ Ø´Ù…Ø§Ø±Ù‡ Ù…ÙˆØ¨Ø§ÛŒÙ„ Ùˆ ÛŒÚ© Ú¯Ø°Ø±ÙˆØ§Ú˜Ù‡ Ø§Ù†ØªØ®Ø§Ø¨ Ú©Ù†ÛŒØ¯.",
+  "authLoginTitle": "ÙˆØ±ÙˆØ¯",
+  "authLoginSubtitle": "Ø¨Ø§ Ø§ÛŒÙ…ÛŒÙ„ ÛŒØ§ Ø´Ù…Ø§Ø±Ù‡ Ù…ÙˆØ¨Ø§ÛŒÙ„ Ø®ÙˆØ¯ ÙˆØ§Ø±Ø¯ Ø´ÙˆÛŒØ¯.",
+  "authHaveAccount": "Ù‚Ø¨Ù„Ø§Ù‹ Ø«Ø¨Øªâ€ŒÙ†Ø§Ù… Ú©Ø±Ø¯Ù‡â€ŒØ§ÛŒØ¯ØŸ",
+  "authNoAccount": "Ø­Ø³Ø§Ø¨ Ù†Ø¯Ø§Ø±ÛŒØ¯ØŸ",
+  "authModeEmail": "Ø§ÛŒÙ…ÛŒÙ„",
+  "authModePhone": "Ø´Ù…Ø§Ø±Ù‡ Ù…ÙˆØ¨Ø§ÛŒÙ„",
+  "authEmailField": "Ø§ÛŒÙ…ÛŒÙ„",
+  "authPhoneField": "Ø´Ù…Ø§Ø±Ù‡ Ù…ÙˆØ¨Ø§ÛŒÙ„",
+  "authPasswordField": "Ú¯Ø°Ø±ÙˆØ§Ú˜Ù‡",
+  "authShowPassword": "Ù†Ù…Ø§ÛŒØ´ Ú¯Ø°Ø±ÙˆØ§Ú˜Ù‡",
+  "authHidePassword": "Ù¾Ù†Ù‡Ø§Ù† Ú©Ø±Ø¯Ù† Ú¯Ø°Ø±ÙˆØ§Ú˜Ù‡",
+  "authContinue": "Ø§Ø¯Ø§Ù…Ù‡",
+  "authBack": "Ø¨Ø§Ø²Ú¯Ø´Øª",
+  "authOtpTitle": "Ú©Ø¯ ØªØ§ÛŒÛŒØ¯",
+  "authOtpSentEmail": "Ú©Ø¯ Û¶ Ø±Ù‚Ù…ÛŒ Ø¨Ù‡ Ø§ÛŒÙ…ÛŒÙ„ {target} Ø§Ø±Ø³Ø§Ù„ Ø´Ø¯.",
+  "@authOtpSentEmail": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "authOtpSentPhone": "Ú©Ø¯ Û¶ Ø±Ù‚Ù…ÛŒ Ø¨Ù‡ Ø´Ù…Ø§Ø±Ù‡ {target} Ø§Ø±Ø³Ø§Ù„ Ø´Ø¯.",
+  "@authOtpSentPhone": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "authOtpValidFor": "Ø§ÛŒÙ† Ú©Ø¯ ØªØ§ Ûµ Ø¯Ù‚ÛŒÙ‚Ù‡ Ù…Ø¹ØªØ¨Ø± Ø§Ø³Øª.",
+  "authOtpField": "Ú©Ø¯ Û¶ Ø±Ù‚Ù…ÛŒ",
+  "authVerifyButton": "ØªØ§ÛŒÛŒØ¯ Ú©Ø¯",
+  "authResend": "Ø§Ø±Ø³Ø§Ù„ Ø¯ÙˆØ¨Ø§Ø±Ù‡ Ú©Ø¯",
+  "authResendCooldown": "Ø§Ø±Ø³Ø§Ù„ Ø¯ÙˆØ¨Ø§Ø±Ù‡ ({seconds} Ø«Ø§Ù†ÛŒÙ‡)",
+  "@authResendCooldown": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "authOtpEditInfo": "Ø§Ø·Ù„Ø§Ø¹Ø§Øª Ø§Ø´ØªØ¨Ø§Ù‡ Ø§Ø³ØªØŸ ÙˆÛŒØ±Ø§ÛŒØ´",
+  "authErrorEmpty": "Ø§ÛŒÙ† Ù‚Ø³Ù…Øª Ø±Ø§ Ù¾Ø± Ú©Ù†ÛŒØ¯.",
+  "authErrorInvalidEmail": "Ù„Ø·ÙØ§Ù‹ Ø§ÛŒÙ…ÛŒÙ„ Ù…Ø¹ØªØ¨Ø± ÙˆØ§Ø±Ø¯ Ú©Ù†ÛŒØ¯Ø› Ù…Ø«Ø§Ù„: sara@example.com",
+  "authErrorEmailTooLong": "Ø§ÛŒÙ…ÛŒÙ„ Ù†Ù…ÛŒâ€ŒØªÙˆØ§Ù†Ø¯ Ø¨ÛŒØ´ Ø§Ø² Û³Û²Û° Ú©Ø§Ø±Ø§Ú©ØªØ± Ø¨Ø§Ø´Ø¯.",
+  "authErrorInvalidPhone": "Ø´Ù…Ø§Ø±Ù‡ Ø±Ø§ Ø¨Ø§ Ú©Ø¯ Ú©Ø´ÙˆØ± ÙˆØ§Ø±Ø¯ Ú©Ù†ÛŒØ¯Ø› Ù…Ø«Ø§Ù„: +989121234567",
+  "authErrorPhoneTooLong": "Ø´Ù…Ø§Ø±Ù‡ Ù…ÙˆØ¨Ø§ÛŒÙ„ Ø®ÛŒÙ„ÛŒ Ø·ÙˆÙ„Ø§Ù†ÛŒ Ø§Ø³Øª.",
+  "authErrorPasswordShort": "Ú¯Ø°Ø±ÙˆØ§Ú˜Ù‡ Ø¨Ø§ÛŒØ¯ Ø¯Ø³Øªâ€ŒÚ©Ù… Û¸ Ú©Ø§Ø±Ø§Ú©ØªØ± Ø¨Ø§Ø´Ø¯.",
+  "authErrorPasswordLong": "Ú¯Ø°Ø±ÙˆØ§Ú˜Ù‡ Ù†Ù…ÛŒâ€ŒØªÙˆØ§Ù†Ø¯ Ø¨ÛŒØ´ Ø§Ø² Û±Û²Û¸ Ú©Ø§Ø±Ø§Ú©ØªØ± Ø¨Ø§Ø´Ø¯.",
+  "authErrorInvalidCode": "Ú©Ø¯ Ø¨Ø§ÛŒØ¯ Û¶ Ø±Ù‚Ù… Ø¨Ø§Ø´Ø¯.",
+  "authErrorWrongCode": "Ú©Ø¯ ØªØ§ÛŒÛŒØ¯ Ø¯Ø±Ø³Øª Ù†ÛŒØ³Øª ÛŒØ§ Ù…Ù†Ù‚Ø¶ÛŒ Ø´Ø¯Ù‡ Ø§Ø³ØªØ› Ù„Ø·ÙØ§Ù‹ Ø¯ÙˆØ¨Ø§Ø±Ù‡ Ø¨Ø±Ø±Ø³ÛŒ Ú©Ù†ÛŒØ¯.",
+  "authErrorInvalidCredentials": "Ø§Ø·Ù„Ø§Ø¹Ø§Øª ÙˆØ±ÙˆØ¯ Ø¯Ø±Ø³Øª Ù†ÛŒØ³Øª ÛŒØ§ Ø­Ø³Ø§Ø¨ Ù‡Ù†ÙˆØ² ØªØ§ÛŒÛŒØ¯ Ù†Ø´Ø¯Ù‡ Ø§Ø³Øª.",
+  "authErrorRateLimited": "{seconds} Ø«Ø§Ù†ÛŒÙ‡ Ø¯ÛŒÚ¯Ø± Ù…ÛŒâ€ŒØªÙˆØ§Ù†ÛŒØ¯ Ø¯ÙˆØ¨Ø§Ø±Ù‡ ØªÙ„Ø§Ø´ Ú©Ù†ÛŒØ¯.",
+  "@authErrorRateLimited": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "authErrorRateLimitedNow": "ØªÙ„Ø§Ø´â€ŒÙ‡Ø§ Ø¨ÛŒØ´ Ø§Ø² Ø­Ø¯ Ø²ÛŒØ§Ø¯ Ø¨ÙˆØ¯Ø› Ú©Ù…ÛŒ Ø¨Ø¹Ø¯ Ø¯ÙˆØ¨Ø§Ø±Ù‡ ØªÙ„Ø§Ø´ Ú©Ù†ÛŒØ¯.",
+  "authErrorConflict": "Ø§ÛŒÙ† Ø§ÛŒÙ…ÛŒÙ„ ÛŒØ§ Ø´Ù…Ø§Ø±Ù‡ Ù‚Ø¨Ù„Ø§Ù‹ Ø«Ø¨Øª Ø´Ø¯Ù‡ Ø§Ø³ØªØ› Ø§Ú¯Ø± Ø­Ø³Ø§Ø¨ Ø¯Ø§Ø±ÛŒØ¯ØŒ ÙˆØ§Ø±Ø¯ Ø´ÙˆÛŒØ¯.",
+  "authErrorAlreadyVerified": "Ø§ÛŒÙ† Ø­Ø³Ø§Ø¨ Ù‚Ø¨Ù„Ø§Ù‹ ØªØ§ÛŒÛŒØ¯ Ø´Ø¯Ù‡ Ø§Ø³ØªØ› Ú©Ø§ÙÛŒ Ø§Ø³Øª ÙˆØ§Ø±Ø¯ Ø´ÙˆÛŒØ¯.",
+  "authErrorNotFound": "Ø¨Ø±Ø§ÛŒ Ø§ÛŒÙ† Ø§ÛŒÙ…ÛŒÙ„ ÛŒØ§ Ø´Ù…Ø§Ø±Ù‡ØŒ Ø­Ø³Ø§Ø¨ Ø¯Ø± Ø§Ù†ØªØ¸Ø§Ø±ÛŒ ÙˆØ¬ÙˆØ¯ Ù†Ø¯Ø§Ø±Ø¯.",
+  "authErrorSocialConflict": "Ø­Ø³Ø§Ø¨ÛŒ Ø¨Ø§ Ø§ÛŒÙ† Ø§ÛŒÙ…ÛŒÙ„ ÙˆØ¬ÙˆØ¯ Ø¯Ø§Ø±Ø¯Ø› Ø¨Ø±Ø§ÛŒ Ø§Ø¯Ø§Ù…Ù‡ Ø¨Ø§ Ú¯Ø°Ø±ÙˆØ§Ú˜Ù‡ ÙˆØ§Ø±Ø¯ Ø´ÙˆÛŒØ¯.",
+  "authErrorSocialNotConfigured": "ÙˆØ±ÙˆØ¯ Ø¨Ø§ {provider} Ù‡Ù†ÙˆØ² Ø±Ø§Ù‡â€ŒØ§Ù†Ø¯Ø§Ø²ÛŒ Ù†Ø´Ø¯Ù‡ Ø§Ø³ØªØ› Ø¨Ù‡â€ŒØ²ÙˆØ¯ÛŒ Ø¯Ø± Ø¯Ø³ØªØ±Ø³ Ù…ÛŒâ€ŒØ´ÙˆØ¯.",
+  "@authErrorSocialNotConfigured": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "authLogout": "Ø®Ø±ÙˆØ¬ Ø§Ø² Ø­Ø³Ø§Ø¨",
+  "profileEditTitle": "ÙˆÛŒØ±Ø§ÛŒØ´ Ù¾Ø±ÙˆÙØ§ÛŒÙ„",
+  "profileName": "Ù†Ø§Ù…",
+  "profileAge": "Ø³Ù†",
+  "profileGender": "Ø¬Ù†Ø³ÛŒØª",
+  "profileHeight": "Ù‚Ø¯",
+  "profileWeight": "ÙˆØ²Ù†",
+  "profileHeightUnit": "ÙˆØ§Ø­Ø¯ Ù‚Ø¯",
+  "profileWeightUnit": "ÙˆØ§Ø­Ø¯ ÙˆØ²Ù†",
+  "profileEmail": "Ø§ÛŒÙ…ÛŒÙ„",
+  "profilePhone": "Ø´Ù…Ø§Ø±Ù‡ Ù…ÙˆØ¨Ø§ÛŒÙ„",
+  "profileUpdated": "Ø¢Ø®Ø±ÛŒÙ† Ø¨Ù‡â€ŒØ±ÙˆØ²Ø±Ø³Ø§Ù†ÛŒ",
+  "profileNotSet": "ØªÙ†Ø¸ÛŒÙ… Ù†Ø´Ø¯Ù‡",
+  "profileEdit": "ÙˆÛŒØ±Ø§ÛŒØ´ Ø§Ø·Ù„Ø§Ø¹Ø§Øª",
+  "profileChangePassword": "ØªØºÛŒÛŒØ± Ú¯Ø°Ø±ÙˆØ§Ú˜Ù‡",
+  "profileLogoutTitle": "Ø§Ø² Ø­Ø³Ø§Ø¨ Ø®Ø§Ø±Ø¬ Ù…ÛŒâ€ŒØ´ÙˆÛŒØ¯ØŸ",
+  "profileLogoutBody": "Ø¨Ø±Ø§ÛŒ Ø§Ø¯Ø§Ù…Ù‡ Ú©Ø§Ø± Ø¨Ø§ÛŒØ¯ Ø¯ÙˆØ¨Ø§Ø±Ù‡ ÙˆØ§Ø±Ø¯ Ø´ÙˆÛŒØ¯.",
+  "profileLogoutConfirm": "Ø®Ø±ÙˆØ¬ Ø§Ø² Ø­Ø³Ø§Ø¨",
+  "profileErrorNameEmpty": "Ù†Ø§Ù… Ù†Ù…ÛŒâ€ŒØªÙˆØ§Ù†Ø¯ Ø®Ø§Ù„ÛŒ Ø¨Ø§Ø´Ø¯.",
+  "profileErrorNameTooLong": "Ù†Ø§Ù… Ù†Ù…ÛŒâ€ŒØªÙˆØ§Ù†Ø¯ Ø¨ÛŒØ´ Ø§Ø² Û±Û²Û° Ú©Ø§Ø±Ø§Ú©ØªØ± Ø¨Ø§Ø´Ø¯.",
+  "profileErrorNotANumber": "Ù„Ø·ÙØ§Ù‹ ÛŒÚ© Ø¹Ø¯Ø¯ ÙˆØ§Ø±Ø¯ Ú©Ù†ÛŒØ¯.",
+  "profileErrorAgeRange": "Ø³Ù† Ø¨Ø§ÛŒØ¯ Ø¨ÛŒÙ† Û° ØªØ§ Û±Û³Û° Ø³Ø§Ù„ Ø¨Ø§Ø´Ø¯.",
+  "profileErrorHeightRange": "Ù‚Ø¯ Ø¨Ø±Ø§ÛŒ Ø§ÛŒÙ† ÙˆØ§Ø­Ø¯ Ù…Ø¹ØªØ¨Ø± Ù†ÛŒØ³Øª.",
+  "profileErrorWeightRange": "ÙˆØ²Ù† Ø¨Ø±Ø§ÛŒ Ø§ÛŒÙ† ÙˆØ§Ø­Ø¯ Ù…Ø¹ØªØ¨Ø± Ù†ÛŒØ³Øª.",
+  "profileErrorGender": "Ø¬Ù†Ø³ÛŒØª Ø§Ù†ØªØ®Ø§Ø¨â€ŒØ´Ø¯Ù‡ Ù…Ø¹ØªØ¨Ø± Ù†ÛŒØ³Øª.",
+  "editName": "Ù†Ø§Ù… Ø¬Ø¯ÛŒØ¯",
+  "editAge": "Ø³Ù† Ø¬Ø¯ÛŒØ¯",
+  "genderFemale": "Ø²Ù†",
+  "genderMale": "Ù…Ø±Ø¯",
+  "authSave": "Ø°Ø®ÛŒØ±Ù‡",
+  "authCancel": "Ø§Ù†ØµØ±Ø§Ù",
+  "authSkip": "Ø±Ø¯ Ø´Ø¯Ù†",
+  "authDone": "Ù¾Ø§ÛŒØ§Ù†",
+  "onboardingTitle": "Ø´Ø±ÙˆØ¹ Ú©Ø§Ø±",
+  "onboardingProgressTitle": "Ú†Ù†Ø¯ Ù¾Ø±Ø³Ø´ Ú©ÙˆØªØ§Ù‡ Ù…Ø§Ù†Ø¯Ù‡ Ø§Ø³Øª",
+  "onboardingProgressSteps": "Ù‚Ø¯Ù…Øª {current} Ø§Ø² {total}",
+  "@onboardingProgressSteps": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingName": "Ù†Ø§Ù… Ø´Ù…Ø§ Ú†ÛŒØ³ØªØŸ",
+  "onboardingNameField": "Ù†Ø§Ù…",
+  "onboardingAge": "Ø³Ù† Ø´Ù…Ø§ Ú†Ù†Ø¯ Ø³Ø§Ù„ Ø§Ø³ØªØŸ",
+  "onboardingAgeField": "Ø³Ù† (Ø³Ø§Ù„)",
+  "onboardingGender": "Ø¬Ù†Ø³ÛŒØª Ø®ÙˆØ¯ Ø±Ø§ Ø§Ù†ØªØ®Ø§Ø¨ Ú©Ù†ÛŒØ¯",
+  "onboardingHeight": "Ù‚Ø¯ Ø´Ù…Ø§ Ú†Ù‚Ø¯Ø± Ø§Ø³ØªØŸ",
+  "onboardingHeightUnit": "ÙˆØ§Ø­Ø¯ Ù‚Ø¯",
+  "onboardingWeight": "ÙˆØ²Ù† Ø´Ù…Ø§ Ú†Ù‚Ø¯Ø± Ø§Ø³ØªØŸ",
+  "onboardingWeightUnit": "ÙˆØ§Ø­Ø¯ ÙˆØ²Ù†",
+  "authChangePasswordTitle": "ØªØºÛŒÛŒØ± Ú¯Ø°Ø±ÙˆØ§Ú˜Ù‡",
+  "authCurrentPassword": "Ú¯Ø°Ø±ÙˆØ§Ú˜Ù‡ ÙØ¹Ù„ÛŒ",
+  "authNewPassword": "Ú¯Ø°Ø±ÙˆØ§Ú˜Ù‡ Ø¬Ø¯ÛŒØ¯",
+  "authConfirmPassword": "ØªÚ©Ø±Ø§Ø± Ú¯Ø°Ø±ÙˆØ§Ú˜Ù‡ Ø¬Ø¯ÛŒØ¯",
+  "authChangePasswordButton": "ØªØºÛŒÛŒØ± Ú¯Ø°Ø±ÙˆØ§Ú˜Ù‡",
+  "authErrorPasswordMismatch": "Ú¯Ø°Ø±ÙˆØ§Ú˜Ù‡â€ŒÙ‡Ø§ÛŒ Ø¬Ø¯ÛŒØ¯ ÛŒÚ©Ø³Ø§Ù† Ù†ÛŒØ³ØªÙ†Ø¯.",
+  "authErrorWrongCurrent": "Ú¯Ø°Ø±ÙˆØ§Ú˜Ù‡ ÙØ¹Ù„ÛŒ Ø¯Ø±Ø³Øª Ù†ÛŒØ³Øª.",
+  "recordsTitle": "Ø³ÙˆØ§Ø¨Ù‚ Ø³Ù„Ø§Ù…Øª",
+  "recordsEmptyTitle": "Ù‡Ù†ÙˆØ² Ø±Ú©ÙˆØ±Ø¯ÛŒ Ø«Ø¨Øª Ù†Ø´Ø¯Ù‡",
+  "recordsEmptyBody": "Ø§ÙˆÙ„ÛŒÙ† Ø±Ú©ÙˆØ±Ø¯ Ø®ÙˆØ¯ Ø±Ø§ Ø«Ø¨Øª Ú©Ù†ÛŒØ¯.",
+  "recordsAddFirst": "Ø«Ø¨Øª Ø§ÙˆÙ„ÛŒÙ† Ø±Ú©ÙˆØ±Ø¯",
+  "recordsNew": "Ø«Ø¨Øª Ø±Ú©ÙˆØ±Ø¯ Ø¬Ø¯ÛŒØ¯",
+  "recordsMetric": "Ø´Ø§Ø®Øµ",
+  "recordsValue": "Ù…Ù‚Ø¯Ø§Ø±",
+  "recordsSystolic": "ÙØ´Ø§Ø± Ø³ÛŒØ³ØªÙˆÙ„ÛŒÚ©",
+  "recordsDiastolic": "ÙØ´Ø§Ø± Ø¯ÛŒØ§Ø³ØªÙˆÙ„ÛŒÚ©",
+  "recordsUnit": "ÙˆØ§Ø­Ø¯",
+  "recordsNote": "ÛŒØ§Ø¯Ø¯Ø§Ø´Øª",
+  "recordsNoteHint": "ØªÙˆØ¶ÛŒØ­ Ú©ÙˆØªØ§Ù‡",
+  "recordsPickDate": "ØªØ§Ø±ÛŒØ®",
+  "recordsPickTime": "Ø³Ø§Ø¹Øª",
+  "recordsSave": "Ø°Ø®ÛŒØ±Ù‡ Ø±Ú©ÙˆØ±Ø¯",
+  "recordsFilter": "Ù¾Ø§Ù„Ø§ÛŒØ´",
+  "recordsAllMetrics": "Ù‡Ù…Ù‡ Ø´Ø§Ø®Øµâ€ŒÙ‡Ø§",
+  "recordsApply": "Ø§Ø¹Ù…Ø§Ù„",
+  "recordsViewAll": "Ù…Ø´Ø§Ù‡Ø¯Ù‡ Ø³ÙˆØ§Ø¨Ù‚",
+  "recordsAddNew": "Ø«Ø¨Øª Ø±Ú©ÙˆØ±Ø¯",
+  "metricHeartRate": "Ø¶Ø±Ø¨Ø§Ù† Ù‚Ù„Ø¨",
+  "metricBloodPressure": "ÙØ´Ø§Ø± Ø®ÙˆÙ†",
+  "metricGlucose": "Ù‚Ù†Ø¯ Ø®ÙˆÙ†",
+  "metricWeight": "ÙˆØ²Ù†",
+  "metricSpo2": "Ø§Ú©Ø³ÛŒÚ˜Ù† Ø®ÙˆÙ†",
+  "metricTemperature": "Ø¯Ù…Ø§",
+  "recordsErrorRequired": "Ø§ÛŒÙ† Ù‚Ø³Ù…Øª Ø±Ø§ Ù¾Ø± Ú©Ù†ÛŒØ¯.",
+  "recordsErrorTooLong": "Ù…ØªÙ† Ø¨ÛŒØ´ Ø§Ø² Ø­Ø¯ Ø·ÙˆÙ„Ø§Ù†ÛŒ Ø§Ø³Øª.",
+  "recordsErrorInvalidNumber": "ÛŒÚ© Ø¹Ø¯Ø¯ Ù…Ø¹ØªØ¨Ø± ÙˆØ§Ø±Ø¯ Ú©Ù†ÛŒØ¯.",
+  "recordsErrorNeedsValue": "Ø¯Ø³Øªâ€ŒÚ©Ù… ÛŒÚ© Ù…Ù‚Ø¯Ø§Ø± ÙˆØ§Ø±Ø¯ Ú©Ù†ÛŒØ¯.",
+  "recordsErrorSaveFailed": "Ø°Ø®ÛŒØ±Ù‡ Ù†Ø§Ù…ÙˆÙÙ‚ Ø¨ÙˆØ¯.",
+  "syncSyncNow": "Ù‡Ù…Ú¯Ø§Ù…â€ŒØ³Ø§Ø²ÛŒ Ø§Ú©Ù†ÙˆÙ†",
+  "syncSyncing": "Ø¯Ø± Ø­Ø§Ù„ Ù‡Ù…Ú¯Ø§Ù…â€ŒØ³Ø§Ø²ÛŒâ€¦",
+  "syncSyncCompleted": "Ù‡Ù…Ú¯Ø§Ù…â€ŒØ³Ø§Ø²ÛŒ Ø¨Ù‡ Ù¾Ø§ÛŒØ§Ù† Ø±Ø³ÛŒØ¯",
+  "syncSyncError": "Ù…Ø´Ú©Ù„ÛŒ Ø¯Ø± Ù‡Ù…Ú¯Ø§Ù…â€ŒØ³Ø§Ø²ÛŒ Ù¾ÛŒØ´ Ø¢Ù…Ø¯",
+  "syncSyncErrorBody": "Ø¯Ø±Ø®ÙˆØ§Ø³Øª Ù‡Ù…Ú¯Ø§Ù…â€ŒØ³Ø§Ø²ÛŒ Ù†Ø§Ù…ÙˆÙÙ‚ Ø¨ÙˆØ¯Ø› Ø¯ÙˆØ¨Ø§Ø±Ù‡ ØªÙ„Ø§Ø´ Ú©Ù†ÛŒØ¯.",
+  "syncSyncErrorRetry": "Ø¯ÙˆØ¨Ø§Ø±Ù‡ Ù‡Ù…Ú¯Ø§Ù…â€ŒØ³Ø§Ø²ÛŒ",
+  "syncLastSync": "Ø¢Ø®Ø±ÛŒÙ† Ù‡Ù…Ú¯Ø§Ù…â€ŒØ³Ø§Ø²ÛŒ",
+  "syncNeverSynced": "Ù‡ÛŒÚ†â€ŒÙˆÙ‚Øª Ù‡Ù…Ú¯Ø§Ù…â€ŒÙ†Ø´Ø¯Ù‡",
+  "syncPending": "Ø¯Ø± Ø§Ù†ØªØ¸Ø§Ø±",
+  "syncRejected": "Ø±Ø¯ Ø´Ø¯Ù‡",
+  "syncPendingRecords": "Ø±Ú©ÙˆØ±Ø¯ Ø¯Ø± Ø§Ù†ØªØ¸Ø§Ø± ({n})",
+  "@syncPendingRecords": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "syncRejectedRecords": "Ø±Ú©ÙˆØ±Ø¯ Ø±Ø¯ Ø´Ø¯Ù‡ ({n})",
+  "@syncRejectedRecords": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "syncDevicePill": "Ø¯Ø³ØªÚ¯Ø§Ù‡: {name}",
+  "@syncDevicePill": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "syncNoDevice": "Ø¯Ø³ØªÚ¯Ø§Ù‡â€ŒØ§ÛŒ Ø«Ø¨Øªâ€ŒÙ†Ú©Ø±Ø¯Ù‡",
+  "syncUploading": "Ø¯Ø± Ø­Ø§Ù„ Ø§Ø±Ø³Ø§Ù„ Ø±Ú©ÙˆØ±Ø¯Ù‡Ø§â€¦",
+  "syncDownloading": "Ø¯Ø± Ø­Ø§Ù„ Ø¯Ø±ÛŒØ§ÙØª Ø¨Ù‡â€ŒØ±ÙˆØ²Ø±Ø³Ø§Ù†ÛŒâ€ŒÙ‡Ø§â€¦",
+  "syncUploadAccepted": "Ù¾Ø°ÛŒØ±ÙØªÙ‡",
+  "syncUploadDuplicates": "ØªÚ©Ø±Ø§Ø±ÛŒ",
+  "syncUploadRejected": "Ø±Ø¯ Ø´Ø¯Ù‡",
+  "syncUploadFailed": "Ù†Ø§Ù…ÙˆÙÙ‚",
+  "syncUploadRetryable": "Ù‚Ø§Ø¨Ù„ Ø§Ù…ØªØ­Ø§Ù† Ù…Ø¬Ø¯Ø¯",
+  "syncDevice": "Ø¯Ø³ØªÚ¯Ø§Ù‡",
+  "syncSyncStepRegister": "ÛŒÚ©Ø¬Ù‡â€ŒØ³Ø§Ø²ÛŒ Ø¯Ø³ØªÚ¯Ø§Ù‡â€¦",
+  "syncSyncStepUpload": "Ø¯Ø± Ø­Ø§Ù„ Ø§Ø±Ø³Ø§Ù„â€¦",
+  "syncSyncStepDownload": "Ø¯Ø± Ø­Ø§Ù„ Ø¯Ø±ÛŒØ§ÙØªâ€¦",
+  "syncDeviceStatus": "ÙˆØ¶Ø¹ÛŒØª Ø¯Ø³ØªÚ¯Ø§Ù‡",
+  "syncDeviceConnected": "Ù…ØªØµÙ„",
+  "syncCardTitle": "Ù‡Ù…Ú¯Ø§Ù…â€ŒØ³Ø§Ø²ÛŒ",
+  "syncNow": "Ù‡Ù…Ú¯Ø§Ù…â€ŒØ³Ø§Ø²ÛŒ",
+  "syncSignedOut": "Ø¨Ø±Ø§ÛŒ Ù‡Ù…Ú¯Ø§Ù…â€ŒØ³Ø§Ø²ÛŒ ÙˆØ§Ø±Ø¯ Ø´ÙˆÛŒØ¯.",
+  "syncOffline": "Ø¯Ø³ØªÚ¯Ø§Ù‡ Ø¢ÙÙ„Ø§ÛŒÙ† Ø§Ø³ØªØ› Ø±Ú©ÙˆØ±Ø¯Ù‡Ø§ ÙØ¹Ù„Ø§ Ù…Ø­Ù„ÛŒ Ù…ÛŒâ€ŒÙ…Ø§Ù†Ù†Ø¯.",
+  "syncAllSynced": "Ù‡Ù…Ù‡ Ø±Ú©ÙˆØ±Ø¯Ù‡Ø§ Ù‡Ù…Ú¯Ø§Ù… Ø´Ø¯Ù‡â€ŒØ§Ù†Ø¯.",
+  "syncRejectInvalidMetric": "Ù‚Ø§Ù„Ø¨ Ø´Ø§Ø®Øµ Ù¾Ø°ÛŒØ±ÙØªÙ‡ Ù†Ø´Ø¯.",
+  "syncRejectInvalidValue": "Ù…Ù‚Ø¯Ø§Ø± Ø±Ú©ÙˆØ±Ø¯ Ù¾Ø°ÛŒØ±ÙØªÙ‡ Ù†Ø´Ø¯.",
+  "syncRejectUnknownSource": "Ù…Ù†Ø¨Ø¹ Ø±Ú©ÙˆØ±Ø¯ Ø´Ù†Ø§Ø®ØªÙ‡ Ù†Ø´Ø¯.",
+  "syncRejectDuplicate": "Ø§ÛŒÙ† Ø±Ú©ÙˆØ±Ø¯ Ù‚Ø¨Ù„Ø§ Ø«Ø¨Øª Ø´Ø¯Ù‡ Ø§Ø³Øª.",
+  "syncRejectOutOfOrder": "ØªØ±ØªÛŒØ¨ Ø±Ú©ÙˆØ±Ø¯ Ù¾Ø°ÛŒØ±ÙØªÙ‡ Ù†Ø´Ø¯.",
+  "syncRejectStorageError": "Ø±Ú©ÙˆØ±Ø¯ ÙØ¹Ù„Ø§ Ø°Ø®ÛŒØ±Ù‡ Ù†Ø´Ø¯Ø› Ø¯Ø± ØªÙ„Ø§Ø´ Ø¨Ø¹Ø¯ÛŒ Ø¯ÙˆØ¨Ø§Ø±Ù‡ Ø§Ø±Ø³Ø§Ù„ Ù…ÛŒâ€ŒØ´ÙˆØ¯.",
+  "syncRejectUnknown": "Ø±Ú©ÙˆØ±Ø¯ Ù¾Ø°ÛŒØ±ÙØªÙ‡ Ù†Ø´Ø¯.",
+  "syncLastUpload": "Ø¢Ø®Ø±ÛŒÙ† Ø§Ø±Ø³Ø§Ù„",
+  "syncDeviceStatusSynced": "Ù‡Ù…Ú¯Ø§Ù…â€ŒØ´Ø¯Ù‡",
+  "syncDeviceStatusStale": "Ù…Ú©Ø±Ù‘Ø±",
+  "syncDeviceStatusError": "Ø®Ø·Ø§",
+  "syncDeviceStatusUnknown": "Ù†Ø§Ø´Ù†Ø§Ø®ØªÙ‡",
+  "devicesTitle": "Ø¯Ø³ØªÚ¯Ø§Ù‡â€ŒÙ‡Ø§",
+  "devicesEmptyTitle": "Ø¯Ø³ØªÚ¯Ø§Ù‡ÛŒ Ø«Ø¨Øª Ù†Ø´Ø¯Ù‡ Ø§Ø³Øª",
+  "devicesEmptyBody": "Ø¨Ø±Ø§ÛŒ Ù‡Ù…Ú¯Ø§Ù…â€ŒØ³Ø§Ø²ÛŒØŒ Ù‡Ù…ÛŒÙ† Ø¯Ø³ØªÚ¯Ø§Ù‡ Ø±Ø§ Ø«Ø¨Øª Ú©Ù†ÛŒØ¯.",
+  "devicesRegisterTitle": "Ø«Ø¨Øª Ø¯Ø³ØªÚ¯Ø§Ù‡",
+  "devicesNameLabel": "Ù†Ø§Ù… Ø¯Ø³ØªÚ¯Ø§Ù‡",
+  "devicesNameHint": "Ù…Ø«Ù„Ø§Ù‹ Ú¯ÙˆØ´ÛŒ Ù…Ù†",
+  "devicesSourceLabel": "Ù…Ù†Ø¨Ø¹ Ø¯Ø§Ø¯Ù‡",
+  "devicesRegisterAction": "Ø«Ø¨Øª Ø¯Ø³ØªÚ¯Ø§Ù‡",
+  "devicesNameRequired": "Ù†Ø§Ù… Ø¯Ø³ØªÚ¯Ø§Ù‡ Ø±Ø§ ÙˆØ§Ø±Ø¯ Ú©Ù†ÛŒØ¯.",
+  "devicesRegisterConflict": "Ø§ÛŒÙ† Ø¯Ø³ØªÚ¯Ø§Ù‡ Ù‚Ø¨Ù„Ø§Ù‹ Ø«Ø¨Øª Ø´Ø¯Ù‡ Ø§Ø³Øª.",
+  "devicesStatusLabel": "ÙˆØ¶Ø¹ÛŒØª",
+  "devicesSourcesTitle": "Ù…Ù†Ø§Ø¨Ø¹ Ø¯Ø§Ø¯Ù‡",
+  "devicesRetry": "ØªÙ„Ø§Ø´ Ø¯ÙˆØ¨Ø§Ø±Ù‡",
+  "dashReadinessTitle": "Ø¢Ù…Ø§Ø¯Ú¯ÛŒ",
+  "dashOutOf": "Ø§Ø² Û±Û°Û°",
+  "dashConfidence": "Ø§Ø·Ù…ÛŒÙ†Ø§Ù†",
+  "dashConfidenceNone": "Ù†Ø§Ù…ÙˆØ¬ÙˆØ¯",
+  "dashConfidenceLow": "Ú©Ù…",
+  "dashConfidenceMedium": "Ù…ØªÙˆØ³Ø·",
+  "dashConfidenceHigh": "Ø²ÛŒØ§Ø¯",
+  "dashCoverage": "Ù¾ÙˆØ´Ø´ Ø±ÙˆØ²Ù‡Ø§",
+  "dashCoverageValue": "{observed} Ø§Ø² {expected} Ø±ÙˆØ²",
+  "@dashCoverageValue": {
+    "placeholders": {
+      "observed": {
+        "type": "String"
+      },
+      "expected": {
+        "type": "String"
+      }
+    }
+  },
+  "dashInsufficientTitle": "Ø¯Ø§Ø¯Ù‡ Ú©Ø§ÙÛŒ Ù†ÛŒØ³Øª",
+  "dashInsufficientBody": "Ø¨Ø±Ø§ÛŒ Ù…Ø­Ø§Ø³Ø¨Ù‡ Ø¢Ù…Ø§Ø¯Ú¯ÛŒØŒ Ø±Ú©ÙˆØ±Ø¯ Ø¨ÛŒØ´ØªØ±ÛŒ Ø«Ø¨Øª Ú©Ù†ÛŒØ¯.",
+  "dashMissingTitle": "Ù…ÙˆØ§Ø±Ø¯ Ù†Ø§Ù‚Øµ",
+  "dashNoRecordsTitle": "Ù‡Ù†ÙˆØ² Ø±Ú©ÙˆØ±Ø¯ÛŒ Ø«Ø¨Øª Ù†Ø´Ø¯Ù‡",
+  "dashNoRecordsBody": "Ø¨Ø§ Ø«Ø¨Øª Ø§ÙˆÙ„ÛŒÙ† Ø±Ú©ÙˆØ±Ø¯ØŒ Ø¢Ù…Ø§Ø¯Ú¯ÛŒ Ø´Ù…Ø§ Ù†Ù…Ø§ÛŒØ´ Ø¯Ø§Ø¯Ù‡ Ù…ÛŒâ€ŒØ´ÙˆØ¯.",
+  "dashLoading": "Ø¯Ø± Ø­Ø§Ù„ Ø¯Ø±ÛŒØ§ÙØª Ø§Ø·Ù„Ø§Ø¹Ø§Øªâ€¦",
+  "dashLatestTitle": "Ø¢Ø®Ø±ÛŒÙ† Ù…Ù‚Ø§Ø¯ÛŒØ±",
+  "dashLatestEmpty": "Ù‡Ù†ÙˆØ² Ù…Ù‚Ø¯Ø§Ø±ÛŒ Ø«Ø¨Øª Ù†Ø´Ø¯Ù‡ Ø§Ø³Øª.",
+  "gaugeNormal": "Ø·Ø¨ÛŒØ¹ÛŒ",
+  "gaugeCaution": "Ù†ÛŒØ§Ø²Ù…Ù†Ø¯ ØªÙˆØ¬Ù‡",
+  "gaugeDanger": "Ø®Ø§Ø±Ø¬ Ø§Ø² Ù…Ø­Ø¯ÙˆØ¯Ù‡ Ù…Ø±Ø¬Ø¹",
+  "gaugeNone": "Ø¨Ø¯ÙˆÙ† Ù…Ø­Ø¯ÙˆØ¯Ù‡",
+  "gaugeCheckValue": "Ù…Ù‚Ø¯Ø§Ø± Ø±Ø§ Ø¨Ø±Ø±Ø³ÛŒ Ú©Ù†ÛŒØ¯",
+  "gaugeViewTrend": "Ù…Ø´Ø§Ù‡Ø¯Ù‡ Ø±ÙˆÙ†Ø¯",
+  "recordsImplausibleHint": "Ø§ÛŒÙ† Ù…Ù‚Ø¯Ø§Ø± ØºÛŒØ±Ø¹Ø§Ø¯ÛŒ Ø¨Ù‡ Ù†Ø¸Ø± Ù…ÛŒâ€ŒØ±Ø³Ø¯Ø› Ø¯Ø± ØµÙˆØ±Øª Ø§Ø·Ù…ÛŒÙ†Ø§Ù† Ø°Ø®ÛŒØ±Ù‡ Ú©Ù†ÛŒØ¯.",
+  "gaugeRecheckHint": "Ø§Ú¯Ø± Ø§ÛŒÙ† Ù…Ù‚Ø¯Ø§Ø± Ø¯ÙˆØ¨Ø§Ø±Ù‡ ØªÚ©Ø±Ø§Ø± Ø´Ø¯ØŒ Ø¨Ø§ Ù¾Ø²Ø´Ú© Ø®ÙˆØ¯ Ù…Ø´ÙˆØ±Øª Ú©Ù†ÛŒØ¯.",
+  "gaugeDisclaimer": "Ø±Ø§Ù‡Ù†Ù…Ø§ Ø¨Ø± Ø§Ø³Ø§Ø³ Ù…Ø­Ø¯ÙˆØ¯Ù‡â€ŒÙ‡Ø§ÛŒ Ù…Ø±Ø¬Ø¹ Ø¹Ù…ÙˆÙ…ÛŒ Ø§Ø³Øª Ùˆ ØªØ´Ø®ÛŒØµ Ù¾Ø²Ø´Ú©ÛŒ Ù†ÛŒØ³Øª.",
+  "timeJustNow": "Ù‡Ù…ÛŒÙ† Ø­Ø§Ù„Ø§",
+  "timeAgoMinutes": "{n} Ø¯Ù‚ÛŒÙ‚Ù‡ Ù¾ÛŒØ´",
+  "@timeAgoMinutes": {
+    "description": "Relative record age; n is already in Persian digits",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "timeAgoHours": "{n} Ø³Ø§Ø¹Øª Ù¾ÛŒØ´",
+  "@timeAgoHours": {
+    "description": "Relative record age; n is already in Persian digits",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "dashUpdated": "Ø¨Ù‡â€ŒØ±ÙˆØ²Ø±Ø³Ø§Ù†ÛŒ: {time}",
+  "@dashUpdated": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dashOffline": "Ø¢ÙÙ„Ø§ÛŒÙ†",
+  "dashSummary7": "{count} Ø±Ú©ÙˆØ±Ø¯ Ø¯Ø± Û· Ø±ÙˆØ² Ø§Ø®ÛŒØ±",
+  "@dashSummary7": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "dashCompSleep": "Ø®ÙˆØ§Ø¨",
+  "dashCompActivityBalance": "ØªØ¹Ø§Ø¯Ù„ ÙØ¹Ø§Ù„ÛŒØª",
+  "dashCompHrv": "HRV",
+  "dashCompRecovery": "Ø¨Ø§Ø²ÛŒØ§Ø¨ÛŒ",
+  "dashCompCompleteness": "ØªÚ©Ù…ÛŒÙ„ Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§",
+  "insightsMetricLabel": "Ø´Ø§Ø®Øµ",
+  "insightsRangeLabel": "Ø¨Ø§Ø²Ù‡ Ø²Ù…Ø§Ù†ÛŒ",
+  "insightsRange7": "Û· Ø±ÙˆØ²",
+  "insightsRange30": "Û³Û° Ø±ÙˆØ²",
+  "insightsRange90": "Û¹Û° Ø±ÙˆØ²",
+  "insightsMore": "Ø¨ÛŒØ´ØªØ±",
+  "insightsNoDataTitle": "Ø¯Ø§Ø¯Ù‡â€ŒØ§ÛŒ Ø¯Ø± Ø§ÛŒÙ† Ø¨Ø§Ø²Ù‡ Ù†ÛŒØ³Øª",
+  "insightsNoDataBody": "Ø¨Ø±Ø§ÛŒ Ø§ÛŒÙ† Ø´Ø§Ø®Øµ Ø¯Ø± Ø§ÛŒÙ† Ø¨Ø§Ø²Ù‡ Ø±Ú©ÙˆØ±Ø¯ÛŒ Ø«Ø¨Øª Ù†Ø´Ø¯Ù‡ Ø§Ø³Øª.",
+  "insightsTrendUp": "Ø±Ùˆ Ø¨Ù‡ Ø§ÙØ²Ø§ÛŒØ´",
+  "insightsTrendDown": "Ø±Ùˆ Ø¨Ù‡ Ú©Ø§Ù‡Ø´",
+  "insightsTrendFlat": "Ø¨Ø¯ÙˆÙ† ØªØºÛŒÛŒØ± Ù…Ø­Ø³ÙˆØ³",
+  "insightsTrendUnknown": "Ø¯Ø§Ø¯Ù‡ Ø¨Ø±Ø§ÛŒ Ø±ÙˆÙ†Ø¯ Ú©Ø§ÙÛŒ Ù†ÛŒØ³Øª",
+  "insightsChange": "ØªØºÛŒÛŒØ± Ù†Ø³Ø¨Øª Ø¨Ù‡ Ø§Ø¨ØªØ¯Ø§",
+  "insightsAvg": "Ù…ÛŒØ§Ù†Ú¯ÛŒÙ†",
+  "insightsMin": "Ú©Ù…ÛŒÙ†Ù‡",
+  "insightsMax": "Ø¨ÛŒØ´ÛŒÙ†Ù‡",
+  "insightsCount": "ØªØ¹Ø¯Ø§Ø¯ Ù†Ù…ÙˆÙ†Ù‡",
+  "insightsCoverage": "Ù¾ÙˆØ´Ø´",
+  "insightsBaseline": "Ù…ÛŒØ§Ù†Ú¯ÛŒÙ† Ù¾ÛŒØ´ÛŒÙ†",
+  "insightsNoBaseline": "ØªØ§Ø±ÛŒØ®Ú†Ù‡ Ú©Ø§ÙÛŒ Ø¨Ø±Ø§ÛŒ Ù…Ù‚Ø§ÛŒØ³Ù‡ Ù†ÛŒØ³Øª",
+  "insightsLineLegend": "Ù…ÛŒØ§Ù†Ú¯ÛŒÙ† Ø±ÙˆØ²Ø§Ù†Ù‡",
+  "insightsBarLegend": "ØªØ¹Ø¯Ø§Ø¯ Ù†Ù…ÙˆÙ†Ù‡",
+  "aiUnavailableTitle": "Ø¯Ø³ØªÛŒØ§Ø± ÙØ¹Ù„Ø§Ù‹ Ø¯Ø± Ø¯Ø³ØªØ±Ø³ Ù†ÛŒØ³Øª",
+  "aiUnavailableBody": "Ù‡Ø± ÙˆÙ‚Øª Ø¢Ù…Ø§Ø¯Ù‡ Ø´Ø¯ØŒ Ù‡Ù…ÛŒÙ†â€ŒØ¬Ø§ Ú¯ÙØªâ€ŒÙˆÚ¯Ùˆ Ø±Ø§ Ø´Ø±ÙˆØ¹ Ù…ÛŒâ€ŒÚ©Ù†ÛŒÙ….",
+  "aiLoading": "Ø¯Ø± Ø­Ø§Ù„ Ø¢Ù…Ø§Ø¯Ù‡â€ŒØ³Ø§Ø²ÛŒ Ú¯ÙØªâ€ŒÙˆÚ¯Ùˆâ€¦",
+  "aiInputHint": "Ù¾ÛŒØ§Ù… Ø®ÙˆØ¯ Ø±Ø§ Ø¨Ù†ÙˆÛŒØ³ÛŒØ¯â€¦",
+  "aiSend": "Ø§Ø±Ø³Ø§Ù„",
+  "aiTyping": "Ø¯Ø³ØªÛŒØ§Ø± Ø¯Ø± Ø­Ø§Ù„ Ù†ÙˆØ´ØªÙ† Ø§Ø³Øªâ€¦",
+  "aiQuotaTitle": "Ø³Ù‡Ù… Ø§Ù…Ø±ÙˆØ² ØªÙ…Ø§Ù… Ø´Ø¯",
+  "aiQuotaBody": "Ø³Ù‡Ù… Ú¯ÙØªâ€ŒÙˆÚ¯ÙˆÛŒ Ø§Ù…Ø±ÙˆØ² Ø´Ù…Ø§ ØªÙ…Ø§Ù… Ø´Ø¯Ù‡ Ø§Ø³ØªØ› Ù„Ø·ÙØ§Ù‹ ÙØ±Ø¯Ø§ Ø¯ÙˆØ¨Ø§Ø±Ù‡ ØªÙ„Ø§Ø´ Ú©Ù†ÛŒØ¯.",
+  "aiDisclaimer": "Ø§ÛŒÙ† Ø¯Ø³ØªÛŒØ§Ø± ÙÙ‚Ø· Ø§Ø·Ù„Ø§Ø¹Ø§Øª Ø¹Ù…ÙˆÙ…ÛŒ Ù…ÛŒâ€ŒØ¯Ù‡Ø¯ Ùˆ Ù¾Ø²Ø´Ú© Ù†ÛŒØ³Øª.",
+  "aiTooLong": "Ù¾ÛŒØ§Ù… Ø´Ù…Ø§ Ø§Ø² Ø­Ø¯ Ù…Ø¬Ø§Ø² Ø·ÙˆÙ„Ø§Ù†ÛŒâ€ŒØªØ± Ø§Ø³Øª.",
+  "aiStatusFailedTitle": "Ú¯ÙØªâ€ŒÙˆÚ¯Ùˆ Ø¢Ù…Ø§Ø¯Ù‡ Ù†Ø´Ø¯",
+  "aiConversationReset": "Ú¯ÙØªâ€ŒÙˆÚ¯Ùˆ ØªØ§Ø²Ù‡ Ø´Ø¯Ø› Ù„Ø·ÙØ§Ù‹ Ù¾ÛŒØ§Ù… Ø®ÙˆØ¯ Ø±Ø§ Ø¯ÙˆØ¨Ø§Ø±Ù‡ Ø¨ÙØ±Ø³ØªÛŒØ¯.",
+  "reportsNew": "Ú¯Ø²Ø§Ø±Ø´ Ø¬Ø¯ÛŒØ¯",
+  "reportsRetry": "ØªÙ„Ø§Ø´ Ø¯ÙˆØ¨Ø§Ø±Ù‡",
+  "reportsOffline": "Ø¢ÙÙ„Ø§ÛŒÙ† â€” Ø¢Ø®Ø±ÛŒÙ† ÙÙ‡Ø±Ø³Øª Ù†Ù…Ø§ÛŒØ´ Ø¯Ø§Ø¯Ù‡ Ù…ÛŒâ€ŒØ´ÙˆØ¯.",
+  "reportKeyWeekly": "Ø®Ù„Ø§ØµÙ‡ Ù‡ÙØªÚ¯ÛŒ",
+  "reportKeyMonthly": "Ø®Ù„Ø§ØµÙ‡ Ù…Ø§Ù‡Ø§Ù†Ù‡",
+  "reportKeyCustom": "Ø¨Ø§Ø²Ù‡ Ø¯Ù„Ø®ÙˆØ§Ù‡",
+  "reportKeyDoctor": "Ø®Ù„Ø§ØµÙ‡ Ù¾Ø²Ø´Ú©ÛŒ",
+  "reportStatusPending": "Ø¯Ø± Ø§Ù†ØªØ¸Ø§Ø± Ø¢Ù…Ø§Ø¯Ù‡â€ŒØ³Ø§Ø²ÛŒ",
+  "reportStatusRunning": "Ø¯Ø± Ø­Ø§Ù„ Ø¢Ù…Ø§Ø¯Ù‡â€ŒØ³Ø§Ø²ÛŒ",
+  "reportStatusReady": "Ø¢Ù…Ø§Ø¯Ù‡",
+  "reportStatusFailed": "Ù†Ø§Ù…ÙˆÙÙ‚",
+  "reportStatusUnknown": "Ù†Ø§Ù…Ø´Ø®Øµ",
+  "reportNewTitle": "Ú¯Ø²Ø§Ø±Ø´ Ø¬Ø¯ÛŒØ¯",
+  "reportNewKeyLabel": "Ù†ÙˆØ¹ Ú¯Ø²Ø§Ø±Ø´",
+  "reportNewTitleLabel": "Ø¹Ù†ÙˆØ§Ù† (Ø§Ø®ØªÛŒØ§Ø±ÛŒ)",
+  "reportNewTitleHint": "Ù…Ø«Ù„Ø§Ù‹ Ø®Ù„Ø§ØµÙ‡ Ù‡ÙØªÙ‡",
+  "reportNewStart": "Ø§Ø² ØªØ§Ø±ÛŒØ®",
+  "reportNewEnd": "ØªØ§ ØªØ§Ø±ÛŒØ®",
+  "reportNewPickDate": "Ø§Ù†ØªØ®Ø§Ø¨ ØªØ§Ø±ÛŒØ®",
+  "reportNewRequest": "Ø¯Ø±Ø®ÙˆØ§Ø³Øª",
+  "reportNewRequestSemantic": "Ø¯Ø±Ø®ÙˆØ§Ø³Øª Ú¯Ø²Ø§Ø±Ø´",
+  "reportNewCancel": "Ø§Ù†ØµØ±Ø§Ù",
+  "reportWindowError": "Ø¨Ø§Ø²Ù‡ Ù…Ø¹ØªØ¨Ø± Ù†ÛŒØ³ØªØ› Ù‡Ø± Ø¯Ùˆ ØªØ§Ø±ÛŒØ® Ù„Ø§Ø²Ù… Ø§Ø³Øª Ùˆ Ø³Ù‚Ù Û¹Û° Ø±ÙˆØ² Ø§Ø³Øª.",
+  "reportDetailLimitations": "Ù…Ø­Ø¯ÙˆØ¯ÛŒØªâ€ŒÙ‡Ø§ÛŒ Ú¯Ø²Ø§Ø±Ø´",
+  "reportDetailNotReadyTitle": "Ú¯Ø²Ø§Ø±Ø´ Ù‡Ù†ÙˆØ² Ø¢Ù…Ø§Ø¯Ù‡ Ù†ÛŒØ³Øª",
+  "reportDetailNotReadyBody": "Ú¯Ø²Ø§Ø±Ø´ Ø¯Ø± Ø­Ø§Ù„ Ø¢Ù…Ø§Ø¯Ù‡â€ŒØ³Ø§Ø²ÛŒ Ø§Ø³ØªØ› Ú©Ù…ÛŒ Ø¨Ø¹Ø¯ Ø¯ÙˆØ¨Ø§Ø±Ù‡ ØªÙ„Ø§Ø´ Ú©Ù†ÛŒØ¯.",
+  "reportDetailFailedTitle": "Ø³Ø§Ø®Øª Ú¯Ø²Ø§Ø±Ø´ Ù†Ø§Ù…ÙˆÙÙ‚ Ø¨ÙˆØ¯",
+  "reportDetailFailedBody": "Ø¨Ø§ Ù‡Ù…Ø§Ù† Ù†ÙˆØ¹ Ú¯Ø²Ø§Ø±Ø´ Ø¯ÙˆØ¨Ø§Ø±Ù‡ Ø¯Ø±Ø®ÙˆØ§Ø³Øª Ú©Ù†ÛŒØ¯.",
+  "reportDetailRetryRequest": "Ø¯Ø±Ø®ÙˆØ§Ø³Øª Ø¯ÙˆØ¨Ø§Ø±Ù‡",
+  "reportDetailOffline": "Ø¢ÙÙ„Ø§ÛŒÙ† â€” Ù†Ø³Ø®Ù‡ Ø°Ø®ÛŒØ±Ù‡â€ŒØ´Ø¯Ù‡ Ù†Ù…Ø§ÛŒØ´ Ø¯Ø§Ø¯Ù‡ Ù…ÛŒâ€ŒØ´ÙˆØ¯.",
+  "reportDetailOpen": "Ù…Ø´Ø§Ù‡Ø¯Ù‡ Ú¯Ø²Ø§Ø±Ø´",
+  "buttonCancel": "Ø§Ù†ØµØ±Ø§Ù",
+  "metricSteps": "Ù‚Ø¯Ù…",
+  "metricSleep": "Ø®ÙˆØ§Ø¨",
+  "connectedDevicesTitle": "Ø¯Ø³ØªÚ¯Ø§Ù‡â€ŒÙ‡Ø§ÛŒ Ù…ØªØµÙ„",
+  "connectedIntroTitle": "Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§ÛŒ Ø³Ù„Ø§Ù…Øª Ø´Ù…Ø§",
+  "connectedIntroBody": "{platform} Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§ÛŒ Ø³Ù„Ø§Ù…Øª Ø´Ù…Ø§ Ø±Ø§ Ù†Ú¯Ù‡ Ù…ÛŒâ€ŒØ¯Ø§Ø±Ø¯Ø› Ø§ÛŒÙ† Ø¨Ø±Ù†Ø§Ù…Ù‡ ÙÙ‚Ø· Ø¢Ù†â€ŒÙ‡Ø§ Ø±Ø§ Ù…ÛŒâ€ŒØ®ÙˆØ§Ù†Ø¯ Ùˆ Ø±ÙˆÛŒ Ù‡Ù…ÛŒÙ† Ú¯ÙˆØ´ÛŒ Ø°Ø®ÛŒØ±Ù‡ Ù…ÛŒâ€ŒÚ©Ù†Ø¯.",
+  "@connectedIntroBody": {
+    "description": "Name of the platform health store.",
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "connectedIntroReadOnly": "ÙÙ‚Ø· Ø®ÙˆØ§Ù†Ø¯Ù†Ø› Ù‡ÛŒÚ† Ø¯Ø§Ø¯Ù‡â€ŒØ§ÛŒ Ø¯Ø± Ø³ÛŒØ³ØªÙ… Ø³Ù„Ø§Ù…Øª Ú¯ÙˆØ´ÛŒ ØªØºÛŒÛŒØ± Ù†Ù…ÛŒâ€ŒÚ©Ù†Ø¯.",
+  "connectedPlatformAndroid": "Ø³Ù„Ø§Ù…Øª Ú¯ÙˆØ´ÛŒ (Health Connect)",
+  "connectedPlatformIos": "Ø³Ù„Ø§Ù…Øª Ú¯ÙˆØ´ÛŒ (HealthKit)",
+  "connectedPhoneTitle": "Ø§ÛŒÙ† Ú¯ÙˆØ´ÛŒ",
+  "connectedPhoneOrigin": "Ù…Ù†Ø¨Ø¹ Ø¯Ø§Ø¯Ù‡: {label}",
+  "@connectedPhoneOrigin": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "connectedPhoneLastImport": "Ø¢Ø®Ø±ÛŒÙ† Ø¯Ø±ÛŒØ§ÙØª: {when}",
+  "@connectedPhoneLastImport": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "connectedPhoneRecords": "{count} Ø±Ú©ÙˆØ±Ø¯ Ø¯Ø±ÛŒØ§ÙØªâ€ŒØ´Ø¯Ù‡",
+  "@connectedPhoneRecords": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "connectedStatusConnected": "Ù…ØªØµÙ„",
+  "connectedStatusNotConnected": "Ù‚Ø·Ø¹ Ø§Ø³Øª",
+  "connectedStatusNeedsPermission": "Ù†ÛŒØ§Ø² Ø¨Ù‡ Ù…Ø¬ÙˆØ²",
+  "connectedStatusUnavailable": "Ø¯Ø± Ø¯Ø³ØªØ±Ø³ Ù†ÛŒØ³Øª",
+  "connectedConnect": "Ø§ØªØµØ§Ù„",
+  "connectedAlreadyConnected": "Ù…ØªØµÙ„ Ø§Ø³Øª",
+  "connectedConnectSemantic": "Ø§ØªØµØ§Ù„ Ø¨Ù‡ Ø³Ù„Ø§Ù…Øª Ú¯ÙˆØ´ÛŒ",
+  "connectedSheetTitle": "Ø§ØªØµØ§Ù„ Ø¨Ù‡ Ø³Ù„Ø§Ù…Øª Ú¯ÙˆØ´ÛŒ",
+  "connectedSheetBody": "Ø§ÛŒÙ† Ø¨Ø±Ù†Ø§Ù…Ù‡ ÙÙ‚Ø· Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§ÛŒ Ø³Ù„Ø§Ù…Øª Ø±Ø§ Ù…ÛŒâ€ŒØ®ÙˆØ§Ù†Ø¯Ø› Ù‡ÛŒÚ† Ú†ÛŒØ²ÛŒ Ø¯Ø± Ø³ÛŒØ³ØªÙ… Ø³Ù„Ø§Ù…Øª Ú¯ÙˆØ´ÛŒ ØªØºÛŒÛŒØ± Ù†Ù…ÛŒâ€ŒÚ©Ù†Ø¯ ÛŒØ§ Ø«Ø¨Øª Ù†Ù…ÛŒâ€ŒØ´ÙˆØ¯.",
+  "connectedSheetLocalNote": "Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§ÛŒ Ø¯Ø±ÛŒØ§ÙØªâ€ŒØ´Ø¯Ù‡ Ø±ÙˆÛŒ Ù‡Ù…ÛŒÙ† Ú¯ÙˆØ´ÛŒ Ù…ÛŒâ€ŒÙ…Ø§Ù†Ù†Ø¯ Ùˆ ÙÙ‚Ø· Ø¨Ø§ Ø­Ø³Ø§Ø¨ Ø´Ù…Ø§ Ù‡Ù…Ú¯Ø§Ù…â€ŒØ³Ø§Ø²ÛŒ Ù…ÛŒâ€ŒØ´ÙˆÙ†Ø¯.",
+  "connectedSheetConfirm": "Ø§Ø¯Ø§Ù…Ù‡ Ùˆ Ø¯Ø±Ø®ÙˆØ§Ø³Øª Ù…Ø¬ÙˆØ²",
+  "connectedWatchTitle": "Ø³Ø§Ø¹Øª Ù‡ÙˆØ´Ù…Ù†Ø¯",
+  "connectedWatchIntro": "Ø¨Ø±Ù†Ø§Ù…Ù‡ ÛŒÚ© Ø³Ø§Ø¹Øª Ù‡ÙˆØ´Ù…Ù†Ø¯ ÙÙ‚Ø· ÙˆÙ‚ØªÛŒ Ù†Ù…Ø§ÛŒØ´ Ø¯Ø§Ø¯Ù‡ Ù…ÛŒâ€ŒØ´ÙˆØ¯ Ú©Ù‡ Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§ÛŒÛŒ Ø¨Ø§ Ù…Ù†Ø¨Ø¹ Ù‡Ù…Ø§Ù† Ø¨Ø±Ù†Ø¯ Ø¯Ø± Ø³ÛŒØ³ØªÙ… Ø³Ù„Ø§Ù…Øª Ú¯ÙˆØ´ÛŒ Ù¾ÛŒØ¯Ø§ Ø´ÙˆØ¯.",
+  "connectedWatchOrigin": "Ù…Ù†Ø¨Ø¹ Ø¯Ø§Ø¯Ù‡: {label}",
+  "@connectedWatchOrigin": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "connectedWatchLastImport": "Ø¢Ø®Ø±ÛŒÙ† Ø¯Ø±ÛŒØ§ÙØª: {when}",
+  "@connectedWatchLastImport": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "connectedCapSupported": "Ù¾Ø´ØªÛŒØ¨Ø§Ù†ÛŒ Ù…ÛŒâ€ŒØ´ÙˆØ¯",
+  "connectedCapDependsOnWatchApp": "Ø¨Ø³ØªÙ‡ Ø¨Ù‡ Ø¨Ø±Ù†Ø§Ù…Ù‡ Ø³Ø§Ø¹Øª",
+  "connectedCapUnverified": "ØªØ£ÛŒÛŒØ¯ Ù†Ø´Ø¯Ù‡ Ø§Ø³Øª",
+  "connectedCapNotPossible": "Ø¯Ø± Ø§ÛŒÙ† Ø³ÛŒØ³ØªÙ…â€ŒØ¹Ø§Ù…Ù„ Ù…Ù…Ú©Ù† Ù†ÛŒØ³Øª",
+  "connectedBrandSamsung": "Ø³Ø§Ù…Ø³ÙˆÙ†Ú¯",
+  "connectedBrandApple": "Ø§Ù¾Ù„",
+  "connectedBrandXiaomi": "Ø´ÛŒØ§Ø¦ÙˆÙ…ÛŒ",
+  "connectedBrandUnknown": "Ù†Ø§Ù…Ø´Ø®Øµ",
+  "connectedImportNow": "Ø¯Ø±ÛŒØ§ÙØª Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§",
+  "connectedImportNowSemantic": "Ø¯Ø±ÛŒØ§ÙØª Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§ÛŒ Ø³Ù„Ø§Ù…Øª Ø§Ø² Ú¯ÙˆØ´ÛŒ",
+  "connectedImportDone": "{count} Ø±Ú©ÙˆØ±Ø¯ Ø¬Ø¯ÛŒØ¯ Ø¯Ø±ÛŒØ§ÙØª Ø´Ø¯.",
+  "@connectedImportDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "connectedImportNone": "Ø¯Ø§Ø¯Ù‡ Ø¬Ø¯ÛŒØ¯ÛŒ Ø¨Ø±Ø§ÛŒ Ø¯Ø±ÛŒØ§ÙØª Ù†Ø¨ÙˆØ¯.",
+  "connectedDisconnectTitle": "Ù‚Ø·Ø¹ Ø§Ø±ØªØ¨Ø§Ø·",
+  "connectedDisconnectBody": "Ø¨Ø§ Ù‚Ø·Ø¹ Ø§Ø±ØªØ¨Ø§Ø·ØŒ Ø¯Ø±ÛŒØ§ÙØª Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§ÛŒ Ø¬Ø¯ÛŒØ¯ Ù…ØªÙˆÙ‚Ù Ù…ÛŒâ€ŒØ´ÙˆØ¯Ø› Ø±Ú©ÙˆØ±Ø¯Ù‡Ø§ÛŒ Ø¯Ø±ÛŒØ§ÙØªâ€ŒØ´Ø¯Ù‡ Ù‚Ø¨Ù„ÛŒ Ù¾Ø§Ø¨Ø±Ø¬Ø§ Ù…ÛŒâ€ŒÙ…Ø§Ù†Ù†Ø¯.",
+  "connectedDisconnectAction": "Ù‚Ø·Ø¹ Ø§Ø±ØªØ¨Ø§Ø·",
+  "connectedOpenSettings": "ØªÙ†Ø¸ÛŒÙ…Ø§Øª Ø³ÛŒØ³ØªÙ…",
+  "connectedErrNotInstalled": "Ø¨Ø±Ù†Ø§Ù…Ù‡ Ø³Ù„Ø§Ù…Øª Ú¯ÙˆØ´ÛŒ (Health Connect) Ø±ÙˆÛŒ Ø§ÛŒÙ† Ø¯Ø³ØªÚ¯Ø§Ù‡ Ù†ØµØ¨ Ù†ÛŒØ³Øª.",
+  "connectedErrPermissionDenied": "Ù…Ø¬ÙˆØ² Ø®ÙˆØ§Ù†Ø¯Ù† Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§ÛŒ Ø³Ù„Ø§Ù…Øª Ø¯Ø§Ø¯Ù‡ Ù†Ø´Ø¯.",
+  "connectedErrPermissionPartial": "Ù…Ø¬ÙˆØ² Ø¨Ù‡â€ŒØ·ÙˆØ± Ú©Ø§Ù…Ù„ Ø¯Ø§Ø¯Ù‡ Ù†Ø´Ø¯Ø› Ø¨Ø±Ø§ÛŒ Ù‡Ù…Ù‡ Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§ Ø¯ÙˆØ¨Ø§Ø±Ù‡ ØªÙ„Ø§Ø´ Ú©Ù†ÛŒØ¯.",
+  "connectedErrUnknown": "Ù…Ø´Ú©Ù„ÛŒ Ù¾ÛŒØ´ Ø¢Ù…Ø¯Ø› Ø¯ÙˆØ¨Ø§Ø±Ù‡ ØªÙ„Ø§Ø´ Ú©Ù†ÛŒØ¯.",
+  "connectedErrImportFailed": "Ø¯Ø±ÛŒØ§ÙØª Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§ÛŒ Ø³Ù„Ø§Ù…Øª Ø§Ù†Ø¬Ø§Ù… Ù†Ø´Ø¯.",
+  "connectedErrSignedOut": "Ø¨Ø±Ø§ÛŒ Ø¯Ø±ÛŒØ§ÙØª Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§ ÙˆØ§Ø±Ø¯ Ø­Ø³Ø§Ø¨ Ø´ÙˆÛŒØ¯.",
+  "reportDeleteAction": "Ø­Ø°Ù Ú¯Ø²Ø§Ø±Ø´",
+  "reportDeleteCancel": "Ø§Ù†ØµØ±Ø§Ù",
+  "reportDeleteConfirmTitle": "Ø­Ø°Ù Ú¯Ø²Ø§Ø±Ø´ØŸ",
+  "reportDeleteConfirmBody": "Ø§ÛŒÙ† Ú¯Ø²Ø§Ø±Ø´ Ø§Ø² Ø§ÛŒÙ† Ú¯ÙˆØ´ÛŒ Ø­Ø°Ù Ù…ÛŒâ€ŒØ´ÙˆØ¯.",
+  "reportDeleteConfirm": "Ø­Ø°Ù",
+  "reportDeleteSemantic": "Ø­Ø°Ù Ú¯Ø²Ø§Ø±Ø´",
+  "sleepStartLabel": "Ø´Ø±ÙˆØ¹ Ø®ÙˆØ§Ø¨",
+  "sleepEndLabel": "Ù¾Ø§ÛŒØ§Ù† Ø®ÙˆØ§Ø¨",
+  "sleepDurationLabel": "Ù…Ø¯Øª Ø®ÙˆØ§Ø¨",
+  "recordsErrorBadRange": "Ø²Ù…Ø§Ù† Ù¾Ø§ÛŒØ§Ù† Ø¨Ø§ÛŒØ¯ Ø¨Ø¹Ø¯ Ø§Ø² Ø´Ø±ÙˆØ¹ Ø¨Ø§Ø´Ø¯",
+  "reportReasonNoMetricBlocks": "Ø¨Ø±Ø§ÛŒ Ø§ÛŒÙ† Ø¨Ø§Ø²Ù‡ ØªØ­Ù„ÛŒÙ„ Ø±ÛŒØ² Ø´Ø§Ø®ÛŒ Ø³Ø§Ø®ØªÙ‡ Ù†Ø´Ø¯.",
+  "reportReasonUnknown": "Ø¯Ù„ÛŒÙ„ Ø§ÛŒÙ† Ù…ÙˆØ¶ÙˆØ¹ Ù…Ø´Ø®Øµ Ù†ÛŒØ³Øª."
+}

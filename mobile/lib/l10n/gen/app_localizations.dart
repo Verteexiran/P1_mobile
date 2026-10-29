@@ -2661,6 +2661,36 @@ abstract class AppLocalizations {
   /// In fa, this message translates to:
   /// **'دلیل این موضوع مشخص نیست.'**
   String get reportReasonUnknown;
+
+  /// No description provided for @reportMetricsTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'مربوط به شاخی‌ها'**
+  String get reportMetricsTitle;
+
+  /// No description provided for @reportLimitationCoveragePartial.
+  ///
+  /// In fa, this message translates to:
+  /// **'پوشش داده‌ها ناتمام است'**
+  String get reportLimitationCoveragePartial;
+
+  /// No description provided for @reportLimitationMetricListTruncated.
+  ///
+  /// In fa, this message translates to:
+  /// **'فهرست شاخی‌ها کامل نیست'**
+  String get reportLimitationMetricListTruncated;
+
+  /// No description provided for @reportLimitationInformationalOnly.
+  ///
+  /// In fa, this message translates to:
+  /// **'این گزارش فقط برای اطلاع‌رسانی است و تشخیص پزشکی نیست.'**
+  String get reportLimitationInformationalOnly;
+
+  /// No description provided for @reportLimitationUnknown.
+  ///
+  /// In fa, this message translates to:
+  /// **'نامشخص'**
+  String get reportLimitationUnknown;
 }
 
 class _AppLocalizationsDelegate
