@@ -344,30 +344,6 @@
   "devicesStatusLabel": "ÙˆØ¶Ø¹ÛŒØª",
   "devicesSourcesTitle": "Ù…Ù†Ø§Ø¨Ø¹ Ø¯Ø§Ø¯Ù‡",
   "devicesRetry": "ØªÙ„Ø§Ø´ Ø¯ÙˆØ¨Ø§Ø±Ù‡",
-  "dashReadinessTitle": "Ø¢Ù…Ø§Ø¯Ú¯ÛŒ",
-  "dashOutOf": "Ø§Ø² Û±Û°Û°",
-  "dashConfidence": "Ø§Ø·Ù…ÛŒÙ†Ø§Ù†",
-  "dashConfidenceNone": "Ù†Ø§Ù…ÙˆØ¬ÙˆØ¯",
-  "dashConfidenceLow": "Ú©Ù…",
-  "dashConfidenceMedium": "Ù…ØªÙˆØ³Ø·",
-  "dashConfidenceHigh": "Ø²ÛŒØ§Ø¯",
-  "dashCoverage": "Ù¾ÙˆØ´Ø´ Ø±ÙˆØ²Ù‡Ø§",
-  "dashCoverageValue": "{observed} Ø§Ø² {expected} Ø±ÙˆØ²",
-  "@dashCoverageValue": {
-    "placeholders": {
-      "observed": {
-        "type": "String"
-      },
-      "expected": {
-        "type": "String"
-      }
-    }
-  },
-  "dashInsufficientTitle": "Ø¯Ø§Ø¯Ù‡ Ú©Ø§ÙÛŒ Ù†ÛŒØ³Øª",
-  "dashInsufficientBody": "Ø¨Ø±Ø§ÛŒ Ù…Ø­Ø§Ø³Ø¨Ù‡ Ø¢Ù…Ø§Ø¯Ú¯ÛŒØŒ Ø±Ú©ÙˆØ±Ø¯ Ø¨ÛŒØ´ØªØ±ÛŒ Ø«Ø¨Øª Ú©Ù†ÛŒØ¯.",
-  "dashMissingTitle": "Ù…ÙˆØ§Ø±Ø¯ Ù†Ø§Ù‚Øµ",
-  "dashNoRecordsTitle": "Ù‡Ù†ÙˆØ² Ø±Ú©ÙˆØ±Ø¯ÛŒ Ø«Ø¨Øª Ù†Ø´Ø¯Ù‡",
-  "dashNoRecordsBody": "Ø¨Ø§ Ø«Ø¨Øª Ø§ÙˆÙ„ÛŒÙ† Ø±Ú©ÙˆØ±Ø¯ØŒ Ø¢Ù…Ø§Ø¯Ú¯ÛŒ Ø´Ù…Ø§ Ù†Ù…Ø§ÛŒØ´ Ø¯Ø§Ø¯Ù‡ Ù…ÛŒâ€ŒØ´ÙˆØ¯.",
   "dashLoading": "Ø¯Ø± Ø­Ø§Ù„ Ø¯Ø±ÛŒØ§ÙØª Ø§Ø·Ù„Ø§Ø¹Ø§Øªâ€¦",
   "dashLatestTitle": "Ø¢Ø®Ø±ÛŒÙ† Ù…Ù‚Ø§Ø¯ÛŒØ±",
   "dashLatestEmpty": "Ù‡Ù†ÙˆØ² Ù…Ù‚Ø¯Ø§Ø±ÛŒ Ø«Ø¨Øª Ù†Ø´Ø¯Ù‡ Ø§Ø³Øª.",
@@ -416,11 +392,6 @@
       }
     }
   },
-  "dashCompSleep": "Ø®ÙˆØ§Ø¨",
-  "dashCompActivityBalance": "ØªØ¹Ø§Ø¯Ù„ ÙØ¹Ø§Ù„ÛŒØª",
-  "dashCompHrv": "HRV",
-  "dashCompRecovery": "Ø¨Ø§Ø²ÛŒØ§Ø¨ÛŒ",
-  "dashCompCompleteness": "ØªÚ©Ù…ÛŒÙ„ Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§",
   "insightsMetricLabel": "Ø´Ø§Ø®Øµ",
   "insightsRangeLabel": "Ø¨Ø§Ø²Ù‡ Ø²Ù…Ø§Ù†ÛŒ",
   "insightsRange7": "Û· Ø±ÙˆØ²",

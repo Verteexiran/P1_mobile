@@ -85,16 +85,6 @@
                                                                  }
                                                    }
                               },
-    "@dashCoverageValue":  {
-                               "placeholders":  {
-                                                    "observed":  {
-                                                                     "type":  "String"
-                                                                 },
-                                                    "expected":  {
-                                                                     "type":  "String"
-                                                                 }
-                                                }
-                           },
     "@dashSummary7":  {
                           "placeholders":  {
                                                "count":  {
@@ -298,29 +288,10 @@
     "connectedWatchLastImport":  "آخرین دریافت: {when}",
     "connectedWatchOrigin":  "منبع داده: {label}",
     "connectedWatchTitle":  "ساعت هوشمند",
-    "dashCompActivityBalance":  "تعادل فعالیت",
-    "dashCompCompleteness":  "تکمیل داده‌ها",
-    "dashCompHrv":  "HRV",
-    "dashCompRecovery":  "بازیابی",
-    "dashCompSleep":  "خواب",
-    "dashConfidence":  "اطمینان",
-    "dashConfidenceHigh":  "زیاد",
-    "dashConfidenceLow":  "کم",
-    "dashConfidenceMedium":  "متوسط",
-    "dashConfidenceNone":  "ناموجود",
-    "dashCoverage":  "پوشش روزها",
-    "dashCoverageValue":  "{observed} از {expected} روز",
-    "dashInsufficientBody":  "برای محاسبه آمادگی، رکورد بیشتری ثبت کنید.",
-    "dashInsufficientTitle":  "داده کافی نیست",
     "dashLatestEmpty":  "هنوز مقداری ثبت نشده است.",
     "dashLatestTitle":  "آخرین مقادیر",
     "dashLoading":  "در حال دریافت اطلاعات…",
-    "dashMissingTitle":  "موارد ناقص",
-    "dashNoRecordsBody":  "با ثبت اولین رکورد، آمادگی شما نمایش داده می‌شود.",
-    "dashNoRecordsTitle":  "هنوز رکوردی ثبت نشده",
     "dashOffline":  "آفلاین",
-    "dashOutOf":  "از ۱۰۰",
-    "dashReadinessTitle":  "آمادگی",
     "dashSummary7":  "{count} رکورد در ۷ روز اخیر",
     "dashUpdated":  "به‌روزرسانی: {time}",
     "devicesEmptyBody":  "برای همگام‌سازی، همین دستگاه را ثبت کنید.",

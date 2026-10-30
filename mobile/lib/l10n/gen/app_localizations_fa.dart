@@ -442,51 +442,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get connectedWatchTitle => 'ساعت هوشمند';
 
   @override
-  String get dashCompActivityBalance => 'تعادل فعالیت';
-
-  @override
-  String get dashCompCompleteness => 'تکمیل داده‌ها';
-
-  @override
-  String get dashCompHrv => 'HRV';
-
-  @override
-  String get dashCompRecovery => 'بازیابی';
-
-  @override
-  String get dashCompSleep => 'خواب';
-
-  @override
-  String get dashConfidence => 'اطمینان';
-
-  @override
-  String get dashConfidenceHigh => 'زیاد';
-
-  @override
-  String get dashConfidenceLow => 'کم';
-
-  @override
-  String get dashConfidenceMedium => 'متوسط';
-
-  @override
-  String get dashConfidenceNone => 'ناموجود';
-
-  @override
-  String get dashCoverage => 'پوشش روزها';
-
-  @override
-  String dashCoverageValue(String observed, String expected) {
-    return '$observed از $expected روز';
-  }
-
-  @override
-  String get dashInsufficientBody =>
-      'برای محاسبه آمادگی، رکورد بیشتری ثبت کنید.';
-
-  @override
-  String get dashInsufficientTitle => 'داده کافی نیست';
-
-  @override
   String get dashLatestEmpty => 'هنوز مقداری ثبت نشده است.';
 
   @override
@@ -496,23 +451,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get dashLoading => 'در حال دریافت اطلاعات…';
 
   @override
-  String get dashMissingTitle => 'موارد ناقص';
-
-  @override
-  String get dashNoRecordsBody =>
-      'با ثبت اولین رکورد، آمادگی شما نمایش داده می‌شود.';
-
-  @override
-  String get dashNoRecordsTitle => 'هنوز رکوردی ثبت نشده';
-
-  @override
   String get dashOffline => 'آفلاین';
-
-  @override
-  String get dashOutOf => 'از ۱۰۰';
-
-  @override
-  String get dashReadinessTitle => 'آمادگی';
 
   @override
   String dashSummary7(String count) {

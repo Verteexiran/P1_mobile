@@ -1,6 +1,6 @@
 /// Hand-written data transfer objects for the F02 endpoints.
 ///
-/// Only the health, readiness and auth token shapes live here. Every
+/// Only the health probe and auth token shapes live here. Every
 /// `fromJson` reads known keys and ignores the rest, so additive backend
 /// changes can never break parsing. No code generation is used.
 library;
@@ -32,7 +32,7 @@ class HealthDto {
   };
 }
 
-/// `GET /ready` readiness probe, including the lightweight database check.
+/// `GET /ready` system health probe, including the lightweight database check.
 class ReadyDto {
   const ReadyDto({required this.status, required this.database});
 

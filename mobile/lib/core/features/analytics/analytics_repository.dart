@@ -13,16 +13,6 @@ class AnalyticsRepository {
 
   final ApiClient client;
 
-  /// `GET /analytics/readiness/latest` — deterministic snapshot.
-  /// 404 means the account has no records at all: the caller shows the
-  /// "no readiness yet" state, never an error toast.
-  Future<ApiResult<ReadinessSnapshot>> latestReadiness() async {
-    final ApiResult<Map<String, Object?>> result = await client.getJson(
-      '/analytics/readiness/latest',
-    );
-    return result.map(ReadinessSnapshot.fromJson);
-  }
-
   /// `GET /analytics/trends` — bucketed aggregates for one metric.
   /// [days] is the look-back window (1–365, contract bound). An explicit
   /// [start]/[end] calendar range replaces `days` (both required together;

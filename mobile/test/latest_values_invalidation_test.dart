@@ -2,7 +2,7 @@
 /// (latest-values) cache so Home shows the new value without an app restart.
 ///
 /// Uses an in-memory ffi database for local records and a scripted
-/// [FakeAdapter] that 404s readiness/summary (dashboard degrades to
+/// [FakeAdapter] that 404s summary (dashboard degrades to
 /// `noRecords`, latest values still load locally).
 library;
 

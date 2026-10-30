@@ -1678,90 +1678,6 @@ abstract class AppLocalizations {
   /// **'ØªÙ„Ø§Ø´ Ø¯ÙˆØ¨Ø§Ø±Ù‡'**
   String get devicesRetry;
 
-  /// No description provided for @dashReadinessTitle.
-  ///
-  /// In fa, this message translates to:
-  /// **'Ø¢Ù…Ø§Ø¯Ú¯ÛŒ'**
-  String get dashReadinessTitle;
-
-  /// No description provided for @dashOutOf.
-  ///
-  /// In fa, this message translates to:
-  /// **'Ø§Ø² Û±Û°Û°'**
-  String get dashOutOf;
-
-  /// No description provided for @dashConfidence.
-  ///
-  /// In fa, this message translates to:
-  /// **'Ø§Ø·Ù…ÛŒÙ†Ø§Ù†'**
-  String get dashConfidence;
-
-  /// No description provided for @dashConfidenceNone.
-  ///
-  /// In fa, this message translates to:
-  /// **'Ù†Ø§Ù…ÙˆØ¬ÙˆØ¯'**
-  String get dashConfidenceNone;
-
-  /// No description provided for @dashConfidenceLow.
-  ///
-  /// In fa, this message translates to:
-  /// **'Ú©Ù…'**
-  String get dashConfidenceLow;
-
-  /// No description provided for @dashConfidenceMedium.
-  ///
-  /// In fa, this message translates to:
-  /// **'Ù…ØªÙˆØ³Ø·'**
-  String get dashConfidenceMedium;
-
-  /// No description provided for @dashConfidenceHigh.
-  ///
-  /// In fa, this message translates to:
-  /// **'Ø²ÛŒØ§Ø¯'**
-  String get dashConfidenceHigh;
-
-  /// No description provided for @dashCoverage.
-  ///
-  /// In fa, this message translates to:
-  /// **'Ù¾ÙˆØ´Ø´ Ø±ÙˆØ²Ù‡Ø§'**
-  String get dashCoverage;
-
-  /// No description provided for @dashCoverageValue.
-  ///
-  /// In fa, this message translates to:
-  /// **'{observed} Ø§Ø² {expected} Ø±ÙˆØ²'**
-  String dashCoverageValue(String observed, String expected);
-
-  /// No description provided for @dashInsufficientTitle.
-  ///
-  /// In fa, this message translates to:
-  /// **'Ø¯Ø§Ø¯Ù‡ Ú©Ø§ÙÛŒ Ù†ÛŒØ³Øª'**
-  String get dashInsufficientTitle;
-
-  /// No description provided for @dashInsufficientBody.
-  ///
-  /// In fa, this message translates to:
-  /// **'Ø¨Ø±Ø§ÛŒ Ù…Ø­Ø§Ø³Ø¨Ù‡ Ø¢Ù…Ø§Ø¯Ú¯ÛŒØŒ Ø±Ú©ÙˆØ±Ø¯ Ø¨ÛŒØ´ØªØ±ÛŒ Ø«Ø¨Øª Ú©Ù†ÛŒØ¯.'**
-  String get dashInsufficientBody;
-
-  /// No description provided for @dashMissingTitle.
-  ///
-  /// In fa, this message translates to:
-  /// **'Ù…ÙˆØ§Ø±Ø¯ Ù†Ø§Ù‚Øµ'**
-  String get dashMissingTitle;
-
-  /// No description provided for @dashNoRecordsTitle.
-  ///
-  /// In fa, this message translates to:
-  /// **'Ù‡Ù†ÙˆØ² Ø±Ú©ÙˆØ±Ø¯ÛŒ Ø«Ø¨Øª Ù†Ø´Ø¯Ù‡'**
-  String get dashNoRecordsTitle;
-
-  /// No description provided for @dashNoRecordsBody.
-  ///
-  /// In fa, this message translates to:
-  /// **'Ø¨Ø§ Ø«Ø¨Øª Ø§ÙˆÙ„ÛŒÙ† Ø±Ú©ÙˆØ±Ø¯ØŒ Ø¢Ù…Ø§Ø¯Ú¯ÛŒ Ø´Ù…Ø§ Ù†Ù…Ø§ÛŒØ´ Ø¯Ø§Ø¯Ù‡ Ù…ÛŒâ€ŒØ´ÙˆØ¯.'**
-  String get dashNoRecordsBody;
-
   /// No description provided for @dashLoading.
   ///
   /// In fa, this message translates to:
@@ -1869,36 +1785,6 @@ abstract class AppLocalizations {
   /// In fa, this message translates to:
   /// **'{count} Ø±Ú©ÙˆØ±Ø¯ Ø¯Ø± Û· Ø±ÙˆØ² Ø§Ø®ÛŒØ±'**
   String dashSummary7(String count);
-
-  /// No description provided for @dashCompSleep.
-  ///
-  /// In fa, this message translates to:
-  /// **'Ø®ÙˆØ§Ø¨'**
-  String get dashCompSleep;
-
-  /// No description provided for @dashCompActivityBalance.
-  ///
-  /// In fa, this message translates to:
-  /// **'ØªØ¹Ø§Ø¯Ù„ ÙØ¹Ø§Ù„ÛŒØª'**
-  String get dashCompActivityBalance;
-
-  /// No description provided for @dashCompHrv.
-  ///
-  /// In fa, this message translates to:
-  /// **'HRV'**
-  String get dashCompHrv;
-
-  /// No description provided for @dashCompRecovery.
-  ///
-  /// In fa, this message translates to:
-  /// **'Ø¨Ø§Ø²ÛŒØ§Ø¨ÛŒ'**
-  String get dashCompRecovery;
-
-  /// No description provided for @dashCompCompleteness.
-  ///
-  /// In fa, this message translates to:
-  /// **'ØªÚ©Ù…ÛŒÙ„ Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§'**
-  String get dashCompCompleteness;
 
   /// No description provided for @insightsMetricLabel.
   ///

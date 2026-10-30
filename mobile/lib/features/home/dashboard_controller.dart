@@ -1,5 +1,5 @@
-/// F07 dashboard state for the Home tab: the readiness snapshot, the 7-day
-/// summary and the latest local value per metric. Never throws — failures
+/// F07 dashboard state for the Home tab: the 7-day summary and the latest
+/// local value per metric. Never throws — failures
 /// become [DashboardState.offline] or [DashboardState.errorCode].
 library;
 
@@ -33,8 +33,6 @@ class DashboardState {
     this.loading = true,
     this.offline = false,
     this.errorCode,
-    this.noRecords = false,
-    this.readiness,
     this.summary,
     this.latestValues = const <HealthRecordLocal>[],
   });
@@ -48,10 +46,6 @@ class DashboardState {
   /// Non-network failure code (resolved), for the friendly error box.
   final String? errorCode;
 
-  /// Readiness answered 404: the account has no records at all.
-  final bool noRecords;
-
-  final ReadinessSnapshot? readiness;
   final SummaryResponse? summary;
 
   /// Newest local record per known metric (offline-first, never null).
@@ -61,8 +55,6 @@ class DashboardState {
     bool? loading,
     bool? offline,
     String? Function()? errorCode,
-    bool? noRecords,
-    ReadinessSnapshot? Function()? readiness,
     SummaryResponse? Function()? summary,
     List<HealthRecordLocal>? latestValues,
   }) {
@@ -70,15 +62,13 @@ class DashboardState {
       loading: loading ?? this.loading,
       offline: offline ?? this.offline,
       errorCode: errorCode != null ? errorCode() : this.errorCode,
-      noRecords: noRecords ?? this.noRecords,
-      readiness: readiness != null ? readiness() : this.readiness,
       summary: summary != null ? summary() : this.summary,
       latestValues: latestValues ?? this.latestValues,
     );
   }
 }
 
-/// Loads readiness + summary from the backend and the latest local values.
+/// Loads the summary from the backend and the latest local values.
 class DashboardController extends Notifier<DashboardState> {
   @override
   DashboardState build() {
@@ -95,25 +85,10 @@ class DashboardController extends Notifier<DashboardState> {
       errorCode: () => null,
     );
     await Future.wait(<Future<void>>[
-      _loadReadiness(),
       _loadSummary(),
       _loadLatestValues(),
     ]);
     state = state.copyWith(loading: false);
-  }
-
-  Future<void> _loadReadiness() async {
-    final ApiResult<ReadinessSnapshot> result = await _repo.latestReadiness();
-    switch (result) {
-      case ApiOk<ReadinessSnapshot>(:final ReadinessSnapshot data):
-        state = state.copyWith(
-          noRecords: false,
-          offline: false,
-          readiness: () => data,
-        );
-      case ApiErr<ReadinessSnapshot>(:final AppFailure failure):
-        _applyFailure(failure, notFoundMeansNoRecords: true);
-    }
   }
 
   Future<void> _loadSummary() async {
@@ -126,7 +101,7 @@ class DashboardController extends Notifier<DashboardState> {
       case ApiOk<SummaryResponse>(:final SummaryResponse data):
         state = state.copyWith(offline: false, summary: () => data);
       case ApiErr<SummaryResponse>(:final AppFailure failure):
-        _applyFailure(failure, notFoundMeansNoRecords: false);
+        _applyFailure(failure);
     }
   }
 
@@ -158,17 +133,9 @@ class DashboardController extends Notifier<DashboardState> {
     }
   }
 
-  void _applyFailure(
-    AppFailure failure, {
-    required bool notFoundMeansNoRecords,
-  }) {
+  void _applyFailure(AppFailure failure) {
     if (_isOffline(failure)) {
       state = state.copyWith(offline: true);
-      return;
-    }
-    if (notFoundMeansNoRecords &&
-        failure.resolvedCode == AppErrorCode.notFound) {
-      state = state.copyWith(noRecords: true, readiness: () => null);
       return;
     }
     state = state.copyWith(errorCode: () => failure.resolvedCode);

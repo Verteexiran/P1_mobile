@@ -88,7 +88,7 @@ class ApiClient {
     return result.map(HealthDto.fromJson);
   }
 
-  /// `GET /ready` readiness probe (public, no token needed).
+  /// `GET /ready` system health probe (public, no token needed).
   Future<ApiResult<ReadyDto>> getReady() async {
     final ApiResult<Map<String, Object?>> result = await _getMap('/ready');
     return result.map(ReadyDto.fromJson);

@@ -862,90 +862,6 @@ abstract class AppLocalizations {
   /// **'ساعت هوشمند'**
   String get connectedWatchTitle;
 
-  /// No description provided for @dashCompActivityBalance.
-  ///
-  /// In fa, this message translates to:
-  /// **'تعادل فعالیت'**
-  String get dashCompActivityBalance;
-
-  /// No description provided for @dashCompCompleteness.
-  ///
-  /// In fa, this message translates to:
-  /// **'تکمیل داده‌ها'**
-  String get dashCompCompleteness;
-
-  /// No description provided for @dashCompHrv.
-  ///
-  /// In fa, this message translates to:
-  /// **'HRV'**
-  String get dashCompHrv;
-
-  /// No description provided for @dashCompRecovery.
-  ///
-  /// In fa, this message translates to:
-  /// **'بازیابی'**
-  String get dashCompRecovery;
-
-  /// No description provided for @dashCompSleep.
-  ///
-  /// In fa, this message translates to:
-  /// **'خواب'**
-  String get dashCompSleep;
-
-  /// No description provided for @dashConfidence.
-  ///
-  /// In fa, this message translates to:
-  /// **'اطمینان'**
-  String get dashConfidence;
-
-  /// No description provided for @dashConfidenceHigh.
-  ///
-  /// In fa, this message translates to:
-  /// **'زیاد'**
-  String get dashConfidenceHigh;
-
-  /// No description provided for @dashConfidenceLow.
-  ///
-  /// In fa, this message translates to:
-  /// **'کم'**
-  String get dashConfidenceLow;
-
-  /// No description provided for @dashConfidenceMedium.
-  ///
-  /// In fa, this message translates to:
-  /// **'متوسط'**
-  String get dashConfidenceMedium;
-
-  /// No description provided for @dashConfidenceNone.
-  ///
-  /// In fa, this message translates to:
-  /// **'ناموجود'**
-  String get dashConfidenceNone;
-
-  /// No description provided for @dashCoverage.
-  ///
-  /// In fa, this message translates to:
-  /// **'پوشش روزها'**
-  String get dashCoverage;
-
-  /// No description provided for @dashCoverageValue.
-  ///
-  /// In fa, this message translates to:
-  /// **'{observed} از {expected} روز'**
-  String dashCoverageValue(String observed, String expected);
-
-  /// No description provided for @dashInsufficientBody.
-  ///
-  /// In fa, this message translates to:
-  /// **'برای محاسبه آمادگی، رکورد بیشتری ثبت کنید.'**
-  String get dashInsufficientBody;
-
-  /// No description provided for @dashInsufficientTitle.
-  ///
-  /// In fa, this message translates to:
-  /// **'داده کافی نیست'**
-  String get dashInsufficientTitle;
-
   /// No description provided for @dashLatestEmpty.
   ///
   /// In fa, this message translates to:
@@ -964,41 +880,11 @@ abstract class AppLocalizations {
   /// **'در حال دریافت اطلاعات…'**
   String get dashLoading;
 
-  /// No description provided for @dashMissingTitle.
-  ///
-  /// In fa, this message translates to:
-  /// **'موارد ناقص'**
-  String get dashMissingTitle;
-
-  /// No description provided for @dashNoRecordsBody.
-  ///
-  /// In fa, this message translates to:
-  /// **'با ثبت اولین رکورد، آمادگی شما نمایش داده می‌شود.'**
-  String get dashNoRecordsBody;
-
-  /// No description provided for @dashNoRecordsTitle.
-  ///
-  /// In fa, this message translates to:
-  /// **'هنوز رکوردی ثبت نشده'**
-  String get dashNoRecordsTitle;
-
   /// No description provided for @dashOffline.
   ///
   /// In fa, this message translates to:
   /// **'آفلاین'**
   String get dashOffline;
-
-  /// No description provided for @dashOutOf.
-  ///
-  /// In fa, this message translates to:
-  /// **'از ۱۰۰'**
-  String get dashOutOf;
-
-  /// No description provided for @dashReadinessTitle.
-  ///
-  /// In fa, this message translates to:
-  /// **'آمادگی'**
-  String get dashReadinessTitle;
 
   /// No description provided for @dashSummary7.
   ///
