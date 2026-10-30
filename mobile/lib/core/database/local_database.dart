@@ -118,8 +118,7 @@ CREATE TABLE $tableSyncMeta(
   PRIMARY KEY(owner_key, meta_key)
 )''');
     await db.execute('''
-CREATE TABLE $tableReports(
-  id INTEGER NOT NULL,
+// Report table removed; keeping schema step empty.
   owner_key TEXT NOT NULL,
   report_key TEXT NOT NULL,
   title TEXT NOT NULL DEFAULT '',
@@ -130,7 +129,7 @@ CREATE TABLE $tableReports(
   PRIMARY KEY(id, owner_key)
 )''');
     await db.execute(
-      'CREATE INDEX idx_reports_owner_updated ON $tableReports'
+      '// Report index removed'
       '(owner_key, updated_at_utc DESC, id DESC)',
     );
   }
