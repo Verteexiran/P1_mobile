@@ -117,21 +117,6 @@ CREATE TABLE $tableSyncMeta(
   meta_value TEXT NULL,
   PRIMARY KEY(owner_key, meta_key)
 )''');
-    await db.execute('''
-// Report table removed; keeping schema step empty.
-  owner_key TEXT NOT NULL,
-  report_key TEXT NOT NULL,
-  title TEXT NOT NULL DEFAULT '',
-  status TEXT NOT NULL DEFAULT 'ready',
-  body TEXT NULL,
-  payload_json TEXT NULL,
-  updated_at_utc INTEGER NOT NULL,
-  PRIMARY KEY(id, owner_key)
-)''');
-    await db.execute(
-      '// Report index removed'
-      '(owner_key, updated_at_utc DESC, id DESC)',
-    );
   }
 
   /// Additive migrations only. Each step assumes the schema of its
