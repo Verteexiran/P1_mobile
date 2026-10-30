@@ -48,10 +48,10 @@ analytics?, insights?, empty_reason?, numbers, contract_version,
 generated_at}`. Absolute dates or `last_N_days` (1-90, default 7);
 at most 12 metric keys. The profile sliver carries only a display name,
 an age band plus gender, and canonical height/weight — never
-credentials. Analytics ships per-metric summary facts, baselines, and
-readiness facts — never raw health rows. Every quotable value appears
-in `numbers` with a unique `key`, `unit`, window, and `origin`
-(`summary | trend | baseline | readiness | coverage | profile`).
+credentials. Analytics ships per-metric summary facts, trends, and baselines —
+never raw health rows. Every quotable value appears in `numbers` with a unique
+`key`, `unit`, window, and `origin`
+(`summary | trend | baseline | coverage | profile`).
 When there is nothing to publish, the context ships with
 `empty_reason` so the model can say so instead of inventing data.
 
@@ -105,4 +105,3 @@ additive context/analysis/chat). Endpoints: `backend/app/api/ai.py`
 (`/status`, `/context`, `/analysis`, `/messages`). Client reference:
 `docs/api/ai.md`. Mobile overview: `docs/api/mobile-contract.md`.
 Report: `docs/engineering/task-a9-report.md`.
-

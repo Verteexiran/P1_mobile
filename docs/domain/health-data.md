@@ -107,8 +107,7 @@ for `total` and `has_more`). No endpoint loads unlimited history into memory
   `GET /sync/changes` pull consume and expose exactly these rows, with no hidden
   background transfer. Analytics (A8) is equally explicit and read-only:
   `GET /analytics/trends` and `GET /analytics/summary` aggregate these rows
-  inside a bounded window, and `GET /analytics/readiness/latest` turns them
-  into a versioned snapshot — deterministically, with no LLM
+  inside a bounded window, deterministically, with no LLM
   (`docs/engineering/analytics.md`).
 - No unit conversion or normalization at ingestion: the stored `unit` is the
   submitted unit, verbatim (`bpm`, `mmHg`, `mg/dL`, `kg`, `%`, `C`). The

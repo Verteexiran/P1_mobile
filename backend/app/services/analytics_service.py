@@ -1,46 +1,29 @@
 """Analytics application service (Task A8): deterministic, versioned, explicit.
 
-Thin orchestration between the API and the pure engines: it resolves windows,
-loads exactly the rows a computation needs, calls ``analytics_math`` /
-``readiness``, and stores readiness snapshots. Every rule it applies is a
-documented A8 rule — nothing here branches on vendors, invents values, or
-calls a model. There is no LLM anywhere in this module or its dependencies.
+Thin orchestration between the API and the pure engine: it resolves windows
+and loads exactly the rows a computation needs. Every rule it applies is
+documented — nothing here branches on vendors, invents values, or calls a
+model. There is no LLM anywhere in this module or its dependencies.
 
 Boundaries that matter:
 
 - **Bounded work.** Every window is capped (``MAX_RANGE_DAYS``) and every load
   is capped (``MAX_METRIC_SAMPLES``); exceeding a cap is a ``422``, never a
   silent truncation of the numbers the user sees.
-- **Explicit insufficiency.** When history is too thin, the readiness result
-  carries ``score: null`` + ``insufficient_data`` + ``missing_components`` +
-  ``confidence: none``, and the endpoint still answers ``200``. ``404`` is
-  reserved for "this account has no records at all".
-- **Idempotent snapshots.** A snapshot's fingerprint is a hash of the
-  deterministic result; recomputing identical data reuses the stored row, so
-  calling the endpoint twice writes at most one row and returns the same one.
 - **Per-user isolation.** Every read is scoped to the caller's ``user_id``
   from the access token (ADR-0002); there is no client-supplied owner.
 """
 
 from __future__ import annotations
 
-import hashlib
-import json
-import logging
 from datetime import UTC, date, datetime, time, timedelta
 
-from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.errors import ApiException
-from app.models.derived import ReadinessResult
 from app.models.user import User
 from app.repositories.health_record_repository import HealthRecordRepository
-from app.repositories.readiness_result_repository import ReadinessResultRepository
 from app.schemas.analytics import (
-    InsightRead,
-    ReadinessResultRead,
-    ReadinessScoreRead,
     SummaryMetric,
     SummaryPeriod,
     SummaryResponse,
@@ -55,23 +38,12 @@ from app.services.analytics_math import (
     compute_baseline,
     coverage,
     mean,
-    normalize_metric_samples,
     prior_baseline_window,
     resolve_range,
     retain_window,
     round_value,
     trend_summary,
 )
-from app.services.readiness import (
-    COMPONENT_METRICS,
-    ReadinessInputs,
-    build_insights,
-    compute_readiness,
-    readiness_lookback_window,
-    readiness_summary,
-)
-
-logger = logging.getLogger(__name__)
 
 SUMMARY_WINDOW_BASIS = "calendar_days_with_records"
 TREND_BUCKET_BASIS = "buckets_with_data"
@@ -93,32 +65,12 @@ def _naive_utc(value: datetime) -> datetime:
     return value.astimezone(UTC).replace(tzinfo=None)
 
 
-def _day_bounds(start: date, end: date) -> tuple[datetime, datetime]:
-    """Half-open datetime bounds covering the inclusive calendar range."""
-    return (
-        datetime.combine(start, time.min),
-        datetime.combine(end + timedelta(days=1), time.min),
-    )
-
-
-def _fingerprint(snapshot: dict) -> str:
-    """Content hash of the deterministic part of a snapshot.
-
-    Canonical JSON (sorted keys, no whitespace) means the hash depends only on
-    the numbers and labels, never on dict insertion order — so identical input
-    data and algorithm version always yield the same fingerprint.
-    """
-    canonical = json.dumps(snapshot, sort_keys=True, separators=(",", ":"), default=str)
-    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
-
-
 class AnalyticsService:
-    """Range analytics, baselines, insights, and readiness snapshots."""
+    """Range analytics, baselines, and trends."""
 
     def __init__(self, db: Session) -> None:
         self.db = db
         self.records = HealthRecordRepository(db)
-        self.readiness = ReadinessResultRepository(db)
 
     # --- Authentication / authorization -------------------------------------
 
@@ -317,128 +269,3 @@ class AnalyticsService:
                 unit=canonical_unit(metric_type, series_samples or baseline_samples),
             ),
         )
-
-    # --- GET /analytics/readiness/latest ------------------------------------
-
-    def latest_readiness(self, *, user_id: int, today: date | None = None) -> ReadinessResultRead:
-        """Return the caller's readiness snapshot — computed, stored, reused.
-
-        Read-through by design (documented in ``docs/api/analytics.md``): the
-        result is computed deterministically, and a snapshot row is written only
-        when its fingerprint is new. Calling this twice with unchanged data
-        returns the same stored row (same id, same ``created_at``), which is why
-        no background job is needed and retries can never pile up rows.
-        ``404`` means "this account has no records at all", never "the score is
-        low" — insufficient history is an explicit ``200`` (``score: null``).
-        """
-        self._require_user(user_id)
-        if self.records.count_for_user(user_id) == 0:
-            raise ApiException(
-                404, "not_found", "No readiness result yet: no health records are stored."
-            )
-        anchor = today or utc_today()
-        inputs = self._readiness_inputs(user_id, anchor)
-        result = compute_readiness(inputs)
-        observations = build_insights(inputs, result)
-        snapshot = self._snapshot_payload(result, observations, anchor)
-        fingerprint = snapshot["fingerprint"]
-        stored = self.readiness.get_by_fingerprint(user_id, fingerprint)
-        if stored is None:
-            stored = self._store_snapshot(user_id, result, snapshot, fingerprint)
-        return _to_readiness_read(stored)
-
-    def _readiness_inputs(self, user_id: int, anchor: date) -> ReadinessInputs:
-        """Load and normalize exactly what the readiness engine may see."""
-        start, end = readiness_lookback_window(anchor)
-        rows = self._window_rows(user_id, *_day_bounds(start, end))
-        raw: dict[str, list[Sample]] = {}
-        days: set[date] = set()
-        for row in rows:
-            days.add(_naive_utc(row.measured_at).date())
-            if row.value_num is None:
-                continue
-            raw.setdefault(row.metric_type, []).append(
-                Sample(measured_at=row.measured_at, value=row.value_num, unit=row.unit)
-            )
-        samples: dict[str, list[Sample]] = {}
-        excluded: dict[str, list[str]] = {}
-        for metric in COMPONENT_METRICS.values():
-            normalized = normalize_metric_samples(raw.get(metric, []), metric)
-            samples[metric] = normalized.samples
-            if normalized.excluded_units:
-                excluded[metric] = normalized.excluded_units
-        return ReadinessInputs(
-            as_of=anchor,
-            samples=samples,
-            days_with_records=days,
-            excluded_units=excluded,
-        )
-
-    @staticmethod
-    def _snapshot_payload(
-        result: ReadinessScoreRead,
-        observations: list[InsightRead],
-        anchor: date,
-    ) -> dict:
-        """Build the stored snapshot (deterministic part + volatility metadata).
-
-        The fingerprint covers only the deterministic part, so the same data
-        and algorithm version always hash identically even though
-        ``generated_at`` differs between calls.
-        """
-        deterministic = {
-            "as_of": anchor.isoformat(),
-            "algorithm_version": result.algorithm.version,
-            "readiness": result.model_dump(mode="json"),
-            "observations": [item.model_dump(mode="json") for item in observations],
-        }
-        return {
-            **deterministic,
-            "generated_at": _utcnow().isoformat(),
-            "fingerprint": _fingerprint(deterministic),
-        }
-
-    def _store_snapshot(
-        self,
-        user_id: int,
-        result: ReadinessScoreRead,
-        snapshot: dict,
-        fingerprint: str,
-    ) -> ReadinessResult:
-        """Insert the snapshot row; a concurrent duplicate resolves to the row."""
-        try:
-            stored = self.readiness.create(
-                user_id=user_id,
-                score=result.score,
-                summary=readiness_summary(result),
-                payload=snapshot,
-                algorithm_version=result.algorithm.version,
-                fingerprint=fingerprint,
-            )
-            self.db.commit()
-            self.db.refresh(stored)
-            return stored
-        except IntegrityError:
-            # The unique (user_id, fingerprint) constraint won the race: the
-            # snapshot already exists, so return it instead of failing a read.
-            self.db.rollback()
-            existing = self.readiness.get_by_fingerprint(user_id, fingerprint)
-            if existing is None:  # pragma: no cover - only on an unrelated conflict
-                raise
-            return existing
-
-
-def _to_readiness_read(stored: ReadinessResult) -> ReadinessResultRead:
-    """Project a stored snapshot onto the frozen response plus A8 fields."""
-    payload = stored.payload or {}
-    readiness = payload.get("readiness")
-    observations = payload.get("observations") or []
-    return ReadinessResultRead(
-        id=stored.id,
-        score=stored.score,
-        summary=stored.summary,
-        payload=stored.payload,
-        created_at=stored.created_at,
-        readiness=ReadinessScoreRead.model_validate(readiness) if readiness else None,
-        observations=[InsightRead.model_validate(item) for item in observations],
-    )

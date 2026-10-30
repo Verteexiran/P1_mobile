@@ -402,7 +402,11 @@ def test_chat_schemas_preserve_the_frozen_a3_field_set():
 
     # An A3 body (no A9 fields at all) still validates.
     frozen = AIChatRequest.model_validate(
-        {"conversation_id": None, "message": "hi", "context": {"include": ["readiness"], "days": 7}}
+        {
+            "conversation_id": None,
+            "message": "hi",
+            "context": {"include": ["recent_records"], "days": 7},
+        }
     )
     assert frozen.intent == "chat"
     assert frozen.reply is None
@@ -597,7 +601,6 @@ def test_context_is_controlled_bounded_and_publishes_the_numbers(client, db):
             "summary",
             "trend",
             "baseline",
-            "readiness",
             "coverage",
             "profile",
         }
@@ -641,7 +644,6 @@ def test_context_reports_missing_data_instead_of_inventing_it(client):
     context = payload["context"]
     assert payload["numbers"] == []
     assert context["analytics"]["record_count"] == 0
-    assert context["analytics"]["readiness"] is None
     assert any("No health records" in note for note in context["notes"])
 
 
@@ -925,7 +927,7 @@ def test_chat_turn_is_stored_and_echoes_the_frozen_envelope(client, db):
         message="How did I sleep this week?",
         reply=_content("Sleep records are not part of this window, so I cannot say."),
         intent="health_question",
-        context={"include": ["readiness", "recent_records"], "days": 7},
+        context={"include": ["recent_records"], "days": 7},
         metrics=["sleep"],
         model=_model(),
     )
@@ -992,21 +994,21 @@ def test_chat_without_context_shares_nothing_and_forbids_numbers(client, db):
     assert numbered.status_code == 422  # nothing was shared, so nothing may be quoted
 
 
-def test_chat_honours_the_context_allow_list(client, db):
+def test_chat_shares_recent_records_only_when_requested(client, db):
     email = "ai-chat-allowlist@example.com"
     headers = _register(client, email)
     _store(db, email, _dataset())
 
-    readiness_only = _turn(
+    recent_records = _turn(
         client,
         headers,
-        message="How am I doing?",
-        reply=_content("Readiness context is shared for this turn."),
-        context={"include": ["readiness"], "days": 7},
+        message="What do my recent records show?",
+        reply=_content("Recent records are shared for this turn."),
+        context={"include": ["recent_records"], "days": 7},
+        metrics=["weight"],
     ).json()
-    assert readiness_only["context"] is not None
-    keys = {number["key"] for number in readiness_only["numbers"]}
-    assert not any(key.startswith("summary.") for key in keys)
+    assert recent_records["context"] is not None
+    assert recent_records["context"]["analytics"]["metrics"] == ["weight"]
 
 
 def test_chat_rejects_an_unknown_or_foreign_conversation(client):

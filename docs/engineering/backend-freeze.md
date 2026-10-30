@@ -3,16 +3,15 @@
 **Status:** frozen — 2026-10-04. Environment: Windows 11, VS Code terminal
 (PowerShell), Python 3.13 venv at `backend/.venv`.
 
-The FastAPI health backend is complete and frozen for the Android/iOS teams.
-Every operation in the v1 contract is implemented; from this point the
-backend is **read-only for contract purposes**: additive-only changes, each
-one a reviewed task (ADR-0004).
+The FastAPI health backend is frozen for the Android/iOS teams. Every operation
+in the current v1 contract is implemented; contract changes remain reviewed
+tasks (ADR-0004), with owner-approved feature retirements documented explicitly.
 
 ## 1. What is frozen
 
 | Artifact | Location | State |
 | -------- | -------- | ----- |
-| Mobile contract (authoritative) | `docs/api/mobile-contract.md` | 29 paths / 34 operations, all implemented |
+| Mobile contract (authoritative) | `docs/api/mobile-contract.md` | 26 paths / 30 operations, all implemented |
 | Machine-readable spec | `GET /openapi.json` (`/docs`) | generated at runtime; `501` nowhere |
 | Frozen path/method list | `backend/tests/test_openapi_a3.py` (`CONTRACT_PATHS`) | asserted by the suite |
 | Canonical examples | `backend/tests/contract_examples.py` (86 examples) | strict key-set equality tests |
@@ -46,15 +45,15 @@ one a reviewed task (ADR-0004).
 
 ## 4. Change policy after the freeze
 
-1. **No silent contract changes.** v1 is additive-only: new optional fields
-   and new enum values are allowed; renames/retypes/removals require `/api/v2`.
+1. **No silent contract changes.** v1 changes are additive by default; any
+   owner-approved removal must be documented and reflected in the contract.
 2. **Any code change runs the gate:** `pytest`, `ruff check .`,
    `ruff format --check .`, `alembic heads` (must stay single-head).
 3. **Contract changes** must update, in the same commit:
    `test_openapi_a3.py` `CONTRACT_PATHS`, `contract_examples.py`, this file's
    counts, and `docs/api/mobile-contract.md` — then be announced to both
    app teams.
-4. **Algorithm changes** (analytics, readiness, reports) are version bumps in
+4. **Algorithm changes** (analytics, reports) are version bumps in
    `analytics_config.py` / `report_service.py`, never silent
    re-interpretations of stored results.
 5. **Security-relevant changes** re-run the review in

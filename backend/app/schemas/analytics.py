@@ -1,4 +1,4 @@
-"""Analytics contract: readiness, trends, summary, baselines, and insights.
+"""Analytics contract: trends, summary, baselines, and insights.
 
 Task A8 adds the analytics engine behind these shapes. Nothing frozen in
 Task A3 changed: every A8 field is additive and optional, so an A3 client
@@ -21,15 +21,6 @@ from pydantic import BaseModel, Field
 
 Granularity = Literal["day", "week", "month"]
 TrendDirection = Literal["increasing", "decreasing", "stable", "insufficient_data"]
-ConfidenceLevel = Literal["none", "low", "medium", "high"]
-ReadinessComponentKey = Literal[
-    "sleep",
-    "resting_heart_rate",
-    "activity_balance",
-    "hrv",
-    "recovery",
-    "completeness",
-]
 InsightKind = Literal[
     "above_baseline",
     "below_baseline",
@@ -97,64 +88,6 @@ class BaselineRead(BaseModel):
     algorithm: AlgorithmRef
 
 
-class ReadinessComponentRead(BaseModel):
-    """One readiness input: its configured weight, score, and the evidence."""
-
-    key: ReadinessComponentKey
-    weight: float = Field(ge=0.0, le=1.0, description="Configured weight (sums to 1.0).")
-    score: float | None = Field(
-        default=None,
-        ge=0.0,
-        le=100.0,
-        description="Component score 0-100; null when unavailable (never guessed).",
-    )
-    contribution: float | None = Field(
-        default=None, description="Points this component contributed to the final score."
-    )
-    available: bool
-    reason: str | None = Field(
-        default=None, description="Why the component is unavailable; null when available."
-    )
-    evidence: dict[str, Any] = Field(
-        default_factory=dict,
-        description="The exact inputs used — open object, safe to display.",
-    )
-
-
-class ReadinessConfidenceRead(BaseModel):
-    """How much the score can be trusted (data volume + component availability)."""
-
-    level: ConfidenceLevel
-    score: float = Field(ge=0.0, le=1.0, description="Confidence index 0-1.")
-    days_covered: int = Field(ge=0, description="Distinct days with data in the window.")
-    sample_count: int = Field(ge=0, description="Input samples behind the components.")
-    basis: str = Field(description="Formula behind the confidence index.")
-
-
-class ReadinessScoreRead(BaseModel):
-    """Deterministic readiness result: score, components, confidence, coverage."""
-
-    score: float | None = Field(
-        default=None,
-        ge=0.0,
-        le=100.0,
-        description="Weighted 0-100 score; null when too little data exists.",
-    )
-    components: list[ReadinessComponentRead]
-    confidence: ReadinessConfidenceRead
-    missing_components: list[ReadinessComponentKey] = Field(
-        description="Keys that could not be computed, sorted; never silently dropped."
-    )
-    coverage: DataCoverage
-    weights: dict[str, float] = Field(
-        description="Effective configured weights — one place, no hidden constants."
-    )
-    insufficient_data: bool = Field(
-        description="True when the available weight is below the configured minimum."
-    )
-    algorithm: AlgorithmRef
-
-
 class InsightRead(BaseModel):
     """A deterministic observation. Descriptive only — never a diagnosis."""
 
@@ -167,24 +100,6 @@ class InsightRead(BaseModel):
         default_factory=dict, description="Numbers behind the observation (open object)."
     )
     algorithm: AlgorithmRef
-
-
-class ReadinessResultRead(BaseModel):
-    """Stored readiness snapshot (server computes; app only renders)."""
-
-    model_config = {"from_attributes": True}
-
-    id: int
-    score: float | None = Field(default=None, description="Readiness score, 0-100 scale.")
-    summary: str | None = None
-    payload: dict[str, Any] | None = None
-    created_at: datetime
-    readiness: ReadinessScoreRead | None = Field(
-        default=None, description="Typed readiness result; additive since Task A8."
-    )
-    observations: list[InsightRead] | None = Field(
-        default=None, description="Deterministic observations; additive since Task A8."
-    )
 
 
 class PeriodBounds(BaseModel):

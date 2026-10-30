@@ -42,15 +42,15 @@ Request (`AiMessageRequest`):
 {
   "conversation_id": null,
   "message": "How did I sleep this week?",
-  "context": {"include": ["readiness", "recent_records"], "days": 7}
+  "context": {"include": ["recent_records"], "days": 7}
 }
 ```
 
 - `conversation_id` — `null` starts a new conversation; the response returns
   the id to reuse. Passing an id you do not own → `404`.
 - `message` — 1–4000 chars.
-- `context` — optional. `include` items: `readiness`, `recent_records`
-  (max 4 entries); `days` 1–90, default 7. Omitting `context` shares nothing
+- `context` — optional. `include` item: `recent_records` (max 4 entries);
+  `days` 1–90, default 7. Omitting `context` shares nothing
   beyond the message text.
 
 Response 200 (`AiMessageResponse`):

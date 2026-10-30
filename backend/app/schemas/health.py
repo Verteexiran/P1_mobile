@@ -12,7 +12,7 @@ class HealthResponse(BaseModel):
 
 
 class ReadyResponse(BaseModel):
-    """Response model for the readiness endpoint."""
+    """Response model for the system health endpoint."""
 
     status: str
     database: str

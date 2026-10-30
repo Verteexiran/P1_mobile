@@ -1,15 +1,15 @@
-"""Analytics endpoints: readiness result, trends, summary data.
+"""Analytics endpoints: trends and summary data.
 
 Task A8 implements all three operations with a deterministic, versioned engine
 (``app/services/analytics_service.py`` — no LLM anywhere). The handlers stay
 thin: identity comes only from the access token (ADR-0002), queries are
 validated by the frozen shapes plus the additive A8 parameters, and the service
-owns the math, the bounds, and the snapshot persistence.
+owns the math and the bounds.
 
 Additive-only since Task A3: ``/analytics/trends`` gained ``granularity`` and
 the custom ``start``/``end`` range (``days`` still works exactly as before),
-and every response gained optional fields (``readiness``, ``observations``,
-``coverage``, ``trend``, ``baseline``, ``algorithm_version``).
+and every response gained optional fields (``coverage``, ``trend``,
+``baseline``, ``algorithm_version``).
 """
 
 from datetime import date, datetime
@@ -21,11 +21,7 @@ from sqlalchemy.orm import Session as DbSession
 from app.api.deps import require_user
 from app.core.errors import ApiError
 from app.db.session import get_db
-from app.schemas.analytics import (
-    ReadinessResultRead,
-    SummaryResponse,
-    TrendsResponse,
-)
+from app.schemas.analytics import SummaryResponse, TrendsResponse
 from app.services.analytics_service import AnalyticsService
 
 router = APIRouter(prefix="/analytics", tags=["analytics"])
@@ -33,32 +29,11 @@ router = APIRouter(prefix="/analytics", tags=["analytics"])
 DbDep = Annotated[DbSession, Depends(get_db)]
 UserDep = Annotated[int, Depends(require_user)]
 
-NOT_FOUND = {404: {"model": ApiError, "description": "No readiness result exists yet."}}
-
 # This router is complete: no 501 remains, only auth/validation/not-found.
 ANALYTICS_RESPONSES: dict[int, dict[str, object]] = {
     401: {"model": ApiError, "description": "Missing or invalid credentials."},
     422: {"model": ApiError, "description": "Request validation failed."},
 }
-
-
-@router.get(
-    "/readiness/latest",
-    response_model=ReadinessResultRead,
-    summary="Get my latest readiness result",
-    description=(
-        "Deterministic, versioned readiness snapshot (0-100) computed from the "
-        "records stored for this account. Read-through and idempotent: "
-        "identical data plus the same algorithm version reuses the stored "
-        "snapshot instead of writing another. `score` is null when too little "
-        "history exists — `readiness.insufficient_data`, "
-        "`readiness.missing_components`, and `readiness.confidence` say exactly "
-        "what is missing; 404 means no records are stored at all."
-    ),
-    responses=NOT_FOUND,
-)
-def latest_readiness(current_user: UserDep, db: DbDep) -> ReadinessResultRead:
-    return AnalyticsService(db).latest_readiness(user_id=current_user)
 
 
 @router.get(

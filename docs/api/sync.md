@@ -16,12 +16,12 @@ storage failures, distinct from validation rejections). Errors are now only
 | Data                          | Stays local (device) | Sent to backend | Why it is sent | What the backend stores |
 | ----------------------------- | -------------------- | --------------- | -------------- | ----------------------- |
 | Complete raw measurement history | yes (source of truth) | never in bulk   | privacy + storage; server must not be a full mirror | nothing |
-| Selected records (user-chosen backup / features) | copy kept locally | `POST /sync/upload` (explicit batch) | cross-device access, readiness/AI/report computation | `health_records` rows for that user |
+| Selected records (user-chosen backup / features) | copy kept locally | `POST /sync/upload` (explicit batch) | cross-device access, AI/report computation | `health_records` rows for that user |
 | Per-source upload watermark   | yes (displayed via status) | reported as `next_cursor` | server tracks its own watermark | `sync_states.cursor` |
 | Download cursor (what changed) | yes — stored client-side | echo as `since` | resumes the incremental pull across sessions | nothing (stateless query) |
 | Batch bookkeeping             | acknowledgment copy   | —               | idempotent retries | `sync_batches` (result per `client_id`) |
 | Account, profile, devices     | session copy         | auth/profile/device endpoints | identity and device registry | `users`, `user_profiles`, `devices` |
-| Derived results (readiness, reports, AI chat) | cache optional      | read-only via analytics/reports/ai endpoints | expensive to compute on device | `readiness_results`, `reports`, `conversations` |
+| Derived results (retained snapshots, reports, AI chat) | cache optional      | read-only via analytics/reports/ai endpoints | expensive to compute on device | `readiness_results`, `reports`, `conversations` |
 
 Rules for the apps:
 

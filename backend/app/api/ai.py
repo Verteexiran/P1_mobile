@@ -82,7 +82,7 @@ def ai_status(current_user: UserDep, db: DbDep) -> AiStatusResponse:
     summary="Get the controlled AI context",
     description=(
         "The health data a model may see: an explicit date range, the requested "
-        "metric keys, analytics facts (summary/trend/baseline/readiness/coverage), "
+        "metric keys, analytics facts (summary/trend/baseline/coverage), "
         "an optional profile sliver, and `numbers` — the complete allow-list of "
         "values a reply may quote. No raw records and no way to ask for more."
     ),

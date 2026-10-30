@@ -85,9 +85,8 @@ See `backend/app/schemas/health_record.py` (`MANUAL_METRICS`).
 3. Keep `insights`, `readiness_results`, `conversations`,
    `chat_messages`, `reports` as storage-only tables. Rationale: Task A2
    forbids analytics/chat/report logic; persistence shape is fixed now.
-   (Task A8 gave `readiness_results` real behavior — see 10 below — while
-   `insights`, `conversations`, `chat_messages`, and `reports` remain
-   storage-only.)
+   `readiness_results` remains storage-only; `insights`, `conversations`,
+   `chat_messages`, and `reports` are also storage-only here.
 4. SQLite `PRAGMA foreign_keys=ON` per connection (Alembic `env.py` hook
    plus test fixture). Rationale: SQLite does not enforce FKs by
    default; cascades in tests would silently not run otherwise.
@@ -111,8 +110,7 @@ See `backend/app/schemas/health_record.py` (`MANUAL_METRICS`).
    unique per user, so retries converge to at most one row per measurement.
    No background jobs, and no cursors beyond the two documented axes
    (`docs/engineering/synchronization.md`).
-10. Analytics is deterministic, versioned, and LLM-free (A8):
-    `readiness_results` gains `algorithm_version` and `fingerprint` with a
-    unique `(user_id, fingerprint)` index, so recomputing identical data
-    reuses the stored snapshot instead of writing another one
-    (`docs/engineering/analytics.md`).
+10. Analytics is deterministic, versioned, and LLM-free (A8): trends and
+    summaries are computed on demand. The `readiness_results` model and table
+    remain in place for stored data, but the current API does not write or
+    expose those snapshots (`docs/engineering/analytics.md`).

@@ -1,15 +1,13 @@
 """Task A8: the three analytics endpoints over the frozen A3 contract.
 
-The service and the pure engines are covered by ``test_analytics_math_a8`` and
-``test_readiness_a8``. This file proves the HTTP layer on top of them:
+The service and the pure engine are covered by ``test_analytics_math_a8``.
+This file proves the HTTP layer on top of it:
 
 - the authentication and ownership boundary (identity from the token only,
   ADR-0002) and per-user isolation of every window;
 - exact aggregates on a fixed dataset, including the inclusive/exclusive window
   edges, duplicates, text-only rows, and empty windows;
 - daily/weekly/monthly/custom ranges and their 422 boundary;
-- readiness snapshots: explicit insufficiency, determinism, and idempotent
-  reuse of the stored row instead of a new one per call.
 """
 
 from datetime import date, datetime, timedelta
@@ -19,20 +17,17 @@ import pytest
 from sqlalchemy import select
 
 from app.core.security import create_access_token
-from app.models.derived import ReadinessResult
 from app.models.health import HealthRecord
 from app.models.user import User
 from app.services import analytics_config as cfg
 from app.services.analytics_service import utc_today
 
-READINESS_URL = "/api/v1/analytics/readiness/latest"
 TRENDS_URL = "/api/v1/analytics/trends"
 SUMMARY_URL = "/api/v1/analytics/summary"
 
 # Every analytics call needs its required query parameters, so the authentication
 # tests can reach the dependency instead of failing validation first.
 REQUIRED_PARAMS = {
-    READINESS_URL: {},
     TRENDS_URL: {"metric_type": "weight"},
     SUMMARY_URL: {"start": "2026-10-01T00:00:00Z", "end": "2026-10-02T00:00:00Z"},
 }
@@ -79,104 +74,21 @@ def _at(day, hour=8, minute=0):
     return datetime(year, month, day_number, hour, minute)
 
 
-def _snapshots(db, user_id) -> list:
-    """All stored readiness snapshot rows for the user, oldest first."""
-    return list(
-        db.scalars(
-            select(ReadinessResult)
-            .where(ReadinessResult.user_id == user_id)
-            .order_by(ReadinessResult.id)
-        ).all()
-    )
-
-
-def _readiness_dataset():
-    """A complete, today-anchored dataset: every component gets real history.
-
-    Baseline window = ``[today-36, today-7]``, recent = ``[today-6, today]``.
-    """
-    today = utc_today()
-    rows = []
-    for offset in range(6):  # prior baseline: 6 samples per metric
-        day = (today - timedelta(days=36 - offset)).isoformat()
-        rows += [
-            {
-                "metric_type": cfg.METRIC_SLEEP,
-                "value_num": 7.0,
-                "unit": "h",
-                "measured_at": _at(day),
-            },
-            {
-                "metric_type": cfg.METRIC_RESTING_HEART_RATE,
-                "value_num": 60.0,
-                "unit": "bpm",
-                "measured_at": _at(day, 9),
-            },
-            {
-                "metric_type": cfg.METRIC_STEPS,
-                "value_num": 8000.0,
-                "unit": "count",
-                "measured_at": _at(day, 18),
-            },
-            {
-                "metric_type": cfg.METRIC_HRV,
-                "value_num": 50.0,
-                "unit": "ms",
-                "measured_at": _at(day, 7),
-            },
-        ]
-    for offset in range(7):  # recent window: 7 days of data
-        day = (today - timedelta(days=6 - offset)).isoformat()
-        rows += [
-            {
-                "metric_type": cfg.METRIC_SLEEP,
-                "value_num": 7.0,
-                "unit": "h",
-                "measured_at": _at(day),
-            },
-            {
-                "metric_type": cfg.METRIC_RESTING_HEART_RATE,
-                "value_num": 60.0,
-                "unit": "bpm",
-                "measured_at": _at(day, 9),
-            },
-            {
-                "metric_type": cfg.METRIC_STEPS,
-                "value_num": 8000.0,
-                "unit": "count",
-                "measured_at": _at(day, 18),
-            },
-            {
-                "metric_type": cfg.METRIC_HRV,
-                "value_num": 50.0,
-                "unit": "ms",
-                "measured_at": _at(day, 7),
-            },
-            {
-                "metric_type": cfg.METRIC_RECOVERY,
-                "value_num": 4.0,
-                "unit": None,
-                "measured_at": _at(day, 21),
-            },
-        ]
-    return rows
-
-
 # --- Authentication boundary -------------------------------------------------
 
 
-@pytest.mark.parametrize("url", [READINESS_URL, TRENDS_URL, SUMMARY_URL])
+@pytest.mark.parametrize("url", [TRENDS_URL, SUMMARY_URL])
 def test_analytics_endpoints_require_a_token(client, url):
     assert client.get(url, params=REQUIRED_PARAMS[url]).status_code == 401
 
 
-@pytest.mark.parametrize("url", [READINESS_URL, TRENDS_URL, SUMMARY_URL])
+@pytest.mark.parametrize("url", [TRENDS_URL, SUMMARY_URL])
 def test_forged_token_is_rejected(client, url):
     headers = {"Authorization": "Bearer not.a.token"}
     assert client.get(url, params=REQUIRED_PARAMS[url], headers=headers).status_code == 401
 
 
-@pytest.mark.parametrize("url", [READINESS_URL, TRENDS_URL, SUMMARY_URL])
+@pytest.mark.parametrize("url", [TRENDS_URL, SUMMARY_URL])
 def test_token_for_a_deleted_account_is_unauthorized(client, url):
     headers = {"Authorization": f"Bearer {create_access_token(999_999, 1)}"}
     assert client.get(url, params=REQUIRED_PARAMS[url], headers=headers).status_code == 401
@@ -653,162 +565,6 @@ def test_summary_refuses_to_compute_on_more_records_than_the_cap(client, db):
     assert response.json()["error"]["code"] == "validation_error"
 
 
-# --- GET /analytics/readiness/latest -----------------------------------------
-
-
-def test_readiness_is_404_only_when_the_account_stored_no_records(client):
-    headers = _register(client, "readiness-empty@example.com")
-    response = client.get(READINESS_URL, headers=headers)
-    assert response.status_code == 404
-    assert response.json()["error"]["code"] == "not_found"
-
-
-def test_readiness_with_thin_history_withholds_the_score_instead_of_guessing(client, db):
-    email = "readiness-thin@example.com"
-    headers = _register(client, email)
-    today = utc_today().isoformat()
-    _store(
-        db,
-        email,
-        [
-            {
-                "metric_type": cfg.METRIC_SLEEP,
-                "value_num": 7.0,
-                "unit": "h",
-                "measured_at": _at(today),
-            },
-            {
-                "metric_type": cfg.METRIC_RESTING_HEART_RATE,
-                "value_num": 60.0,
-                "unit": "bpm",
-                "measured_at": _at(today, 7),
-            },
-        ],
-    )
-
-    response = client.get(READINESS_URL, headers=headers)
-    assert response.status_code == 200, response.text  # thin history is not an error
-    payload = response.json()
-
-    assert payload["score"] is None
-    readiness = payload["readiness"]
-    assert readiness["insufficient_data"] is True
-    assert readiness["missing_components"] == [
-        "activity_balance",
-        "hrv",
-        "recovery",
-        "resting_heart_rate",
-    ]
-    assert readiness["confidence"]["level"] == "none"
-    assert readiness["coverage"]["observed"] == 1
-    assert payload["observations"][0]["kind"] == "missing_data"
-    assert payload["summary"].startswith("Not enough data")
-
-
-def test_readiness_publishes_a_versioned_deterministic_result(client, db):
-    email = "readiness-full@example.com"
-    headers = _register(client, email)
-    _store(db, email, _readiness_dataset())
-
-    response = client.get(READINESS_URL, headers=headers)
-    assert response.status_code == 200, response.text
-    payload = response.json()
-
-    readiness = payload["readiness"]
-    assert payload["score"] == readiness["score"]
-    assert readiness["algorithm"] == {
-        "name": cfg.READINESS_ALGORITHM,
-        "version": cfg.READINESS_VERSION,
-    }
-    assert readiness["insufficient_data"] is False
-    assert readiness["missing_components"] == []
-    assert readiness["weights"] == cfg.READINESS_WEIGHTS
-    assert [component["key"] for component in readiness["components"]] == list(
-        cfg.READINESS_WEIGHTS
-    )
-    assert readiness["coverage"]["expected"] == cfg.READINESS_WINDOW_DAYS
-    assert readiness["confidence"]["level"] in {"medium", "high"}
-    assert all(
-        observation["algorithm"]["version"] == cfg.INSIGHT_VERSION
-        for observation in payload["observations"]
-    )
-
-
-def test_readiness_is_idempotent_for_unchanged_data(client, db):
-    email = "readiness-idempotent@example.com"
-    headers = _register(client, email)
-    _store(db, email, _readiness_dataset())
-    user_id = _user_id(db, email)
-
-    first = client.get(READINESS_URL, headers=headers).json()
-    second = client.get(READINESS_URL, headers=headers).json()
-
-    assert first["id"] == second["id"]  # the same stored row is reused ...
-    assert first["created_at"] == second["created_at"]
-    assert first["readiness"] == second["readiness"]
-    assert len(_snapshots(db, user_id)) == 1  # ... and nothing new was written
-
-
-def test_new_records_produce_a_new_snapshot_and_keep_the_old_one(client, db):
-    email = "readiness-newdata@example.com"
-    headers = _register(client, email)
-    today = utc_today()
-    _store(db, email, _readiness_dataset())
-    user_id = _user_id(db, email)
-
-    first = client.get(READINESS_URL, headers=headers).json()
-    _store(
-        db,
-        email,
-        [
-            {
-                "metric_type": cfg.METRIC_SLEEP,
-                "value_num": 5.0,
-                "unit": "h",
-                "measured_at": _at(today.isoformat(), 23),
-            }
-        ],
-    )
-    second = client.get(READINESS_URL, headers=headers).json()
-
-    assert second["id"] != first["id"]
-    assert second["readiness"] != first["readiness"]
-    rows = _snapshots(db, user_id)
-    assert [row.id for row in rows] == [first["id"], second["id"]]
-    assert len({row.fingerprint for row in rows}) == 2  # each row has its own hash
-
-
-def test_stored_snapshot_records_the_algorithm_version_and_fingerprint(client, db):
-    email = "readiness-payload@example.com"
-    headers = _register(client, email)
-    _store(db, email, _readiness_dataset())
-    user_id = _user_id(db, email)
-
-    payload = client.get(READINESS_URL, headers=headers).json()
-    row = _snapshots(db, user_id)[0]
-
-    assert row.algorithm_version == cfg.READINESS_VERSION
-    assert len(row.fingerprint) == 64  # sha256 of the deterministic result
-    assert payload["payload"]["fingerprint"] == row.fingerprint
-    assert payload["payload"]["algorithm_version"] == cfg.READINESS_VERSION
-    assert payload["payload"]["as_of"] == utc_today().isoformat()
-    assert payload["payload"]["readiness"]["score"] == payload["score"]
-    assert payload["payload"]["generated_at"]  # metadata only, excluded from the hash
-
-
-def test_readiness_is_scoped_to_the_calling_user(client, db):
-    owner = _register(client, "readiness-owner@example.com")
-    other = _register(client, "readiness-other@example.com")
-    _store(db, "readiness-owner@example.com", _readiness_dataset())
-
-    owned = client.get(READINESS_URL, headers=owner)
-    foreign = client.get(READINESS_URL, headers=other)
-
-    assert owned.status_code == 200
-    assert foreign.status_code == 404  # the other account stored no records at all
-    assert len(_snapshots(db, _user_id(db, "readiness-owner@example.com"))) == 1
-
-
 # --- Determinism and the no-LLM boundary -------------------------------------
 
 
@@ -822,10 +578,9 @@ def test_the_analytics_modules_do_not_call_any_model_or_network_client():
     import inspect
 
     from app.services import analytics_config, analytics_math, analytics_service
-    from app.services import readiness as readiness_module
 
     forbidden = {"openai", "anthropic", "httpx", "requests", "aiohttp", "urllib3", "litellm"}
-    for module in (analytics_config, analytics_math, analytics_service, readiness_module):
+    for module in (analytics_config, analytics_math, analytics_service):
         imported: set[str] = set()
         for node in ast.walk(ast.parse(inspect.getsource(module))):
             if isinstance(node, ast.Import):

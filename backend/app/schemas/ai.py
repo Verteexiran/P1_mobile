@@ -24,7 +24,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
-from app.schemas.analytics import ConfidenceLevel, TrendDirection
+from app.schemas.analytics import TrendDirection
 
 AiCapability = Literal["chat", "insight"]
 
@@ -34,7 +34,7 @@ AIModelRuntime = Literal["on_device", "remote", "unknown"]
 
 # Which A8 analytics object produced a number. Lets a client (and the validator)
 # tell an official calculated value from a derived or profile fact.
-AINumberOrigin = Literal["summary", "trend", "baseline", "readiness", "coverage", "profile"]
+AINumberOrigin = Literal["summary", "trend", "baseline", "coverage", "profile"]
 
 # The four server-defined analysis operations.
 AIAnalysisOperation = Literal[
@@ -132,7 +132,7 @@ class AiStatusResponse(BaseModel):
 class AiContext(BaseModel):
     """Optional server-side context attached to an AI request."""
 
-    include: list[Literal["readiness", "recent_records"]] = Field(
+    include: list[Literal["recent_records"]] = Field(
         default_factory=list,
         max_length=4,
         description="Server-side data explicitly shared with the model.",
@@ -200,27 +200,6 @@ class AIBaselineFact(BaseModel):
     unit: str | None = None
 
 
-class AIReadinessComponentFact(BaseModel):
-    """One readiness component: its score, or why it has none."""
-
-    key: str
-    score: float | None = None
-    available: bool
-    reason: str | None = None
-
-
-class AIReadinessFact(BaseModel):
-    """Compact readiness result; `score` is null when it was withheld."""
-
-    as_of: date
-    score: float | None = None
-    confidence_level: ConfidenceLevel
-    confidence_score: float = Field(ge=0.0, le=1.0)
-    insufficient_data: bool
-    missing_components: list[str] = Field(default_factory=list)
-    components: list[AIReadinessComponentFact] = Field(default_factory=list)
-
-
 class AICoverageFact(BaseModel):
     """How much of the requested window actually carried data."""
 
@@ -254,7 +233,6 @@ class AIAnalyticsContext(BaseModel):
     summary: list[AINumber] = Field(default_factory=list)
     trends: list[AITrendFact] = Field(default_factory=list)
     baselines: list[AIBaselineFact] = Field(default_factory=list)
-    readiness: AIReadinessFact | None = None
     coverage: AICoverageFact | None = None
     truncated: bool = Field(
         default=False, description="True when requested metrics exceeded the context budget."
@@ -307,7 +285,7 @@ class AIContextRequest(BaseModel):
     metrics: list[str] = Field(
         default_factory=list,
         max_length=32,
-        description="Metric keys to include; empty means the default readiness metrics.",
+        description="Metric keys to include; empty means the configured default metrics.",
     )
     days: int = Field(default=7, ge=1, le=90, description="Used when `range` is omitted.")
     include_profile: bool = Field(default=True, description="Attach the profile sliver.")

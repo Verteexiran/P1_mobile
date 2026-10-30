@@ -1,4 +1,4 @@
-"""Foundation tests for health and readiness endpoints."""
+"""Foundation tests for system health endpoints."""
 
 from fastapi.testclient import TestClient
 

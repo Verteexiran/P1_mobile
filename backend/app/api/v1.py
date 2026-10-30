@@ -37,13 +37,13 @@ AUTH_PROTECTED_RESPONSES: dict[int, dict[str, object]] = {
 }
 
 TAGS_METADATA = [
-    {"name": "system", "description": "Liveness and readiness probes."},
+    {"name": "system", "description": "System health probes."},
     {"name": "auth", "description": "Signup, verification, login, logout, refresh, password."},
     {"name": "profile", "description": "Read and update the authenticated user's profile."},
     {"name": "health", "description": "Canonical health record retrieval, creation, filtering."},
     {"name": "devices", "description": "Device registration, status, and health sources."},
     {"name": "sync", "description": "Sync status, explicit upload, incremental download."},
-    {"name": "analytics", "description": "Readiness results, trends, and summary data."},
+    {"name": "analytics", "description": "Trends and summary data."},
     {"name": "ai", "description": "AI capability status and message contracts."},
 ]
 

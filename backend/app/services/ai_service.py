@@ -47,8 +47,6 @@ from app.schemas.ai import (
     AiMessage,
     AINumber,
     AIProfileContext,
-    AIReadinessComponentFact,
-    AIReadinessFact,
     AiStatusResponse,
     AITrendFact,
     HealthContext,
@@ -135,7 +133,7 @@ def _empty_reason(context: HealthContext) -> str | None:
     """Why a context carried no data — explicit rather than an empty object."""
     if context.numbers:
         return None
-    if context.analytics.record_count == 0 and context.analytics.readiness is None:
+    if context.analytics.record_count == 0:
         return (
             f"No health records in {context.range.start.isoformat()}.."
             f"{context.range.end.isoformat()}."
@@ -219,8 +217,8 @@ class AiService:
     ) -> AIContextResponse:
         """Build the controlled context and its numerical truth for one call.
 
-        ``include`` mirrors the frozen A3 allow-list (`readiness`,
-        `recent_records`). An empty tuple means "share nothing": the context comes
+        ``include`` mirrors the frozen A3 allow-list (`recent_records`). An empty
+        tuple means "share nothing": the context comes
         back with no health data and an empty number list, so a reply cannot state
         a number the server never published (ADR-0003).
         """
@@ -230,7 +228,7 @@ class AiService:
         resolved = window or _days_range(anchor, days, operation)
         contract.validate_range(resolved)
         wanted, dropped = contract.select_metrics(metrics or [])
-        allowed = ("readiness", "recent_records") if include is None else tuple(include)
+        allowed = ("recent_records",) if include is None else tuple(include)
 
         numbers: list[AINumber] = []
         notes: list[str] = []
@@ -239,14 +237,6 @@ class AiService:
             analytics_context, numbers, notes = _records_context(
                 self, user_id, resolved, wanted, dropped, numbers, notes, today=anchor
             )
-        if "readiness" in allowed:
-            readiness, readiness_numbers, readiness_notes = _readiness_context(
-                self, user_id, anchor, today=anchor
-            )
-            analytics_context.readiness = readiness
-            numbers.extend(readiness_numbers)
-            notes.extend(readiness_notes)
-
         profile_context: AIProfileContext | None = None
         if include_profile:
             profile_context, profile_numbers = _profile_context(self, user_id)
@@ -668,93 +658,3 @@ def _metric_facts(
             )
         )
     return trend_fact, baseline_fact, numbers
-
-
-def _readiness_context(
-    self,
-    user_id: int,
-    as_of: date,
-    *,
-    today: date,
-) -> tuple[AIReadinessFact | None, list[AINumber], list[str]]:
-    """A8 readiness as compact facts, plus the numbers it may be quoted with.
-
-    A withheld score (``insufficient_data``) is passed through as ``None``
-    together with the missing components: the context must not hide that the
-    number is unavailable, and must never fill it in.
-    """
-    window = AIContextRange(start=as_of, end=as_of)
-    try:
-        result = self.analytics.latest_readiness(user_id=user_id, today=today)
-    except ApiException as exc:
-        if exc.status_code == 404:
-            return None, [], ["No readiness snapshot: this account has no health records."]
-        raise
-    readiness = result.readiness
-    if readiness is None:  # pragma: no cover - A8 always fills this now
-        return None, [], ["Readiness could not be computed for this range."]
-    fact = AIReadinessFact(
-        as_of=as_of,
-        score=readiness.score,
-        confidence_level=readiness.confidence.level,
-        confidence_score=readiness.confidence.score,
-        insufficient_data=readiness.insufficient_data,
-        missing_components=list(readiness.missing_components),
-        components=[
-            AIReadinessComponentFact(
-                key=component.key,
-                score=component.score,
-                available=component.available,
-                reason=component.reason,
-            )
-            for component in readiness.components
-        ],
-    )
-    numbers: list[AINumber] = []
-    if readiness.score is not None:
-        numbers.append(
-            _number(
-                key="readiness.score",
-                label="Readiness score",
-                value=readiness.score,
-                unit="points",
-                window=window,
-                origin="readiness",
-            )
-        )
-    for key, label, value in (
-        ("readiness.confidence", "Readiness confidence", readiness.confidence.score),
-        ("readiness.coverage.ratio", "Share of days with data", readiness.coverage.ratio),
-    ):
-        numbers.append(
-            _number(
-                key=key,
-                label=label,
-                value=value,
-                unit="ratio",
-                window=window,
-                origin="coverage",
-            )
-        )
-    for component in readiness.components:
-        if component.score is None:
-            continue
-        numbers.append(
-            _number(
-                key=f"readiness.component.{component.key}",
-                label=f"{component.key} component score",
-                metric_type=component.key,
-                value=component.score,
-                unit="points",
-                window=window,
-                origin="readiness",
-            )
-        )
-    notes: list[str] = []
-    if readiness.insufficient_data:
-        missing = ", ".join(readiness.missing_components) or "all components"
-        notes.append(
-            "Readiness has no score yet: the available component weight is too low "
-            f"(missing: {missing})."
-        )
-    return fact, numbers, notes

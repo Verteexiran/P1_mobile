@@ -8,7 +8,6 @@ function of its arguments, and this is where that is proven.
 Fixed calendar anchors used throughout (UTC):
 
 - ``TODAY`` = Sat 2026-10-10
-- readiness window (14d)      = 2026-09-27 .. 2026-10-10
 - recent window (7d)          = 2026-10-04 .. 2026-10-10
 - prior baseline window (30d) = 2026-09-04 .. 2026-10-03
 """

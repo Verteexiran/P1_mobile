@@ -103,7 +103,7 @@ DEFAULT_CONTEXT_METRICS: tuple[str, ...] = (
     cfg.METRIC_HRV,
     cfg.METRIC_RECOVERY,
 )
-"""Metrics a request gets when it names none (the readiness set)."""
+"""Metrics a request gets when it names none."""
 
 
 def _fail(message: str, *, field: str | None = None, error_type: str = "invalid") -> ApiException:

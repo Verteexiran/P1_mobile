@@ -25,7 +25,7 @@ class Insight(Base, TimestampMixin):
 
 
 class ReadinessResult(Base, TimestampMixin):
-    """Stored readiness score snapshot (Task A8 computes and stores these).
+    """Persisted readiness snapshot schema retained for existing rows.
 
     ``fingerprint`` is a content hash of the deterministic result: two calls
     with identical inputs and algorithm version produce the same fingerprint,

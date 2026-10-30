@@ -37,8 +37,6 @@ from app.schemas.ai import (
     AIModelMetadata,
     AINumber,
     AIProfileContext,
-    AIReadinessComponentFact,
-    AIReadinessFact,
     AiStatusResponse,
     AITrendFact,
     HealthContext,
@@ -49,10 +47,6 @@ from app.schemas.analytics import (
     DataCoverage,
     InsightRead,
     PeriodBounds,
-    ReadinessComponentRead,
-    ReadinessConfidenceRead,
-    ReadinessResultRead,
-    ReadinessScoreRead,
     SummaryMetric,
     SummaryPeriod,
     SummaryResponse,
@@ -113,7 +107,6 @@ DAY = "2026-10-03"
 # the examples, exactly like RECORD is reused for the record examples.
 TREND_ALGORITHM = {"name": "trend.ols_slope", "version": "1.0.0"}
 BASELINE_ALGORITHM = {"name": "baseline.prior_window", "version": "1.0.0"}
-READINESS_ALGORITHM = {"name": "readiness.weighted_components", "version": "1.0.0"}
 INSIGHT_ALGORITHM = {"name": "insight.rule_set", "version": "1.0.0"}
 
 COVERAGE: dict[str, Any] = {
@@ -144,42 +137,6 @@ BASELINE: dict[str, Any] = {
     "sufficient": True,
     "reason": None,
     "algorithm": BASELINE_ALGORITHM,
-}
-
-COMPONENT: dict[str, Any] = {
-    "key": "sleep",
-    "weight": 0.3,
-    "score": 85.0,
-    "contribution": 25.5,
-    "available": True,
-    "reason": None,
-    "evidence": {"days_with_sleep": 7, "avg_sleep_hours": 7.4},
-}
-
-CONFIDENCE: dict[str, Any] = {
-    "level": "medium",
-    "score": 0.62,
-    "days_covered": 7,
-    "sample_count": 42,
-    "basis": "days_and_components",
-}
-
-READINESS: dict[str, Any] = {
-    "score": 85.0,
-    "components": [COMPONENT],
-    "confidence": CONFIDENCE,
-    "missing_components": ["hrv"],
-    "coverage": COVERAGE,
-    "weights": {
-        "sleep": 0.3,
-        "resting_heart_rate": 0.25,
-        "activity_balance": 0.2,
-        "hrv": 0.1,
-        "recovery": 0.1,
-        "completeness": 0.05,
-    },
-    "insufficient_data": False,
-    "algorithm": READINESS_ALGORITHM,
 }
 
 INSIGHT: dict[str, Any] = {
@@ -241,23 +198,6 @@ AI_BASELINE: dict[str, Any] = {
     "unit": "kg",
 }
 
-AI_READINESS_COMPONENT: dict[str, Any] = {
-    "key": "sleep",
-    "score": 75.0,
-    "available": True,
-    "reason": None,
-}
-
-AI_READINESS: dict[str, Any] = {
-    "as_of": "2026-10-03",
-    "score": 78.9,
-    "confidence_level": "medium",
-    "confidence_score": 0.64,
-    "insufficient_data": False,
-    "missing_components": ["hrv"],
-    "components": [AI_READINESS_COMPONENT],
-}
-
 AI_COVERAGE: dict[str, Any] = {
     "basis": "calendar_days_with_records",
     "expected": 7,
@@ -281,7 +221,6 @@ AI_ANALYTICS: dict[str, Any] = {
     "summary": [AI_NUMBER],
     "trends": [AI_TREND],
     "baselines": [AI_BASELINE],
-    "readiness": AI_READINESS,
     "coverage": AI_COVERAGE,
     "truncated": False,
     "dropped_metrics": [],
@@ -737,23 +676,8 @@ EXAMPLES.update(
         "DataCoverage": (DataCoverage, COVERAGE),
         "TrendSummary": (TrendSummary, TREND),
         "BaselineRead": (BaselineRead, BASELINE),
-        "ReadinessComponentRead": (ReadinessComponentRead, COMPONENT),
-        "ReadinessConfidenceRead": (ReadinessConfidenceRead, CONFIDENCE),
-        "ReadinessScoreRead": (ReadinessScoreRead, READINESS),
         "InsightRead": (InsightRead, INSIGHT),
         # --- A3 analytics responses, now carrying the additive A8 fields -----
-        "ReadinessResultRead": (
-            ReadinessResultRead,
-            {
-                "id": 5,
-                "score": 82.5,
-                "summary": "Well rested.",
-                "payload": {"sleep_hours": 7.5},
-                "created_at": STAMP,
-                "readiness": READINESS,
-                "observations": [INSIGHT],
-            },
-        ),
         "PeriodBounds": (PeriodBounds, {"start": DAY, "end": DAY}),
         "TrendPoint": (
             TrendPoint,
@@ -870,14 +794,14 @@ EXAMPLES.update(
         ),
         "AiContext": (
             AiContext,
-            {"include": ["readiness", "recent_records"], "days": 7},
+            {"include": ["recent_records"], "days": 7},
         ),
         "AiMessageRequest": (
             AiMessageRequest,
             {
                 "conversation_id": None,
                 "message": "How did I sleep this week?",
-                "context": {"include": ["readiness"], "days": 7},
+                "context": {"include": ["recent_records"], "days": 7},
             },
         ),
         "AiMessage": (
@@ -915,8 +839,6 @@ EXAMPLES.update(
         "AINumber": (AINumber, AI_NUMBER),
         "AITrendFact": (AITrendFact, AI_TREND),
         "AIBaselineFact": (AIBaselineFact, AI_BASELINE),
-        "AIReadinessComponentFact": (AIReadinessComponentFact, AI_READINESS_COMPONENT),
-        "AIReadinessFact": (AIReadinessFact, AI_READINESS),
         "AICoverageFact": (AICoverageFact, AI_COVERAGE),
         "AIProfileContext": (AIProfileContext, AI_PROFILE),
         "AIAnalyticsContext": (AIAnalyticsContext, AI_ANALYTICS),
@@ -973,7 +895,7 @@ EXAMPLES.update(
             {
                 "conversation_id": None,
                 "message": "How did I sleep this week?",
-                "context": {"include": ["readiness", "recent_records"], "days": 7},
+                "context": {"include": ["recent_records"], "days": 7},
                 "intent": "health_question",
                 "range": AI_RANGE,
                 "metrics": ["sleep"],

@@ -6,10 +6,10 @@ Overview/errors: `docs/api/mobile-contract.md`. Schemas:
 `docs/engineering/analytics.md`.
 
 **Status:** **implemented (Task A8)** — deterministic, versioned, no LLM.
-The A3 contract is unchanged: every A8 addition is a new optional field, so an
-A3 client keeps working. **No endpoint returns `501` any more.**
+The public analytics API provides trends and summaries. **No endpoint returns
+`501`.**
 
-All three endpoints require `Authorization`. Identity comes from the access
+Both endpoints require `Authorization`. Identity comes from the access
 token only; every window is scoped to the caller (no `user_id` parameter, no
 cross-user visibility).
 
@@ -21,83 +21,9 @@ cross-user visibility).
 | Boundaries          | `start` inclusive, `end` exclusive (frozen A3 rule)                       |
 | Ranges              | at most `MAX_RANGE_DAYS` (730) calendar days, else `422`                 |
 | Records per request | at most `MAX_METRIC_SAMPLES` (20 000), else `422` — never a silent subset |
-| Missing data        | `null` plus a `reason` / `missing_components`, never a guess               |
+| Missing data        | `null` plus a `reason`, never a guess                                       |
 | Versioning          | every response carries `algorithm_version`; each object an `algorithm` ref |
 | Determinism         | same records + same algorithm version ⇒ identical analytical output       |
-
-## GET `/api/v1/analytics/readiness/latest` — 200 / 404
-
-Deterministic readiness snapshot (0–100) computed from the caller's stored
-records. **Read-through:** the server computes the result, stores a snapshot,
-and returns it; calling it again with unchanged data returns the *same stored
-row* (same `id`, same `created_at`) instead of writing another one.
-
-```json
-{
-  "id": 5,
-  "score": 85.0,
-  "summary": "Readiness 85/100 from 5 of 6 components (confidence: medium).",
-  "payload": {"as_of": "2026-10-10", "algorithm_version": "1.0.0", "fingerprint": "..."},
-  "created_at": "2026-10-10T08:00:12Z",
-  "readiness": {
-    "score": 85.0,
-    "components": [
-      {
-        "key": "sleep",
-        "weight": 0.25,
-        "score": 75.0,
-        "contribution": 18.75,
-        "available": true,
-        "reason": null,
-        "evidence": {"mean_hours": 7.0, "sample_count": 7}
-      }
-    ],
-    "confidence": {
-      "level": "medium",
-      "score": 0.93,
-      "days_covered": 14,
-      "sample_count": 35,
-      "basis": "0.5*calendar_day_coverage + 0.5*available_component_weight"
-    },
-    "missing_components": ["hrv"],
-    "coverage": {"basis": "calendar_days_with_records", "expected": 14, "observed": 14, "ratio": 1.0},
-    "weights": {"sleep": 0.25, "resting_heart_rate": 0.2, "activity_balance": 0.15,
-                "hrv": 0.15, "recovery": 0.15, "completeness": 0.1},
-    "insufficient_data": false,
-    "algorithm": {"name": "readiness.weighted_components", "version": "1.0.0"}
-  },
-  "observations": [
-    {
-      "kind": "below_baseline",
-      "title": "Sleep is 1 h below your prior 30-day baseline",
-      "body": "Recent mean 6 h over 7 sample(s) vs baseline mean 7 h over 6 sample(s).",
-      "severity": "attention",
-      "metric_type": "sleep",
-      "evidence": {"recent_mean": 6.0, "baseline_mean": 7.0, "delta": -1.0},
-      "algorithm": {"name": "insight.deterministic_baseline", "version": "1.0.0"}
-    }
-  ]
-}
-```
-
-- `readiness.score` — weighted mean of the **available** components,
-  re-normalized by their weight; `contribution` is each component's slice of
-  that final score (they sum to it).
-- `readiness.insufficient_data` — `true` when the available weight is below
-  `READINESS_MIN_AVAILABLE_WEIGHT` (0.40). Then `score` is `null`,
-  `confidence.level` is `"none"`, and `missing_components` lists what to record
-  next. This is a **200**, not an error.
-- `readiness.components[].available: false` — that input was missing
-  (`no_recent_data`), out of the supported range (`out_of_range`), in an
-  unsupported unit (`unsupported_unit`), or has no prior history to compare with
-  (`insufficient_baseline`). `reason` is machine-readable; `evidence` shows the
-  numbers used.
-- `observations` — deterministic observations (`above_baseline`,
-  `below_baseline`, `trend`, `missing_data`, `coverage_change`), sorted and
-  capped. Descriptive statements about the caller's own numbers: **never a
-  diagnosis or a recommendation**, so render them as-is.
-- `404 not_found` — only when the account has **no records at all**. Show the
-  "no readiness yet" state, not an error toast. `401` without a valid token.
 
 ## GET `/api/v1/analytics/trends` — 200
 
@@ -215,12 +141,9 @@ normalized to UTC for filtering, while `period` echoes the request verbatim.
 
 ## Client checklist
 
-- [ ] Handle empty states: `404` on readiness, empty `points`/`metrics`, and a
-      `score: null` with `insufficient_data: true` (show what to record next,
-      not an error).
+- [ ] Handle empty `points`/`metrics` states.
 - [ ] Ignore unknown keys in `payload`, `evidence`, and any new response field —
       additive-only v1 (ADR-0004).
-- [ ] Never compute or display medical diagnoses from these numbers; display the
-      server's `summary` text and `observations` as-is.
+- [ ] Never compute or display medical diagnoses from these numbers.
 - [ ] Cache the last response for offline rendering; tag it with `generated_at`
       (a metadata timestamp, not a measurement time) and `algorithm_version`.

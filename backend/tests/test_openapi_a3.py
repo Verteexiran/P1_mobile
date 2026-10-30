@@ -9,7 +9,7 @@ from app.main import app
 
 client = TestClient(app)
 
-# All 27 frozen paths with their methods (see docs/api/mobile-contract.md).
+# All 26 frozen paths with their methods (see docs/api/mobile-contract.md).
 CONTRACT_PATHS: dict[str, set[str]] = {
     "/api/v1/health": {"get"},
     "/api/v1/ready": {"get"},
@@ -31,7 +31,6 @@ CONTRACT_PATHS: dict[str, set[str]] = {
     "/api/v1/sync/status": {"get"},
     "/api/v1/sync/upload": {"post"},
     "/api/v1/sync/changes": {"get"},
-    "/api/v1/analytics/readiness/latest": {"get"},
     "/api/v1/analytics/trends": {"get"},
     "/api/v1/analytics/summary": {"get"},
     "/api/v1/ai/status": {"get"},
@@ -58,7 +57,7 @@ SYSTEM_OPERATIONS = {("/api/v1/health", "get"), ("/api/v1/ready", "get")}
 # Task A6 the health-record operations, Task A7 the sync operations, Task A8
 # the analytics operations, Task A9 the AI operations, and Task A10 the
 # device/report operations: none emit 501 and all document
-# credential/validation failures (records, readiness, foreign ids add 404).
+# credential/validation failures (records and foreign ids add 404).
 AUTH_OPERATIONS = {
     (path, method)
     for path, methods in CONTRACT_PATHS.items()
@@ -90,7 +89,6 @@ SYNC_OPERATIONS = {
     ("/api/v1/sync/changes", "get"),
 }
 ANALYTICS_OPERATIONS = {
-    ("/api/v1/analytics/readiness/latest", "get"),
     ("/api/v1/analytics/trends", "get"),
     ("/api/v1/analytics/summary", "get"),
 }
@@ -125,7 +123,6 @@ CREDENTIAL_OPERATIONS = {
     ("/api/v1/sync/status", "get"),
     ("/api/v1/sync/upload", "post"),
     ("/api/v1/sync/changes", "get"),
-    ("/api/v1/analytics/readiness/latest", "get"),
     ("/api/v1/analytics/trends", "get"),
     ("/api/v1/analytics/summary", "get"),
     ("/api/v1/ai/status", "get"),
@@ -141,12 +138,10 @@ CREDENTIAL_OPERATIONS = {
     ("/api/v1/devices/{device_id}", "patch"),
 }
 
-# Operations that can answer 404: an unknown/foreign record id, a readiness
-# snapshot that does not exist yet, an unknown conversation or insight, a
-# foreign device or report id (never leaks existence).
+# Operations that can answer 404: an unknown/foreign record id, an unknown
+# conversation or insight, a foreign device or report id (never leaks existence).
 RECORD_404_OPERATIONS = {
     ("/api/v1/health/records/{record_id}", "get"),
-    ("/api/v1/analytics/readiness/latest", "get"),
     ("/api/v1/ai/analysis", "post"),
     ("/api/v1/ai/messages", "post"),
     ("/api/v1/devices/{device_id}", "get"),
@@ -201,7 +196,6 @@ CORE_SCHEMAS = [
     "SyncUploadResponse",
     "SyncFailedItem",
     "SyncChangesResponse",
-    "ReadinessResultRead",
     "TrendsResponse",
     "SummaryResponse",
     "AiStatusResponse",
@@ -297,7 +291,7 @@ def test_business_operations_document_shared_error_responses():
         assert "422" in responses, f"{method} {path} missing 422"
         op = (path, method)
         if op in IMPLEMENTED_OPERATIONS:
-            # Task A4/A5/A6: implemented GÇö no 501; declared failures only.
+            # Task A4/A5/A6: implemented Gï¿½ï¿½ no 501; declared failures only.
             assert "501" not in responses, f"{method} {path} still declares 501"
             if op in RATE_LIMITED_OPERATIONS:
                 assert "429" in responses, f"{method} {path} missing 429"

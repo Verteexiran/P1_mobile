@@ -1,4 +1,4 @@
-"""Liveness and readiness endpoints."""
+"""System health endpoints."""
 
 import logging
 
@@ -22,12 +22,12 @@ def health() -> HealthResponse:
 
 @router.get("/ready", response_model=ReadyResponse)
 def ready() -> ReadyResponse:
-    """Return readiness information including a lightweight SQLite check."""
+    """Return system health information including a lightweight SQLite check."""
     try:
         with engine.connect() as connection:
             connection.execute(text("SELECT 1"))
         database = "ok"
     except Exception:  # pragma: no cover - defensive, surfaced in response
-        logger.exception("readiness database check failed")
+        logger.exception("system health database check failed")
         database = "error"
     return ReadyResponse(status="ok" if database == "ok" else "degraded", database=database)

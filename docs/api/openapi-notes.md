@@ -42,7 +42,7 @@ schemas — there is no hand-written spec file that can drift.
   on the single-record fetch. The sync router declares exactly `401`/`422`
   via `SYNC_RESPONSES` (Task A7, no rate limits). The analytics router
   declares exactly `401`/`422` via `ANALYTICS_RESPONSES` (Task A8, no rate
-  limits), plus `404` on missing readiness. The AI router declares
+  limits). The AI router declares
   `401`/`422` via `AI_RESPONSES` (Task A9), plus `404` on unknown/foreign
   conversations and `429` on the daily AI quota (`/ai/messages`). The
   devices router declares `401`/`422` via `DEVICE_RESPONSES` (Task A10),
@@ -53,11 +53,11 @@ schemas — there is no hand-written spec file that can drift.
 ## Versioning policy
 
 - Everything lives under `/api/v1/`.
-- v1 changes are **additive only**: new optional fields, new endpoints, new
-  enum-safe values may appear; existing field names, types, and semantics do
-  not change. Breaking changes require `/api/v2`.
+- v1 changes are **additive by default**: new optional fields, new endpoints,
+  and new enum-safe values may appear; breaking changes require `/api/v2`
+  unless explicitly approved as a feature retirement.
 - The frozen path list is asserted in `backend/tests/test_openapi_a3.py`
-  (`CONTRACT_PATHS`, 29 paths / 34 operations); a new public path that is not
+  (`CONTRACT_PATHS`, 26 paths / 30 operations); a new public path that is not
   added there fails the suite so contract changes are always reviewed. Task A4
   added `/auth/verify/resend` and `/auth/social`; Task A5 added the
   `PUT /profile` alias (same semantics as `PATCH`); Task A9 added

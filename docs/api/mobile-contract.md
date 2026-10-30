@@ -13,11 +13,12 @@ across Tasks A4–A10 and the contract is now complete.
   `backend/tests/contract_examples.py`.
 - Backend freeze record: `docs/engineering/backend-freeze.md`.
 
-> **Implementation status:** **all 34 operations are implemented and
+> **Implementation status:** **all 30 operations are implemented and
 > frozen** — auth (Task A4), profile (A5), health records (A6), sync (A7),
 > analytics (A8), AI (A9), devices/sources (A10). No endpoint
 > declares or returns `501 not_implemented` anymore. Build the app against
-> the shapes below — they will not change (additive-only v1).
+> the shapes below — they change additively by default; owner-approved
+> feature retirements are documented contract changes.
 > **Reports removed:** The /reports endpoints and the reports screens were removed after the v1 freeze. The reports table and its Alembic migrations are retained; see `docs/history/reports-removed-2026-10/` for the moved report documentation.
 
 
@@ -119,12 +120,13 @@ The server supports only the explicitly defined operations below (ADR-0003).
 | Data                                | Stays local (device)              | Sent to backend                                   | Why                                                        | What the backend stores                          |
 | ----------------------------------- | --------------------------------- | -------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------ |
 | Full raw measurement history        | ✅ source of truth                | ❌ never in bulk                                   | privacy, offline-first, storage cost                       | nothing (only the selected rows below)           |
-| Records the app explicitly uploads  | ✅ copy                           | `POST /sync/upload` batches, `POST /health/records` | cross-device access; feeding readiness/AI          | `health_records` rows for that user              |
+| Records the app explicitly uploads  | ✅ copy                           | `POST /sync/upload` batches, `POST /health/records` | cross-device access; feeding AI                    | `health_records` rows for that user              |
 | Manual entries / vendor imports     | ✅                                | via upload when the user enables backup            | backup & continuity                                        | same `health_records` rows                       |
 | Sync cursors / watermarks           | ✅ persisted after each call      | `since` query + `next_cursor` responses            | incremental download continues across sessions             | `sync_states` (one row per user+source)          |
 | Account, profile, locale/timezone   | session copy                      | auth + profile endpoints                           | identity, cross-device consistency                         | `users`, `user_profiles`, `sessions`             |
 | Device registry                     | ✅ device id after registration   | `POST /devices`, `GET /devices/{id}/status`        | status display, per-device provenance                      | `devices`                                        |
-| Readiness / trends / summaries      | ✅ cache for offline              | read-only queries                                  | heavy aggregation; consistent numbers across devices       | `readiness_results` (+ computed on demand)       |
+| Trends / summaries                 | ✅ cache for offline              | read-only queries                                  | heavy aggregation; consistent numbers across devices       | `health_records`                                  |
+| Stored analytics snapshots          | retained in database              | not exposed by the API                             | historical data retention                               | `readiness_results`                                |
 | AI conversations                    | local echo of user messages       | `POST /ai/messages` with explicit `context.include`| model needs server-side context; history follows account   | `conversations`, `chat_messages`                 |
 
 Non-negotiable app rules:
@@ -135,16 +137,16 @@ Non-negotiable app rules:
 3. The model never sees health data unless `context.include` lists it.
 4. Deleting the account deletes everything the server stores (future task).
 
-## 5. Endpoint catalog (all 34 operations)
+## 5. Endpoint catalog (all 30 operations)
 
 `Auth` column: 🔓 public, 🔒 requires `Authorization`. Status: ✅ live for
 every operation (Tasks A4–A10; nothing returns `501` anymore).
-**29 paths / 34 operations** — 2 system + 8 auth + 3 profile + 3 records +
+**26 paths / 30 operations** — 2 system + 8 auth + 3 profile + 3 records +
 
 | #  | Method + path                        | Auth | Status | Purpose / contract |
 | -- | ------------------------------------ | ---- | ------ | ------------------ |
 | 1  | `GET  /health`                       | 🔓 | ✅ | Liveness → `HealthResponse` |
-| 2  | `GET  /ready`                        | 🔓 | ✅ | Readiness incl. DB → `ReadyResponse` |
+| 2  | `GET  /ready`                        | 🔓 | ✅ | System health incl. DB → `ReadyResponse` |
 | 3  | `POST /auth/signup`                  | 🔓 | ✅ | Create account, send code → 201 `SignupResponse` |
 | 4  | `POST /auth/verify`                  | 🔓 | ✅ | Confirm code → 200 `SessionResponse` |
 | 5  | `POST /auth/verify/resend`           | 🔓 | ✅ | Fresh code (invalidates old) → 200 `VerificationChallenge` |
@@ -166,13 +168,12 @@ every operation (Tasks A4–A10; nothing returns `501` anymore).
 | 21 | `GET  /sync/status`                  | 🔒 | ✅ | Upload watermarks + limits → 200 `SyncStatusResponse` |
 | 22 | `POST /sync/upload`                  | 🔒 | ✅ | Idempotent batch → 200 `SyncUploadResponse` (accepted/duplicates/rejected/failed) |
 | 23 | `GET  /sync/changes`                 | 🔒 | ✅ | Incremental pull → 200 `SyncChangesResponse` |
-| 24 | `GET  /analytics/readiness/latest`   | 🔒 | ✅ | Readiness → 200 `ReadinessResultRead` (`score: null` + `insufficient_data` when history is thin; 404 only when the account stored nothing) |
-| 25 | `GET  /analytics/trends`             | 🔒 | ✅ | Bucketed aggregates (+ coverage/trend/baseline) → 200 `TrendsResponse` |
-| 26 | `GET  /analytics/summary`            | 🔒 | ✅ | Window summary per metric → 200 `SummaryResponse` |
-| 27 | `GET  /ai/status`                    | 🔒 | ✅ | Capability probe → 200 `AiStatusResponse` |
-| 28 | `POST /ai/context`                   | 🔒 | ✅ | Controlled context (allow-listed `include`) → 200 `AIContextResponse` |
-| 29 | `POST /ai/analysis`                  | 🔒 | ✅ | Deterministic numeric analysis → 200 `AIAnalysisResult` (`404` unknown conversation) |
-| 30 | `POST /ai/messages`                  | 🔒 | ✅ | Send message → 200 `AIChatResponse` (`404` unknown conversation, `429` daily quota) |
+| 24 | `GET  /analytics/trends`             | 🔒 | ✅ | Bucketed aggregates (+ coverage/trend/baseline) → 200 `TrendsResponse` |
+| 25 | `GET  /analytics/summary`            | 🔒 | ✅ | Window summary per metric → 200 `SummaryResponse` |
+| 26 | `GET  /ai/status`                    | 🔒 | ✅ | Capability probe → 200 `AiStatusResponse` |
+| 27 | `POST /ai/context`                   | 🔒 | ✅ | Controlled context (allow-listed `include`) → 200 `AIContextResponse` |
+| 28 | `POST /ai/analysis`                  | 🔒 | ✅ | Deterministic numeric analysis → 200 `AIAnalysisResult` (`404` unknown conversation) |
+| 29 | `POST /ai/messages`                  | 🔒 | ✅ | Send message → 200 `AIChatResponse` (`404` unknown conversation, `429` daily quota) |
 
 Common error responses are declared in OpenAPI for every operation: `422`
 everywhere, `401` on 🔒 operations, plus `404` where an id is addressed, `409`
@@ -180,7 +181,7 @@ on signup/social/resend/device registration, `429` on every `/auth` operation
 that accepts credentials or sends/verifies a code (signup, verify, resend,
 login, social — not refresh/logout/password-change) and on `/ai/messages`.
 Declared per domain: profile/records/sync/analytics `401`/`422` (+ `404` on
-single-record fetch and missing readiness), AI `401`/`422` (+ `404`, `429`),
+single-record fetch), AI `401`/`422` (+ `404`, `429`),
 devices `401`/`422` (+ `404`, `409`), `page: {limit, offset, has_more, total}` out. Loop while `has_more` is true.
 `total` may be `null` when counting is expensive — do not require it.
 
@@ -216,7 +217,7 @@ same examples:
 | Profile   | `docs/api/profile.md`               | `ProfileRead`, `ProfileUpdate` |
 | Health    | `docs/api/health.md`        | `HealthRecordCreateRequest`, `HealthRecordRead`, `HealthRecordListResponse`, `DeviceRegisterRequest`, `DeviceRead`, `DeviceStatusResponse`, `DeviceListResponse`, `HealthSourceRef`, `HealthSourceListResponse` |
 | Sync      | `docs/api/sync.md`          | `SyncStatusResponse`, `SyncUploadRequest/Response`, `SyncChangesResponse` |
-| Analytics | `docs/api/analytics.md`     | `ReadinessResultRead`, `TrendsResponse`, `SummaryResponse` |
+| Analytics | `docs/api/analytics.md`     | `TrendsResponse`, `SummaryResponse` |
 | AI        | `docs/api/ai.md`            | `AiStatusResponse`, `AiMessageRequest/Response`, `AIChatRequest/Response`, `HealthContext`, `AINumber`, `AIGeneratedContent` (A9: context/analysis; no model is named) |
 | Errors    | §3 above                    | `ApiError`, `ApiErrorBody`, `ErrorDetail` |
 
@@ -240,7 +241,7 @@ same examples:
       for foreign ids, `409` for registration conflicts.
 - [ ] Sync worker: status → bounded upload → cursor loop download, fully
       usable offline in between.
-- [ ] Readiness/trends/summary screens with empty states (`404`, empty lists).
+- [ ] Trends/summary screens with empty-list states.
 - [ ] AI entry gated on `GET /ai/status.available`; `context.include`
       allow-list respected; analysis/chat replies validated and stored;
       limits enforced client-side (see `docs/api/ai.md` + contract doc 7).
@@ -249,8 +250,10 @@ same examples:
 
 ## 9. Stability guarantees
 
-- v1 is **additive-only**: fields may be added, not renamed/retyped; enums
-  gain values, not lose them — so switch statements must have a default arm.
+- v1 changes are **additive by default**: fields may be added, not
+  renamed/retyped; enums gain values, not lose them — so switch statements
+  must have a default arm. Owner-approved feature retirements are explicit
+  exceptions.
 - Response objects may contain keys you do not yet know (open `payload`
   objects excepted above) — parse leniently.
 - The frozen path/method list is asserted in
