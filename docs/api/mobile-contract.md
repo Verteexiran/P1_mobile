@@ -7,7 +7,7 @@ across Tasks A4–A10 and the contract is now complete.
 
 - Detailed per-domain references: `docs/api/auth.md`, `docs/api/profile.md`,
   `docs/api/health.md`, `docs/api/sync.md`, `docs/api/analytics.md`,
-  `docs/api/ai.md`, `docs/api/reports.md`.
+  `docs/api/ai.md`.
 - Machine-readable spec: `GET /openapi.json` (Swagger UI at `/docs`).
 - Canonical example payloads (validated by tests):
   `backend/tests/contract_examples.py`.
@@ -15,9 +15,11 @@ across Tasks A4–A10 and the contract is now complete.
 
 > **Implementation status:** **all 34 operations are implemented and
 > frozen** — auth (Task A4), profile (A5), health records (A6), sync (A7),
-> analytics (A8), AI (A9), devices/sources and reports (A10). No endpoint
+> analytics (A8), AI (A9), devices/sources (A10). No endpoint
 > declares or returns `501 not_implemented` anymore. Build the app against
 > the shapes below — they will not change (additive-only v1).
+> **Reports removed:** The /reports endpoints and the reports screens were removed after the v1 freeze. The reports table and its Alembic migrations are retained; see `docs/history/reports-removed-2026-10/` for the moved report documentation.
+
 
 ## 1. Transport
 
@@ -117,14 +119,13 @@ The server supports only the explicitly defined operations below (ADR-0003).
 | Data                                | Stays local (device)              | Sent to backend                                   | Why                                                        | What the backend stores                          |
 | ----------------------------------- | --------------------------------- | -------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------ |
 | Full raw measurement history        | ✅ source of truth                | ❌ never in bulk                                   | privacy, offline-first, storage cost                       | nothing (only the selected rows below)           |
-| Records the app explicitly uploads  | ✅ copy                           | `POST /sync/upload` batches, `POST /health/records` | cross-device access; feeding readiness/AI/reports          | `health_records` rows for that user              |
+| Records the app explicitly uploads  | ✅ copy                           | `POST /sync/upload` batches, `POST /health/records` | cross-device access; feeding readiness/AI          | `health_records` rows for that user              |
 | Manual entries / vendor imports     | ✅                                | via upload when the user enables backup            | backup & continuity                                        | same `health_records` rows                       |
 | Sync cursors / watermarks           | ✅ persisted after each call      | `since` query + `next_cursor` responses            | incremental download continues across sessions             | `sync_states` (one row per user+source)          |
 | Account, profile, locale/timezone   | session copy                      | auth + profile endpoints                           | identity, cross-device consistency                         | `users`, `user_profiles`, `sessions`             |
 | Device registry                     | ✅ device id after registration   | `POST /devices`, `GET /devices/{id}/status`        | status display, per-device provenance                      | `devices`                                        |
 | Readiness / trends / summaries      | ✅ cache for offline              | read-only queries                                  | heavy aggregation; consistent numbers across devices       | `readiness_results` (+ computed on demand)       |
 | AI conversations                    | local echo of user messages       | `POST /ai/messages` with explicit `context.include`| model needs server-side context; history follows account   | `conversations`, `chat_messages`                 |
-| Reports                             | ✅ copy once fetched              | `POST /reports`, `GET /reports/{id}`               | generation is expensive; shareable across devices          | `reports`                                        |
 
 Non-negotiable app rules:
 
@@ -139,7 +140,6 @@ Non-negotiable app rules:
 `Auth` column: 🔓 public, 🔒 requires `Authorization`. Status: ✅ live for
 every operation (Tasks A4–A10; nothing returns `501` anymore).
 **29 paths / 34 operations** — 2 system + 8 auth + 3 profile + 3 records +
-5 devices + 3 sync + 3 analytics + 4 ai + 3 reports:
 
 | #  | Method + path                        | Auth | Status | Purpose / contract |
 | -- | ------------------------------------ | ---- | ------ | ------------------ |
@@ -173,9 +173,6 @@ every operation (Tasks A4–A10; nothing returns `501` anymore).
 | 28 | `POST /ai/context`                   | 🔒 | ✅ | Controlled context (allow-listed `include`) → 200 `AIContextResponse` |
 | 29 | `POST /ai/analysis`                  | 🔒 | ✅ | Deterministic numeric analysis → 200 `AIAnalysisResult` (`404` unknown conversation) |
 | 30 | `POST /ai/messages`                  | 🔒 | ✅ | Send message → 200 `AIChatResponse` (`404` unknown conversation, `429` daily quota) |
-| 31 | `POST /reports`                      | 🔒 | ✅ | Request report (generated synchronously) → 202 `ReportMetadata` (`status: "ready"`) |
-| 32 | `GET  /reports`                      | 🔒 | ✅ | Metadata list + page → 200 `ReportListResponse` |
-| 33 | `GET  /reports/{report_id}`          | 🔒 | ✅ | Status + content → 200 `ReportRead` (`404` if foreign/unknown) |
 
 Common error responses are declared in OpenAPI for every operation: `422`
 everywhere, `401` on 🔒 operations, plus `404` where an id is addressed, `409`
@@ -184,13 +181,7 @@ that accepts credentials or sends/verifies a code (signup, verify, resend,
 login, social — not refresh/logout/password-change) and on `/ai/messages`.
 Declared per domain: profile/records/sync/analytics `401`/`422` (+ `404` on
 single-record fetch and missing readiness), AI `401`/`422` (+ `404`, `429`),
-devices `401`/`422` (+ `404`, `409`), reports `401`/`422` (+ `404`).
-`501` is not declared by any operation (Task A10 retired it).
-
-## 6. Conventions you must implement
-
-**Pagination (list endpoints).** `limit` (1–500) + `offset` (≥ 0) in,
-`page: {limit, offset, has_more, total}` out. Loop while `has_more` is true.
+devices `401`/`422` (+ `404`, `409`), `page: {limit, offset, has_more, total}` out. Loop while `has_more` is true.
 `total` may be `null` when counting is expensive — do not require it.
 
 **Sync pagination.** Cursor-based only: opaque `since` / `next_cursor` +
@@ -201,9 +192,7 @@ filters; `start`/`end` are ISO 8601; `start` inclusive, `end` exclusive for
 summaries and inclusive for record lists (noted per endpoint).
 
 **Idempotency.** Upload: `client_id` (batch) + `client_record_id` (row).
-Device registration: same `external_id` returns the same device (200 replay).
-Report request: same `key` regenerates the existing report.
-
+Device registration: same `external_id` returns the same device (200 replay).\n
 **Open objects.** `payload` / `extra` JSON fields are open — always tolerate
 unknown keys (server adds fields additively).
 
@@ -229,7 +218,6 @@ same examples:
 | Sync      | `docs/api/sync.md`          | `SyncStatusResponse`, `SyncUploadRequest/Response`, `SyncChangesResponse` |
 | Analytics | `docs/api/analytics.md`     | `ReadinessResultRead`, `TrendsResponse`, `SummaryResponse` |
 | AI        | `docs/api/ai.md`            | `AiStatusResponse`, `AiMessageRequest/Response`, `AIChatRequest/Response`, `HealthContext`, `AINumber`, `AIGeneratedContent` (A9: context/analysis; no model is named) |
-| Reports   | `docs/api/reports.md`       | `ReportRequest`, `ReportMetadata`, `ReportRead`, `ReportListResponse` |
 | Errors    | §3 above                    | `ApiError`, `ApiErrorBody`, `ErrorDetail` |
 
 ## 8. What the app must implement (acceptance checklist)
@@ -256,10 +244,6 @@ same examples:
 - [ ] AI entry gated on `GET /ai/status.available`; `context.include`
       allow-list respected; analysis/chat replies validated and stored;
       limits enforced client-side (see `docs/api/ai.md` + contract doc 7).
-- [ ] Report request → fetch → render Markdown + structured payload (charts
-      from `metrics[].chart`, limitations must be visible); re-request with
-      the same `key` to regenerate; handle `404` and `422` (unknown key or
-      bad window).
 - [ ] One error parser for the §3 envelope used everywhere; `request_id`
       attached to bug reports; retry policy limited to `429/500`.
 

@@ -50,7 +50,7 @@ class User(Base, TimestampMixin):
 class UserProfile(Base, TimestampMixin):
     """Per-user profile data (one row per user), separate from credentials.
 
-    Task A5 added the demographics used by profile/analytics/AI/reports.
+    Task A5 added the demographics used by profile/analytics/AI.
     Measurements are stored as value+unit pairs (the API validates the pair and
     the unit-specific range); credentials stay in ``users.password_hash``.
     """

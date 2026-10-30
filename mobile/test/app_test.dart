@@ -79,7 +79,7 @@ void main() {
       expect(AppConfig.locale.countryCode, 'IR');
     });
 
-    testWidgets('bottom navigation has the five Farsi tabs', (
+    testWidgets('bottom navigation has the four Farsi tabs', (
       WidgetTester tester,
     ) async {
       await pumpApp(tester);
@@ -87,8 +87,8 @@ void main() {
       final BuildContext context = tester.element(
         find.byType(NavigationBar).first,
       );
-      expect(AppShell.destinations, hasLength(5));
-      for (int index = 0; index < 5; index++) {
+      expect(AppShell.destinations, hasLength(4));
+      for (int index = 0; index < 4; index++) {
         final String label = AppShell.labelFor(context, index);
         expect(label, isNotEmpty);
         // Scoped to the bar: the Home label also appears as an app bar
@@ -119,7 +119,6 @@ void main() {
           AppRoutes.home,
           AppRoutes.insights,
           AppRoutes.ai,
-          AppRoutes.reports,
           AppRoutes.profile,
         ],
       );
@@ -130,7 +129,7 @@ void main() {
     ) async {
       await pumpApp(tester);
 
-      for (int index = 0; index < 5; index++) {
+      for (int index = 0; index < 4; index++) {
         await tester.tap(find.byKey(ValueKey<String>('nav-$index')));
         await tester.pumpAndSettle();
         expect(find.byType(NavigationBar), findsOneWidget);
@@ -142,7 +141,7 @@ void main() {
     ) async {
       await pumpApp(tester);
 
-      for (int index = 0; index < 5; index++) {
+      for (int index = 0; index < 4; index++) {
         final Size size = tester.getSize(
           find.byKey(ValueKey<String>('nav-$index')),
         );

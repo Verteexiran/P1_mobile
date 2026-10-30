@@ -18,12 +18,11 @@ GoRouter releaseRouter() => createRouter(
   sessionStatus: () => SessionStatus.signedIn,
 );
 
-/// The five tab paths, in tab order.
+/// The four tab paths, in tab order.
 List<String> get tabPaths => <String>[
   AppRoutes.home,
   AppRoutes.insights,
   AppRoutes.ai,
-  AppRoutes.reports,
   AppRoutes.profile,
 ];
 
@@ -81,7 +80,7 @@ void main() {
       final GoRouter router = releaseRouter();
       addTearDown(router.dispose);
       expect(pathsOf(router), isNot(contains(AppRoutes.devGallery)));
-      // The five tab routes are always there.
+      // The four tab routes are always there.
       expect(pathsOf(router), containsAll(tabPaths));
       // The F03 auth routes are always there too.
       expect(pathsOf(router), containsAll(authPaths));

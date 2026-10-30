@@ -23,7 +23,6 @@ class AppRoutes {
   static const String home = '/home';
   static const String insights = '/insights';
   static const String ai = '/ai';
-  static const String reports = '/reports';
   static const String profile = '/profile';
 
   /// F04: the one-time onboarding flow, reached right after a first
@@ -35,10 +34,6 @@ class AppRoutes {
 
   /// F05: manual entry screen above the records list.
   static const String recordsNew = '/home/records/new';
-
-  /// F09: one full report. Nested under the reports branch so the tab
-  /// keeps its stack (`/reports/11`).
-  static const String reportDetail = '/reports/:reportId';
 
   /// Debug-only component gallery. Never present in release builds.
   static const String devGallery = '/dev/gallery';

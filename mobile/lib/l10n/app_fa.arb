@@ -1,606 +1,558 @@
 {
-  "@@locale": "fa",
-  "appTitle": "Test-P1",
-  "navHome": "خانه",
-  "navInsights": "بینش‌ها",
-  "navAi": "هوش مصنوعی",
-  "navReports": "گزارش‌ها",
-  "navProfile": "پروفایل",
-  "homeTitle": "خانه",
-  "homeEmptyTitle": "هنوز داده‌ای ثبت نشده",
-  "homeEmptyBody": "به‌محض ثبت اولین داده، خلاصه‌ی آن اینجا نمایش داده می‌شود.",
-  "insightsTitle": "بینش‌ها",
-  "insightsEmptyTitle": "بینشی برای نمایش نیست",
-  "insightsEmptyBody": "برای دیدن الگوها و روندها، چند روز داده ثبت کنید.",
-  "aiTitle": "هوش مصنوعی",
-  "aiEmptyTitle": "هنوز پرسشی نپرسیده‌اید",
-  "aiEmptyBody": "می‌توانید درباره‌ی داده‌های خودتان بپرسید؛ پاسخ‌ها فقط بر پایه‌ی همین داده‌هاست.",
-  "reportsTitle": "گزارش‌ها",
-  "reportsEmptyTitle": "گزارشی آماده نیست",
-  "reportsEmptyBody": "گزارش‌های دوره‌ای پس از جمع‌آوری داده‌های کافی ساخته می‌شوند.",
-  "profileTitle": "پروفایل",
-  "themeToggleTooltip": "تغییر تم",
-  "profileEmptyTitle": "پروفایلی تنظیم نشده",
-  "profileEmptyBody": "برای شروع، نام و چند اطلاعات پایه را وارد کنید.",
-  "galleryTitle": "گالری طراحی",
-  "galleryBack": "بازگشت",
-  "gallerySectionColors": "رنگ‌ها",
-  "gallerySectionButtons": "دکمه‌ها",
-  "gallerySectionCards": "کارت‌ها",
-  "gallerySectionInputs": "ورودی‌ها",
-  "gallerySectionFeedback": "بازخورد و وضعیت",
-  "gallerySectionEmptyState": "حالت خالی",
-  "gallerySectionTypography": "متن‌ها",
-  "gallerySectionFormatters": "قالب‌بندی اعداد و تاریخ",
-  "buttonPrimary": "ادامه",
-  "buttonSecondary": "انصراف",
-  "buttonText": "جزئیات بیشتر",
-  "fieldLabel": "عنوان گزارش",
-  "fieldHint": "مثلاً خلاصه‌ی هفته",
-  "fieldHelper": "می‌توانید بعداً این عنوان را تغییر دهید.",
-  "fieldError": "لطفاً عنوانی بنویسید.",
-  "statusSynced": "همگام‌سازی‌شده",
-  "statusPending": "در انتظار",
-  "statusFailed": "نیازمند بررسی",
-  "statusPaused": "متوقف",
-  "statusAi": "هوش مصنوعی",
-  "progressLabel": "میزان تکمیل",
-  "errorTitle": "مشکلی پیش آمد",
-  "errorBody": "اطلاعات این بخش بارگذاری نشد. بیایید دوباره تلاش کنیم.",
-  "errorRetry": "تلاش دوباره",
-  "emptyGenericTitle": "هنوز چیزی اینجا نیست",
-  "emptyGenericBody": "وقتی داده‌ای اضافه شود، همین‌جا نمایش داده می‌شود.",
-  "routeNotFoundTitle": "این صفحه پیدا نشد",
-  "routeNotFoundBody": "شاید نشانی عوض شده باشد. از خانه دوباره شروع کنیم.",
-  "backToHome": "بازگشت به خانه",
-  "gallerySampleDate": "۱۴ مهر ۱۴۰۴",
-  "gallerySampleNumber": "۱٬۲۵۰",
-  "errorNetwork": "ارتباط با سرور برقرار نشد.",
-  "errorTimeout": "پاسخی به‌موقع نرسید.",
-  "errorUnauthorized": "نشست شما منقضی شده است.",
-  "errorForbidden": "به این بخش دسترسی ندارید.",
-  "errorNotFound": "موردی که دنبالش بودید پیدا نشد.",
-  "errorValidation": "بعضی اطلاعات کامل نیست.",
-  "errorConflict": "این اطلاعات با نسخه‌ی دیگری هماهنگ نیست.",
-  "errorRateLimited": "درخواست‌ها بیش از حد بود؛ کمی بعد دوباره تلاش کنید.",
-  "errorServer": "خطایی در سرور رخ داد.",
-  "errorUnknown": "خطای ناشناخته‌ای رخ داد.",
-  "errorOffline": "دستگاه آفلاین است.",
-  "serverCheckTitle": "بررسی اتصال به سرور",
-  "serverCheckBody": "وضعیت سرور و آمادگی پایگاه داده را بررسی می‌کند. این صفحه فقط برای توسعه است.",
-  "serverCheckRun": "بررسی اتصال",
-  "serverCheckHealth": "وضعیت سرور",
-  "serverCheckReady": "آمادگی",
-  "serverCheckOk": "سالم",
-  "serverCheckFailed": "ناموفق",
-  "serverCheckNotRun": "اجرا نشده",
-  "serverCheckLatency": "زمان پاسخ: {ms} میلی‌ثانیه",
-  "@serverCheckLatency": {
-    "placeholders": {
-      "ms": {
-        "type": "String"
-      }
-    }
-  },
-  "serverCheckRequestId": "شناسه درخواست: {id}",
-  "@serverCheckRequestId": {
-    "placeholders": {
-      "id": {
-        "type": "String"
-      }
-    }
-  },
-  "authWelcomeTitle": "خوش آمدید",
-  "authWelcomeBody": "برای ادامه وارد شوید یا حساب جدید بسازید.",
-  "authSignUpButton": "ایجاد حساب",
-  "authLoginButton": "ورود",
-  "authOrContinueWith": "یا ادامه با",
-  "authGoogle": "گوگل",
-  "authApple": "اپل",
-  "authSignUpTitle": "ایجاد حساب",
-  "authSignUpSubtitle": "ایمیل یا شماره موبایل و یک گذرواژه انتخاب کنید.",
-  "authLoginTitle": "ورود",
-  "authLoginSubtitle": "با ایمیل یا شماره موبایل خود وارد شوید.",
-  "authHaveAccount": "قبلاً ثبت‌نام کرده‌اید؟",
-  "authNoAccount": "حساب ندارید؟",
-  "authModeEmail": "ایمیل",
-  "authModePhone": "شماره موبایل",
-  "authEmailField": "ایمیل",
-  "authPhoneField": "شماره موبایل",
-  "authPasswordField": "گذرواژه",
-  "authShowPassword": "نمایش گذرواژه",
-  "authHidePassword": "پنهان کردن گذرواژه",
-  "authContinue": "ادامه",
-  "authBack": "بازگشت",
-  "authOtpTitle": "کد تایید",
-  "authOtpSentEmail": "کد ۶ رقمی به ایمیل {target} ارسال شد.",
-  "@authOtpSentEmail": {
-    "placeholders": {
-      "target": {
-        "type": "String"
-      }
-    }
-  },
-  "authOtpSentPhone": "کد ۶ رقمی به شماره {target} ارسال شد.",
-  "@authOtpSentPhone": {
-    "placeholders": {
-      "target": {
-        "type": "String"
-      }
-    }
-  },
-  "authOtpValidFor": "این کد تا ۵ دقیقه معتبر است.",
-  "authOtpField": "کد ۶ رقمی",
-  "authVerifyButton": "تایید کد",
-  "authResend": "ارسال دوباره کد",
-  "authResendCooldown": "ارسال دوباره ({seconds} ثانیه)",
-  "@authResendCooldown": {
-    "placeholders": {
-      "seconds": {
-        "type": "String"
-      }
-    }
-  },
-  "authOtpEditInfo": "اطلاعات اشتباه است؟ ویرایش",
-  "authErrorEmpty": "این قسمت را پر کنید.",
-  "authErrorInvalidEmail": "لطفاً ایمیل معتبر وارد کنید؛ مثال: sara@example.com",
-  "authErrorEmailTooLong": "ایمیل نمی‌تواند بیش از ۳۲۰ کاراکتر باشد.",
-  "authErrorInvalidPhone": "شماره را با کد کشور وارد کنید؛ مثال: +989121234567",
-  "authErrorPhoneTooLong": "شماره موبایل خیلی طولانی است.",
-  "authErrorPasswordShort": "گذرواژه باید دست‌کم ۸ کاراکتر باشد.",
-  "authErrorPasswordLong": "گذرواژه نمی‌تواند بیش از ۱۲۸ کاراکتر باشد.",
-  "authErrorInvalidCode": "کد باید ۶ رقم باشد.",
-  "authErrorWrongCode": "کد تایید درست نیست یا منقضی شده است؛ لطفاً دوباره بررسی کنید.",
-  "authErrorInvalidCredentials": "اطلاعات ورود درست نیست یا حساب هنوز تایید نشده است.",
-  "authErrorRateLimited": "{seconds} ثانیه دیگر می‌توانید دوباره تلاش کنید.",
-  "@authErrorRateLimited": {
-    "placeholders": {
-      "seconds": {
-        "type": "String"
-      }
-    }
-  },
-  "authErrorRateLimitedNow": "تلاش‌ها بیش از حد زیاد بود؛ کمی بعد دوباره تلاش کنید.",
-  "authErrorConflict": "این ایمیل یا شماره قبلاً ثبت شده است؛ اگر حساب دارید، وارد شوید.",
-  "authErrorAlreadyVerified": "این حساب قبلاً تایید شده است؛ کافی است وارد شوید.",
-  "authErrorNotFound": "برای این ایمیل یا شماره، حساب در انتظاری وجود ندارد.",
-  "authErrorSocialConflict": "حسابی با این ایمیل وجود دارد؛ برای ادامه با گذرواژه وارد شوید.",
-  "authErrorSocialNotConfigured": "ورود با {provider} هنوز راه‌اندازی نشده است؛ به‌زودی در دسترس می‌شود.",
-  "@authErrorSocialNotConfigured": {
-    "placeholders": {
-      "provider": {
-        "type": "String"
-      }
-    }
-  },
-  "authLogout": "خروج از حساب",
-  "profileEditTitle": "ویرایش پروفایل",
-  "profileName": "نام",
-  "profileAge": "سن",
-  "profileGender": "جنسیت",
-  "profileHeight": "قد",
-  "profileWeight": "وزن",
-  "profileHeightUnit": "واحد قد",
-  "profileWeightUnit": "واحد وزن",
-  "profileEmail": "ایمیل",
-  "profilePhone": "شماره موبایل",
-  "profileUpdated": "آخرین به‌روزرسانی",
-  "profileNotSet": "تنظیم نشده",
-  "profileEdit": "ویرایش اطلاعات",
-  "profileChangePassword": "تغییر گذرواژه",
-  "profileLogoutTitle": "از حساب خارج می‌شوید؟",
-  "profileLogoutBody": "برای ادامه کار باید دوباره وارد شوید.",
-  "profileLogoutConfirm": "خروج از حساب",
-  "profileErrorNameEmpty": "نام نمی‌تواند خالی باشد.",
-  "profileErrorNameTooLong": "نام نمی‌تواند بیش از ۱۲۰ کاراکتر باشد.",
-  "profileErrorNotANumber": "لطفاً یک عدد وارد کنید.",
-  "profileErrorAgeRange": "سن باید بین ۰ تا ۱۳۰ سال باشد.",
-  "profileErrorHeightRange": "قد برای این واحد معتبر نیست.",
-  "profileErrorWeightRange": "وزن برای این واحد معتبر نیست.",
-  "profileErrorGender": "جنسیت انتخاب‌شده معتبر نیست.",
-  "editName": "نام جدید",
-  "editAge": "سن جدید",
-  "genderFemale": "زن",
-  "genderMale": "مرد",
-  "authSave": "ذخیره",
-  "authCancel": "انصراف",
-  "authSkip": "رد شدن",
-  "authDone": "پایان",
-  "onboardingTitle": "شروع کار",
-  "onboardingProgressTitle": "چند پرسش کوتاه مانده است",
-  "onboardingProgressSteps": "قدمت {current} از {total}",
-  "@onboardingProgressSteps": {
-    "placeholders": {
-      "current": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "onboardingName": "نام شما چیست؟",
-  "onboardingNameField": "نام",
-  "onboardingAge": "سن شما چند سال است؟",
-  "onboardingAgeField": "سن (سال)",
-  "onboardingGender": "جنسیت خود را انتخاب کنید",
-  "onboardingHeight": "قد شما چقدر است؟",
-  "onboardingHeightUnit": "واحد قد",
-  "onboardingWeight": "وزن شما چقدر است؟",
-  "onboardingWeightUnit": "واحد وزن",
-  "authChangePasswordTitle": "تغییر گذرواژه",
-  "authCurrentPassword": "گذرواژه فعلی",
-  "authNewPassword": "گذرواژه جدید",
-  "authConfirmPassword": "تکرار گذرواژه جدید",
-  "authChangePasswordButton": "تغییر گذرواژه",
-  "authErrorPasswordMismatch": "گذرواژه‌های جدید یکسان نیستند.",
-  "authErrorWrongCurrent": "گذرواژه فعلی درست نیست.",
-  "recordsTitle": "سوابق سلامت",
-  "recordsEmptyTitle": "هنوز رکوردی ثبت نشده",
-  "recordsEmptyBody": "اولین رکورد خود را ثبت کنید.",
-  "recordsAddFirst": "ثبت اولین رکورد",
-  "recordsNew": "ثبت رکورد جدید",
-  "recordsMetric": "شاخص",
-  "recordsValue": "مقدار",
-  "recordsSystolic": "فشار سیستولیک",
-  "recordsDiastolic": "فشار دیاستولیک",
-  "recordsUnit": "واحد",
-  "recordsNote": "یادداشت",
-  "recordsNoteHint": "توضیح کوتاه",
-  "recordsPickDate": "تاریخ",
-  "recordsPickTime": "ساعت",
-  "recordsSave": "ذخیره رکورد",
-  "recordsFilter": "پالایش",
-  "recordsAllMetrics": "همه شاخص‌ها",
-  "recordsApply": "اعمال",
-  "recordsViewAll": "مشاهده سوابق",
-  "recordsAddNew": "ثبت رکورد",
-  "metricHeartRate": "ضربان قلب",
-  "metricBloodPressure": "فشار خون",
-  "metricGlucose": "قند خون",
-  "metricWeight": "وزن",
-  "metricSpo2": "اکسیژن خون",
-  "metricTemperature": "دما",
-  "recordsErrorRequired": "این قسمت را پر کنید.",
-  "recordsErrorTooLong": "متن بیش از حد طولانی است.",
-  "recordsErrorInvalidNumber": "یک عدد معتبر وارد کنید.",
-  "recordsErrorNeedsValue": "دست‌کم یک مقدار وارد کنید.",
-  "recordsErrorSaveFailed": "ذخیره ناموفق بود.",
-  "syncSyncNow": "همگام‌سازی اکنون",
-  "syncSyncing": "در حال همگام‌سازی…",
-  "syncSyncCompleted": "همگام‌سازی به پایان رسید",
-  "syncSyncError": "مشکلی در همگام‌سازی پیش آمد",
-  "syncSyncErrorBody": "درخواست همگام‌سازی ناموفق بود؛ دوباره تلاش کنید.",
-  "syncSyncErrorRetry": "دوباره همگام‌سازی",
-  "syncLastSync": "آخرین همگام‌سازی",
-  "syncNeverSynced": "هیچ‌وقت همگام‌نشده",
-  "syncPending": "در انتظار",
-  "syncRejected": "رد شده",
-  "syncPendingRecords": "رکورد در انتظار ({n})",
-  "@syncPendingRecords": {
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
-  "syncRejectedRecords": "رکورد رد شده ({n})",
-  "@syncRejectedRecords": {
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
-  "syncDevicePill": "دستگاه: {name}",
-  "@syncDevicePill": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "syncNoDevice": "دستگاه‌ای ثبت‌نکرده",
-  "syncUploading": "در حال ارسال رکوردها…",
-  "syncDownloading": "در حال دریافت به‌روزرسانی‌ها…",
-  "syncUploadAccepted": "پذیرفته",
-  "syncUploadDuplicates": "تکراری",
-  "syncUploadRejected": "رد شده",
-  "syncUploadFailed": "ناموفق",
-  "syncUploadRetryable": "قابل امتحان مجدد",
-  "syncDevice": "دستگاه",
-  "syncSyncStepRegister": "یکجه‌سازی دستگاه…",
-  "syncSyncStepUpload": "در حال ارسال…",
-  "syncSyncStepDownload": "در حال دریافت…",
-  "syncDeviceStatus": "وضعیت دستگاه",
-  "syncDeviceConnected": "متصل",
-  "syncCardTitle": "همگام‌سازی",
-  "syncNow": "همگام‌سازی",
-  "syncSignedOut": "برای همگام‌سازی وارد شوید.",
-  "syncOffline": "دستگاه آفلاین است؛ رکوردها فعلا محلی می‌مانند.",
-  "syncAllSynced": "همه رکوردها همگام شده‌اند.",
-  "syncRejectInvalidMetric": "قالب شاخص پذیرفته نشد.",
-  "syncRejectInvalidValue": "مقدار رکورد پذیرفته نشد.",
-  "syncRejectUnknownSource": "منبع رکورد شناخته نشد.",
-  "syncRejectDuplicate": "این رکورد قبلا ثبت شده است.",
-  "syncRejectOutOfOrder": "ترتیب رکورد پذیرفته نشد.",
-  "syncRejectStorageError": "رکورد فعلا ذخیره نشد؛ در تلاش بعدی دوباره ارسال می‌شود.",
-  "syncRejectUnknown": "رکورد پذیرفته نشد.",
-  "syncLastUpload": "آخرین ارسال",
-  "syncDeviceStatusSynced": "همگام‌شده",
-  "syncDeviceStatusStale": "مکرّر",
-  "syncDeviceStatusError": "خطا",
-  "syncDeviceStatusUnknown": "ناشناخته",
-  "devicesTitle": "دستگاه‌ها",
-  "devicesEmptyTitle": "دستگاهی ثبت نشده است",
-  "devicesEmptyBody": "برای همگام‌سازی، همین دستگاه را ثبت کنید.",
-  "devicesRegisterTitle": "ثبت دستگاه",
-  "devicesNameLabel": "نام دستگاه",
-  "devicesNameHint": "مثلاً گوشی من",
-  "devicesSourceLabel": "منبع داده",
-  "devicesRegisterAction": "ثبت دستگاه",
-  "devicesNameRequired": "نام دستگاه را وارد کنید.",
-  "devicesRegisterConflict": "این دستگاه قبلاً ثبت شده است.",
-  "devicesStatusLabel": "وضعیت",
-  "devicesSourcesTitle": "منابع داده",
-  "devicesRetry": "تلاش دوباره",
-  "dashReadinessTitle": "آمادگی",
-  "dashOutOf": "از ۱۰۰",
-  "dashConfidence": "اطمینان",
-  "dashConfidenceNone": "ناموجود",
-  "dashConfidenceLow": "کم",
-  "dashConfidenceMedium": "متوسط",
-  "dashConfidenceHigh": "زیاد",
-  "dashCoverage": "پوشش روزها",
-  "dashCoverageValue": "{observed} از {expected} روز",
-  "@dashCoverageValue": {
-    "placeholders": {
-      "observed": {
-        "type": "String"
-      },
-      "expected": {
-        "type": "String"
-      }
-    }
-  },
-  "dashInsufficientTitle": "داده کافی نیست",
-  "dashInsufficientBody": "برای محاسبه آمادگی، رکورد بیشتری ثبت کنید.",
-  "dashMissingTitle": "موارد ناقص",
-  "dashNoRecordsTitle": "هنوز رکوردی ثبت نشده",
-  "dashNoRecordsBody": "با ثبت اولین رکورد، آمادگی شما نمایش داده می‌شود.",
-  "dashLoading": "در حال دریافت اطلاعات…",
-  "dashLatestTitle": "آخرین مقادیر",
-  "dashLatestEmpty": "هنوز مقداری ثبت نشده است.",
-  "gaugeNormal": "طبیعی",
-  "gaugeCaution": "نیازمند توجه",
-  "gaugeDanger": "خارج از محدوده مرجع",
-  "gaugeNone": "بدون محدوده",
-  "gaugeCheckValue": "مقدار را بررسی کنید",
-  "gaugeViewTrend": "مشاهده روند",
-  "recordsImplausibleHint": "این مقدار غیرعادی به نظر می‌رسد؛ در صورت اطمینان ذخیره کنید.",
-  "gaugeRecheckHint": "اگر این مقدار دوباره تکرار شد، با پزشک خود مشورت کنید.",
-  "gaugeDisclaimer": "راهنما بر اساس محدوده‌های مرجع عمومی است و تشخیص پزشکی نیست.",
-  "timeJustNow": "همین حالا",
-  "timeAgoMinutes": "{n} دقیقه پیش",
-  "@timeAgoMinutes": {
-    "description": "Relative record age; n is already in Persian digits",
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
-  "timeAgoHours": "{n} ساعت پیش",
-  "@timeAgoHours": {
-    "description": "Relative record age; n is already in Persian digits",
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
-  "dashUpdated": "به‌روزرسانی: {time}",
-  "@dashUpdated": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "dashOffline": "آفلاین",
-  "dashSummary7": "{count} رکورد در ۷ روز اخیر",
-  "@dashSummary7": {
-    "placeholders": {
-      "count": {
-        "type": "String"
-      }
-    }
-  },
-  "dashCompSleep": "خواب",
-  "dashCompActivityBalance": "تعادل فعالیت",
-  "dashCompHrv": "HRV",
-  "dashCompRecovery": "بازیابی",
-  "dashCompCompleteness": "تکمیل داده‌ها",
-  "insightsMetricLabel": "شاخص",
-  "insightsRangeLabel": "بازه زمانی",
-  "insightsRange7": "۷ روز",
-  "insightsRange30": "۳۰ روز",
-  "insightsRange90": "۹۰ روز",
-  "insightsMore": "بیشتر",
-  "insightsNoDataTitle": "داده‌ای در این بازه نیست",
-  "insightsNoDataBody": "برای این شاخص در این بازه رکوردی ثبت نشده است.",
-  "insightsTrendUp": "رو به افزایش",
-  "insightsTrendDown": "رو به کاهش",
-  "insightsTrendFlat": "بدون تغییر محسوس",
-  "insightsTrendUnknown": "داده برای روند کافی نیست",
-  "insightsChange": "تغییر نسبت به ابتدا",
-  "insightsAvg": "میانگین",
-  "insightsMin": "کمینه",
-  "insightsMax": "بیشینه",
-  "insightsCount": "تعداد نمونه",
-  "insightsCoverage": "پوشش",
-  "insightsBaseline": "میانگین پیشین",
-  "insightsNoBaseline": "تاریخچه کافی برای مقایسه نیست",
-  "insightsLineLegend": "میانگین روزانه",
-  "insightsBarLegend": "تعداد نمونه",
-  "aiUnavailableTitle": "دستیار فعلاً در دسترس نیست",
-  "aiUnavailableBody": "هر وقت آماده شد، همین‌جا گفت‌وگو را شروع می‌کنیم.",
-  "aiLoading": "در حال آماده‌سازی گفت‌وگو…",
-  "aiInputHint": "پیام خود را بنویسید…",
-  "aiSend": "ارسال",
-  "aiTyping": "دستیار در حال نوشتن است…",
-  "aiQuotaTitle": "سهم امروز تمام شد",
-  "aiQuotaBody": "سهم گفت‌وگوی امروز شما تمام شده است؛ لطفاً فردا دوباره تلاش کنید.",
-  "aiDisclaimer": "این دستیار فقط اطلاعات عمومی می‌دهد و پزشک نیست.",
-  "aiTooLong": "پیام شما از حد مجاز طولانی‌تر است.",
-  "aiStatusFailedTitle": "گفت‌وگو آماده نشد",
-  "aiConversationReset": "گفت‌وگو تازه شد؛ لطفاً پیام خود را دوباره بفرستید.",
-  "reportsNew": "گزارش جدید",
-  "reportsRetry": "تلاش دوباره",
-  "reportsOffline": "آفلاین — آخرین فهرست نمایش داده می‌شود.",
-  "reportKeyWeekly": "خلاصه هفتگی",
-  "reportKeyMonthly": "خلاصه ماهانه",
-  "reportKeyCustom": "بازه دلخواه",
-  "reportKeyDoctor": "خلاصه پزشکی",
-  "reportStatusPending": "در انتظار آماده‌سازی",
-  "reportStatusRunning": "در حال آماده‌سازی",
-  "reportStatusReady": "آماده",
-  "reportStatusFailed": "ناموفق",
-  "reportStatusUnknown": "نامشخص",
-  "reportNewTitle": "گزارش جدید",
-  "reportNewKeyLabel": "نوع گزارش",
-  "reportNewTitleLabel": "عنوان (اختیاری)",
-  "reportNewTitleHint": "مثلاً خلاصه هفته",
-  "reportNewStart": "از تاریخ",
-  "reportNewEnd": "تا تاریخ",
-  "reportNewPickDate": "انتخاب تاریخ",
-  "reportNewRequest": "درخواست",
-  "reportNewRequestSemantic": "درخواست گزارش",
-  "reportNewCancel": "انصراف",
-  "reportWindowError": "بازه معتبر نیست؛ هر دو تاریخ لازم است و سقف ۹۰ روز است.",
-  "reportDetailLimitations": "محدودیت‌های گزارش",
-  "reportDetailNotReadyTitle": "گزارش هنوز آماده نیست",
-  "reportDetailNotReadyBody": "گزارش در حال آماده‌سازی است؛ کمی بعد دوباره تلاش کنید.",
-  "reportDetailFailedTitle": "ساخت گزارش ناموفق بود",
-  "reportDetailFailedBody": "با همان نوع گزارش دوباره درخواست کنید.",
-  "reportDetailRetryRequest": "درخواست دوباره",
-  "reportDetailOffline": "آفلاین — نسخه ذخیره‌شده نمایش داده می‌شود.",
-  "reportDetailOpen": "مشاهده گزارش",
-  "buttonCancel": "انصراف",
-  "metricSteps": "قدم",
-  "metricSleep": "خواب",
-  "connectedDevicesTitle": "دستگاه‌های متصل",
-  "connectedIntroTitle": "داده‌های سلامت شما",
-  "connectedIntroBody": "{platform} داده‌های سلامت شما را نگه می‌دارد؛ این برنامه فقط آن‌ها را می‌خواند و روی همین گوشی ذخیره می‌کند.",
-  "@connectedIntroBody": {
-    "description": "Name of the platform health store.",
-    "placeholders": {
-      "platform": {
-        "type": "String"
-      }
-    }
-  },
-  "connectedIntroReadOnly": "فقط خواندن؛ هیچ داده‌ای در سیستم سلامت گوشی تغییر نمی‌کند.",
-  "connectedPlatformAndroid": "سلامت گوشی (Health Connect)",
-  "connectedPlatformIos": "سلامت گوشی (HealthKit)",
-  "connectedPhoneTitle": "این گوشی",
-  "connectedPhoneOrigin": "منبع داده: {label}",
-  "@connectedPhoneOrigin": {
-    "placeholders": {
-      "label": {
-        "type": "String"
-      }
-    }
-  },
-  "connectedPhoneLastImport": "آخرین دریافت: {when}",
-  "@connectedPhoneLastImport": {
-    "placeholders": {
-      "when": {
-        "type": "String"
-      }
-    }
-  },
-  "connectedPhoneRecords": "{count} رکورد دریافت‌شده",
-  "@connectedPhoneRecords": {
-    "placeholders": {
-      "count": {
-        "type": "String"
-      }
-    }
-  },
-  "connectedStatusConnected": "متصل",
-  "connectedStatusNotConnected": "قطع است",
-  "connectedStatusNeedsPermission": "نیاز به مجوز",
-  "connectedStatusUnavailable": "در دسترس نیست",
-  "connectedConnect": "اتصال",
-  "connectedAlreadyConnected": "متصل است",
-  "connectedConnectSemantic": "اتصال به سلامت گوشی",
-  "connectedSheetTitle": "اتصال به سلامت گوشی",
-  "connectedSheetBody": "این برنامه فقط داده‌های سلامت را می‌خواند؛ هیچ چیزی در سیستم سلامت گوشی تغییر نمی‌کند یا ثبت نمی‌شود.",
-  "connectedSheetLocalNote": "داده‌های دریافت‌شده روی همین گوشی می‌مانند و فقط با حساب شما همگام‌سازی می‌شوند.",
-  "connectedSheetConfirm": "ادامه و درخواست مجوز",
-  "connectedWatchTitle": "ساعت هوشمند",
-  "connectedWatchIntro": "برنامه یک ساعت هوشمند فقط وقتی نمایش داده می‌شود که داده‌هایی با منبع همان برند در سیستم سلامت گوشی پیدا شود.",
-  "connectedWatchOrigin": "منبع داده: {label}",
-  "@connectedWatchOrigin": {
-    "placeholders": {
-      "label": {
-        "type": "String"
-      }
-    }
-  },
-  "connectedWatchLastImport": "آخرین دریافت: {when}",
-  "@connectedWatchLastImport": {
-    "placeholders": {
-      "when": {
-        "type": "String"
-      }
-    }
-  },
-  "connectedCapSupported": "پشتیبانی می‌شود",
-  "connectedCapDependsOnWatchApp": "بسته به برنامه ساعت",
-  "connectedCapUnverified": "تأیید نشده است",
-  "connectedCapNotPossible": "در این سیستم‌عامل ممکن نیست",
-  "connectedBrandSamsung": "سامسونگ",
-  "connectedBrandApple": "اپل",
-  "connectedBrandXiaomi": "شیائومی",
-  "connectedBrandUnknown": "نامشخص",
-  "connectedImportNow": "دریافت داده‌ها",
-  "connectedImportNowSemantic": "دریافت داده‌های سلامت از گوشی",
-  "connectedImportDone": "{count} رکورد جدید دریافت شد.",
-  "@connectedImportDone": {
-    "placeholders": {
-      "count": {
-        "type": "String"
-      }
-    }
-  },
-  "connectedImportNone": "داده جدیدی برای دریافت نبود.",
-  "connectedDisconnectTitle": "قطع ارتباط",
-  "connectedDisconnectBody": "با قطع ارتباط، دریافت داده‌های جدید متوقف می‌شود؛ رکوردهای دریافت‌شده قبلی پابرجا می‌مانند.",
-  "connectedDisconnectAction": "قطع ارتباط",
-  "connectedOpenSettings": "تنظیمات سیستم",
-  "connectedErrNotInstalled": "برنامه سلامت گوشی (Health Connect) روی این دستگاه نصب نیست.",
-  "connectedErrPermissionDenied": "مجوز خواندن داده‌های سلامت داده نشد.",
-  "connectedErrPermissionPartial": "مجوز به‌طور کامل داده نشد؛ برای همه داده‌ها دوباره تلاش کنید.",
-  "connectedErrUnknown": "مشکلی پیش آمد؛ دوباره تلاش کنید.",
-  "connectedErrImportFailed": "دریافت داده‌های سلامت انجام نشد.",
-  "connectedErrSignedOut": "برای دریافت داده‌ها وارد حساب شوید.",
-  "reportDeleteAction": "حذف گزارش",
-  "reportDeleteCancel": "انصراف",
-  "reportDeleteConfirmTitle": "حذف گزارش؟",
-  "reportDeleteConfirmBody": "این گزارش از این گوشی حذف می‌شود.",
-  "reportDeleteConfirm": "حذف",
-  "reportDeleteSemantic": "حذف گزارش",
-  "sleepStartLabel": "شروع خواب",
-  "sleepEndLabel": "پایان خواب",
-  "sleepDurationLabel": "مدت خواب",
-  "recordsErrorBadRange": "زمان پایان باید بعد از شروع باشد",
-  "reportReasonNoMetricBlocks": "برای این بازه تحلیل ریز شاخی ساخته نشد.",
-  "reportReasonUnknown": "دلیل این موضوع مشخص نیست.",
-  "reportMetricsTitle": "مربوط به شاخی‌ها",
-  "reportLimitationCoveragePartial": "پوشش داده‌ها ناتمام است",
-  "reportLimitationMetricListTruncated": "فهرست شاخی‌ها کامل نیست",
-  "reportLimitationInformationalOnly": "این گزارش فقط برای اطلاع‌رسانی است و تشخیص پزشکی نیست.",
-  "reportLimitationUnknown": "نامشخص"
+    "@@locale":  "fa",
+    "@authErrorRateLimited":  {
+                                  "placeholders":  {
+                                                       "seconds":  {
+                                                                       "type":  "String"
+                                                                   }
+                                                   }
+                              },
+    "@authErrorSocialNotConfigured":  {
+                                          "placeholders":  {
+                                                               "provider":  {
+                                                                                "type":  "String"
+                                                                            }
+                                                           }
+                                      },
+    "@authOtpSentEmail":  {
+                              "placeholders":  {
+                                                   "target":  {
+                                                                  "type":  "String"
+                                                              }
+                                               }
+                          },
+    "@authOtpSentPhone":  {
+                              "placeholders":  {
+                                                   "target":  {
+                                                                  "type":  "String"
+                                                              }
+                                               }
+                          },
+    "@authResendCooldown":  {
+                                "placeholders":  {
+                                                     "seconds":  {
+                                                                     "type":  "String"
+                                                                 }
+                                                 }
+                            },
+    "@connectedImportDone":  {
+                                 "placeholders":  {
+                                                      "count":  {
+                                                                    "type":  "String"
+                                                                }
+                                                  }
+                             },
+    "@connectedIntroBody":  {
+                                "description":  "Name of the platform health store.",
+                                "placeholders":  {
+                                                     "platform":  {
+                                                                      "type":  "String"
+                                                                  }
+                                                 }
+                            },
+    "@connectedPhoneLastImport":  {
+                                      "placeholders":  {
+                                                           "when":  {
+                                                                        "type":  "String"
+                                                                    }
+                                                       }
+                                  },
+    "@connectedPhoneOrigin":  {
+                                  "placeholders":  {
+                                                       "label":  {
+                                                                     "type":  "String"
+                                                                 }
+                                                   }
+                              },
+    "@connectedPhoneRecords":  {
+                                   "placeholders":  {
+                                                        "count":  {
+                                                                      "type":  "String"
+                                                                  }
+                                                    }
+                               },
+    "@connectedWatchLastImport":  {
+                                      "placeholders":  {
+                                                           "when":  {
+                                                                        "type":  "String"
+                                                                    }
+                                                       }
+                                  },
+    "@connectedWatchOrigin":  {
+                                  "placeholders":  {
+                                                       "label":  {
+                                                                     "type":  "String"
+                                                                 }
+                                                   }
+                              },
+    "@dashCoverageValue":  {
+                               "placeholders":  {
+                                                    "observed":  {
+                                                                     "type":  "String"
+                                                                 },
+                                                    "expected":  {
+                                                                     "type":  "String"
+                                                                 }
+                                                }
+                           },
+    "@dashSummary7":  {
+                          "placeholders":  {
+                                               "count":  {
+                                                             "type":  "String"
+                                                         }
+                                           }
+                      },
+    "@dashUpdated":  {
+                         "placeholders":  {
+                                              "time":  {
+                                                           "type":  "String"
+                                                       }
+                                          }
+                     },
+    "@onboardingProgressSteps":  {
+                                     "placeholders":  {
+                                                          "current":  {
+                                                                          "type":  "int"
+                                                                      },
+                                                          "total":  {
+                                                                        "type":  "int"
+                                                                    }
+                                                      }
+                                 },
+    "@serverCheckLatency":  {
+                                "placeholders":  {
+                                                     "ms":  {
+                                                                "type":  "String"
+                                                            }
+                                                 }
+                            },
+    "@serverCheckRequestId":  {
+                                  "placeholders":  {
+                                                       "id":  {
+                                                                  "type":  "String"
+                                                              }
+                                                   }
+                              },
+    "@syncDevicePill":  {
+                            "placeholders":  {
+                                                 "name":  {
+                                                              "type":  "String"
+                                                          }
+                                             }
+                        },
+    "@syncPendingRecords":  {
+                                "placeholders":  {
+                                                     "n":  {
+                                                               "type":  "String"
+                                                           }
+                                                 }
+                            },
+    "@syncRejectedRecords":  {
+                                 "placeholders":  {
+                                                      "n":  {
+                                                                "type":  "String"
+                                                            }
+                                                  }
+                             },
+    "@timeAgoHours":  {
+                          "description":  "Relative record age; n is already in Persian digits",
+                          "placeholders":  {
+                                               "n":  {
+                                                         "type":  "String"
+                                                     }
+                                           }
+                      },
+    "@timeAgoMinutes":  {
+                            "description":  "Relative record age; n is already in Persian digits",
+                            "placeholders":  {
+                                                 "n":  {
+                                                           "type":  "String"
+                                                       }
+                                             }
+                        },
+    "aiConversationReset":  "گفت‌وگو تازه شد؛ لطفاً پیام خود را دوباره بفرستید.",
+    "aiDisclaimer":  "این دستیار فقط اطلاعات عمومی می‌دهد و پزشک نیست.",
+    "aiEmptyBody":  "می‌توانید درباره‌ی داده‌های خودتان بپرسید؛ پاسخ‌ها فقط بر پایه‌ی همین داده‌هاست.",
+    "aiEmptyTitle":  "هنوز پرسشی نپرسیده‌اید",
+    "aiInputHint":  "پیام خود را بنویسید…",
+    "aiLoading":  "در حال آماده‌سازی گفت‌وگو…",
+    "aiQuotaBody":  "سهم گفت‌وگوی امروز شما تمام شده است؛ لطفاً فردا دوباره تلاش کنید.",
+    "aiQuotaTitle":  "سهم امروز تمام شد",
+    "aiSend":  "ارسال",
+    "aiStatusFailedTitle":  "گفت‌وگو آماده نشد",
+    "aiTitle":  "هوش مصنوعی",
+    "aiTooLong":  "پیام شما از حد مجاز طولانی‌تر است.",
+    "aiTyping":  "دستیار در حال نوشتن است…",
+    "aiUnavailableBody":  "هر وقت آماده شد، همین‌جا گفت‌وگو را شروع می‌کنیم.",
+    "aiUnavailableTitle":  "دستیار فعلاً در دسترس نیست",
+    "appTitle":  "Test-P1",
+    "authApple":  "اپل",
+    "authBack":  "بازگشت",
+    "authCancel":  "انصراف",
+    "authChangePasswordButton":  "تغییر گذرواژه",
+    "authChangePasswordTitle":  "تغییر گذرواژه",
+    "authConfirmPassword":  "تکرار گذرواژه جدید",
+    "authContinue":  "ادامه",
+    "authCurrentPassword":  "گذرواژه فعلی",
+    "authDone":  "پایان",
+    "authEmailField":  "ایمیل",
+    "authErrorAlreadyVerified":  "این حساب قبلاً تایید شده است؛ کافی است وارد شوید.",
+    "authErrorConflict":  "این ایمیل یا شماره قبلاً ثبت شده است؛ اگر حساب دارید، وارد شوید.",
+    "authErrorEmailTooLong":  "ایمیل نمی‌تواند بیش از ۳۲۰ کاراکتر باشد.",
+    "authErrorEmpty":  "این قسمت را پر کنید.",
+    "authErrorInvalidCode":  "کد باید ۶ رقم باشد.",
+    "authErrorInvalidCredentials":  "اطلاعات ورود درست نیست یا حساب هنوز تایید نشده است.",
+    "authErrorInvalidEmail":  "لطفاً ایمیل معتبر وارد کنید؛ مثال: sara@example.com",
+    "authErrorInvalidPhone":  "شماره را با کد کشور وارد کنید؛ مثال: +989121234567",
+    "authErrorNotFound":  "برای این ایمیل یا شماره، حساب در انتظاری وجود ندارد.",
+    "authErrorPasswordLong":  "گذرواژه نمی‌تواند بیش از ۱۲۸ کاراکتر باشد.",
+    "authErrorPasswordMismatch":  "گذرواژه‌های جدید یکسان نیستند.",
+    "authErrorPasswordShort":  "گذرواژه باید دست‌کم ۸ کاراکتر باشد.",
+    "authErrorPhoneTooLong":  "شماره موبایل خیلی طولانی است.",
+    "authErrorRateLimited":  "{seconds} ثانیه دیگر می‌توانید دوباره تلاش کنید.",
+    "authErrorRateLimitedNow":  "تلاش‌ها بیش از حد زیاد بود؛ کمی بعد دوباره تلاش کنید.",
+    "authErrorSocialConflict":  "حسابی با این ایمیل وجود دارد؛ برای ادامه با گذرواژه وارد شوید.",
+    "authErrorSocialNotConfigured":  "ورود با {provider} هنوز راه‌اندازی نشده است؛ به‌زودی در دسترس می‌شود.",
+    "authErrorWrongCode":  "کد تایید درست نیست یا منقضی شده است؛ لطفاً دوباره بررسی کنید.",
+    "authErrorWrongCurrent":  "گذرواژه فعلی درست نیست.",
+    "authGoogle":  "گوگل",
+    "authHaveAccount":  "قبلاً ثبت‌نام کرده‌اید؟",
+    "authHidePassword":  "پنهان کردن گذرواژه",
+    "authLoginButton":  "ورود",
+    "authLoginSubtitle":  "با ایمیل یا شماره موبایل خود وارد شوید.",
+    "authLoginTitle":  "ورود",
+    "authLogout":  "خروج از حساب",
+    "authModeEmail":  "ایمیل",
+    "authModePhone":  "شماره موبایل",
+    "authNewPassword":  "گذرواژه جدید",
+    "authNoAccount":  "حساب ندارید؟",
+    "authOrContinueWith":  "یا ادامه با",
+    "authOtpEditInfo":  "اطلاعات اشتباه است؟ ویرایش",
+    "authOtpField":  "کد ۶ رقمی",
+    "authOtpSentEmail":  "کد ۶ رقمی به ایمیل {target} ارسال شد.",
+    "authOtpSentPhone":  "کد ۶ رقمی به شماره {target} ارسال شد.",
+    "authOtpTitle":  "کد تایید",
+    "authOtpValidFor":  "این کد تا ۵ دقیقه معتبر است.",
+    "authPasswordField":  "گذرواژه",
+    "authPhoneField":  "شماره موبایل",
+    "authResend":  "ارسال دوباره کد",
+    "authResendCooldown":  "ارسال دوباره ({seconds} ثانیه)",
+    "authSave":  "ذخیره",
+    "authShowPassword":  "نمایش گذرواژه",
+    "authSignUpButton":  "ایجاد حساب",
+    "authSignUpSubtitle":  "ایمیل یا شماره موبایل و یک گذرواژه انتخاب کنید.",
+    "authSignUpTitle":  "ایجاد حساب",
+    "authSkip":  "رد شدن",
+    "authVerifyButton":  "تایید کد",
+    "authWelcomeBody":  "برای ادامه وارد شوید یا حساب جدید بسازید.",
+    "authWelcomeTitle":  "خوش آمدید",
+    "backToHome":  "بازگشت به خانه",
+    "buttonCancel":  "انصراف",
+    "buttonPrimary":  "ادامه",
+    "buttonSecondary":  "انصراف",
+    "buttonText":  "جزئیات بیشتر",
+    "connectedAlreadyConnected":  "متصل است",
+    "connectedBrandApple":  "اپل",
+    "connectedBrandSamsung":  "سامسونگ",
+    "connectedBrandUnknown":  "نامشخص",
+    "connectedBrandXiaomi":  "شیائومی",
+    "connectedCapDependsOnWatchApp":  "بسته به برنامه ساعت",
+    "connectedCapNotPossible":  "در این سیستم‌عامل ممکن نیست",
+    "connectedCapSupported":  "پشتیبانی می‌شود",
+    "connectedCapUnverified":  "تأیید نشده است",
+    "connectedConnect":  "اتصال",
+    "connectedConnectSemantic":  "اتصال به سلامت گوشی",
+    "connectedDevicesTitle":  "دستگاه‌های متصل",
+    "connectedDisconnectAction":  "قطع ارتباط",
+    "connectedDisconnectBody":  "با قطع ارتباط، دریافت داده‌های جدید متوقف می‌شود؛ رکوردهای دریافت‌شده قبلی پابرجا می‌مانند.",
+    "connectedDisconnectTitle":  "قطع ارتباط",
+    "connectedErrImportFailed":  "دریافت داده‌های سلامت انجام نشد.",
+    "connectedErrNotInstalled":  "برنامه سلامت گوشی (Health Connect) روی این دستگاه نصب نیست.",
+    "connectedErrPermissionDenied":  "مجوز خواندن داده‌های سلامت داده نشد.",
+    "connectedErrPermissionPartial":  "مجوز به‌طور کامل داده نشد؛ برای همه داده‌ها دوباره تلاش کنید.",
+    "connectedErrSignedOut":  "برای دریافت داده‌ها وارد حساب شوید.",
+    "connectedErrUnknown":  "مشکلی پیش آمد؛ دوباره تلاش کنید.",
+    "connectedImportDone":  "{count} رکورد جدید دریافت شد.",
+    "connectedImportNone":  "داده جدیدی برای دریافت نبود.",
+    "connectedImportNow":  "دریافت داده‌ها",
+    "connectedImportNowSemantic":  "دریافت داده‌های سلامت از گوشی",
+    "connectedIntroBody":  "{platform} داده‌های سلامت شما را نگه می‌دارد؛ این برنامه فقط آن‌ها را می‌خواند و روی همین گوشی ذخیره می‌کند.",
+    "connectedIntroReadOnly":  "فقط خواندن؛ هیچ داده‌ای در سیستم سلامت گوشی تغییر نمی‌کند.",
+    "connectedIntroTitle":  "داده‌های سلامت شما",
+    "connectedOpenSettings":  "تنظیمات سیستم",
+    "connectedPhoneLastImport":  "آخرین دریافت: {when}",
+    "connectedPhoneOrigin":  "منبع داده: {label}",
+    "connectedPhoneRecords":  "{count} رکورد دریافت‌شده",
+    "connectedPhoneTitle":  "این گوشی",
+    "connectedPlatformAndroid":  "سلامت گوشی (Health Connect)",
+    "connectedPlatformIos":  "سلامت گوشی (HealthKit)",
+    "connectedSheetBody":  "این برنامه فقط داده‌های سلامت را می‌خواند؛ هیچ چیزی در سیستم سلامت گوشی تغییر نمی‌کند یا ثبت نمی‌شود.",
+    "connectedSheetConfirm":  "ادامه و درخواست مجوز",
+    "connectedSheetLocalNote":  "داده‌های دریافت‌شده روی همین گوشی می‌مانند و فقط با حساب شما همگام‌سازی می‌شوند.",
+    "connectedSheetTitle":  "اتصال به سلامت گوشی",
+    "connectedStatusConnected":  "متصل",
+    "connectedStatusNeedsPermission":  "نیاز به مجوز",
+    "connectedStatusNotConnected":  "قطع است",
+    "connectedStatusUnavailable":  "در دسترس نیست",
+    "connectedWatchIntro":  "برنامه یک ساعت هوشمند فقط وقتی نمایش داده می‌شود که داده‌هایی با منبع همان برند در سیستم سلامت گوشی پیدا شود.",
+    "connectedWatchLastImport":  "آخرین دریافت: {when}",
+    "connectedWatchOrigin":  "منبع داده: {label}",
+    "connectedWatchTitle":  "ساعت هوشمند",
+    "dashCompActivityBalance":  "تعادل فعالیت",
+    "dashCompCompleteness":  "تکمیل داده‌ها",
+    "dashCompHrv":  "HRV",
+    "dashCompRecovery":  "بازیابی",
+    "dashCompSleep":  "خواب",
+    "dashConfidence":  "اطمینان",
+    "dashConfidenceHigh":  "زیاد",
+    "dashConfidenceLow":  "کم",
+    "dashConfidenceMedium":  "متوسط",
+    "dashConfidenceNone":  "ناموجود",
+    "dashCoverage":  "پوشش روزها",
+    "dashCoverageValue":  "{observed} از {expected} روز",
+    "dashInsufficientBody":  "برای محاسبه آمادگی، رکورد بیشتری ثبت کنید.",
+    "dashInsufficientTitle":  "داده کافی نیست",
+    "dashLatestEmpty":  "هنوز مقداری ثبت نشده است.",
+    "dashLatestTitle":  "آخرین مقادیر",
+    "dashLoading":  "در حال دریافت اطلاعات…",
+    "dashMissingTitle":  "موارد ناقص",
+    "dashNoRecordsBody":  "با ثبت اولین رکورد، آمادگی شما نمایش داده می‌شود.",
+    "dashNoRecordsTitle":  "هنوز رکوردی ثبت نشده",
+    "dashOffline":  "آفلاین",
+    "dashOutOf":  "از ۱۰۰",
+    "dashReadinessTitle":  "آمادگی",
+    "dashSummary7":  "{count} رکورد در ۷ روز اخیر",
+    "dashUpdated":  "به‌روزرسانی: {time}",
+    "devicesEmptyBody":  "برای همگام‌سازی، همین دستگاه را ثبت کنید.",
+    "devicesEmptyTitle":  "دستگاهی ثبت نشده است",
+    "devicesNameHint":  "مثلاً گوشی من",
+    "devicesNameLabel":  "نام دستگاه",
+    "devicesNameRequired":  "نام دستگاه را وارد کنید.",
+    "devicesRegisterAction":  "ثبت دستگاه",
+    "devicesRegisterConflict":  "این دستگاه قبلاً ثبت شده است.",
+    "devicesRegisterTitle":  "ثبت دستگاه",
+    "devicesRetry":  "تلاش دوباره",
+    "devicesSourceLabel":  "منبع داده",
+    "devicesSourcesTitle":  "منابع داده",
+    "devicesStatusLabel":  "وضعیت",
+    "devicesTitle":  "دستگاه‌ها",
+    "editAge":  "سن جدید",
+    "editName":  "نام جدید",
+    "emptyGenericBody":  "وقتی داده‌ای اضافه شود، همین‌جا نمایش داده می‌شود.",
+    "emptyGenericTitle":  "هنوز چیزی اینجا نیست",
+    "errorBody":  "اطلاعات این بخش بارگذاری نشد. بیایید دوباره تلاش کنیم.",
+    "errorConflict":  "این اطلاعات با نسخه‌ی دیگری هماهنگ نیست.",
+    "errorForbidden":  "به این بخش دسترسی ندارید.",
+    "errorNetwork":  "ارتباط با سرور برقرار نشد.",
+    "errorNotFound":  "موردی که دنبالش بودید پیدا نشد.",
+    "errorOffline":  "دستگاه آفلاین است.",
+    "errorRateLimited":  "درخواست‌ها بیش از حد بود؛ کمی بعد دوباره تلاش کنید.",
+    "errorRetry":  "تلاش دوباره",
+    "errorServer":  "خطایی در سرور رخ داد.",
+    "errorTimeout":  "پاسخی به‌موقع نرسید.",
+    "errorTitle":  "مشکلی پیش آمد",
+    "errorUnauthorized":  "نشست شما منقضی شده است.",
+    "errorUnknown":  "خطای ناشناخته‌ای رخ داد.",
+    "errorValidation":  "بعضی اطلاعات کامل نیست.",
+    "fieldError":  "لطفاً عنوانی بنویسید.",
+    "fieldHelper":  "می‌توانید بعداً این عنوان را تغییر دهید.",
+    "fieldHint":  "مثلاً خلاصه‌ی هفته",
+    "fieldLabel":  "عنوان گزارش",
+    "galleryBack":  "بازگشت",
+    "gallerySampleDate":  "۱۴ مهر ۱۴۰۴",
+    "gallerySampleNumber":  "۱٬۲۵۰",
+    "gallerySectionButtons":  "دکمه‌ها",
+    "gallerySectionCards":  "کارت‌ها",
+    "gallerySectionColors":  "رنگ‌ها",
+    "gallerySectionEmptyState":  "حالت خالی",
+    "gallerySectionFeedback":  "بازخورد و وضعیت",
+    "gallerySectionFormatters":  "قالب‌بندی اعداد و تاریخ",
+    "gallerySectionInputs":  "ورودی‌ها",
+    "gallerySectionTypography":  "متن‌ها",
+    "galleryTitle":  "گالری طراحی",
+    "gaugeCaution":  "نیازمند توجه",
+    "gaugeCheckValue":  "مقدار را بررسی کنید",
+    "gaugeDanger":  "خارج از محدوده مرجع",
+    "gaugeDisclaimer":  "راهنما بر اساس محدوده‌های مرجع عمومی است و تشخیص پزشکی نیست.",
+    "gaugeNone":  "بدون محدوده",
+    "gaugeNormal":  "طبیعی",
+    "gaugeRecheckHint":  "اگر این مقدار دوباره تکرار شد، با پزشک خود مشورت کنید.",
+    "gaugeViewTrend":  "مشاهده روند",
+    "genderFemale":  "زن",
+    "genderMale":  "مرد",
+    "homeEmptyBody":  "به‌محض ثبت اولین داده، خلاصه‌ی آن اینجا نمایش داده می‌شود.",
+    "homeEmptyTitle":  "هنوز داده‌ای ثبت نشده",
+    "homeTitle":  "خانه",
+    "insightsAvg":  "میانگین",
+    "insightsBarLegend":  "تعداد نمونه",
+    "insightsBaseline":  "میانگین پیشین",
+    "insightsChange":  "تغییر نسبت به ابتدا",
+    "insightsCount":  "تعداد نمونه",
+    "insightsCoverage":  "پوشش",
+    "insightsEmptyBody":  "برای دیدن الگوها و روندها، چند روز داده ثبت کنید.",
+    "insightsEmptyTitle":  "بینشی برای نمایش نیست",
+    "insightsLineLegend":  "میانگین روزانه",
+    "insightsMax":  "بیشینه",
+    "insightsMetricLabel":  "شاخص",
+    "insightsMin":  "کمینه",
+    "insightsMore":  "بیشتر",
+    "insightsNoBaseline":  "تاریخچه کافی برای مقایسه نیست",
+    "insightsNoDataBody":  "برای این شاخص در این بازه رکوردی ثبت نشده است.",
+    "insightsNoDataTitle":  "داده‌ای در این بازه نیست",
+    "insightsRange30":  "۳۰ روز",
+    "insightsRange7":  "۷ روز",
+    "insightsRange90":  "۹۰ روز",
+    "insightsRangeLabel":  "بازه زمانی",
+    "insightsTitle":  "بینش‌ها",
+    "insightsTrendDown":  "رو به کاهش",
+    "insightsTrendFlat":  "بدون تغییر محسوس",
+    "insightsTrendUnknown":  "داده برای روند کافی نیست",
+    "insightsTrendUp":  "رو به افزایش",
+    "metricBloodPressure":  "فشار خون",
+    "metricGlucose":  "قند خون",
+    "metricHeartRate":  "ضربان قلب",
+    "metricSleep":  "خواب",
+    "metricSpo2":  "اکسیژن خون",
+    "metricSteps":  "قدم",
+    "metricTemperature":  "دما",
+    "metricWeight":  "وزن",
+    "navAi":  "هوش مصنوعی",
+    "navHome":  "خانه",
+    "navInsights":  "بینش‌ها",
+    "navProfile":  "پروفایل",
+    "onboardingAge":  "سن شما چند سال است؟",
+    "onboardingAgeField":  "سن (سال)",
+    "onboardingGender":  "جنسیت خود را انتخاب کنید",
+    "onboardingHeight":  "قد شما چقدر است؟",
+    "onboardingHeightUnit":  "واحد قد",
+    "onboardingName":  "نام شما چیست؟",
+    "onboardingNameField":  "نام",
+    "onboardingProgressSteps":  "قدمت {current} از {total}",
+    "onboardingProgressTitle":  "چند پرسش کوتاه مانده است",
+    "onboardingTitle":  "شروع کار",
+    "onboardingWeight":  "وزن شما چقدر است؟",
+    "onboardingWeightUnit":  "واحد وزن",
+    "profileAge":  "سن",
+    "profileChangePassword":  "تغییر گذرواژه",
+    "profileEdit":  "ویرایش اطلاعات",
+    "profileEditTitle":  "ویرایش پروفایل",
+    "profileEmail":  "ایمیل",
+    "profileEmptyBody":  "برای شروع، نام و چند اطلاعات پایه را وارد کنید.",
+    "profileEmptyTitle":  "پروفایلی تنظیم نشده",
+    "profileErrorAgeRange":  "سن باید بین ۰ تا ۱۳۰ سال باشد.",
+    "profileErrorGender":  "جنسیت انتخاب‌شده معتبر نیست.",
+    "profileErrorHeightRange":  "قد برای این واحد معتبر نیست.",
+    "profileErrorNameEmpty":  "نام نمی‌تواند خالی باشد.",
+    "profileErrorNameTooLong":  "نام نمی‌تواند بیش از ۱۲۰ کاراکتر باشد.",
+    "profileErrorNotANumber":  "لطفاً یک عدد وارد کنید.",
+    "profileErrorWeightRange":  "وزن برای این واحد معتبر نیست.",
+    "profileGender":  "جنسیت",
+    "profileHeight":  "قد",
+    "profileHeightUnit":  "واحد قد",
+    "profileLogoutBody":  "برای ادامه کار باید دوباره وارد شوید.",
+    "profileLogoutConfirm":  "خروج از حساب",
+    "profileLogoutTitle":  "از حساب خارج می‌شوید؟",
+    "profileName":  "نام",
+    "profileNotSet":  "تنظیم نشده",
+    "profilePhone":  "شماره موبایل",
+    "profileTitle":  "پروفایل",
+    "profileUpdated":  "آخرین به‌روزرسانی",
+    "profileWeight":  "وزن",
+    "profileWeightUnit":  "واحد وزن",
+    "progressLabel":  "میزان تکمیل",
+    "recordsAddFirst":  "ثبت اولین رکورد",
+    "recordsAddNew":  "ثبت رکورد",
+    "recordsAllMetrics":  "همه شاخص‌ها",
+    "recordsApply":  "اعمال",
+    "recordsDiastolic":  "فشار دیاستولیک",
+    "recordsEmptyBody":  "اولین رکورد خود را ثبت کنید.",
+    "recordsEmptyTitle":  "هنوز رکوردی ثبت نشده",
+    "recordsErrorBadRange":  "زمان پایان باید بعد از شروع باشد",
+    "recordsErrorInvalidNumber":  "یک عدد معتبر وارد کنید.",
+    "recordsErrorNeedsValue":  "دست‌کم یک مقدار وارد کنید.",
+    "recordsErrorRequired":  "این قسمت را پر کنید.",
+    "recordsErrorSaveFailed":  "ذخیره ناموفق بود.",
+    "recordsErrorTooLong":  "متن بیش از حد طولانی است.",
+    "recordsFilter":  "پالایش",
+    "recordsImplausibleHint":  "این مقدار غیرعادی به نظر می‌رسد؛ در صورت اطمینان ذخیره کنید.",
+    "recordsMetric":  "شاخص",
+    "recordsNew":  "ثبت رکورد جدید",
+    "recordsNote":  "یادداشت",
+    "recordsNoteHint":  "توضیح کوتاه",
+    "recordsPickDate":  "تاریخ",
+    "recordsPickTime":  "ساعت",
+    "recordsSave":  "ذخیره رکورد",
+    "recordsSystolic":  "فشار سیستولیک",
+    "recordsTitle":  "سوابق سلامت",
+    "recordsUnit":  "واحد",
+    "recordsValue":  "مقدار",
+    "recordsViewAll":  "مشاهده سوابق",
+    "routeNotFoundBody":  "شاید نشانی عوض شده باشد. از خانه دوباره شروع کنیم.",
+    "routeNotFoundTitle":  "این صفحه پیدا نشد",
+    "serverCheckBody":  "وضعیت سرور و آمادگی پایگاه داده را بررسی می‌کند. این صفحه فقط برای توسعه است.",
+    "serverCheckFailed":  "ناموفق",
+    "serverCheckHealth":  "وضعیت سرور",
+    "serverCheckLatency":  "زمان پاسخ: {ms} میلی‌ثانیه",
+    "serverCheckNotRun":  "اجرا نشده",
+    "serverCheckOk":  "سالم",
+    "serverCheckReady":  "آمادگی",
+    "serverCheckRequestId":  "شناسه درخواست: {id}",
+    "serverCheckRun":  "بررسی اتصال",
+    "serverCheckTitle":  "بررسی اتصال به سرور",
+    "sleepDurationLabel":  "مدت خواب",
+    "sleepEndLabel":  "پایان خواب",
+    "sleepStartLabel":  "شروع خواب",
+    "statusAi":  "هوش مصنوعی",
+    "statusFailed":  "نیازمند بررسی",
+    "statusPaused":  "متوقف",
+    "statusPending":  "در انتظار",
+    "statusSynced":  "همگام‌سازی‌شده",
+    "syncAllSynced":  "همه رکوردها همگام شده‌اند.",
+    "syncCardTitle":  "همگام‌سازی",
+    "syncDevice":  "دستگاه",
+    "syncDeviceConnected":  "متصل",
+    "syncDevicePill":  "دستگاه: {name}",
+    "syncDeviceStatus":  "وضعیت دستگاه",
+    "syncDeviceStatusError":  "خطا",
+    "syncDeviceStatusStale":  "مکرّر",
+    "syncDeviceStatusSynced":  "همگام‌شده",
+    "syncDeviceStatusUnknown":  "ناشناخته",
+    "syncDownloading":  "در حال دریافت به‌روزرسانی‌ها…",
+    "syncLastSync":  "آخرین همگام‌سازی",
+    "syncLastUpload":  "آخرین ارسال",
+    "syncNeverSynced":  "هیچ‌وقت همگام‌نشده",
+    "syncNoDevice":  "دستگاه‌ای ثبت‌نکرده",
+    "syncNow":  "همگام‌سازی",
+    "syncOffline":  "دستگاه آفلاین است؛ رکوردها فعلا محلی می‌مانند.",
+    "syncPending":  "در انتظار",
+    "syncPendingRecords":  "رکورد در انتظار ({n})",
+    "syncRejectDuplicate":  "این رکورد قبلا ثبت شده است.",
+    "syncRejected":  "رد شده",
+    "syncRejectedRecords":  "رکورد رد شده ({n})",
+    "syncRejectInvalidMetric":  "قالب شاخص پذیرفته نشد.",
+    "syncRejectInvalidValue":  "مقدار رکورد پذیرفته نشد.",
+    "syncRejectOutOfOrder":  "ترتیب رکورد پذیرفته نشد.",
+    "syncRejectStorageError":  "رکورد فعلا ذخیره نشد؛ در تلاش بعدی دوباره ارسال می‌شود.",
+    "syncRejectUnknown":  "رکورد پذیرفته نشد.",
+    "syncRejectUnknownSource":  "منبع رکورد شناخته نشد.",
+    "syncSignedOut":  "برای همگام‌سازی وارد شوید.",
+    "syncSyncCompleted":  "همگام‌سازی به پایان رسید",
+    "syncSyncError":  "مشکلی در همگام‌سازی پیش آمد",
+    "syncSyncErrorBody":  "درخواست همگام‌سازی ناموفق بود؛ دوباره تلاش کنید.",
+    "syncSyncErrorRetry":  "دوباره همگام‌سازی",
+    "syncSyncing":  "در حال همگام‌سازی…",
+    "syncSyncNow":  "همگام‌سازی اکنون",
+    "syncSyncStepDownload":  "در حال دریافت…",
+    "syncSyncStepRegister":  "یکجه‌سازی دستگاه…",
+    "syncSyncStepUpload":  "در حال ارسال…",
+    "syncUploadAccepted":  "پذیرفته",
+    "syncUploadDuplicates":  "تکراری",
+    "syncUploadFailed":  "ناموفق",
+    "syncUploading":  "در حال ارسال رکوردها…",
+    "syncUploadRejected":  "رد شده",
+    "syncUploadRetryable":  "قابل امتحان مجدد",
+    "themeToggleTooltip":  "تغییر تم",
+    "timeAgoHours":  "{n} ساعت پیش",
+    "timeAgoMinutes":  "{n} دقیقه پیش",
+    "timeJustNow":  "همین حالا"
 }

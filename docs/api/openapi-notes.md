@@ -1,4 +1,4 @@
-# OpenAPI Notes — Test-P1 Backend v1 (Task A3 contracts; every domain live: auth, profile, records, devices, sync, analytics, ai, reports)
+# OpenAPI Notes — Test-P1 Backend v1 (Task A3 contracts; every domain live: auth, profile, records, devices, sync, analytics, ai)
 
 How the API documentation is generated, where it lives, and how to change it
 without breaking the frozen mobile contract.
@@ -22,8 +22,7 @@ schemas — there is no hand-written spec file that can drift.
 - **Schemas** — `backend/app/schemas/*.py` only. ORM models
   (`backend/app/models/*`) are never returned directly; every payload is a
   Pydantic model.
-- **Tags** — `TAGS_METADATA` in `backend/app/api/v1.py` (9 tags: system, auth,
-  profile, health, devices, sync, analytics, ai, reports).
+- **Tags** — `TAGS_METADATA` in `backend/app/api/v1.py` (8 tags: system, auth, profile, health, devices, sync, analytics, ai).
 - **Title/version/description** — `create_app()` in `backend/app/main.py`;
   version comes from `Settings.app_version` (`0.1.0`).
 - **Security** — one scheme, `BearerToken` (HTTP bearer), applied by
@@ -48,8 +47,7 @@ schemas — there is no hand-written spec file that can drift.
   conversations and `429` on the daily AI quota (`/ai/messages`). The
   devices router declares `401`/`422` via `DEVICE_RESPONSES` (Task A10),
   plus `404` on foreign/unknown device ids and `409` on device-registration
-  conflicts; the reports router declares `401`/`422` via `REPORT_RESPONSES`
-  (Task A10), plus `404` on foreign/unknown report ids. No router declares
+  conflicts. No router declares
   `501` anymore.
 
 ## Versioning policy
@@ -82,7 +80,7 @@ Every failing operation documents the envelope:
   ("Try again in N seconds.") so the app can display a countdown.
 - `501` (`code = "not_implemented"`) marked the Task A3 contract-freeze
   state. Since Task A10 no operation declares or returns it: every domain
-  (auth, profile, records, devices, sync, analytics, ai, reports) is
+  (auth, profile, records, devices, sync, analytics, ai) is
   implemented. The code remains in the envelope vocabulary so old clients
   never meet an unknown `code` if it is ever reused.
 - Full code list and client guidance: `docs/api/mobile-contract.md`,
@@ -98,7 +96,7 @@ Every failing operation documents the envelope:
    environment), so emails use a regex `pattern` instead of `format: email`.
    The constraint is visible in the schema as `pattern`.
 3. **501** — request/response schemas were frozen in Task A3; handler bodies
-   arrived per task (A4 auth … A9 ai, A10 devices/reports). Since Task A10 no
+   arrived per task (A4 auth … A9 ai, A10 devices). Since Task A10 no
    operation raises `not_implemented` or documents `501`. Treat `/docs`
    payloads as ground truth for what the apps must send and parse.
 4. **X-Request-ID** — applied by middleware to every response, including

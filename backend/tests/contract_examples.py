@@ -92,13 +92,6 @@ from app.schemas.health_record import (
     HealthRecordRead,
 )
 from app.schemas.profile import ProfileRead, ProfileUpdate
-from app.schemas.report import (
-    ReportListResponse,
-    ReportMetadata,
-    ReportParams,
-    ReportRead,
-    ReportRequest,
-)
 from app.schemas.sync import (
     MAX_SYNC_BATCH,
     SyncChangeItem,
@@ -907,55 +900,6 @@ EXAMPLES.update(
                     "created_at": STAMP,
                 },
                 "finish_reason": "stop",
-            },
-        ),
-        "ReportParams": (ReportParams, {"start": DAY, "end": DAY}),
-        "ReportRequest": (
-            ReportRequest,
-            {
-                "key": "weekly_summary",
-                "title": "Week 40 summary",
-                "params": {"start": DAY, "end": DAY},
-            },
-        ),
-        "ReportMetadata": (
-            ReportMetadata,
-            {
-                "id": 11,
-                "key": "weekly_summary",
-                "title": "Week 40 summary",
-                "status": "ready",
-                "created_at": STAMP,
-                "updated_at": STAMP,
-            },
-        ),
-        "ReportRead": (
-            ReportRead,
-            {
-                "id": 11,
-                "key": "weekly_summary",
-                "title": "Week 40 summary",
-                "status": "ready",
-                "created_at": STAMP,
-                "updated_at": STAMP,
-                "body": "# Week 40 summary\n\nReadiness averaged 81.",
-                "payload": {"days": 7},
-            },
-        ),
-        "ReportListResponse": (
-            ReportListResponse,
-            {
-                "items": [
-                    {
-                        "id": 11,
-                        "key": "weekly_summary",
-                        "title": "Week 40 summary",
-                        "status": "ready",
-                        "created_at": STAMP,
-                        "updated_at": STAMP,
-                    }
-                ],
-                "page": PAGE,
             },
         ),
     }

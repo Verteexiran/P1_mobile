@@ -24,8 +24,7 @@ signup/login/refresh. Identity never appears in request bodies.
 `request_id` matches the `X-Request-ID` response header.
 
 **Status** — Task A3 froze the contracts; every operation is now implemented
-(auth A4, profile A5, records A6, sync A7, analytics A8, AI A9, devices and
-reports A10). `501 not_implemented` is retired — no endpoint declares or
+(auth A4, profile A5, records A6, sync A7, analytics A8, AI A9). `501 not_implemented` is retired — no endpoint declares or
 returns it. See `docs/api/mobile-contract.md` for the full mobile contract.
 """
 

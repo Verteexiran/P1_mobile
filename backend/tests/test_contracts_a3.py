@@ -19,7 +19,6 @@ import app.schemas.device
 import app.schemas.health
 import app.schemas.health_record
 import app.schemas.profile
-import app.schemas.report
 import app.schemas.sync
 from app.core import errors as core_errors
 from app.schemas.auth import SignupRequest, TokenResponse, VerifyRequest
@@ -38,7 +37,6 @@ SCHEMA_MODULES = (
     app.schemas.sync,
     app.schemas.analytics,
     app.schemas.ai,
-    app.schemas.report,
     core_errors,
 )
 

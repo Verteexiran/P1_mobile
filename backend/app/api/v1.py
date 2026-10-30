@@ -2,13 +2,13 @@
 
 from fastapi import APIRouter
 
-from app.api import ai, analytics, auth, devices, profile, records, reports, sync
+from app.api import ai, analytics, auth, devices, profile, records, sync
 from app.api.health import router as health_router
 from app.core.errors import ApiError
 
 # Every business endpoint can fail with these; attached to all operations
 # so the generated OpenAPI document is complete (see docs/api/openapi-notes.md).
-# Task A10 implements the last two routers (devices, reports): no operation
+# Task A10 implements the last two routers (devices): no operation
 # in the frozen contract emits 501 anymore.
 ERROR_RESPONSES: dict[int, dict[str, object]] = {
     401: {"model": ApiError, "description": "Missing or invalid credentials."},
@@ -45,7 +45,6 @@ TAGS_METADATA = [
     {"name": "sync", "description": "Sync status, explicit upload, incremental download."},
     {"name": "analytics", "description": "Readiness results, trends, and summary data."},
     {"name": "ai", "description": "AI capability status and message contracts."},
-    {"name": "reports", "description": "Report requests, metadata, status, retrieval."},
 ]
 
 api_router = APIRouter(prefix="/api/v1")
@@ -59,4 +58,3 @@ api_router.include_router(devices.router, responses=devices.DEVICE_RESPONSES)
 api_router.include_router(sync.router, responses=sync.SYNC_RESPONSES)
 api_router.include_router(analytics.router, responses=analytics.ANALYTICS_RESPONSES)
 api_router.include_router(ai.router, responses=ai.AI_RESPONSES)
-api_router.include_router(reports.router, responses=reports.REPORT_RESPONSES)

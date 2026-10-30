@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:test_p1/app/constants.dart';
 import 'package:test_p1/l10n/l10n.dart';
 
-/// The five bottom-navigation destinations, in order.
+/// The four bottom-navigation destinations, in order.
 ///
 /// Each entry is (branch index, path, label, selected icon, unselected icon).
 /// The shell is a [StatefulShellRoute], so switching tabs keeps each
@@ -44,12 +44,6 @@ class AppShell extends StatelessWidget {
         ),
         (
           index: 3,
-          path: AppRoutes.reports,
-          icon: Icons.description_outlined,
-          selectedIcon: Icons.description,
-        ),
-        (
-          index: 4,
           path: AppRoutes.profile,
           icon: Icons.person_outline,
           selectedIcon: Icons.person,
@@ -63,8 +57,7 @@ class AppShell extends StatelessWidget {
       0 => l10n.navHome,
       1 => l10n.navInsights,
       2 => l10n.navAi,
-      3 => l10n.navReports,
-      4 => l10n.navProfile,
+      3 => l10n.navProfile,
       _ => '',
     };
   }

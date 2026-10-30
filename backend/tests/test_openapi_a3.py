@@ -38,8 +38,6 @@ CONTRACT_PATHS: dict[str, set[str]] = {
     "/api/v1/ai/context": {"post"},
     "/api/v1/ai/analysis": {"post"},
     "/api/v1/ai/messages": {"post"},
-    "/api/v1/reports": {"get", "post"},
-    "/api/v1/reports/{report_id}": {"get"},
 }
 
 # Operations callable without a token (everything else requires auth).
@@ -102,11 +100,6 @@ AI_OPERATIONS = {
     ("/api/v1/ai/analysis", "post"),
     ("/api/v1/ai/messages", "post"),
 }
-REPORT_OPERATIONS = {
-    ("/api/v1/reports", "get"),
-    ("/api/v1/reports", "post"),
-    ("/api/v1/reports/{report_id}", "get"),
-}
 IMPLEMENTED_OPERATIONS = (
     AUTH_OPERATIONS
     | PROFILE_OPERATIONS
@@ -115,7 +108,6 @@ IMPLEMENTED_OPERATIONS = (
     | SYNC_OPERATIONS
     | ANALYTICS_OPERATIONS
     | AI_OPERATIONS
-    | REPORT_OPERATIONS
 )
 
 # Operations that can fail with 401 (wrong credentials/code/token).
@@ -147,9 +139,6 @@ CREDENTIAL_OPERATIONS = {
     ("/api/v1/devices/{device_id}", "get"),
     ("/api/v1/devices/{device_id}/status", "get"),
     ("/api/v1/devices/{device_id}", "patch"),
-    ("/api/v1/reports", "get"),
-    ("/api/v1/reports", "post"),
-    ("/api/v1/reports/{report_id}", "get"),
 }
 
 # Operations that can answer 404: an unknown/foreign record id, a readiness
@@ -163,7 +152,6 @@ RECORD_404_OPERATIONS = {
     ("/api/v1/devices/{device_id}", "get"),
     ("/api/v1/devices/{device_id}/status", "get"),
     ("/api/v1/devices/{device_id}", "patch"),
-    ("/api/v1/reports/{report_id}", "get"),
 }
 
 # Task A10: re-registering the same external_id for the same user replays
@@ -234,9 +222,6 @@ CORE_SCHEMAS = [
     "AIAnalysisResult",
     "AIChatRequest",
     "AIChatResponse",
-    "ReportRequest",
-    "ReportMetadata",
-    "ReportRead",
 ]
 
 
@@ -266,7 +251,6 @@ def test_openapi_info_is_complete():
         "sync",
         "analytics",
         "ai",
-        "reports",
     } <= tag_names
 
 
@@ -313,7 +297,7 @@ def test_business_operations_document_shared_error_responses():
         assert "422" in responses, f"{method} {path} missing 422"
         op = (path, method)
         if op in IMPLEMENTED_OPERATIONS:
-            # Task A4/A5/A6: implemented â€” no 501; declared failures only.
+            # Task A4/A5/A6: implemented GÇö no 501; declared failures only.
             assert "501" not in responses, f"{method} {path} still declares 501"
             if op in RATE_LIMITED_OPERATIONS:
                 assert "429" in responses, f"{method} {path} missing 429"

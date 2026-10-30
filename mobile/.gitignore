@@ -1,4 +1,4 @@
-# Miscellaneous
+﻿# Miscellaneous
 *.class
 *.log
 *.pyc
@@ -46,3 +46,7 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+`n# Scratch/debug outputs (step 1 cleanup)
+*_out.txt
+*_count.txt
+analyze*.txt

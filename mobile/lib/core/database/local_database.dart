@@ -16,10 +16,6 @@ class LocalDatabase {
   /// Current schema version. Bump when [onUpgrade] gains a new step.
   static const int dbVersion = 5;
 
-  /// F09: hidden reports deleted by the user, scoped per owner.
-  /// Survives restart; never sent to the backend.
-  static const String tableHiddenReports = 'hidden_reports';
-
   /// File name of the on-device database.
   static const String dbFileName = 'testp1.db';
 
@@ -31,11 +27,6 @@ class LocalDatabase {
   /// F06: small owner-scoped key/value store for sync bookkeeping
   /// (download cursor, last successful sync time). Never leaves the device.
   static const String tableSyncMeta = 'sync_meta';
-
-  /// F09: offline cache of finished reports (`GET /reports/{id}` bodies).
-  /// Keyed by the stable server id plus the owner key; only `ready` rows
-  /// with a body are stored, never pending/running/failed.
-  static const String tableReports = 'reports_cache';
 
   Database? _db;
 
@@ -173,24 +164,6 @@ CREATE TABLE $tableSyncMeta(
   meta_value TEXT NULL,
   PRIMARY KEY(owner_key, meta_key)
 )''');
-    } else if (oldVersion < 3) {
-      // v3 (F09): offline cache of finished reports.
-      await db.execute('''
-CREATE TABLE $tableReports(
-  id INTEGER NOT NULL,
-  owner_key TEXT NOT NULL,
-  report_key TEXT NOT NULL,
-  title TEXT NOT NULL DEFAULT '',
-  status TEXT NOT NULL DEFAULT 'ready',
-  body TEXT NULL,
-  payload_json TEXT NULL,
-  updated_at_utc INTEGER NOT NULL,
-  PRIMARY KEY(id, owner_key)
-)''');
-      await db.execute(
-        'CREATE INDEX idx_reports_owner_updated ON $tableReports'
-        '(owner_key, updated_at_utc DESC, id DESC)',
-      );
     } else if (oldVersion < 5) {
       // v5 (F11): collapse duplicate rows that sync re-inserted before the
       // client_record_id re-link fix. For each group of rows sharing the same
@@ -222,20 +195,14 @@ WHERE id NOT IN (
     final DatabaseExecutor db = await database;
     final int records = await db.delete(tableRecords);
     await db.delete(tableSyncMeta);
-    await db.delete(tableReports);
     return records;
   }
 
-  /// Drops one owner's rows only (records + sync bookkeeping + reports).
+  /// Drops one owner's rows only (records + sync bookkeeping).
   Future<int> deleteForOwner(String ownerKey) async {
     final DatabaseExecutor db = await database;
     await db.delete(
       tableSyncMeta,
-      where: 'owner_key = ?',
-      whereArgs: <Object?>[ownerKey],
-    );
-    await db.delete(
-      tableReports,
       where: 'owner_key = ?',
       whereArgs: <Object?>[ownerKey],
     );
