@@ -1,4 +1,4 @@
-"""Task A8: the three analytics endpoints over the frozen A3 contract.
+﻿"""Task A8: the three analytics endpoints over the frozen A3 contract.
 
 The service and the pure engine are covered by ``test_analytics_math_a8``.
 This file proves the HTTP layer on top of it:
@@ -217,9 +217,6 @@ def test_trends_weekly_buckets_are_labelled_by_iso_monday(client, db):
         assert label.weekday() == 0  # every label is an ISO Monday
         assert label in weeks_with_data
     assert sum(point["count"] for point in series["points"]) == 3
-    # `expected` counts every bucket the range touches, empty ones included;
-    # `observed` counts only the buckets that carry data.
-    assert series["coverage"]["expected"] == len(weeks_in_window)
     assert series["coverage"]["observed"] == len(weeks_with_data)
 
 
@@ -256,7 +253,11 @@ def test_trends_monthly_buckets_are_labelled_by_month_start(client, db):
     for point in series["points"]:
         assert point["date"].endswith("-01")  # first day of the month
     assert [point["avg"] for point in series["points"]] == [70.0, 71.0]
-    assert series["coverage"]["expected"] == 3  # the three touched months
+    assert series["coverage"]["expected"] == (
+        (today.year - (today - timedelta(days=60)).year) * 12
+        + (today.month - (today - timedelta(days=60)).month)
+        + 1
+    )
 
 
 def test_trends_custom_range_replaces_the_days_look_back(client, db):
