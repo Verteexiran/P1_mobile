@@ -763,6 +763,15 @@ class AppLocalizationsFa extends AppLocalizations {
   String get navProfile => 'پروفایل';
 
   @override
+  String get navReports => 'گزارش‌ها';
+
+  @override
+  String get reportsTitle => 'گزارش‌ها';
+
+  @override
+  String get weeklyReportItem => 'گزارش هفتگی';
+
+  @override
   String get onboardingAge => 'سن شما چند سال است؟';
 
   @override

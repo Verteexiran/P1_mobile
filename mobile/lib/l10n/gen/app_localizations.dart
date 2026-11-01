@@ -1480,6 +1480,24 @@ abstract class AppLocalizations {
   /// **'پروفایل'**
   String get navProfile;
 
+  /// No description provided for @navReports.
+  ///
+  /// In fa, this message translates to:
+  /// **'گزارش‌ها'**
+  String get navReports;
+
+  /// No description provided for @reportsTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'گزارش‌ها'**
+  String get reportsTitle;
+
+  /// No description provided for @weeklyReportItem.
+  ///
+  /// In fa, this message translates to:
+  /// **'گزارش هفتگی'**
+  String get weeklyReportItem;
+
   /// No description provided for @onboardingAge.
   ///
   /// In fa, this message translates to:

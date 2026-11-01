@@ -48,6 +48,12 @@ class AppShell extends StatelessWidget {
           icon: Icons.person_outline,
           selectedIcon: Icons.person,
         ),
+        (
+          index: 4,
+          path: AppRoutes.reports,
+          icon: Icons.article_outlined,
+          selectedIcon: Icons.article,
+        ),
       ];
 
   /// Localized label for the destination at [index].
@@ -58,6 +64,7 @@ class AppShell extends StatelessWidget {
       1 => l10n.navInsights,
       2 => l10n.navAi,
       3 => l10n.navProfile,
+      4 => l10n.navReports,
       _ => '',
     };
   }

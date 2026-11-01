@@ -24,6 +24,7 @@ import 'package:test_p1/features/profile/profile_repository.dart';
 import 'package:test_p1/features/profile/profile_screen.dart';
 import 'package:test_p1/features/records/manual_entry_screen.dart';
 import 'package:test_p1/features/records/records_list_screen.dart';
+import 'package:test_p1/features/reports/presentation/reports_tab.dart';
 import 'package:test_p1/l10n/l10n.dart';
 
 /// The app router.
@@ -145,6 +146,15 @@ GoRouter createRouter({
                 path: AppRoutes.profile,
                 builder: (BuildContext context, GoRouterState state) =>
                     const ProfileScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: <RouteBase>[
+              GoRoute(
+                path: AppRoutes.reports,
+                builder: (BuildContext context, GoRouterState state) =>
+                    const ReportsTab(),
               ),
             ],
           ),
