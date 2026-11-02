@@ -19,7 +19,7 @@ Future<WeeklyReportResult> loadWeeklyReport(WidgetRef ref, {DateTime? now}) asyn
     // Produce the zero-records result (reason: no_records)
     return WeeklyReport.compute(
       now: effectiveNow,
-      tehranOffset: Duration(hours: 3, minutes: 30),
+      tehranOffset: const Duration(hours: 3, minutes: 30),
       records: [],
     );
   }
@@ -51,7 +51,7 @@ Future<WeeklyReportResult> loadWeeklyReport(WidgetRef ref, {DateTime? now}) asyn
   // Step d: compute the report
   return WeeklyReport.compute(
     now: effectiveNow,
-    tehranOffset: Duration(hours: 3, minutes: 30),
+    tehranOffset: const Duration(hours: 3, minutes: 30),
     records: allRecords,
   );
 }
