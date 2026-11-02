@@ -1498,6 +1498,90 @@ abstract class AppLocalizations {
   /// **'گزارش هفتگی'**
   String get weeklyReportItem;
 
+  /// No description provided for @weeklyReportTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'گزارش هفتگی'**
+  String get weeklyReportTitle;
+
+  /// No description provided for @weeklyReportPeriod.
+  ///
+  /// In fa, this message translates to:
+  /// **'دوره:'**
+  String get weeklyReportPeriod;
+
+  /// No description provided for @weeklyReportRecordCount.
+  ///
+  /// In fa, this message translates to:
+  /// **'تعداد رکوردها:'**
+  String get weeklyReportRecordCount;
+
+  /// No description provided for @weeklyReportMetricCount.
+  ///
+  /// In fa, this message translates to:
+  /// **'تعداد شاخص‌ها:'**
+  String get weeklyReportMetricCount;
+
+  /// No description provided for @weeklyReportInformational.
+  ///
+  /// In fa, this message translates to:
+  /// **'اطلاع‌رسانی است و تشخیص پزشکی نیست.'**
+  String get weeklyReportInformational;
+
+  /// No description provided for @weeklyReportCoveragePartial.
+  ///
+  /// In fa, this message translates to:
+  /// **'پوشش داده شده: {n}٪'**
+  String weeklyReportCoveragePartial(Object n);
+
+  /// No description provided for @weeklyReportNoRecordsTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'هیچ رکوردی ثبت نشده است'**
+  String get weeklyReportNoRecordsTitle;
+
+  /// No description provided for @weeklyReportNoRecordsBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'رکورد برای این دوره یافت نشد.'**
+  String get weeklyReportNoRecordsBody;
+
+  /// No description provided for @weeklyReportNoMetricBlocksTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'هیچ شاخص معتبری ثبت نشده است'**
+  String get weeklyReportNoMetricBlocksTitle;
+
+  /// No description provided for @weeklyReportNoMetricBlocksBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'رکوردهایی وجود دارند اما هیچ شاخص معتبری در این دوره ثبت نشده است.'**
+  String get weeklyReportNoMetricBlocksBody;
+
+  /// No description provided for @weeklyReportDisclaimer.
+  ///
+  /// In fa, this message translates to:
+  /// **'این گزارش اطلاع‌رسانی است و تشخیص پزشکی نیست.'**
+  String get weeklyReportDisclaimer;
+
+  /// No description provided for @weeklyReportErrorTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'خطا در بارگذاری گزارش'**
+  String get weeklyReportErrorTitle;
+
+  /// No description provided for @weeklyReportErrorBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'امکان بارگذاری گزارش وجود نیست.'**
+  String get weeklyReportErrorBody;
+
+  /// No description provided for @weeklyReportErrorRetry.
+  ///
+  /// In fa, this message translates to:
+  /// **'تلاش مجدد'**
+  String get weeklyReportErrorRetry;
+
   /// No description provided for @onboardingAge.
   ///
   /// In fa, this message translates to:

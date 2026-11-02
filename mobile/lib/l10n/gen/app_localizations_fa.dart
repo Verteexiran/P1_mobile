@@ -772,6 +772,52 @@ class AppLocalizationsFa extends AppLocalizations {
   String get weeklyReportItem => 'گزارش هفتگی';
 
   @override
+  String get weeklyReportTitle => 'گزارش هفتگی';
+
+  @override
+  String get weeklyReportPeriod => 'دوره:';
+
+  @override
+  String get weeklyReportRecordCount => 'تعداد رکوردها:';
+
+  @override
+  String get weeklyReportMetricCount => 'تعداد شاخص‌ها:';
+
+  @override
+  String get weeklyReportInformational => 'اطلاع‌رسانی است و تشخیص پزشکی نیست.';
+
+  @override
+  String weeklyReportCoveragePartial(Object n) {
+    return 'پوشش داده شده: $n٪';
+  }
+
+  @override
+  String get weeklyReportNoRecordsTitle => 'هیچ رکوردی ثبت نشده است';
+
+  @override
+  String get weeklyReportNoRecordsBody => 'رکورد برای این دوره یافت نشد.';
+
+  @override
+  String get weeklyReportNoMetricBlocksTitle => 'هیچ شاخص معتبری ثبت نشده است';
+
+  @override
+  String get weeklyReportNoMetricBlocksBody =>
+      'رکوردهایی وجود دارند اما هیچ شاخص معتبری در این دوره ثبت نشده است.';
+
+  @override
+  String get weeklyReportDisclaimer =>
+      'این گزارش اطلاع‌رسانی است و تشخیص پزشکی نیست.';
+
+  @override
+  String get weeklyReportErrorTitle => 'خطا در بارگذاری گزارش';
+
+  @override
+  String get weeklyReportErrorBody => 'امکان بارگذاری گزارش وجود نیست.';
+
+  @override
+  String get weeklyReportErrorRetry => 'تلاش مجدد';
+
+  @override
   String get onboardingAge => 'سن شما چند سال است؟';
 
   @override
