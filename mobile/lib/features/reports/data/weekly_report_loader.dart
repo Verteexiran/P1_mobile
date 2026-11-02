@@ -9,7 +9,7 @@ import 'package:test_p1/features/reports/domain/weekly_report.dart';
 ///
 /// The [now] parameter defaults to [DateTime.now()] only inside this function's
 /// body; the calculation in [weekly_report.dart] never calls [DateTime.now()].
-Future<WeeklyReportResult> loadWeeklyReport(WidgetRef ref, {DateTime? now}) async {
+Future<WeeklyReportResult> loadWeeklyReport(Ref ref, {DateTime? now}) async {
   final effectiveNow = now ?? DateTime.now();
 
   // Step a: read the owner key
