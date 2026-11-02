@@ -119,8 +119,8 @@ void main() {
           AppRoutes.home,
           AppRoutes.insights,
           AppRoutes.ai,
-          AppRoutes.reports,
           AppRoutes.profile,
+          AppRoutes.reports,
         ],
       );
     });
