@@ -24,6 +24,7 @@ class AppRoutes {
   static const String insights = '/insights';
   static const String ai = '/ai';
   static const String profile = '/profile';
+  static const String reports = '/reports';
 
   /// F04: the one-time onboarding flow, reached right after a first
   /// login and before the tabs.

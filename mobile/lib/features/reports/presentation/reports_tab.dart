@@ -1,13 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:test_p1/design_system/components/app_scaffold.dart';
 import 'package:test_p1/design_system/tokens.dart';
+import 'package:test_p1/features/reports/presentation/weekly_report_screen.dart';
 import 'package:test_p1/l10n/l10n.dart';
 
-/// Placeholder screen for the new reports tab.
-///
-/// This is the shell entry point for the reports tab. It deliberately
-/// contains no navigation, no calculation, and no data loading; the
-/// weekly-report calculation lives in [weekly_report.dart] (separate task).
+/// Reports tab: lists the weekly report and opens it on tap.
 class ReportsTab extends StatelessWidget {
   const ReportsTab({super.key});
 
@@ -21,6 +18,12 @@ class ReportsTab extends StatelessWidget {
           const SizedBox(height: AppSpacing.md),
           ListTile(
             title: Text(l10n.weeklyReportItem, style: AppTypeScale.body),
+            trailing: const Icon(Icons.chevron_left),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (BuildContext _) => const WeeklyReportScreen(),
+              ),
+            ),
           ),
           const SizedBox(height: AppSpacing.md),
         ],
