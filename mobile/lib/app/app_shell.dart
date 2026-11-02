@@ -44,15 +44,15 @@ class AppShell extends StatelessWidget {
         ),
         (
           index: 3,
-          path: AppRoutes.profile,
-          icon: Icons.person_outline,
-          selectedIcon: Icons.person,
-        ),
-        (
-          index: 4,
           path: AppRoutes.reports,
           icon: Icons.article_outlined,
           selectedIcon: Icons.article,
+        ),
+        (
+          index: 4,
+          path: AppRoutes.profile,
+          icon: Icons.person_outline,
+          selectedIcon: Icons.person,
         ),
       ];
 
@@ -63,8 +63,8 @@ class AppShell extends StatelessWidget {
       0 => l10n.navHome,
       1 => l10n.navInsights,
       2 => l10n.navAi,
-      3 => l10n.navProfile,
-      4 => l10n.navReports,
+      3 => l10n.navReports,
+      4 => l10n.navProfile,
       _ => '',
     };
   }
