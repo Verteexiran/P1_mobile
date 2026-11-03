@@ -44,8 +44,8 @@ class _ReportView extends StatelessWidget {
   Widget build(BuildContext context) {
     final DateTime end = DateTime.now().toUtc();
     final DateTime start = end.subtract(const Duration(days: 7));
-    final int recordCount =
-        report.blocks.fold<int>(0, (int sum, WeeklyMetricBlock b) => sum + b.count);
+    final int recordCount = report.blocks
+        .fold<int>(0, (int sum, WeeklyMetricBlock b) => sum + b.count);
 
     final List<Widget> children = <Widget>[
       Text(
@@ -90,7 +90,7 @@ class _ReportView extends StatelessWidget {
       ));
     } else {
       for (final WeeklyMetricBlock block in report.blocks) {
-        children.add(_MetricCard(block: block));
+        children.add(_MetricCard(block: block, l10n: l10n));
       }
     }
 
@@ -105,9 +105,10 @@ class _ReportView extends StatelessWidget {
 }
 
 class _MetricCard extends StatelessWidget {
-  const _MetricCard({required this.block});
+  const _MetricCard({required this.block, required this.l10n});
 
   final WeeklyMetricBlock block;
+  final AppLocalizations l10n;
 
   @override
   Widget build(BuildContext context) {
@@ -117,7 +118,8 @@ class _MetricCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: <Widget>[
-            Text(block.metricType, textDirection: TextDirection.rtl),
+            Text(metricDisplayName(l10n, block.metricType),
+                textDirection: TextDirection.rtl),
             Text('${block.count} ${block.unit}',
                 textDirection: TextDirection.rtl),
             Text(block.latestDisplay, textDirection: TextDirection.rtl),
@@ -183,5 +185,29 @@ class _ErrorView extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+/// Farsi display name for a metric key. Unknown keys get a generic label.
+String metricDisplayName(AppLocalizations l10n, String metricType) {
+  switch (metricType) {
+    case 'heart_rate':
+      return l10n.metricHeartRate;
+    case 'blood_pressure':
+      return l10n.metricBloodPressure;
+    case 'glucose':
+      return l10n.metricGlucose;
+    case 'spo2':
+      return l10n.metricSpo2;
+    case 'temperature':
+      return l10n.metricTemperature;
+    case 'weight':
+      return l10n.metricWeight;
+    case 'steps':
+      return l10n.metricSteps;
+    case 'sleep':
+      return l10n.metricSleep;
+    default:
+      return l10n.metricUnknown;
   }
 }
