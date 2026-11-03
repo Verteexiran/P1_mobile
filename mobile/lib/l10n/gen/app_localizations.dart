@@ -1432,6 +1432,12 @@ abstract class AppLocalizations {
   /// **'خواب'**
   String get metricSleep;
 
+  /// No description provided for @metricUnknown.
+  ///
+  /// In fa, this message translates to:
+  /// **'شاخص'**
+  String get metricUnknown;
+
   /// No description provided for @metricSpo2.
   ///
   /// In fa, this message translates to:

@@ -383,6 +383,7 @@
     "metricGlucose":  "قند خون",
     "metricHeartRate":  "ضربان قلب",
     "metricSleep":  "خواب",
+    "metricUnknown": "شاخص",
     "metricSpo2":  "اکسیژن خون",
     "metricSteps":  "قدم",
     "metricTemperature":  "دما",

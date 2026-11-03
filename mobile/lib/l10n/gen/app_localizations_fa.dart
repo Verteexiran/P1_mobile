@@ -739,6 +739,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get metricSleep => 'خواب';
 
   @override
+  String get metricUnknown => 'شاخص';
+
+  @override
   String get metricSpo2 => 'اکسیژن خون';
 
   @override
