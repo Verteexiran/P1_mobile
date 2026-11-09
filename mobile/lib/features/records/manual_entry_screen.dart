@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:test_p1/core/utils/jalali_date_picker.dart';
 import 'package:test_p1/core/utils/jalali_dates.dart';
 import 'package:test_p1/design_system/components/app_scaffold.dart';
@@ -30,8 +29,6 @@ class _ManualEntryScreenState extends ConsumerState<ManualEntryScreen> {
   final TextEditingController _secondary = TextEditingController();
   final TextEditingController _unit = TextEditingController();
   final TextEditingController _note = TextEditingController();
-
-  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   /// Local wall-clock time of the measurement, sent to storage as UTC.
   DateTime _when = DateTime.now();
@@ -93,19 +90,15 @@ class _ManualEntryScreenState extends ConsumerState<ManualEntryScreen> {
 
   Future<void> _save() async {
     FocusScope.of(context).unfocus();
-    final String metricKey = _manualMetric.key;
+    final String metricKey = ref.read(manualEntryControllerProvider).metricKey;
     String valueRaw = _value.text;
     if (metricKey == 'sleep') {
-      final int h = int.tryParse(PersianNumbers.toLatin(_hours.text.trim())) ?? 0;
-      final int m = int.tryParse(PersianNumbers.toLatin(_minutes.text.trim())) ?? 0;
+      final int h =
+          int.tryParse(PersianNumbers.toLatin(_hours.text.trim())) ?? 0;
+      final int m =
+          int.tryParse(PersianNumbers.toLatin(_minutes.text.trim())) ?? 0;
       valueRaw = (h * 60 + m).toString();
     }
-    final formError = _validate();
-    if (formError != null) {
-      setState(() => _formError = formError);
-      return;
-    }
-    if (!mounted) return;
     final bool ok = await ref
         .read(manualEntryControllerProvider.notifier)
         .save(
@@ -115,23 +108,8 @@ class _ManualEntryScreenState extends ConsumerState<ManualEntryScreen> {
           noteRaw: _note.text,
           measuredAt: _when,
         );
+    if (!mounted) return;
     if (ok) Navigator.of(context).pop();
-  }
-
-  String? _validate() {
-    final unitErr = RecordsValidators.unit(_unit.text);
-    final noteErr = RecordsValidators.note(_note.text);
-    if (unitErr != null || noteErr != null) {
-      return unitErr ?? noteErr;
-    }
-    if (_manualMetric.needsSecondary) {
-      if (_secondary.text.isEmpty) {
-        return l.recordsErrorNeedsValue;
-      }
-    } else if (_value.text.isEmpty) {
-      return l.recordsErrorRequired;
-    }
-    return null;
   }
 
   Future<void> _pickDate() async {
@@ -181,157 +159,103 @@ class _ManualEntryScreenState extends ConsumerState<ManualEntryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context)!;
-
-    return Scaffold(
-      backgroundColor: context.tokens.background,
-      appBar: AppBar(
-        title: Text(l.measurementEntry),
-        backgroundColor: context.tokens.background,
-        foregroundColor: context.tokens.text,
-        elevation: 0,
+    final AppLocalizations l = context.l10n;
+    final ManualEntryState st = ref.watch(manualEntryControllerProvider);
+    final ManualMetric metric = ManualMetrics.byKey(st.metricKey);
+    if (_unitSyncedFor != st.metricKey) {
+      _unitSyncedFor = st.metricKey;
+      _unit.text = metric.defaultUnit;
+    }
+    return AppScaffold(
+      title: l.recordsNew,
+      leading: IconButton(
+        icon: const Icon(Icons.arrow_forward),
+        onPressed: () => Navigator.of(context).pop(),
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(AppSpacing.lg),
-        child: Form(
-          key: _formKey,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              // Metric selector
-              _MetricDropdown(
-                metricKey: st.metricKey,
-                onMetricSelected: (String key) {
-                  ref.read(manualEntryControllerProvider.notifier).selectMetric(key);
-                  setState(() {});
-                },
-                metrics: ManualMetrics.keys,
-                metricLabel: _metricLabel,
-              ),
-              const SizedBox(height: AppSpacing.xl),
-
-              // Value input card
-              _ValueInputCard(
-                metricKey: st.metricKey,
-                valueController: _value,
-                secondaryController: _secondary,
-                unitController: _unit,
-                onUnitChanged: (String unit) {
-                  setState(() {
-                    _unitSyncedFor = unit;
-                  });
-                },
-                needsSecondary: metric.needsSecondary,
-              ),
-              const SizedBox(height: AppSpacing.xl),
-
-              // Date and time
-              _WhenRow(
-                when: when,
-                onDateSelected: onDate,
-                onTimeSelected: onTime,
-              ),
-              const SizedBox(height: AppSpacing.xl),
-
-              // Note field
-              _NoteField(controller: _note),
-              const SizedBox(height: AppSpacing.xl),
-
-              // Save button
-              _SaveButton(
-                onSave: onSave,
-                isSaving: st.saving,
-              ),
-            ],
-          ),
-        ),
+      body: _Body(
+        l: l,
+        st: st,
+        metric: metric,
+        metricLabel: (String key) => _metricLabel(l, key),
+        error: (String? code) => _error(l, code),
+        valueCtrl: _value,
+        hoursCtrl: _hours,
+        minutesCtrl: _minutes,
+        secondaryCtrl: _secondary,
+        unitCtrl: _unit,
+        noteCtrl: _note,
+        when: _when,
+        onMetric: (String key) =>
+            ref.read(manualEntryControllerProvider.notifier).selectMetric(key),
+        onDate: _pickDate,
+        onTime: _pickTime,
+        onSave: _save,
       ),
     );
   }
 }
 
 /// The form itself: metric picker, values, unit, when, note, save.
-class _Body extends ConsumerWidget {
-  const _Body();
+class _Body extends StatelessWidget {
+  const _Body({
+    required this.l,
+    required this.st,
+    required this.metric,
+    required this.metricLabel,
+    required this.error,
+    required this.valueCtrl,
+    required this.hoursCtrl,
+    required this.minutesCtrl,
+    required this.secondaryCtrl,
+    required this.unitCtrl,
+    required this.noteCtrl,
+    required this.when,
+    required this.onMetric,
+    required this.onDate,
+    required this.onTime,
+    required this.onSave,
+  });
+
+  final AppLocalizations l;
+  final ManualEntryState st;
+  final ManualMetric metric;
+  final String Function(String key) metricLabel;
+  final String Function(String? code) error;
+  final TextEditingController valueCtrl;
+  final TextEditingController hoursCtrl;
+  final TextEditingController minutesCtrl;
+  final TextEditingController secondaryCtrl;
+  final TextEditingController unitCtrl;
+  final TextEditingController noteCtrl;
+  final DateTime when;
+  final ValueChanged<String> onMetric;
+  final VoidCallback onDate;
+  final VoidCallback onTime;
+  final VoidCallback onSave;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = AppLocalizations.of(context)!;
-    final ManualEntryState st = ref.watch(manualEntryControllerProvider);
-    final ManualMetric metric = ManualMetrics.byKey(st.metricKey);
-    final controller = ref.read(manualEntryControllerProvider);
-
-    // Sync unit on metric change
-    if (_unitSyncedFor != st.metricKey) {
-      _unitSyncedFor = st.metricKey;
-      controller.selectMetric(st.metricKey);
-    }
-
-    return Scaffold(
-      backgroundColor: context.tokens.background,
-      appBar: AppBar(
-        title: Text(l.measurementEntry),
-        backgroundColor: context.tokens.background,
-        foregroundColor: context.tokens.text,
-        elevation: 0,
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.only(
+        top: AppSpacing.lg,
+        bottom: AppSpacing.xxl,
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(AppSpacing.lg),
-        child: Form(
-          key: _formKey,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              // Metric selector
-              _MetricDropdown(
-                metricKey: st.metricKey,
-                onMetricSelected: (String key) {
-                  ref.read(manualEntryControllerProvider.notifier).selectMetric(key);
-                  setState(() {});
-                },
-                metrics: ManualMetrics.keys,
-                metricLabel: _metricLabel,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          DropdownButtonFormField<String>(
+            initialValue: st.metricKey,
+            dropdownColor: context.tokens.surfaceElevated,
+            decoration: InputDecoration(
+              labelText: l.recordsMetric,
+              filled: true,
+              fillColor: context.tokens.surfaceSunken,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(AppRadii.textField),
               ),
-              const SizedBox(height: AppSpacing.xl),
-
-              // Value input card
-              _ValueInputCard(
-                metricKey: st.metricKey,
-                valueController: _value,
-                secondaryController: _secondary,
-                unitController: _unit,
-                onUnitChanged: (String unit) {
-                  setState(() {
-                    _unitSyncedFor = unit;
-                  });
-                },
-                needsSecondary: metric.needsSecondary,
-              ),
-              const SizedBox(height: AppSpacing.xl),
-
-              // Date and time
-              _WhenRow(
-                when: _when,
-                onDateSelected: _onDateSelected,
-                onTimeSelected: _onTimeSelected,
-              ),
-              const SizedBox(height: AppSpacing.xl),
-
-              // Note field
-              _NoteField(controller: _note),
-              const SizedBox(height: AppSpacing.xl),
-
-              // Save button
-              _SaveButton(
-                onSave: _save,
-                isSaving: st.saving,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+            ),
+            items: <DropdownMenuItem<String>>[
+              for (final ManualMetric m in ManualMetrics.all)
                 DropdownMenuItem<String>(
                   value: m.key,
                   child: Text(metricLabel(m.key)),
