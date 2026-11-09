@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 
 /// Warm, minimal, premium health-app tokens in two palettes.
-/// The light palette is the default (matches 
-ew UX.pdf). Dark remains
+/// The light palette is the default. Dark remains
 /// available for the theme toggle but is no longer the ship default.
 /// The instance palette [AppThemeTokens] is the single source of truth and
 /// rides inside [ThemeData.extensions], so switching [isDarkMode] recolors
@@ -142,6 +141,111 @@ class AppThemeTokens extends ThemeExtension<AppThemeTokens> {
       scrim: scrim ?? this.scrim,
     );
   }
+
+  @override
+  AppThemeTokens lerp(ThemeExtension<AppThemeTokens>? other, double t) {
+    if (other is! AppThemeTokens) return this;
+    Color mix(Color a, Color b) => Color.lerp(a, b, t) ?? a;
+    return AppThemeTokens(
+      background: mix(background, other.background),
+      surface: mix(surface, other.surface),
+      surfaceElevated: mix(surfaceElevated, other.surfaceElevated),
+      surfaceSunken: mix(surfaceSunken, other.surfaceSunken),
+      surfaceSecondary: mix(surfaceSecondary, other.surfaceSecondary),
+      outline: mix(outline, other.outline),
+      outlineStrong: mix(outlineStrong, other.outlineStrong),
+      text: mix(text, other.text),
+      textMuted: mix(textMuted, other.textMuted),
+      textSubtle: mix(textSubtle, other.textSubtle),
+      disabled: mix(disabled, other.disabled),
+      primary: mix(primary, other.primary),
+      primaryPressed: mix(primaryPressed, other.primaryPressed),
+      primarySoft: mix(primarySoft, other.primarySoft),
+      success: mix(success, other.success),
+      successSoft: mix(successSoft, other.successSoft),
+      warning: mix(warning, other.warning),
+      warningSoft: mix(warningSoft, other.warningSoft),
+      danger: mix(danger, other.danger),
+      dangerSoft: mix(dangerSoft, other.dangerSoft),
+      error: mix(error, other.error),
+      errorSoft: mix(errorSoft, other.errorSoft),
+      berry: mix(berry, other.berry),
+      berrySoft: mix(berrySoft, other.berrySoft),
+      accentGold: mix(accentGold, other.accentGold),
+      scrim: mix(scrim, other.scrim),
+    );
+  }
+}
+
+/// Dark palette (kept for the theme toggle).
+AppThemeTokens darkThemeTokens() {
+  return const AppThemeTokens(
+    background: Color(0xFF0B1220),
+    surface: Color(0xFF111A2E),
+    surfaceElevated: Color(0xFF1A2540),
+    surfaceSunken: Color(0xFF0F172A),
+    surfaceSecondary: Color(0xFF1A2540),
+    outline: Color(0xFF243049),
+    outlineStrong: Color(0xFF475569),
+    text: Color(0xFFF1F5F9),
+    textMuted: Color(0xFFCBD5E1),
+    textSubtle: Color(0xFF94A3B8),
+    disabled: Color(0xFF475569),
+    primary: Color(0xFF60A5FA),
+    primaryPressed: Color(0xFF3B82F6),
+    primarySoft: Color(0xFF1E3A5F),
+    success: Color(0xFF22C55E),
+    successSoft: Color(0xFF123524),
+    warning: Color(0xFFF59E0B),
+    warningSoft: Color(0xFF3A2A10),
+    danger: Color(0xFFEF4444),
+    dangerSoft: Color(0xFF3B1D22),
+    error: Color(0xFFF87171),
+    errorSoft: Color(0xFF3B1D22),
+    berry: Color(0xFFA855F7),
+    berrySoft: Color(0xFF2E1A47),
+    accentGold: Color(0xFFD2AD69),
+    scrim: Color(0xCC05080F),
+  );
+}
+
+/// Light palette: warm ivory, forest green, sage, purple AI accent, gold.
+AppThemeTokens lightThemeTokens() {
+  return const AppThemeTokens(
+    background: Color(0xFFF5F2EB),
+    surface: Color(0xFFFFFFFF),
+    surfaceElevated: Color(0xFFFFFFFF),
+    surfaceSunken: Color(0xFFF5F2EB),
+    surfaceSecondary: Color(0xFFE2EFEB),
+    outline: Color(0xFFE5DDCE),
+    outlineStrong: Color(0xFFA6ADA8),
+    text: Color(0xFF172923),
+    textMuted: Color(0xFF71817C),
+    textSubtle: Color(0xFFA6ADA8),
+    disabled: Color(0xFFCBD1CD),
+    primary: Color(0xFF104D43),
+    primaryPressed: Color(0xFF0B4038),
+    primarySoft: Color(0xFFE2EFEB),
+    success: Color(0xFF16865F),
+    successSoft: Color(0xFFDDF1E8),
+    warning: Color(0xFFD88A36),
+    warningSoft: Color(0xFFF8EBD9),
+    danger: Color(0xFFC65353),
+    dangerSoft: Color(0xFFF7E2E0),
+    error: Color(0xFFC65353),
+    errorSoft: Color(0xFFF7E2E0),
+    berry: Color(0xFF8172D2),
+    berrySoft: Color(0xFFE9E5FA),
+    accentGold: Color(0xFFD2AD69),
+    scrim: Color(0xCC05080F),
+  );
+}
+
+/// Reads the active palette from ThemeData extensions.
+extension ThemeTokensX on BuildContext {
+  AppThemeTokens get tokens {
+    return Theme.of(this).extension<AppThemeTokens>() ?? lightThemeTokens();
+  }
 }
 
 /// Spacing scale, base unit 4.
@@ -207,6 +311,11 @@ class AppMotion {
 
 /// Radius values for controls and components.
 class AppRadii {
+  static const double chip = 12;
+  static const double modal = 28;
+  static const double sm = 8;
+  static const double md = 12;
+
   const AppRadii._();
 
   /// Small control radius: 8 dp.
@@ -236,6 +345,10 @@ class AppRadii {
 /// Type scale. The app uses one family: Vazirmatn, because Skylearn's
 /// Atkinson Hyperlegible carries no Farsi glyphs.
 class AppTypeScale {
+  static const TextStyle bodySmall = small;
+  static const TextStyle headlineMedium = h3;
+  static const TextStyle headlineSmall = h4;
+
   const AppTypeScale._();
 
   static const String fontFamily = 'Vazirmatn';
