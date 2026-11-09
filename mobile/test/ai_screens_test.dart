@@ -158,8 +158,8 @@ void main() {
       );
     }
 
-    expect(tinted('assistant reply', AppColors.berrySoft), findsOneWidget);
-    expect(tinted('hello', AppColors.primarySoft), findsOneWidget);
+    expect(tinted('assistant reply', t.element(find.byType(AiScreen)).tokens.berrySoft), findsOneWidget);
+    expect(tinted('hello', t.element(find.byType(AiScreen)).tokens.primarySoft), findsOneWidget);
   });
 
   testWidgets('errors never show backend English', (WidgetTester t) async {
