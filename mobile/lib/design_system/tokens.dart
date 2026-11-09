@@ -322,7 +322,7 @@ class AppRadii {
   static const double smallControl = 8;
 
   /// Input radius: 14-16 dp.
-  static const double textField = 16;
+  static const double textField = 12;
 
   /// Standard card radius: 18-20 dp.
   static const double card = 20;

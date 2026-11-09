@@ -35,7 +35,7 @@ class AppCard extends StatelessWidget {
           color: color ?? context.tokens.surface,
           borderRadius: radius,
           border: Border.all(
-            color: borderColor ?? context.tokens.outlineStrong,
+            color: borderColor ?? context.tokens.outline,
             width: AppSizes.borderWidth,
           ),
           boxShadow: [
