@@ -121,19 +121,17 @@ class ConnectedDevicesController extends Notifier<ConnectedDevicesState> {
       }
 
       final HealthPermission result = await bridge.requestPermission();
-      if (result == HealthPermission.denied ||
-          result == HealthPermission.partial) {
+      if (result == HealthPermission.denied) {
         if (!ref.mounted) return false;
         state = state.copyWith(
           connecting: false,
-          connectError: () => result == HealthPermission.denied
-              ? 'permissionDenied'
-              : 'permissionPartial',
+          connectError: () => 'permissionDenied',
         );
         return false;
       }
 
-      if (result != HealthPermission.granted) {
+      if (result != HealthPermission.granted &&
+          result != HealthPermission.partial) {
         if (!ref.mounted) return false;
         state = state.copyWith(
           connecting: false,

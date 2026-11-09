@@ -22,10 +22,8 @@ import 'package:test_p1/features/profile/profile_edit_screen.dart';
 import 'package:test_p1/features/profile/theme_toggle_button.dart';
 import 'package:test_p1/l10n/l10n.dart';
 
-/// The Profile tab: reads `GET /profile`, shows the contract's fields
-/// with Persian digits and a Jalali timestamp, and offers the three F04
-/// actions - edit, change password, sign out. Signing out always clears
-/// the local tokens, even when the server-side revoke fails.
+/// The Profile tab: redesigned with deep forest-green feature area,
+/// white text on header, and rounded menu rows with Persian titles.
 class ProfileScreen extends ConsumerStatefulWidget {
   const ProfileScreen({super.key});
 
@@ -37,20 +35,17 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   @override
   void initState() {
     super.initState();
-    // Load on first frame: the provider may still hold a previous
-    // state, which is fine - a refresh replaces it.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) ref.read(profileControllerProvider.notifier).load();
     });
   }
 
+  /// Open the profile edit screen.
   Future<void> _openEdit(ProfileDto profile) {
     return Navigator.of(context).push<void>(
       MaterialPageRoute<void>(
         builder: (_) => ProfileEditScreen(
           profile: profile,
-          // The save already refreshed the controller's state; the tab
-          // only needs to return from the pushed edit screen.
           onSaved: (_) {
             if (mounted) Navigator.of(context).pop();
           },
@@ -59,12 +54,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     );
   }
 
+  /// Open the change password screen.
   void _openChangePassword() {
     Navigator.of(context).push<void>(
       MaterialPageRoute<void>(builder: (_) => const ChangePasswordScreen()),
     );
   }
 
+  /// Open the connected devices screen.
   void _openConnectedDevices() {
     Navigator.of(context).push<void>(
       MaterialPageRoute<void>(builder: (_) => const ConnectedDevicesScreen()),
@@ -302,15 +299,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         : value.toString();
     return PersianNumbers.toPersian(latin);
   }
-
-  String _genderLabel(AppLocalizations l10n, String value) => switch (value) {
-    'female' => l10n.genderFemale,
-    'male' => l10n.genderMale,
-    _ => value,
-  };
-
-  /// Farsi status label for the connected devices card (icon + word, never
-  /// color alone).
   String _connectedStatusLabel(AppLocalizations l10n, PhoneStatus status) =>
       switch (status) {
         PhoneStatus.connected => l10n.connectedStatusConnected,

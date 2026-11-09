@@ -1,5 +1,6 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import 'package:go_router/go_router.dart';
 
 import 'package:test_p1/app/constants.dart';
@@ -94,6 +95,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                   ? l10n.authOtpSentEmail(state.target)
                   : l10n.authOtpSentPhone(state.target),
               style: AppTypeScale.body,
+              textAlign: TextAlign.center,
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(l10n.authOtpValidFor, style: AppTypeScale.small),

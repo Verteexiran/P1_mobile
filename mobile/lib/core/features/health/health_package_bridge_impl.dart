@@ -66,10 +66,14 @@ class HealthPackageBridge implements HealthBridge {
     if (types.isEmpty) return false;
     try {
       await _ensureConfigured();
-      return await _health.requestAuthorization(
+      final bool result = await _health.requestAuthorization(
         types,
         permissions: readAccessFor(types),
       );
+      if (result) return true;
+      // Partial grant: treat any granted type as success.
+      final List<String> granted = await grantedMetrics();
+      return granted.isNotEmpty;
     } catch (_) {
       return false;
     }

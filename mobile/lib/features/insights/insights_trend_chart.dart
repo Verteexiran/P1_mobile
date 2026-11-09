@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:test_p1/core/features/analytics/analytics_dtos.dart';
 import 'package:test_p1/core/utils/jalali_dates.dart';
 import 'package:test_p1/core/utils/persian_numbers.dart';
-import 'package:test_p1/design_system/tokens.dart';
 import 'package:test_p1/features/home/domain/metric_ranges.dart';
 
 /// F07 trends chart: a fl_chart LineChart of the series' daily bucket

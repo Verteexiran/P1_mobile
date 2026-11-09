@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import 'package:go_router/go_router.dart';
 
 import 'package:test_p1/app/constants.dart';
@@ -23,7 +24,7 @@ class SignUpScreen extends ConsumerStatefulWidget {
   const SignUpScreen({super.key});
 
   @override
-  ConsumerState<SignUpScreen> createState() => _SignUpScreenState();
+  ConsumerState<SignUpScreen> createState() => _SignUpScreenState;
 }
 
 class _SignUpScreenState extends ConsumerState<SignUpScreen> {
@@ -68,10 +69,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
     final SignUpState state = ref.watch(signUpProvider);
     // Success hands the identifier to the OTP controller and moves on;
     // the route itself is gated by the session router.
-    ref.listen<SignUpState>(signUpProvider, (
-      SignUpState? prev,
-      SignUpState next,
-    ) {
+    ref.listen<SignUpState>(signUpProvider, (SignUpState prev, SignUpState next) {
       if (next.succeeded && !(prev?.succeeded ?? false)) {
         context.go(AppRoutes.authVerify);
       }

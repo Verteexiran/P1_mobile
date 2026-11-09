@@ -8,7 +8,7 @@ import 'package:test_p1/l10n/l10n.dart';
 void main() {
   group('reports tab', () {
     testWidgets(
-      'bottom bar has five destinations, reports tab fifth after AI',
+      'bottom bar has five destinations, reports tab fourth after AI',
       (WidgetTester tester) async {
         expect(AppShell.destinations, hasLength(5));
         final List<({int index, String path})> dests = AppShell.destinations
@@ -20,10 +20,10 @@ void main() {
         expect(dests[1].path, AppRoutes.insights);
         expect(dests[2].index, 2);
         expect(dests[2].path, AppRoutes.ai);
-        expect(dests[3].index, 3);
-        expect(dests[3].path, AppRoutes.profile);
-        expect(dests[4].index, 4);
-        expect(dests[4].path, AppRoutes.reports);
+        expect(dests[3].index, 4);
+        expect(dests[3].path, AppRoutes.reports);
+        expect(dests[4].index, 3);
+        expect(dests[4].path, AppRoutes.profile);
       },
     );
 

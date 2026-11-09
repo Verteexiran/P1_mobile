@@ -29,7 +29,8 @@ class WelcomeScreen extends StatelessWidget {
               width: 120,
               height: 120,
             ),
-            const Text(
+            const SizedBox(height: AppSpacing.xs),
+            Text(
               AppConfig.appName,
               textAlign: TextAlign.center,
               style: AppTypeScale.h2,
@@ -57,7 +58,6 @@ class WelcomeScreen extends StatelessWidget {
               variant: AppButtonVariant.secondary,
               onPressed: () => context.go(AppRoutes.authLogin),
             ),
-            const SocialSignInRow(),
             const SizedBox(height: AppSpacing.xl),
           ],
         ),

@@ -34,6 +34,7 @@ class HealthMetrics {
   /// The contract metrics M1 imports in one list.
   static const List<String> all = <String>[
     'heart_rate',
+    'resting_heart_rate',
     'steps',
     'sleep',
     'spo2',

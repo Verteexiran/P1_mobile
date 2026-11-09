@@ -42,6 +42,11 @@ const List<MetricMapping> kMetricMappings = <MetricMapping>[
     contractUnit: 'bpm',
   ),
   MetricMapping(
+    platformType: 'RESTING_HEART_RATE',
+    metricKey: 'resting_heart_rate',
+    contractUnit: 'bpm',
+  ),
+  MetricMapping(
     platformType: 'STEPS',
     metricKey: 'steps',
     contractUnit: 'count',
@@ -146,6 +151,9 @@ double? convertToContractUnit(
       }
       return null;
     case 'heart_rate':
+      if (to == 'bpm' && from == 'bpm') return value;
+      return null;
+    case 'resting_heart_rate':
       if (to == 'bpm' && from == 'bpm') return value;
       return null;
     case 'spo2':

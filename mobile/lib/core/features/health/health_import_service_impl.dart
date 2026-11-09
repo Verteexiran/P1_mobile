@@ -32,18 +32,39 @@ class HealthImportService {
     List<String>? metrics,
   }) async {
     final DateTime end = (nowUtc ?? DateTime.now().toUtc()).toUtc();
-    final List<String> wanted = metrics ?? HealthMetrics.all;
     final HealthAvailability availability = await bridge.availability();
+    late final List<String> wanted;
     if (availability != HealthAvailability.ready) {
-      return HealthImportStatus(
-        ok: false,
-        insertedCount: 0,
-        skippedUnsupported: 0,
-        windowStartUtc: end,
-        windowEndUtc: end,
-        perBrand: <WatchBrand, int>{},
-        errorCode: availability.name,
-      );
+      // The store cannot be used at all.
+      if (availability == HealthAvailability.notInstalled ||
+          availability == HealthAvailability.unsupported) {
+        return HealthImportStatus(
+          ok: false,
+          insertedCount: 0,
+          skippedUnsupported: 0,
+          windowStartUtc: end,
+          windowEndUtc: end,
+          perBrand: <WatchBrand, int>{},
+          errorCode: availability.name,
+        );
+      }
+      // needsPermission: sync only the types the user actually granted, so a
+      // partial grant does not break the import. Nothing granted -> short-circuit.
+      final List<String> granted = await bridge.grantedMetrics();
+      if (granted.isEmpty) {
+        return HealthImportStatus(
+          ok: false,
+          insertedCount: 0,
+          skippedUnsupported: 0,
+          windowStartUtc: end,
+          windowEndUtc: end,
+          perBrand: <WatchBrand, int>{},
+          errorCode: availability.name,
+        );
+      }
+      wanted = granted;
+    } else {
+      wanted = metrics ?? HealthMetrics.all;
     }
     final DateTime? watermark = await store.readWatermark(
       ownerKey,

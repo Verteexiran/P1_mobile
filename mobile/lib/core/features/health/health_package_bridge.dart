@@ -17,6 +17,7 @@ import 'package:test_p1/core/features/health/health_bridge.dart';
 List<HealthDataType> typesForMetric(String metric) {
   return switch (metric) {
     'heart_rate' => <HealthDataType>[HealthDataType.HEART_RATE],
+    'resting_heart_rate' => <HealthDataType>[HealthDataType.RESTING_HEART_RATE],
     'steps' => <HealthDataType>[HealthDataType.STEPS],
     'sleep' => <HealthDataType>[HealthDataType.SLEEP_SESSION],
     'spo2' => <HealthDataType>[HealthDataType.BLOOD_OXYGEN],
@@ -34,6 +35,7 @@ List<HealthDataType> typesForMetric(String metric) {
 /// All platform types M1 reads.
 List<HealthDataType> allM1Types() => <HealthDataType>[
   HealthDataType.HEART_RATE,
+  HealthDataType.RESTING_HEART_RATE,
   HealthDataType.STEPS,
   HealthDataType.SLEEP_SESSION,
   HealthDataType.BLOOD_OXYGEN,

@@ -45,7 +45,7 @@ class AppButton extends StatelessWidget {
       AppButtonVariant.text => tokens.primary,
     };
 
-    final TextStyle labelStyle = AppTypeScale.bodyMedium.copyWith(
+    final TextStyle labelStyle = AppTypeScale.buttonText.copyWith(
       color: enabled ? foreground : tokens.disabled,
     );
 

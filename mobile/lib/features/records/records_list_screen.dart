@@ -121,24 +121,37 @@ class _RecordsListScreenState extends ConsumerState<RecordsListScreen> {
   Widget build(BuildContext context) {
     final AppLocalizations l = context.l10n;
     final RecordsListState st = ref.watch(recordsListControllerProvider);
+    final int recordCount = st.items.length;
+
     return AppScaffold(
-      title: l.recordsTitle,
-      leading: IconButton(
-        icon: const Icon(Icons.arrow_forward),
-        onPressed: () => Navigator.of(context).pop(),
-      ),
-      actions: <Widget>[
-        IconButton(
-          icon: const Icon(Icons.filter_list),
-          onPressed: () => _openFilter(context),
-        ),
+      showAppBar: true,
+      title: l.records,
+      leading: null,
+      actions: [
+        // Filter/action buttons could go here
+        if (recordCount > 0)
+          Padding(
+            padding: const EdgeInsets.only(right: AppSpacing.sm),
+            child: Text(
+              '$recordCount ${l.recordsOf}',
+              style: AppTypeScale.caption.copyWith(
+                color: context.tokens.textSubtle,
+              ),
+            ),
+          ),
       ],
-      body: _body(l, st),
+      bottom: PreferredSize(
+        preferredSize: const Size.fromHeight(AppSizes.borderWidth),
+        child: Container(
+          height: AppSizes.borderWidth,
+          color: context.tokens.outline,
+        ),
+      ),
     );
   }
 
   Widget _body(AppLocalizations l, RecordsListState st) {
-    if (st.error != null && st.items.isEmpty) {
+    final int recordCount = st.items.length;
       return EmptyState(
         icon: Icons.error_outline,
         title: l.recordsEmptyTitle,

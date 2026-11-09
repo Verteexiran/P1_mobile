@@ -23,6 +23,7 @@ class AppTextField extends StatefulWidget {
     this.enabled = true,
     this.focusNode,
     this.obscureText = false,
+    this.suffixIcon,
     this.suffix,
     this.autofocus = false,
   });
@@ -45,7 +46,10 @@ class AppTextField extends StatefulWidget {
   /// Hides the characters (passwords).
   final bool obscureText;
 
-  /// Optional trailing widget (e.g. the reveal toggle), sized by caller.
+  /// Optional trailing widget (e.g. the reveal password toggle), sized by caller.
+  final Widget? suffixIcon;
+
+  /// Optional trailing widget (e.g. label suffix), sized by caller.
   final Widget? suffix;
   final bool autofocus;
 
@@ -73,76 +77,64 @@ class _AppTextFieldState extends State<AppTextField> {
 
   @override
   Widget build(BuildContext context) {
+    final AppThemeTokens tokens = context.tokens;
     final bool hasError = (widget.errorText ?? '').isNotEmpty;
-    return AnimatedBuilder(
-      animation: _focusNode,
-      builder: (BuildContext context, Widget? child) {
-        final AppThemeTokens tokens = context.tokens;
-        final bool focused = _focusNode.hasFocus;
-        final Color borderColor = hasError
-            ? tokens.error
-            : focused
-            ? tokens.primary
-            : tokens.outline;
+    final bool focused = _focusNode.hasFocus;
 
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            AnimatedContainer(
-              duration: AppMotion.durationOf(context),
-              // A 4 px soft ring around the field while it is focused,
-              // matching the 2 px primary border.
-              padding: const EdgeInsets.all(AppSpacing.xs),
-              decoration: BoxDecoration(
-                color: focused && !hasError
-                    ? tokens.primarySoft
-                    : Colors.transparent,
-                borderRadius: BorderRadius.circular(
-                  AppRadii.textField + AppSpacing.xs,
-                ),
-              ),
-              child: TextField(
-                controller: widget.controller,
-                focusNode: _focusNode,
-                enabled: widget.enabled,
-                autofocus: widget.autofocus,
-                onChanged: widget.onChanged,
-                onSubmitted: widget.onSubmitted,
-                keyboardType: widget.keyboardType,
-                textInputAction: widget.textInputAction,
-                obscureText: widget.obscureText,
-                maxLines: widget.maxLines,
-                style: AppTypeScale.body.copyWith(
-                  color: widget.enabled ? tokens.text : tokens.disabled,
-                ),
-                cursorColor: tokens.primary,
-                decoration: InputDecoration(
-                  labelText: widget.label,
-                  hintText: widget.hint,
-                  helperText: widget.helperText,
-                  suffixIcon: widget.suffix,
-                  errorText: widget.errorText,
-                  filled: true,
-                  fillColor: widget.enabled
-                      ? tokens.surfaceSunken
-                      : tokens.surfaceSunken.withValues(alpha: 0.5),
-                  border: _border(borderColor, width: AppSizes.borderWidth),
-                  enabledBorder: _border(
-                    borderColor,
-                    width: AppSizes.borderWidth,
-                  ),
-                  focusedBorder: _border(borderColor, width: 2),
-                  errorBorder: _border(
-                    tokens.error,
-                    width: AppSizes.borderWidth,
-                  ),
-                  focusedErrorBorder: _border(tokens.error, width: 2),
-                ),
-              ),
+    // Border color based on state
+    final Color borderColorDefault = tokens.outlineStrong;
+    final Color borderColorFocus = tokens.primary;
+    final Color borderColorError = tokens.error;
+
+    // Fill color depends on enabled/focused/error state
+    final Color fillColor = widget.enabled
+        ? (focused && !hasError
+            ? tokens.primarySoft
+            : tokens.surface)
+        : tokens.surface.withValues(alpha: 0.8);
+
+    // Text color based on state
+    final Color textColor = widget.enabled ? tokens.text : tokens.disabled;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        TextField(
+          controller: widget.controller,
+          focusNode: _focusNode,
+          enabled: widget.enabled,
+          autofocus: widget.autofocus,
+          onChanged: widget.onChanged,
+          onSubmitted: widget.onSubmitted,
+          keyboardType: widget.keyboardType,
+          textInputAction: widget.textInputAction,
+          obscureText: widget.obscureText,
+          maxLines: widget.maxLines,
+          style: AppTypeScale.body.copyWith(
+            color: textColor,
+          ),
+          cursorColor: tokens.primary,
+          decoration: InputDecoration(
+            labelText: widget.label,
+            hintText: widget.hint,
+            helperText: widget.helperText,
+            errorText: widget.errorText,
+            suffixIcon: widget.suffixIcon,
+            suffix: widget.suffix,
+            filled: true,
+            fillColor: fillColor,
+            border: _border(borderColorDefault, width: AppSizes.borderWidth),
+            enabledBorder: _border(borderColorDefault, width: AppSizes.borderWidth),
+            focusedBorder: _border(borderColorFocus, width: 2),
+            errorBorder: _border(borderColorError, width: AppSizes.borderWidth),
+            focusedErrorBorder: _border(borderColorError, width: 2),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.md,
+              vertical: AppSpacing.sm,
             ),
-          ],
-        );
-      },
+          ),
+        ),
+      ],
     );
   }
 

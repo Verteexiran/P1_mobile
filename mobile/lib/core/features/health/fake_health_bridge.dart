@@ -75,6 +75,7 @@ class FakeHealthBridge implements HealthBridge {
   String? _metricOf(RawHealthSample s) {
     return switch (s.platformType) {
       'HEART_RATE' => 'heart_rate',
+      'RESTING_HEART_RATE' => 'resting_heart_rate',
       'STEPS' => 'steps',
       'SLEEP_SESSION' => 'sleep',
       'BLOOD_OXYGEN' => 'spo2',

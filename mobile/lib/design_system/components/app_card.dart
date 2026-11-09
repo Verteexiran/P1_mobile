@@ -1,11 +1,10 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 import '../tokens.dart';
 
-/// A content panel: radius 20, 1 px outline, no heavy shadow.
-///
-/// This app is dark, so elevation is expressed by a lighter surface plus
-/// a hairline rather than by a drop shadow.
+/// A content panel: white surface, subtle warm border, 18-24dp radius,
+/// consistent internal padding, minimal shadow (this app uses elevation
+/// expressed by a lighter surface plus a hairline rather than a drop shadow).
 class AppCard extends StatelessWidget {
   const AppCard({
     super.key,
@@ -36,9 +35,16 @@ class AppCard extends StatelessWidget {
           color: color ?? context.tokens.surface,
           borderRadius: radius,
           border: Border.all(
-            color: borderColor ?? context.tokens.outline,
+            color: borderColor ?? context.tokens.outlineStrong,
             width: AppSizes.borderWidth,
           ),
+          boxShadow: [
+            BoxShadow(
+              color: context.tokens.shadow,
+              blurRadius: 2,
+              offset: const Offset(0, 1),
+            ),
+          ],
         ),
         child: Material(
           type: MaterialType.transparency,
