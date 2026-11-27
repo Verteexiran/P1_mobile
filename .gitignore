@@ -60,3 +60,4 @@ analyze_output*.txt
 *.tar.gz
 *.bak
 
+graphify-out/
