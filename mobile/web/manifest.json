@@ -1,6 +1,6 @@
 {
-    "name": "test_p1",
-    "short_name": "test_p1",
+    "name": "Tempo",
+    "short_name": "Tempo",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

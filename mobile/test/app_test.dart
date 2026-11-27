@@ -198,7 +198,7 @@ void main() {
       await pumpApp(tester);
 
       // The app title is the single constant, not a widget literal.
-      expect(AppConfig.appName, 'Test-P1');
+      expect(AppConfig.appName, 'Tempo');
       final BuildContext context = tester.element(
         find.byType(CompactIconNavBar).first,
       );

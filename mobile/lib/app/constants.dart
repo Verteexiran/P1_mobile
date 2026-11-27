@@ -7,7 +7,7 @@ class AppConfig {
   const AppConfig._();
 
   /// Product name. The single source of truth for the display name.
-  static const String appName = 'Test-P1';
+  static const String appName = 'Tempo';
 
   /// The app ships Farsi only and is always right-to-left.
   static const Locale locale = Locale('fa', 'IR');

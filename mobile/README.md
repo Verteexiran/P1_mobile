@@ -1,6 +1,6 @@
 # test_p1 (mobile)
 
-Flutter client for Test-P1 (Android + iOS). Package `test_p1`, org `com.testp1`.
+Flutter client for Tempo (Android + iOS). Package `test_p1`, org `com.testp1`.
 Backend contract is frozen: see `docs/api/mobile-contract.md` and
 `docs/engineering/backend-full-description.txt`. Mobile rules:
 `docs/engineering/mobile/rules.md`.
