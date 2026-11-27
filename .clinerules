@@ -1,0 +1,21 @@
+PROJECT
+- Flutter app in mobile/. Dart package name is test_p1: NEVER rename it, and never change applicationId / bundle id.
+- Persian (fa), RTL. Riverpod for state, go_router for navigation.
+- If E:\1\Test-P1\rules.md or mobile\rules.md exists, read it first and obey it (e.g. never interpret health numbers medically).
+
+HARD RULES
+- Only touch files the current task names or clearly requires. No refactors, no formatting-only changes, no renames of existing public APIs.
+- Never delete files unless the task says so. Never run git commit, push, reset, checkout, stash or clean.
+- Never add packages unless the task says so.
+- Never hand-edit anything in mobile/lib/l10n/gen/. Edit the .arb file, then run `flutter gen-l10n` from mobile/.
+- Do not write Persian text with PowerShell echo/Set-Content/redirection (encoding corruption). Use your file-editing tools only. Ignore garbled characters (like "ΓÇö") when READING terminal output.
+- If a file or symbol I mention does not exist, search for it (Select-String / dir). If still missing, do not invent it: say so in your report.
+
+UI RULES
+- Colors only via context.tokens (design_system/tokens.dart). No hex colors, Colors.xxx or AppColors in feature code. Spacing/radius/type via AppSpacing, AppRadii, AppTypeScale.
+- All user-visible text via context.l10n (Persian). Digits via core/utils/persian_numbers.dart, dates via core/utils/jalali_dates.dart.
+- Reuse existing components in design_system/components (AppScaffold, AppCard, EmptyState, FriendlyError, StatusPill...). Do not create duplicates.
+
+VERIFY
+- Run commands from E:\1\Test-P1\mobile. Baseline: `flutter analyze` currently reports exactly 1 info (library_private_types_in_public_api in ai_screen.dart). Your changes must not add any issue.
+- Final reply format: (1) files changed/created, (2) last 15 lines of flutter analyze, (3) anything skipped, uncertain or assumed.
