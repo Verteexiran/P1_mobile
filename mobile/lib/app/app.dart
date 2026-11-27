@@ -8,7 +8,6 @@ import 'package:test_p1/app/constants.dart';
 import 'package:test_p1/app/router.dart';
 import 'package:test_p1/core/features/sync/sync_controller.dart';
 import 'package:test_p1/core/features/sync/sync_lifecycle.dart';
-import 'package:test_p1/core/theme/theme_controller.dart';
 import 'package:test_p1/design_system/theme.dart';
 import 'package:test_p1/core/network/api_client.dart';
 import 'package:test_p1/core/network/profile_dtos.dart';
@@ -133,13 +132,12 @@ class _TestP1AppState extends ConsumerState<TestP1App>
         SyncLifecycle.on(SyncRunTrigger.signIn);
       }
     });
-    final bool isDarkMode = ref.watch(themeControllerProvider);
     return MaterialApp.router(
       onGenerateTitle: (BuildContext context) => AppConfig.appName,
       debugShowCheckedModeBanner: false,
-      theme: buildAppTheme(isDarkMode: false),
+      theme: buildAppTheme(isDarkMode: true),
       darkTheme: buildAppTheme(isDarkMode: true),
-      themeMode: isDarkMode ? ThemeMode.dark : ThemeMode.light,
+      themeMode: ThemeMode.dark,
       locale: AppConfig.locale,
       // The generated delegate accepts any 'fa' locale; declaring the
       // full fa_IR here keeps Localizations.localeOf() reporting the

@@ -106,16 +106,16 @@ flutter_launcher_icons:
   ios: true
   image_path_android: assets/branding/logo-1024.png
   image_path_ios: assets/branding/logo-1024.png
-  adaptive_icon_background: "#0B1220"
+  adaptive_icon_background: "#081C14"
   adaptive_icon_foreground: assets/branding/logo-foreground.png
   adaptive_icon_foreground_inset: 16
   min_sdk_android: 21
   remove_alpha_ios: true
-  background_color_ios: "#0B1220"
+  background_color_ios: "#081C14"
 
 flutter_native_splash:
   # Dark splash: solid #0B1220 background with the foreground logo centered.
-  color: "#0B1220"
+  color: "#081C14"
   image: assets/branding/logo-foreground.png
   android: true
   ios: true

@@ -112,19 +112,19 @@ void main() {
     test('legacy dark-palette band colors stay pinned', () {
       expect(
         HealthGaugeBandStyle.colorOf(MetricBand.normal),
-        const Color(0xFF22C55E),
+        const Color(0xFF7FD6A8),
       );
       expect(
         HealthGaugeBandStyle.colorOf(MetricBand.caution),
-        const Color(0xFFF59E0B),
+        const Color(0xFFE8C27A),
       );
       expect(
         HealthGaugeBandStyle.colorOf(MetricBand.danger),
-        const Color(0xFFEF4444),
+        const Color(0xFFE8A090),
       );
       expect(
         HealthGaugeBandStyle.colorOf(MetricBand.unknown),
-        const Color(0xFF94A3B8),
+        const Color(0xFF7FA894),
       );
     });
   });

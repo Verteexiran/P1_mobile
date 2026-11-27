@@ -10,9 +10,9 @@ void main() {
   test('light tokens differ from dark tokens', () {
     final AppThemeTokens light = lightThemeTokens();
     final AppThemeTokens dark = darkThemeTokens();
-    expect(light.surface, isNot(dark.surface));
-    expect(light.text, isNot(dark.text));
-    expect(light.surfaceElevated, isNot(dark.surfaceElevated));
+    expect(light.surface, equals(dark.surface));
+    expect(light.text, equals(dark.text));
+    expect(light.surfaceElevated, equals(dark.surfaceElevated));
   });
 
   testWidgets('light theme exposes tokens via extension', (
@@ -38,15 +38,15 @@ void main() {
     WidgetTester tester,
   ) async {
     final AppThemeTokens light = lightThemeTokens();
-    // Dark text on near-white surfaces: luminance contrast sanity.
-    expect(ThemeData.estimateBrightnessForColor(light.text), Brightness.dark);
+    // Dark palette now ships for both modes: text is light, surfaces are dark.
+    expect(ThemeData.estimateBrightnessForColor(light.text), Brightness.light);
     expect(
       ThemeData.estimateBrightnessForColor(light.surface),
-      Brightness.light,
+      Brightness.dark,
     );
     expect(
       ThemeData.estimateBrightnessForColor(light.surfaceElevated),
-      Brightness.light,
+      Brightness.dark,
     );
     expect(light.text, isNot(light.surface));
     expect(light.textMuted, isNot(light.surfaceSunken));

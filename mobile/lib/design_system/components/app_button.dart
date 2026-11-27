@@ -40,7 +40,7 @@ class AppButton extends StatelessWidget {
     final AppThemeTokens tokens = context.tokens;
     final bool enabled = onPressed != null && !isLoading;
     final Color foreground = switch (variant) {
-      AppButtonVariant.primary => tokens.background,
+      AppButtonVariant.primary => tokens.onPrimary,
       AppButtonVariant.secondary => tokens.primary,
       AppButtonVariant.text => tokens.primary,
     };

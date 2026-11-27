@@ -55,13 +55,14 @@ class HealthGaugeBandStyle {
     };
   }
 
-  /// Arc color for [band] in the dark palette, kept for legacy unit tests.
+  /// Arc color for [band] in the active palette, kept for legacy unit tests.
   static Color colorOf(MetricBand band) {
+    final AppThemeTokens t = tempoTokens();
     return switch (band) {
-      MetricBand.normal => const Color(0xFF22C55E),
-      MetricBand.caution => const Color(0xFFF59E0B),
-      MetricBand.danger => const Color(0xFFEF4444),
-      MetricBand.unknown => const Color(0xFF94A3B8),
+      MetricBand.normal => t.success,
+      MetricBand.caution => t.warning,
+      MetricBand.danger => t.error,
+      MetricBand.unknown => t.textSubtle,
     };
   }
 

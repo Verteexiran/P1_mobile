@@ -82,7 +82,7 @@ void main() {
       );
 
       final Text label = tester.widget<Text>(find.text('ادامه'));
-      expect(label.style?.color, AppColors.disabled);
+      expect(label.style?.color, const Color(0xFF4F7565));
     });
   });
 
@@ -107,7 +107,7 @@ void main() {
       );
       final Border border = decoration.border! as Border;
       expect(border.top.width, AppSizes.borderWidth);
-      expect(border.top.color, AppColors.outline);
+      expect(border.top.color, const Color(0xFF1F4A3C));
     });
   });
 
@@ -139,12 +139,12 @@ void main() {
       final AnimatedContainer container = tester.widget<AnimatedContainer>(
         find.byKey(const ValueKey<String>('progress-fill')),
       );
-      expect((container.decoration as BoxDecoration).color, AppColors.success);
+      expect((container.decoration as BoxDecoration).color, const Color(0xFF7FD6A8));
 
       final Container track = tester.widget<Container>(
         find.byKey(const ValueKey<String>('progress-track')),
       );
-      expect(track.color, AppColors.surfaceSunken);
+      expect(track.color, const Color(0xFF0E2A22));
     });
 
     testWidgets('clamps a value above the total', (WidgetTester tester) async {
@@ -251,7 +251,7 @@ void main() {
       );
       final OutlineInputBorder focusedBorder =
           focused.decoration!.focusedBorder! as OutlineInputBorder;
-      expect(focusedBorder.borderSide.color, AppColors.primary);
+      expect(focusedBorder.borderSide.color, const Color(0xFFBCEFD3));
     });
   });
 
@@ -268,7 +268,7 @@ void main() {
 
       expect(find.text('خانه'), findsOneWidget);
       final Scaffold scaffold = tester.widget<Scaffold>(find.byType(Scaffold));
-      expect(scaffold.backgroundColor, AppColors.background);
+      expect(scaffold.backgroundColor, const Color(0xFF081C14));
     });
   });
 

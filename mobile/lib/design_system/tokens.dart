@@ -23,6 +23,7 @@ class AppThemeTokens extends ThemeExtension<AppThemeTokens> {
     required this.primary,
     required this.primaryPressed,
     required this.primarySoft,
+    required this.onPrimary,
     required this.success,
     required this.successSoft,
     required this.warning,
@@ -58,6 +59,7 @@ class AppThemeTokens extends ThemeExtension<AppThemeTokens> {
   final Color primary; // #104D43
   final Color primaryPressed; // #0B4038
   final Color primarySoft; // #E2EFEB (sage)
+  final Color onPrimary; // text/icons on the mint accent #081C14
 
   // Success
   final Color success; // #16865F
@@ -99,6 +101,7 @@ class AppThemeTokens extends ThemeExtension<AppThemeTokens> {
     Color? primary,
     Color? primaryPressed,
     Color? primarySoft,
+    Color? onPrimary,
     Color? success,
     Color? successSoft,
     Color? warning,
@@ -127,6 +130,7 @@ class AppThemeTokens extends ThemeExtension<AppThemeTokens> {
       primary: primary ?? this.primary,
       primaryPressed: primaryPressed ?? this.primaryPressed,
       primarySoft: primarySoft ?? this.primarySoft,
+      onPrimary: onPrimary ?? this.onPrimary,
       success: success ?? this.success,
       successSoft: successSoft ?? this.successSoft,
       warning: warning ?? this.warning,
@@ -161,6 +165,7 @@ class AppThemeTokens extends ThemeExtension<AppThemeTokens> {
       primary: mix(primary, other.primary),
       primaryPressed: mix(primaryPressed, other.primaryPressed),
       primarySoft: mix(primarySoft, other.primarySoft),
+      onPrimary: mix(onPrimary, other.onPrimary),
       success: mix(success, other.success),
       successSoft: mix(successSoft, other.successSoft),
       warning: mix(warning, other.warning),
@@ -177,69 +182,46 @@ class AppThemeTokens extends ThemeExtension<AppThemeTokens> {
   }
 }
 
-/// Dark palette (kept for the theme toggle).
-AppThemeTokens darkThemeTokens() {
+/// Single dark palette (Emerald Noir). The app is dark-only; both
+/// [lightThemeTokens] and [darkThemeTokens] are aliases for this so existing
+/// callers and tests keep compiling.
+AppThemeTokens tempoTokens() {
   return const AppThemeTokens(
-    background: Color(0xFF0B1220),
-    surface: Color(0xFF111A2E),
-    surfaceElevated: Color(0xFF1A2540),
-    surfaceSunken: Color(0xFF0F172A),
-    surfaceSecondary: Color(0xFF1A2540),
-    outline: Color(0xFF243049),
-    outlineStrong: Color(0xFF475569),
-    text: Color(0xFFF1F5F9),
-    textMuted: Color(0xFFCBD5E1),
-    textSubtle: Color(0xFF94A3B8),
-    disabled: Color(0xFF475569),
-    primary: Color(0xFF1E40AF),
-    primaryPressed: Color(0xFF1E40AF),
-    primarySoft: Color(0xFFBFDBFE),
-    success: Color(0xFF16A34A),
-    successSoft: Color(0xFF84CC16),
-    warning: Color(0xFFD97706),
-    warningSoft: Color(0xFFFBBF24),
-    danger: Color(0xFFEF4444),
-    dangerSoft: Color(0xFF0F8717),
-    error: Color(0xFF0F8717),
-    errorSoft: Color(0xFFFEF3C7),
-    berry: Color(0xFF9333EA),
-    scrim: Color(0xAA000000),
-    berrySoft: Color(0x0fe9d8fd),
+    background: Color(0xFF081C14),
+    surface: Color(0xFF12372C),
+    surfaceElevated: Color(0xFF0E2A22),
+    surfaceSunken: Color(0xFF0E2A22),
+    surfaceSecondary: Color(0xFF0E2A22),
+    outline: Color(0xFF1F4A3C),
+    outlineStrong: Color(0xFF3A7A64),
+    text: Color(0xFFFFFFFF),
+    textMuted: Color(0xFFA9C7B8),
+    textSubtle: Color(0xFF7FA894),
+    disabled: Color(0xFF4F7565),
+    primary: Color(0xFFBCEFD3),
+    primaryPressed: Color(0xFFA5DFC0),
+    primarySoft: Color(0xFF1A4638),
+    onPrimary: Color(0xFF081C14),
+    success: Color(0xFF7FD6A8),
+    successSoft: Color(0xFF123D30),
+    warning: Color(0xFFE8C27A),
+    warningSoft: Color(0xFF3A3220),
+    danger: Color(0xFFE8A090),
+    dangerSoft: Color(0xFF3A2A28),
+    error: Color(0xFFE8A090),
+    errorSoft: Color(0xFF3A2A28),
+    berry: Color(0xFF8172D2),
+    berrySoft: Color(0xFF2A2750),
     accentGold: Color(0xFFD2AD69),
+    scrim: Color(0xCC040E0A),
   );
 }
 
-/// Light palette: warm ivory, forest green, sage, purple AI accent, gold.
-AppThemeTokens lightThemeTokens() {
-  return const AppThemeTokens(
-    background: Color(0xFFF5F2EB),
-    surface: Color(0xFFFFFFFF),
-    surfaceElevated: Color(0xFFFFFFFF),
-    surfaceSunken: Color(0xFFF5F2EB),
-    surfaceSecondary: Color(0xFFE2EFEB),
-    outline: Color(0xFFE5DDCE),
-    outlineStrong: Color(0xFFA6ADA8),
-    text: Color(0xFF172923),
-    textMuted: Color(0xFF71817C),
-    textSubtle: Color(0xFFA6ADA8),
-    disabled: Color(0xFFCBD1CD),
-    primary: Color(0xFF104D43),
-    primaryPressed: Color(0xFF0B4038),
-    primarySoft: Color(0xFFE2EFEB),
-    success: Color(0xFF16865F),
-    successSoft: Color(0xFFDDF1E8),
-    warning: Color(0xFFD88A36),
-    warningSoft: Color(0xFFF8EBD9),
-    danger: Color(0xFFC65353),
-    dangerSoft: Color(0xFFF7E2E0),
-    error: Color(0xFFC65353),
-    errorSoft: Color(0xFFF7E2E0),
-    berry: Color(0xFF8172D2),
-    berrySoft: Color(0xFFE9E5FA),
-    accentGold: Color(0xFFD2AD69),
-    scrim: Color(0xCC05080F),
-  );
-}
+/// Dark palette alias — now returns [tempoTokens] (dark-only app).
+AppThemeTokens darkThemeTokens() => tempoTokens();
+
+/// Light palette alias — now returns [tempoTokens] (dark-only app).
+AppThemeTokens lightThemeTokens() => tempoTokens();
 
 /// Reads the active palette from ThemeData extensions.
 extension ThemeTokensX on BuildContext {
@@ -384,7 +366,7 @@ class AppTypeScale {
     fontFamily: fontFamily,
     fontSize: 18,
     height: 26 / 18,
-    fontWeight: FontWeight.w600,
+    fontWeight: FontWeight.w500,
   );
 
   /// Body: 16 sp, regular.
@@ -442,7 +424,7 @@ class AppTypeScale {
     fontFamily: fontFamily,
     fontSize: 16,
     height: 22 / 16,
-    fontWeight: FontWeight.w600,
+    fontWeight: FontWeight.w500,
   );
 }
 
