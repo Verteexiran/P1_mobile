@@ -88,9 +88,7 @@ class _AppTextFieldState extends State<AppTextField> {
 
     // Fill color depends on enabled/focused/error state
     final Color fillColor = widget.enabled
-        ? (focused && !hasError
-            ? tokens.primarySoft
-            : tokens.surface)
+        ? (focused && !hasError ? tokens.primarySoft : tokens.surface)
         : tokens.surface.withValues(alpha: 0.8);
 
     // Text color based on state
@@ -110,9 +108,7 @@ class _AppTextFieldState extends State<AppTextField> {
           textInputAction: widget.textInputAction,
           obscureText: widget.obscureText,
           maxLines: widget.maxLines,
-          style: AppTypeScale.body.copyWith(
-            color: textColor,
-          ),
+          style: AppTypeScale.body.copyWith(color: textColor),
           cursorColor: tokens.primary,
           decoration: InputDecoration(
             labelText: widget.label,
@@ -124,7 +120,10 @@ class _AppTextFieldState extends State<AppTextField> {
             filled: true,
             fillColor: fillColor,
             border: _border(borderColorDefault, width: AppSizes.borderWidth),
-            enabledBorder: _border(borderColorDefault, width: AppSizes.borderWidth),
+            enabledBorder: _border(
+              borderColorDefault,
+              width: AppSizes.borderWidth,
+            ),
             focusedBorder: _border(borderColorFocus, width: 2),
             errorBorder: _border(borderColorError, width: AppSizes.borderWidth),
             focusedErrorBorder: _border(borderColorError, width: 2),

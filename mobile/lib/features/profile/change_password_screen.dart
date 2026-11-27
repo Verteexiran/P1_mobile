@@ -70,7 +70,6 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
     return AppScaffold(
       title: l10n.authChangePasswordTitle,
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(AppSpacing.lg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[

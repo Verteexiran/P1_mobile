@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:test_p1/app/app.dart';
+import 'package:test_p1/app/compact_icon_nav_bar.dart';
 import 'package:test_p1/app/constants.dart';
 import 'package:test_p1/app/router.dart';
 import 'package:test_p1/design_system/components/app_button.dart';
@@ -112,7 +113,7 @@ void main() {
       await tester.tap(find.text(context.l10n.backToHome));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
-      expect(find.byType(NavigationBar), findsOneWidget);
+      expect(find.byType(CompactIconNavBar), findsOneWidget);
     });
   });
 

@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:test_p1/app/compact_icon_nav_bar.dart';
 import 'package:test_p1/app/constants.dart';
 import 'package:test_p1/l10n/l10n.dart';
 
-/// The four bottom-navigation destinations, in order.
+/// The five bottom-navigation destinations, in order.
 ///
 /// Each entry is (branch index, path, label, selected icon, unselected icon).
 /// The shell is a [StatefulShellRoute], so switching tabs keeps each
@@ -44,15 +45,15 @@ class AppShell extends StatelessWidget {
         ),
         (
           index: 3,
-          path: AppRoutes.profile,
-          icon: Icons.person_outline,
-          selectedIcon: Icons.person,
+          path: AppRoutes.reports,
+          icon: Icons.summarize_outlined,
+          selectedIcon: Icons.summarize,
         ),
         (
           index: 4,
-          path: AppRoutes.reports,
-          icon: Icons.article_outlined,
-          selectedIcon: Icons.article,
+          path: AppRoutes.profile,
+          icon: Icons.person_outline,
+          selectedIcon: Icons.person,
         ),
       ];
 
@@ -63,8 +64,8 @@ class AppShell extends StatelessWidget {
       0 => l10n.navHome,
       1 => l10n.navInsights,
       2 => l10n.navAi,
-      3 => l10n.navProfile,
-      4 => l10n.navReports,
+      3 => l10n.navReports,
+      4 => l10n.navProfile,
       _ => '',
     };
   }
@@ -73,29 +74,17 @@ class AppShell extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: child,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: currentIndex,
-        onDestinationSelected: onDestinationSelected,
-        // 72 px of bar gives every destination well over the 56 px
-        // minimum tap target.
-        height: 72,
-        destinations: <Widget>[
-          for (final ({
-                IconData icon,
-                IconData selectedIcon,
-                int index,
-                String path,
-              })
-              destination
-              in destinations)
-            NavigationDestination(
-              key: ValueKey<String>('nav-${destination.index}'),
-              icon: Icon(destination.icon),
-              selectedIcon: Icon(destination.selectedIcon),
+      bottomNavigationBar: CompactIconNavBar(
+        items: <CompactIconNavBarItem>[
+          for (final destination in destinations)
+            CompactIconNavBarItem(
+              icon: destination.icon,
+              selectedIcon: destination.selectedIcon,
               label: labelFor(context, destination.index),
-              tooltip: labelFor(context, destination.index),
             ),
         ],
+        selectedIndex: currentIndex,
+        onTap: onDestinationSelected,
       ),
     );
   }

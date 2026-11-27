@@ -1,13 +1,10 @@
 allprojects {
     repositories {
+        maven {
+            url = uri("https://maven.aliyun.com/repository/google")
+        }
         google()
         mavenCentral()
-        // F00-HOTFIX backup: aggregated Google Maven + Maven Central mirror.
-        // F02: Aliyun is unreachable from this network (TCP connect
-        // timeouts), so it was rotated to Tencent's aggregate mirror. Kept
-        // last as a fallback; inert while dependencyResolutionManagement uses
-        // PREFER_SETTINGS (settings repositories win).
-        maven("https://mirrors.cloud.tencent.com/nexus/repository/maven-public/")
     }
 }
 

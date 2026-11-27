@@ -125,7 +125,6 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
     return AppScaffold(
       title: l10n.profileEditTitle,
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(AppSpacing.lg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[

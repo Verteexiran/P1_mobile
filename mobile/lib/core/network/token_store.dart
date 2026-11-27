@@ -41,8 +41,12 @@ class SecureTokenStore implements TokenStore {
     required String accessToken,
     required String refreshToken,
   }) async {
-    await _storage.write(key: _accessKey, value: accessToken);
+    // The refresh token rotates on every refresh and must be saved immediately
+    // to maintain token rotation consistency. Writing it first ensures that if
+    // an error occurs, the previous refresh token is preserved rather than
+    // leaving an inconsistent state with a new access token and old refresh token.
     await _storage.write(key: _refreshKey, value: refreshToken);
+    await _storage.write(key: _accessKey, value: accessToken);
   }
 
   @override

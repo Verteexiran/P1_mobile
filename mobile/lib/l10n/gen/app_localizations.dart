@@ -2397,6 +2397,288 @@ abstract class AppLocalizations {
   /// In fa, this message translates to:
   /// **'همین حالا'**
   String get timeJustNow;
+
+  /// No description provided for @connectedSettingsDone.
+  ///
+  /// In fa, this message translates to:
+  /// **'{count} مورد با موفقیت همگام‌سازی شد.'**
+  String connectedSettingsDone(String count);
+
+  /// No description provided for @disclaimer.
+  ///
+  /// In fa, this message translates to:
+  /// **'این گزارش صرفاً برای اطلاع‌رسانی است و جایگزین تشخیص پزشکی نیست.'**
+  String get disclaimer;
+
+  /// No description provided for @reportPeriodWeekly.
+  ///
+  /// In fa, this message translates to:
+  /// **'هفتگی'**
+  String get reportPeriodWeekly;
+
+  /// No description provided for @reportPeriodMonthly.
+  ///
+  /// In fa, this message translates to:
+  /// **'ماهانه'**
+  String get reportPeriodMonthly;
+
+  /// No description provided for @reportPeriodYearly.
+  ///
+  /// In fa, this message translates to:
+  /// **'سالانه'**
+  String get reportPeriodYearly;
+
+  /// No description provided for @reportDisclaimer.
+  ///
+  /// In fa, this message translates to:
+  /// **'این گزارش صرفاً برای اطلاع‌رسانی است و جایگزین تشخیص پزشکی نیست.'**
+  String get reportDisclaimer;
+
+  /// No description provided for @reportPeriodPrevious.
+  ///
+  /// In fa, this message translates to:
+  /// **'دورهٔ قبلی'**
+  String get reportPeriodPrevious;
+
+  /// No description provided for @reportPeriodRange.
+  ///
+  /// In fa, this message translates to:
+  /// **'{start} تا {end}'**
+  String reportPeriodRange(String start, String end);
+
+  /// No description provided for @reportPeriodNext.
+  ///
+  /// In fa, this message translates to:
+  /// **'دورهٔ بعدی'**
+  String get reportPeriodNext;
+
+  /// No description provided for @statusNormal.
+  ///
+  /// In fa, this message translates to:
+  /// **'عادی'**
+  String get statusNormal;
+
+  /// No description provided for @statusAttention.
+  ///
+  /// In fa, this message translates to:
+  /// **'نیازمند توجه'**
+  String get statusAttention;
+
+  /// No description provided for @statusOutOfRange.
+  ///
+  /// In fa, this message translates to:
+  /// **'خارج از محدوده'**
+  String get statusOutOfRange;
+
+  /// No description provided for @reportNoData.
+  ///
+  /// In fa, this message translates to:
+  /// **'دادهٔ کافی در دسترس نیست.'**
+  String get reportNoData;
+
+  /// No description provided for @reportEmptyState.
+  ///
+  /// In fa, this message translates to:
+  /// **'در این بازه داده‌ای ثبت نشده است.'**
+  String get reportEmptyState;
+
+  /// No description provided for @reportLoading.
+  ///
+  /// In fa, this message translates to:
+  /// **'در حال بارگذاری...'**
+  String get reportLoading;
+
+  /// No description provided for @reportError.
+  ///
+  /// In fa, this message translates to:
+  /// **'بارگذاری گزارش با خطا روبه‌رو شد.'**
+  String get reportError;
+
+  /// No description provided for @reportErrorRetry.
+  ///
+  /// In fa, this message translates to:
+  /// **'تلاش دوباره'**
+  String get reportErrorRetry;
+
+  /// No description provided for @profileLoadErrorTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'بارگذاری نمایه ناموفق بود.'**
+  String get profileLoadErrorTitle;
+
+  /// No description provided for @profileLoadErrorBody.
+  ///
+  /// In fa, this message translates to:
+  /// **'لطفاً بعداً دوباره تلاش کنید.'**
+  String get profileLoadErrorBody;
+
+  /// No description provided for @profileLoadErrorRetry.
+  ///
+  /// In fa, this message translates to:
+  /// **'تلاش دوباره'**
+  String get profileLoadErrorRetry;
+
+  /// No description provided for @homeGreetingMorning.
+  ///
+  /// In fa, this message translates to:
+  /// **'صبح بخیر'**
+  String get homeGreetingMorning;
+
+  /// No description provided for @homeGreetingAfternoon.
+  ///
+  /// In fa, this message translates to:
+  /// **'عصر بخیر'**
+  String get homeGreetingAfternoon;
+
+  /// No description provided for @homeGreetingEvening.
+  ///
+  /// In fa, this message translates to:
+  /// **'شب بخیر'**
+  String get homeGreetingEvening;
+
+  /// No description provided for @homeGreetingNight.
+  ///
+  /// In fa, this message translates to:
+  /// **'شب بخیر'**
+  String get homeGreetingNight;
+
+  /// No description provided for @homeSubtitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'آخرین مقیاس‌ها را مشاهده کنید'**
+  String get homeSubtitle;
+
+  /// No description provided for @homeNotificationsUnavailable.
+  ///
+  /// In fa, this message translates to:
+  /// **'اعلان‌ها هنوز در دسترس نیستند.'**
+  String get homeNotificationsUnavailable;
+
+  /// No description provided for @homeAskAi.
+  ///
+  /// In fa, this message translates to:
+  /// **'از هوش مصنوعی بپرس'**
+  String get homeAskAi;
+
+  /// No description provided for @homeAiQuestion.
+  ///
+  /// In fa, this message translates to:
+  /// **'سوالی درباره داده‌هایتان بپرسید.'**
+  String get homeAiQuestion;
+
+  /// No description provided for @homeTodayHeading.
+  ///
+  /// In fa, this message translates to:
+  /// **'امروز در یک نگاه'**
+  String get homeTodayHeading;
+
+  /// No description provided for @homeTodaySummary.
+  ///
+  /// In fa, this message translates to:
+  /// **'{count} رکورد امروز ثبت شده است.'**
+  String homeTodaySummary(String count);
+
+  /// No description provided for @homeTodayError.
+  ///
+  /// In fa, this message translates to:
+  /// **'بارگذاری داده‌های امروز انجام نشد.'**
+  String get homeTodayError;
+
+  /// No description provided for @homeTodayEmpty.
+  ///
+  /// In fa, this message translates to:
+  /// **'هنوز داده‌ای برای امروز ثبت نشده است.'**
+  String get homeTodayEmpty;
+
+  /// No description provided for @homeRecordManual.
+  ///
+  /// In fa, this message translates to:
+  /// **'ثبت دستی'**
+  String get homeRecordManual;
+
+  /// No description provided for @homeRecordDevice.
+  ///
+  /// In fa, this message translates to:
+  /// **'ثبت‌شده از دستگاه'**
+  String get homeRecordDevice;
+
+  /// No description provided for @homeRecordNoValue.
+  ///
+  /// In fa, this message translates to:
+  /// **'بدون مقدار'**
+  String get homeRecordNoValue;
+
+  /// No description provided for @profileImageChoose.
+  ///
+  /// In fa, this message translates to:
+  /// **'انتخاب تصویر نمایه'**
+  String get profileImageChoose;
+
+  /// No description provided for @profileImageRemove.
+  ///
+  /// In fa, this message translates to:
+  /// **'حذف تصویر'**
+  String get profileImageRemove;
+
+  /// No description provided for @profileImagePickError.
+  ///
+  /// In fa, this message translates to:
+  /// **'انتخاب تصویر ممکن نشد.'**
+  String get profileImagePickError;
+
+  /// No description provided for @profileImagePreview.
+  ///
+  /// In fa, this message translates to:
+  /// **'پیش‌نمایش تصویر'**
+  String get profileImagePreview;
+
+  /// No description provided for @profileImageSaved.
+  ///
+  /// In fa, this message translates to:
+  /// **'تصویر نمایه ذخیره شد.'**
+  String get profileImageSaved;
+
+  /// No description provided for @profileImageSaveError.
+  ///
+  /// In fa, this message translates to:
+  /// **'ذخیره تصویر ممکن نشد.'**
+  String get profileImageSaveError;
+
+  /// No description provided for @profileImageRemoveConfirm.
+  ///
+  /// In fa, this message translates to:
+  /// **'آیا تصویر نمایه از این دستگاه حذف شود؟'**
+  String get profileImageRemoveConfirm;
+
+  /// No description provided for @profileImageRemoved.
+  ///
+  /// In fa, this message translates to:
+  /// **'تصویر نمایه حذف شد.'**
+  String get profileImageRemoved;
+
+  /// No description provided for @profileImageRemoveError.
+  ///
+  /// In fa, this message translates to:
+  /// **'حذف تصویر نمایه ممکن نشد.'**
+  String get profileImageRemoveError;
+
+  /// No description provided for @profileImageLoadError.
+  ///
+  /// In fa, this message translates to:
+  /// **'بارگذاری تصویر نمایه ممکن نشد.'**
+  String get profileImageLoadError;
+
+  /// No description provided for @profileImageCleanupError.
+  ///
+  /// In fa, this message translates to:
+  /// **'پاک‌سازی تصویر قبلی ممکن نشد.'**
+  String get profileImageCleanupError;
+
+  /// No description provided for @profileImageLocalOnly.
+  ///
+  /// In fa, this message translates to:
+  /// **'تصویر فقط روی این دستگاه ذخیره می‌شود.'**
+  String get profileImageLocalOnly;
 }
 
 class _AppLocalizationsDelegate

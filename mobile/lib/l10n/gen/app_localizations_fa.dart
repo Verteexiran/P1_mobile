@@ -1247,4 +1247,154 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get timeJustNow => 'همین حالا';
+
+  @override
+  String connectedSettingsDone(String count) {
+    return '$count مورد با موفقیت همگام‌سازی شد.';
+  }
+
+  @override
+  String get disclaimer =>
+      'این گزارش صرفاً برای اطلاع‌رسانی است و جایگزین تشخیص پزشکی نیست.';
+
+  @override
+  String get reportPeriodWeekly => 'هفتگی';
+
+  @override
+  String get reportPeriodMonthly => 'ماهانه';
+
+  @override
+  String get reportPeriodYearly => 'سالانه';
+
+  @override
+  String get reportDisclaimer =>
+      'این گزارش صرفاً برای اطلاع‌رسانی است و جایگزین تشخیص پزشکی نیست.';
+
+  @override
+  String get reportPeriodPrevious => 'دورهٔ قبلی';
+
+  @override
+  String reportPeriodRange(String start, String end) {
+    return '$start تا $end';
+  }
+
+  @override
+  String get reportPeriodNext => 'دورهٔ بعدی';
+
+  @override
+  String get statusNormal => 'عادی';
+
+  @override
+  String get statusAttention => 'نیازمند توجه';
+
+  @override
+  String get statusOutOfRange => 'خارج از محدوده';
+
+  @override
+  String get reportNoData => 'دادهٔ کافی در دسترس نیست.';
+
+  @override
+  String get reportEmptyState => 'در این بازه داده‌ای ثبت نشده است.';
+
+  @override
+  String get reportLoading => 'در حال بارگذاری...';
+
+  @override
+  String get reportError => 'بارگذاری گزارش با خطا روبه‌رو شد.';
+
+  @override
+  String get reportErrorRetry => 'تلاش دوباره';
+
+  @override
+  String get profileLoadErrorTitle => 'بارگذاری نمایه ناموفق بود.';
+
+  @override
+  String get profileLoadErrorBody => 'لطفاً بعداً دوباره تلاش کنید.';
+
+  @override
+  String get profileLoadErrorRetry => 'تلاش دوباره';
+
+  @override
+  String get homeGreetingMorning => 'صبح بخیر';
+
+  @override
+  String get homeGreetingAfternoon => 'عصر بخیر';
+
+  @override
+  String get homeGreetingEvening => 'شب بخیر';
+
+  @override
+  String get homeGreetingNight => 'شب بخیر';
+
+  @override
+  String get homeSubtitle => 'آخرین مقیاس‌ها را مشاهده کنید';
+
+  @override
+  String get homeNotificationsUnavailable => 'اعلان‌ها هنوز در دسترس نیستند.';
+
+  @override
+  String get homeAskAi => 'از هوش مصنوعی بپرس';
+
+  @override
+  String get homeAiQuestion => 'سوالی درباره داده‌هایتان بپرسید.';
+
+  @override
+  String get homeTodayHeading => 'امروز در یک نگاه';
+
+  @override
+  String homeTodaySummary(String count) {
+    return '$count رکورد امروز ثبت شده است.';
+  }
+
+  @override
+  String get homeTodayError => 'بارگذاری داده‌های امروز انجام نشد.';
+
+  @override
+  String get homeTodayEmpty => 'هنوز داده‌ای برای امروز ثبت نشده است.';
+
+  @override
+  String get homeRecordManual => 'ثبت دستی';
+
+  @override
+  String get homeRecordDevice => 'ثبت‌شده از دستگاه';
+
+  @override
+  String get homeRecordNoValue => 'بدون مقدار';
+
+  @override
+  String get profileImageChoose => 'انتخاب تصویر نمایه';
+
+  @override
+  String get profileImageRemove => 'حذف تصویر';
+
+  @override
+  String get profileImagePickError => 'انتخاب تصویر ممکن نشد.';
+
+  @override
+  String get profileImagePreview => 'پیش‌نمایش تصویر';
+
+  @override
+  String get profileImageSaved => 'تصویر نمایه ذخیره شد.';
+
+  @override
+  String get profileImageSaveError => 'ذخیره تصویر ممکن نشد.';
+
+  @override
+  String get profileImageRemoveConfirm =>
+      'آیا تصویر نمایه از این دستگاه حذف شود؟';
+
+  @override
+  String get profileImageRemoved => 'تصویر نمایه حذف شد.';
+
+  @override
+  String get profileImageRemoveError => 'حذف تصویر نمایه ممکن نشد.';
+
+  @override
+  String get profileImageLoadError => 'بارگذاری تصویر نمایه ممکن نشد.';
+
+  @override
+  String get profileImageCleanupError => 'پاک‌سازی تصویر قبلی ممکن نشد.';
+
+  @override
+  String get profileImageLocalOnly => 'تصویر فقط روی این دستگاه ذخیره می‌شود.';
 }

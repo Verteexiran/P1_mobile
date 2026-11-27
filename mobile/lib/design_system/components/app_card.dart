@@ -38,11 +38,11 @@ class AppCard extends StatelessWidget {
             color: borderColor ?? context.tokens.outline,
             width: AppSizes.borderWidth,
           ),
-          boxShadow: [
+          boxShadow: const <BoxShadow>[
             BoxShadow(
-              color: const Color(0x14172923),
+              color: Color(0x14172923),
               blurRadius: 2,
-              offset: const Offset(0, 1),
+              offset: Offset(0, 1),
             ),
           ],
         ),

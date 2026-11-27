@@ -191,21 +191,21 @@ AppThemeTokens darkThemeTokens() {
     textMuted: Color(0xFFCBD5E1),
     textSubtle: Color(0xFF94A3B8),
     disabled: Color(0xFF475569),
-    primary: Color(0xFF60A5FA),
-    primaryPressed: Color(0xFF3B82F6),
-    primarySoft: Color(0xFF1E3A5F),
-    success: Color(0xFF22C55E),
-    successSoft: Color(0xFF123524),
-    warning: Color(0xFFF59E0B),
-    warningSoft: Color(0xFF3A2A10),
+    primary: Color(0xFF1E40AF),
+    primaryPressed: Color(0xFF1E40AF),
+    primarySoft: Color(0xFFBFDBFE),
+    success: Color(0xFF16A34A),
+    successSoft: Color(0xFF84CC16),
+    warning: Color(0xFFD97706),
+    warningSoft: Color(0xFFFBBF24),
     danger: Color(0xFFEF4444),
-    dangerSoft: Color(0xFF3B1D22),
-    error: Color(0xFFF87171),
-    errorSoft: Color(0xFF3B1D22),
-    berry: Color(0xFFA855F7),
-    berrySoft: Color(0xFF2E1A47),
+    dangerSoft: Color(0xFF0F8717),
+    error: Color(0xFF0F8717),
+    errorSoft: Color(0xFFFEF3C7),
+    berry: Color(0xFF9333EA),
+    scrim: Color(0xAA000000),
+    berrySoft: Color(0x0fe9d8fd),
     accentGold: Color(0xFFD2AD69),
-    scrim: Color(0xCC05080F),
   );
 }
 
@@ -290,8 +290,9 @@ class AppSpacing {
   static const double section = 48;
   static const double huge = 64;
 
-  /// Horizontal page padding on mobile.
-  static const double pageHorizontal = 24;
+  /// Horizontal page padding on mobile, matched to the Reports screen
+  /// (the layout reference): 20 logical pixels on each side.
+  static const double pageHorizontal = 20;
 }
 
 /// Motion. 240 ms ease-out, shortened to 120 ms when the OS asks
@@ -332,6 +333,7 @@ class AppRadii {
 
   /// Pill radius: fully rounded.
   static const double pill = 999;
+
   /// Standard button radius: 8 dp.
   static const double button = 8;
 
@@ -459,4 +461,9 @@ class AppSizes {
 
   /// Hairline border width.
   static const double borderWidth = 1;
+
+  /// Maximum width for page content. Content centers within this width
+  /// on tablets and wide windows. Set to 360px to match the mobile line
+  /// length convention while allowing room for side pads.
+  static const double contentMaxWidth = 360;
 }

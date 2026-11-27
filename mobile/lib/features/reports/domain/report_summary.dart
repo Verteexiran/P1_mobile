@@ -176,7 +176,7 @@ MetricSummary _summarize(
   for (final r in readings) {
     final v = r.valueNum;
     if (v == null) continue;
-    final sec = r.valueNumSecondary;
+    final sec = r.valueNumSecondary ?? 0.0;
     final eval = MetricRanges.evaluate(metricKey, v, sec, r.unit);
     if (_isOutOfRange(eval.status)) outOfRangeCount += 1;
     if (eval.implausible) extremeCount += 1;
@@ -193,7 +193,7 @@ MetricSummary _summarize(
       lowestSecondary = sec;
     }
     sum += v;
-    if (sec != null) sumSecondary += sec;
+    sumSecondary += sec;
     count += 1;
   }
 

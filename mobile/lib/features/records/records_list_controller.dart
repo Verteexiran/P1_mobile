@@ -30,6 +30,9 @@ class RecordsListState {
   final DateTime? endUtc;
   final String? error;
 
+  /// Iterable of [HealthRecordLocal] rows for display in the list.
+  List<HealthRecordLocal> get rows => items;
+
   RecordsListState copyWith({
     List<HealthRecordLocal>? items,
     bool? loading,

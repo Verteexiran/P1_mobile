@@ -22,6 +22,19 @@ Backend contract is frozen: see `docs/api/mobile-contract.md` and
 - Numbers are shown with Persian digits and Jalali dates with
   `shamsi_date`; storage and the API stay Latin/ISO-8601 UTC.
 
+### Profile photo and notifications
+
+Profile photos are selected from the device gallery and stored under the
+application support directory. The persisted path is held in secure storage
+per profile, so Home and Profile show the same photo across app restarts.
+The profile API has no image-upload field or endpoint; photos are device-local
+and do not synchronize to other devices.
+
+The Home notification icon is intentionally informational and disabled. This
+app currently has no notification API, local-delivery plugin, notification
+permissions, or reminder scheduler. Notification delivery and a notification
+center are out of scope until implemented as a separately approved feature.
+
 ## Debug gallery
 
 In a debug build, open `/dev/gallery` to see every component in every
@@ -107,9 +120,10 @@ recovered, only reset via Play's key-rotation flow).
 
 The base URL of the frozen v1 backend is injected at build time via
 `--dart-define=API_BASE_URL=...` (see `lib/core/network/api_config.dart`).
-The default is `http://127.0.0.1:8000/api/v1`, which works for a phone over
-USB with `adb reverse tcp:8000 tcp:8000`. For a release that talks to a
-deployed backend, pass the real origin explicitly:
+Debug builds default to `http://127.0.0.1:8000/api/v1`, which works for a phone
+over USB with `adb reverse tcp:8000 tcp:8000`. Cleartext HTTP is allowed only
+by the debug Android network security configuration. Release builds require
+an explicit HTTPS endpoint and fail when it is missing or invalid:
 
 ```powershell
 flutter build apk --release --dart-define=API_BASE_URL=https://api.example.com/api/v1
@@ -117,6 +131,5 @@ flutter build apk --release --dart-define=API_BASE_URL=https://api.example.com/a
 
 Do not hard-code a host in the source; each environment (local, staging,
 production) supplies its own URL at build time. The value must be an
-`https://` origin in production (Android blocks cleartext HTTP by default
-from API 28, and iOS App Transport Security blocks plain HTTP on iOS).
-
+absolute `https://` URL in production (Android release manifests deny
+cleartext traffic, and iOS App Transport Security blocks plain HTTP on iOS).

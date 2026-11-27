@@ -64,7 +64,9 @@ class FakeAuthRepository implements AuthRepository {
     if (_queue.isEmpty) {
       return ApiErr<T>(failure: const UnknownFailure(statusCode: 500));
     }
-    return _queue.removeLast()() as Future<ApiResult<T>>;
+    final Future<ApiResult<dynamic>> Function() queued = _queue.removeLast();
+    final ApiResult<dynamic> result = await queued();
+    return result as ApiResult<T>;
   }
 
   @override

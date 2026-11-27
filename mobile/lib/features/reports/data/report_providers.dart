@@ -6,12 +6,15 @@
 library;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import 'package:test_p1/features/records/data/health_record_local.dart';
 import 'package:test_p1/features/records/data/health_record_repository.dart';
 import 'package:test_p1/features/records/data/records_owner.dart';
 import 'package:test_p1/features/records/data/records_providers.dart';
 import 'package:test_p1/features/reports/domain/report_period.dart';
 import 'package:test_p1/features/reports/domain/report_summary.dart';
+
+const int _maxReadings = 500; // safety limit for yearly periods
 
 /// Parameters for a report query. Equality is by period type plus the local
 /// calendar date of [anchor], so the same anchor instant in different time
@@ -77,6 +80,10 @@ final reportProvider = FutureProvider.family<ReportResult, ReportQuery>(
           offset: offset,
         );
         readings.addAll(page.items);
+        if (readings.length >= _maxReadings) {
+          readings.removeRange(0, readings.length - _maxReadings);
+          break;
+        }
         if (!page.hasMore) break;
         offset += limit;
       }

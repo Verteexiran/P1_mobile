@@ -1,12 +1,13 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:test_p1/app/app.dart';
+import 'package:test_p1/app/compact_icon_nav_bar.dart';
 import 'package:test_p1/app/constants.dart';
 import 'package:test_p1/app/router.dart';
 import 'package:test_p1/core/network/providers.dart';
 import 'package:test_p1/core/network/token_store.dart';
+import 'package:test_p1/features/home/dashboard_controller.dart';
 import 'package:test_p1/features/auth/login_screen.dart';
 import 'package:test_p1/features/auth/session_controller.dart';
 import 'package:test_p1/features/auth/welcome_screen.dart';
@@ -43,7 +44,7 @@ void main() {
 
       // The shell never renders for a signed-out user.
       expect(find.byType(WelcomeScreen), findsOneWidget);
-      expect(find.byType(NavigationBar), findsNothing);
+      expect(find.byType(CompactIconNavBar), findsNothing);
     });
 
     testWidgets('signed out: auth routes stay reachable', (
@@ -75,7 +76,7 @@ void main() {
       await pumpWithRouter(tester, router);
 
       expect(find.byType(WelcomeScreen), findsNothing);
-      expect(find.byType(NavigationBar), findsOneWidget);
+      expect(find.byType(CompactIconNavBar), findsOneWidget);
     });
 
     testWidgets('restoring keeps the gate closed (no protected flash)', (
@@ -91,7 +92,7 @@ void main() {
       await pumpWithRouter(tester, router);
 
       expect(find.byType(WelcomeScreen), findsOneWidget);
-      expect(find.byType(NavigationBar), findsNothing);
+      expect(find.byType(CompactIconNavBar), findsNothing);
     });
   });
 
@@ -125,6 +126,9 @@ void main() {
               ),
             ),
           ),
+          dashboardControllerProvider.overrideWith(
+            _FakeDashboardController.new,
+          ),
         ],
       );
       addTearDown(container.dispose);
@@ -136,7 +140,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.byType(NavigationBar), findsOneWidget);
+      expect(find.byType(CompactIconNavBar), findsOneWidget);
 
       // F02 semantics: the client clears the tokens first, then broadcasts.
       await tokens.clear();
@@ -145,8 +149,13 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
 
       expect(find.byType(WelcomeScreen), findsOneWidget);
-      expect(find.byType(NavigationBar), findsNothing);
+      expect(find.byType(CompactIconNavBar), findsNothing);
       expect(await tokens.readAccess(), isNull);
     });
   });
+}
+
+class _FakeDashboardController extends DashboardController {
+  @override
+  DashboardState build() => const DashboardState(loading: false);
 }

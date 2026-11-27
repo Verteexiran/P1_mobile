@@ -28,6 +28,8 @@
 		<true/>
 		<key>NSHealthShareUsageDescription</key>
 		<string>این برنامه فقط داده‌های سلامت شما را از HealthKit می‌خواند تا در همین برنامه نمایش دهد؛ هیچ داده‌ای در سیستم سلامت تغییر نمی‌کند.</string>
+		<key>NSPhotoLibraryUsageDescription</key>
+		<string>برای انتخاب تصویر پروفایل، دسترسی به عکس‌های انتخاب‌شده لازم است.</string>
 		<key>UIApplicationSceneManifest</key>
 		<dict>
 			<key>UIApplicationSupportsMultipleScenes</key>

@@ -28,7 +28,6 @@ class ConnectedDevicesScreen extends ConsumerWidget {
     return AppScaffold(
       title: l10n.connectedDevicesTitle,
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(AppSpacing.md),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[

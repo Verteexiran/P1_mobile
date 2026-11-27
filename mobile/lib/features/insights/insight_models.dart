@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:test_p1/design_system/tokens.dart';
 
 /// Data model for the featured insight.
 class InsightFeatured {

@@ -1,16 +1,14 @@
-import 'package:test_p1/design_system/tokens.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:test_p1/l10n/l10n.dart';
+import 'package:test_p1/design_system/tokens.dart';
 
 import 'insight_models.dart';
 
 /// Secondary white rounded insight card.
-class _InsightCard extends StatelessWidget {
+class InsightCardTile extends StatelessWidget {
+  const InsightCardTile({super.key, required this.card, required this.tokens});
+
   final InsightCard card;
   final AppThemeTokens tokens;
-
-  const _InsightCard({required this.card, required this.tokens});
 
   @override
   Widget build(BuildContext context) {
@@ -20,10 +18,7 @@ class _InsightCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 16),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(
-          color: tokens.outline,
-          width: 1,
-        ),
+        side: BorderSide(color: tokens.outline, width: 1),
       ),
       child: Padding(
         padding: const EdgeInsets.all(20),
@@ -37,11 +32,7 @@ class _InsightCard extends StatelessWidget {
                 color: tokens.primarySoft,
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Icon(
-                card.iconData,
-                color: tokens.primary,
-                size: 24,
-              ),
+              child: Icon(card.iconData, color: tokens.primary, size: 24),
             ),
             const SizedBox(height: 16),
 
@@ -73,9 +64,7 @@ class _InsightCard extends StatelessWidget {
             if (card.measurement.isNotEmpty)
               Text(
                 card.measurement,
-                style: AppTypeScale.caption.copyWith(
-                  color: tokens.textSubtle,
-                ),
+                style: AppTypeScale.caption.copyWith(color: tokens.textSubtle),
               ),
 
             const Spacer(),

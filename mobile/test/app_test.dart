@@ -3,11 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:test_p1/app/app.dart';
 import 'package:test_p1/app/app_shell.dart';
+import 'package:test_p1/app/compact_icon_nav_bar.dart';
 import 'package:test_p1/app/constants.dart';
 import 'package:test_p1/core/network/providers.dart';
 import 'package:test_p1/core/network/token_store.dart';
 import 'package:test_p1/design_system/tokens.dart';
 import 'package:test_p1/features/ai/ai_controller.dart';
+import 'package:test_p1/features/home/dashboard_controller.dart';
 import 'package:test_p1/features/onboarding/onboarding_store.dart';
 import 'package:test_p1/features/profile/profile_repository.dart';
 import 'package:test_p1/l10n/l10n.dart';
@@ -45,6 +47,7 @@ Future<void> pumpApp(WidgetTester tester) async {
           ),
         ),
         aiChatControllerProvider.overrideWith(_FakeAiChatController.new),
+        dashboardControllerProvider.overrideWith(_FakeDashboardController.new),
       ],
       child: const TestP1App(),
     ),
@@ -63,6 +66,11 @@ class _FakeAiChatController extends AiChatController {
   Future<void> send(String raw) async {}
 }
 
+class _FakeDashboardController extends DashboardController {
+  @override
+  DashboardState build() => const DashboardState(loading: false);
+}
+
 void main() {
   group('app foundation', () {
     testWidgets('renders Farsi text right-to-left', (
@@ -71,7 +79,7 @@ void main() {
       await pumpApp(tester);
 
       final BuildContext context = tester.element(
-        find.byType(NavigationBar).first,
+        find.byType(CompactIconNavBar).first,
       );
       expect(Directionality.of(context), TextDirection.rtl);
       expect(Localizations.localeOf(context), AppConfig.locale);
@@ -85,7 +93,7 @@ void main() {
       await pumpApp(tester);
 
       final BuildContext context = tester.element(
-        find.byType(NavigationBar).first,
+        find.byType(CompactIconNavBar).first,
       );
       expect(AppShell.destinations, hasLength(5));
       for (int index = 0; index < 5; index++) {
@@ -95,8 +103,8 @@ void main() {
         // title on the Home screen itself.
         expect(
           find.descendant(
-            of: find.byType(NavigationBar),
-            matching: find.text(label),
+            of: find.byType(CompactIconNavBar),
+            matching: find.bySemanticsLabel(label),
           ),
           findsOneWidget,
           reason: 'tab $index',
@@ -119,9 +127,34 @@ void main() {
           AppRoutes.home,
           AppRoutes.insights,
           AppRoutes.ai,
-          AppRoutes.profile,
           AppRoutes.reports,
+          AppRoutes.profile,
         ],
+      );
+    });
+
+    testWidgets('all five bottom-nav icons are distinct', (
+      WidgetTester tester,
+    ) async {
+      await pumpApp(tester);
+
+      const destinations = AppShell.destinations;
+      expect(destinations, hasLength(5));
+
+      // Every tab shows an inactive icon and a filled active variant.
+      // None of them may coincide, so Report (document) can never be
+      // mistaken for Profile (person), AI (sparkle), Insights (trend
+      // line) or Home.
+      final seen = <IconData>{};
+      for (final destination in destinations) {
+        seen.add(destination.icon);
+        seen.add(destination.selectedIcon);
+      }
+      expect(
+        seen,
+        hasLength(2 * destinations.length),
+        reason: 'each of the ${destinations.length} tabs needs a unique '
+            'inactive and active icon',
       );
     });
 
@@ -133,7 +166,7 @@ void main() {
       for (int index = 0; index < 4; index++) {
         await tester.tap(find.byKey(ValueKey<String>('nav-$index')));
         await tester.pumpAndSettle();
-        expect(find.byType(NavigationBar), findsOneWidget);
+        expect(find.byType(CompactIconNavBar), findsOneWidget);
       }
     });
 
@@ -167,7 +200,7 @@ void main() {
       // The app title is the single constant, not a widget literal.
       expect(AppConfig.appName, 'Test-P1');
       final BuildContext context = tester.element(
-        find.byType(NavigationBar).first,
+        find.byType(CompactIconNavBar).first,
       );
       expect(context.l10n.navHome, 'خانه');
     });

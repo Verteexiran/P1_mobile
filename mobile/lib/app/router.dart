@@ -143,18 +143,18 @@ GoRouter createRouter({
           StatefulShellBranch(
             routes: <RouteBase>[
               GoRoute(
-                path: AppRoutes.profile,
+                path: AppRoutes.reports,
                 builder: (BuildContext context, GoRouterState state) =>
-                    const ProfileScreen(),
+                    const ReportsTab(),
               ),
             ],
           ),
           StatefulShellBranch(
             routes: <RouteBase>[
               GoRoute(
-                path: AppRoutes.reports,
+                path: AppRoutes.profile,
                 builder: (BuildContext context, GoRouterState state) =>
-                    const ReportsTab(),
+                    const ProfileScreen(),
               ),
             ],
           ),
@@ -212,9 +212,9 @@ class _ProfileLoadErrorScreen extends ConsumerWidget {
     final AppLocalizations l10n = context.l10n;
     return AppScaffold(
       body: FriendlyError(
-        title: l10n.errorTitle,
-        message: l10n.errorBody,
-        retryLabel: l10n.errorRetry,
+        title: l10n.profileLoadErrorTitle,
+        message: l10n.profileLoadErrorBody,
+        retryLabel: l10n.profileLoadErrorRetry,
         onRetry: () async {
           try {
             final ApiResult<ProfileDto> result = await ref

@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
 
 import 'package:test_p1/core/features/connected_devices/connected_devices_providers.dart';
 import 'package:test_p1/core/features/connected_devices/connected_devices_state.dart';
@@ -19,6 +22,8 @@ import 'package:test_p1/features/home/sync_status_card.dart';
 import 'package:test_p1/features/profile/connected_devices_screen.dart';
 import 'package:test_p1/features/profile/profile_controller.dart';
 import 'package:test_p1/features/profile/profile_edit_screen.dart';
+import 'package:test_p1/features/profile/profile_avatar.dart';
+import 'package:test_p1/features/profile/profile_image_controller.dart';
 import 'package:test_p1/features/profile/theme_toggle_button.dart';
 import 'package:test_p1/l10n/l10n.dart';
 
@@ -71,6 +76,149 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     );
   }
 
+  Future<void> _manageProfilePhoto(ProfileDto profile) async {
+    final ProfileImageController images = ref.read(
+      profileImageControllerProvider.notifier,
+    );
+    await images.load(profile.userId);
+    if (!mounted) return;
+
+    final bool hasPhoto =
+        ref.read(profileImageControllerProvider).userId == profile.userId &&
+        ref.read(profileImageControllerProvider).path != null;
+    final _ProfilePhotoAction? action =
+        await showModalBottomSheet<_ProfilePhotoAction>(
+          context: context,
+          backgroundColor: context.tokens.surfaceElevated,
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(
+              top: Radius.circular(AppRadii.modal),
+            ),
+          ),
+          builder: (BuildContext sheetContext) => SafeArea(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                ListTile(
+                  leading: const Icon(Icons.photo_library_outlined),
+                  title: Text(sheetContext.l10n.profileImageChoose),
+                  onTap: () =>
+                      Navigator.of(sheetContext)
+                          .pop(_ProfilePhotoAction.choose),
+                ),
+                if (hasPhoto)
+                  ListTile(
+                    leading: const Icon(Icons.delete_outline),
+                    title: Text(sheetContext.l10n.profileImageRemove),
+                    onTap: () =>
+                        Navigator.of(sheetContext)
+                            .pop(_ProfilePhotoAction.remove),
+                  ),
+              ],
+            ),
+          ),
+        );
+    if (action == null || !mounted) return;
+    if (action == _ProfilePhotoAction.remove) {
+      await _removeProfilePhoto(profile, images);
+    } else {
+      await _pickProfilePhoto(profile, images);
+    }
+  }
+
+  Future<void> _pickProfilePhoto(
+    ProfileDto profile,
+    ProfileImageController images,
+  ) async {
+    XFile? picked;
+    try {
+      picked = await ImagePicker().pickImage(
+        source: ImageSource.gallery,
+        imageQuality: 90,
+        maxWidth: 1600,
+      );
+    } catch (_) {
+      if (mounted) _showPhotoMessage(context.l10n.profileImagePickError);
+      return;
+    }
+    if (picked == null || !mounted) return;
+
+    final bool? confirmed = await showDialog<bool>(
+      context: context,
+      builder: (BuildContext dialogContext) => AlertDialog(
+        backgroundColor: dialogContext.tokens.surfaceElevated,
+        title: Text(dialogContext.l10n.profileImagePreview),
+        content: SizedBox(
+          width: 260,
+          height: 260,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(AppRadii.card),
+            child: Image.file(
+              File(picked!.path),
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) =>
+                  Center(child: Text(dialogContext.l10n.profileImagePickError)),
+            ),
+          ),
+        ),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(dialogContext.l10n.buttonCancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(dialogContext.l10n.authSave),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    try {
+      await images.save(profile.userId, picked.path);
+      if (mounted) _showPhotoMessage(context.l10n.profileImageSaved);
+    } catch (_) {
+      if (mounted) _showPhotoMessage(context.l10n.profileImageSaveError);
+    }
+  }
+
+  Future<void> _removeProfilePhoto(
+    ProfileDto profile,
+    ProfileImageController images,
+  ) async {
+    final bool? confirmed = await showDialog<bool>(
+      context: context,
+      builder: (BuildContext dialogContext) => AlertDialog(
+        backgroundColor: dialogContext.tokens.surfaceElevated,
+        title: Text(dialogContext.l10n.profileImageRemove),
+        content: Text(dialogContext.l10n.profileImageRemoveConfirm),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(dialogContext.l10n.buttonCancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(dialogContext.l10n.profileImageRemove),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    try {
+      await images.remove(profile.userId);
+      if (mounted) _showPhotoMessage(context.l10n.profileImageRemoved);
+    } catch (_) {
+      if (mounted) _showPhotoMessage(context.l10n.profileImageRemoveError);
+    }
+  }
+
+  void _showPhotoMessage(String message) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
+
   Future<void> _confirmSignOut() async {
     final AppLocalizations l10n = context.l10n;
     final bool? confirmed = await showDialog<bool>(
@@ -116,6 +264,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final ConnectedDevicesState devices = ref.watch(
       connectedDevicesControllerProvider,
     );
+    final ProfileImageState imageState = ref.watch(
+      profileImageControllerProvider,
+    );
     final ProfileDto? profile = status.profile;
 
     return AppScaffold(
@@ -123,7 +274,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       // RTL: `actions` lands top-left, the spec'd toggle spot.
       actions: const <Widget>[ThemeToggleButton()],
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(AppSpacing.lg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
@@ -151,12 +301,30 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 message: l10n.profileEmptyBody,
               )
             else ...<Widget>[
+              _ProfileHeader(
+                profile: profile,
+                savingPhoto:
+                    imageState.userId == profile.userId &&
+                    imageState.status == ProfileImageStatus.saving,
+                onPhotoTap: () => _manageProfilePhoto(profile),
+              ),
+              if (imageState.userId == profile.userId &&
+                  imageState.error != null) ...<Widget>[
+                const SizedBox(height: AppSpacing.sm),
+                Text(
+                  _imageErrorMessage(l10n, imageState.error!),
+                  textAlign: TextAlign.center,
+                  style: AppTypeScale.caption.copyWith(
+                    color: context.tokens.error,
+                  ),
+                ),
+              ],
+              const SizedBox(height: AppSpacing.lg),
               AppCard(
                 padding: const EdgeInsets.all(AppSpacing.lg),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    _row(l10n, l10n.profileName, profile.name),
                     _row(l10n, l10n.profileAge, _numberOrNull(profile.age)),
                     _row(
                       l10n,
@@ -253,6 +421,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     );
   }
 
+  String _imageErrorMessage(AppLocalizations l10n, String code) =>
+      switch (code) {
+        'loadFailed' => l10n.profileImageLoadError,
+        'cleanupFailed' => l10n.profileImageCleanupError,
+        'removeFailed' => l10n.profileImageRemoveError,
+        _ => l10n.profileImageSaveError,
+      };
+
   /// One compact label/value row: label on the start side, value on the end
   /// side, separated by a thin divider.  No empty vertical padding, so the
   /// card is as short as possible (rules 9: theme tokens only, light+dark,
@@ -347,6 +523,99 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       label: config.label,
       icon: config.icon,
       tone: config.tone,
+    );
+  }
+}
+
+enum _ProfilePhotoAction { choose, remove }
+
+class _ProfileHeader extends StatelessWidget {
+  const _ProfileHeader({
+    required this.profile,
+    required this.savingPhoto,
+    required this.onPhotoTap,
+  });
+
+  final ProfileDto profile;
+  final bool savingPhoto;
+  final VoidCallback onPhotoTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(AppSpacing.xl),
+      decoration: BoxDecoration(
+        color: context.tokens.primary,
+        borderRadius: BorderRadius.circular(AppRadii.largeCard),
+      ),
+      child: Column(
+        children: <Widget>[
+          Semantics(
+            button: true,
+            label: context.l10n.profileImageChoose,
+            child: InkWell(
+              onTap: onPhotoTap,
+              customBorder: const CircleBorder(),
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: <Widget>[
+                  ProfileAvatar(
+                    userId: profile.userId,
+                    name: profile.name,
+                    size: 100,
+                  ),
+                  PositionedDirectional(
+                    bottom: 0,
+                    end: -2,
+                    child: Container(
+                      width: 32,
+                      height: 32,
+                      decoration: BoxDecoration(
+                        color: context.tokens.accentGold,
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: context.tokens.primary,
+                          width: 2,
+                        ),
+                      ),
+                      child: savingPhoto
+                          ? const Padding(
+                              padding: EdgeInsets.all(7),
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: Color(0xFF172923),
+                              ),
+                            )
+                          : const Icon(
+                              Icons.edit_outlined,
+                              size: 17,
+                              color: Color(0xFF172923),
+                            ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Text(
+            profile.name?.trim().isNotEmpty == true
+                ? profile.name!.trim()
+                : context.l10n.profileNotSet,
+            textAlign: TextAlign.center,
+            style: AppTypeScale.h3.copyWith(color: Colors.white),
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            context.l10n.profileImageLocalOnly,
+            textAlign: TextAlign.center,
+            style: AppTypeScale.caption.copyWith(
+              color: Colors.white.withValues(alpha: 0.84),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

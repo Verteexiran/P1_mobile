@@ -6,6 +6,57 @@ plugins {
 
 import java.util.Properties
 import java.io.FileInputStream
+import java.net.URI
+import java.net.URISyntaxException
+import java.nio.charset.StandardCharsets
+import java.util.Base64
+
+val configuredApiBaseUrl = providers.gradleProperty("dart-defines")
+    .orNull
+    ?.split(",")
+    ?.map { encodedDefine ->
+        try {
+            String(Base64.getDecoder().decode(encodedDefine), StandardCharsets.UTF_8)
+        } catch (error: IllegalArgumentException) {
+            throw GradleException("Could not decode Flutter dart-defines.", error)
+        }
+    }
+    ?.firstOrNull { it.startsWith("API_BASE_URL=") }
+    ?.substringAfter("=")
+
+val validateReleaseApiBaseUrl = tasks.register("validateReleaseApiBaseUrl") {
+    doLast {
+        val value = configuredApiBaseUrl?.trim().orEmpty()
+        if (value.isEmpty()) {
+            throw GradleException(
+                "Release Android builds require --dart-define=API_BASE_URL=https://your-api.example.com/api/v1."
+            )
+        }
+
+        val uri = try {
+            URI(value)
+        } catch (error: URISyntaxException) {
+            throw GradleException("Invalid API_BASE_URL: provide an absolute HTTPS URL.", error)
+        }
+        if (!uri.isAbsolute ||
+            uri.scheme != "https" ||
+            uri.host.isNullOrEmpty() ||
+            uri.rawUserInfo != null ||
+            uri.rawQuery != null ||
+            uri.rawFragment != null
+        ) {
+            throw GradleException(
+                "Invalid API_BASE_URL: release builds require an absolute HTTPS URL with no credentials, query, or fragment."
+            )
+        }
+    }
+}
+
+tasks.configureEach {
+    if (name != "validateReleaseApiBaseUrl" && name.contains("release", ignoreCase = true)) {
+        dependsOn(validateReleaseApiBaseUrl)
+    }
+}
 
 android {
     namespace = "com.testp1.test_p1"

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:test_p1/app/app_shell.dart';
 import 'package:test_p1/app/constants.dart';
@@ -6,15 +7,17 @@ import 'package:test_p1/app/compact_icon_nav_bar.dart';
 import 'package:test_p1/features/reports/presentation/reports_tab.dart';
 import 'package:test_p1/l10n/l10n.dart';
 
-Widget _localizedApp({required Widget child}) => MaterialApp(
-  localizationsDelegates: AppLocalizations.localizationsDelegates,
-  supportedLocales: const <Locale>[AppConfig.locale],
-  locale: AppConfig.locale,
-  builder: (context, child) => Directionality(
-    textDirection: AppConfig.textDirection,
-    child: child ?? const SizedBox.shrink(),
+Widget _localizedApp({required Widget child}) => ProviderScope(
+  child: MaterialApp(
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: const <Locale>[AppConfig.locale],
+    locale: AppConfig.locale,
+    builder: (context, child) => Directionality(
+      textDirection: AppConfig.textDirection,
+      child: child ?? const SizedBox.shrink(),
+    ),
+    home: child,
   ),
-  home: child,
 );
 
 void main() {

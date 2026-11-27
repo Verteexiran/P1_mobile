@@ -52,6 +52,7 @@ dependencies:
   # M1: OS health platform bridge (Health Connect on Android, HealthKit on iOS).
   # Read-only: the app never writes to the OS health store.
   health: ^13.3.2
+  image_picker: ^1.2.4
 
 dev_dependencies:
   flutter_test:

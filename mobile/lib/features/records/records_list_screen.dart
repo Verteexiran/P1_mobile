@@ -41,9 +41,9 @@ class _RecordsListScreenState extends ConsumerState<RecordsListScreen> {
     super.dispose();
   }
 
-  /// Infinite scroll: near the end, ask for the next page.
   void _onScroll() {
-    if (_scroll.position.pixels >= _scroll.position.maxScrollExtent - 200) {
+    if (_scroll.hasClients &&
+        _scroll.position.pixels >= _scroll.position.maxScrollExtent - 200) {
       ref.read(recordsListControllerProvider.notifier).loadMore();
     }
   }
@@ -71,7 +71,6 @@ class _RecordsListScreenState extends ConsumerState<RecordsListScreen> {
     }
   }
 
-  /// `120/80` for blood pressure, plain number otherwise, Persian digits.
   String _valueText(HealthRecordLocal r) {
     if (r.valueNum != null) {
       if (r.metricType == 'sleep') {
@@ -99,28 +98,27 @@ class _RecordsListScreenState extends ConsumerState<RecordsListScreen> {
     return PersianNumbers.toPersian(s);
   }
 
-  /// Insertion-ordered groups keyed by Jalali day, preserving the
-  /// controller's measured_at DESC ordering.
   Map<String, List<HealthRecordLocal>> _groupByDay(
     List<HealthRecordLocal> items,
   ) {
-    final Map<String, List<HealthRecordLocal>> out =
+    final Map<String, List<HealthRecordLocal>> groups =
         <String, List<HealthRecordLocal>>{};
-    for (final HealthRecordLocal r in items) {
-      out
+    for (final HealthRecordLocal record in items) {
+      groups
           .putIfAbsent(
-            JalaliDates.date(r.measuredAtUtc),
+            JalaliDates.date(record.measuredAtUtc),
             () => <HealthRecordLocal>[],
           )
-          .add(r);
+          .add(record);
     }
-    return out;
+    return groups;
   }
 
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = context.l10n;
-    final RecordsListState st = ref.watch(recordsListControllerProvider);
+    final RecordsListState state = ref.watch(recordsListControllerProvider);
+
     return AppScaffold(
       title: l.recordsTitle,
       leading: IconButton(
@@ -133,12 +131,12 @@ class _RecordsListScreenState extends ConsumerState<RecordsListScreen> {
           onPressed: () => _openFilter(context),
         ),
       ],
-      body: _body(l, st),
+      body: _body(l, state),
     );
   }
 
-  Widget _body(AppLocalizations l, RecordsListState st) {
-    if (st.error != null && st.items.isEmpty) {
+  Widget _body(AppLocalizations l, RecordsListState state) {
+    if (state.error != null && state.items.isEmpty) {
       return EmptyState(
         icon: Icons.error_outline,
         title: l.recordsEmptyTitle,
@@ -151,10 +149,10 @@ class _RecordsListScreenState extends ConsumerState<RecordsListScreen> {
         ),
       );
     }
-    if (st.loading && st.items.isEmpty) {
+    if (state.loading && state.items.isEmpty) {
       return const Center(child: CircularProgressIndicator());
     }
-    if (st.items.isEmpty) {
+    if (state.items.isEmpty) {
       return EmptyState(
         icon: Icons.favorite_outline,
         title: l.recordsEmptyTitle,
@@ -166,14 +164,16 @@ class _RecordsListScreenState extends ConsumerState<RecordsListScreen> {
         ),
       );
     }
-    final Map<String, List<HealthRecordLocal>> groups = _groupByDay(st.items);
+
+    final Map<String, List<HealthRecordLocal>> groups =
+        _groupByDay(state.items);
     final List<String> days = groups.keys.toList(growable: false);
     return RefreshIndicator(
       onRefresh: () =>
           ref.read(recordsListControllerProvider.notifier).refresh(),
       child: ListView.builder(
         controller: _scroll,
-        itemCount: days.length + (st.hasMore ? 1 : 0),
+        itemCount: days.length + (state.hasMore ? 1 : 0),
         itemBuilder: (BuildContext context, int index) {
           if (index >= days.length) {
             return const Padding(
@@ -182,7 +182,7 @@ class _RecordsListScreenState extends ConsumerState<RecordsListScreen> {
             );
           }
           final String day = days[index];
-          return _DaySection(
+          return _RecordDaySection(
             day: day,
             rows: groups[day]!,
             metricLabel: (String key) => _metricLabel(l, key),
@@ -197,12 +197,11 @@ class _RecordsListScreenState extends ConsumerState<RecordsListScreen> {
     );
   }
 
-  /// Bottom sheet with the metric filter; source/date filters stay in the
-  /// controller API for a later screen.
   void _openFilter(BuildContext context) {
     final AppLocalizations l = context.l10n;
-    final RecordsListState st = ref.read(recordsListControllerProvider);
-    String? picked = st.metric;
+    final RecordsListState state = ref.read(recordsListControllerProvider);
+    String? selectedMetric = state.metric;
+
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: context.tokens.surfaceElevated,
@@ -227,38 +226,38 @@ class _RecordsListScreenState extends ConsumerState<RecordsListScreen> {
                 ),
                 const SizedBox(height: AppSpacing.lg),
                 StatefulBuilder(
-                  builder:
-                      (
-                        BuildContext ctx,
-                        void Function(void Function()) setSheet,
-                      ) {
-                        return DropdownButtonFormField<String?>(
-                          initialValue: picked,
-                          dropdownColor: ctx.tokens.surfaceElevated,
-                          decoration: InputDecoration(
-                            labelText: l.recordsMetric,
-                            filled: true,
-                            fillColor: ctx.tokens.surfaceSunken,
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(
-                                AppRadii.textField,
-                              ),
-                            ),
+                  builder: (
+                    BuildContext builderContext,
+                    void Function(void Function()) setSheetState,
+                  ) {
+                    return DropdownButtonFormField<String?>(
+                      initialValue: selectedMetric,
+                      dropdownColor: builderContext.tokens.surfaceElevated,
+                      decoration: InputDecoration(
+                        labelText: l.recordsMetric,
+                        filled: true,
+                        fillColor: builderContext.tokens.surfaceSunken,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(
+                            AppRadii.textField,
                           ),
-                          items: <DropdownMenuItem<String?>>[
-                            DropdownMenuItem<String?>(
-                              value: null,
-                              child: Text(l.recordsAllMetrics),
-                            ),
-                            for (final ManualMetric m in ManualMetrics.all)
-                              DropdownMenuItem<String?>(
-                                value: m.key,
-                                child: Text(_metricLabel(l, m.key)),
-                              ),
-                          ],
-                          onChanged: (String? v) => setSheet(() => picked = v),
-                        );
-                      },
+                        ),
+                      ),
+                      items: <DropdownMenuItem<String?>>[
+                        DropdownMenuItem<String?>(
+                          value: null,
+                          child: Text(l.recordsAllMetrics),
+                        ),
+                        for (final ManualMetric metric in ManualMetrics.all)
+                          DropdownMenuItem<String?>(
+                            value: metric.key,
+                            child: Text(_metricLabel(l, metric.key)),
+                          ),
+                      ],
+                      onChanged: (String? value) =>
+                          setSheetState(() => selectedMetric = value),
+                    );
+                  },
                 ),
                 const SizedBox(height: AppSpacing.lg),
                 Row(
@@ -279,7 +278,7 @@ class _RecordsListScreenState extends ConsumerState<RecordsListScreen> {
                           Navigator.of(sheetContext).pop();
                           ref
                               .read(recordsListControllerProvider.notifier)
-                              .applyFilters(metric: picked);
+                              .applyFilters(metric: selectedMetric);
                         },
                       ),
                     ),
@@ -294,9 +293,8 @@ class _RecordsListScreenState extends ConsumerState<RecordsListScreen> {
   }
 }
 
-/// One Jalali day with its records, newest first.
-class _DaySection extends StatelessWidget {
-  const _DaySection({
+class _RecordDaySection extends StatelessWidget {
+  const _RecordDaySection({
     required this.day,
     required this.rows,
     required this.metricLabel,
@@ -310,7 +308,7 @@ class _DaySection extends StatelessWidget {
   final String day;
   final List<HealthRecordLocal> rows;
   final String Function(String key) metricLabel;
-  final String Function(HealthRecordLocal r) valueText;
+  final String Function(HealthRecordLocal record) valueText;
   final String pendingLabel;
   final String syncedLabel;
   final String rejectedLabel;
@@ -328,7 +326,7 @@ class _DaySection extends StatelessWidget {
           ),
           child: Text(day, style: AppTypeScale.smallMedium),
         ),
-        for (final HealthRecordLocal r in rows)
+        for (final HealthRecordLocal record in rows)
           Padding(
             padding: const EdgeInsets.only(bottom: AppSpacing.sm),
             child: AppCard(
@@ -340,16 +338,16 @@ class _DaySection extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
                         Text(
-                          metricLabel(r.metricType),
+                          metricLabel(record.metricType),
                           style: AppTypeScale.bodyMedium,
                         ),
                         const SizedBox(height: AppSpacing.xs),
                         Text(
-                          r.unit == null ||
-                                  r.unit!.isEmpty ||
-                                  r.metricType == 'sleep'
-                              ? valueText(r)
-                              : '${valueText(r)} ${r.unit}',
+                          record.unit == null ||
+                                  record.unit!.isEmpty ||
+                                  record.metricType == 'sleep'
+                              ? valueText(record)
+                              : '${valueText(record)} ${record.unit}',
                           style: AppTypeScale.small.copyWith(
                             color: context.tokens.textSubtle,
                           ),
@@ -358,13 +356,13 @@ class _DaySection extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: AppSpacing.sm),
-                  if (r.syncState == SyncState.synced)
+                  if (record.syncState == SyncState.synced)
                     StatusPill(
                       label: syncedLabel,
                       icon: Icons.check_circle_outline,
                       tone: StatusTone.success,
                     )
-                  else if (r.syncState == SyncState.rejected)
+                  else if (record.syncState == SyncState.rejected)
                     Column(
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.end,
@@ -377,7 +375,7 @@ class _DaySection extends StatelessWidget {
                         Padding(
                           padding: const EdgeInsets.only(top: AppSpacing.xs),
                           child: Text(
-                            rejectReason(r.syncRejectReason),
+                            rejectReason(record.syncRejectReason),
                             style: AppTypeScale.caption.copyWith(
                               color: context.tokens.error,
                             ),
@@ -387,7 +385,10 @@ class _DaySection extends StatelessWidget {
                       ],
                     )
                   else
-                    StatusPill(label: pendingLabel, icon: Icons.schedule),
+                    StatusPill(
+                      label: pendingLabel,
+                      icon: Icons.schedule,
+                    ),
                 ],
               ),
             ),

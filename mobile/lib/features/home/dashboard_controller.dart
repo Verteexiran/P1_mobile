@@ -35,6 +35,8 @@ class DashboardState {
     this.errorCode,
     this.summary,
     this.latestValues = const <HealthRecordLocal>[],
+    this.todayRecords = const <HealthRecordLocal>[],
+    this.todayRecordsError = false,
   });
 
   final bool loading;
@@ -51,12 +53,20 @@ class DashboardState {
   /// Newest local record per known metric (offline-first, never null).
   final List<HealthRecordLocal> latestValues;
 
+  /// Every health record measured during the current local calendar day.
+  final List<HealthRecordLocal> todayRecords;
+
+  /// A local database failure while loading today's records.
+  final bool todayRecordsError;
+
   DashboardState copyWith({
     bool? loading,
     bool? offline,
     String? Function()? errorCode,
     SummaryResponse? Function()? summary,
     List<HealthRecordLocal>? latestValues,
+    List<HealthRecordLocal>? todayRecords,
+    bool? todayRecordsError,
   }) {
     return DashboardState(
       loading: loading ?? this.loading,
@@ -64,6 +74,8 @@ class DashboardState {
       errorCode: errorCode != null ? errorCode() : this.errorCode,
       summary: summary != null ? summary() : this.summary,
       latestValues: latestValues ?? this.latestValues,
+      todayRecords: todayRecords ?? this.todayRecords,
+      todayRecordsError: todayRecordsError ?? this.todayRecordsError,
     );
   }
 }
@@ -83,10 +95,12 @@ class DashboardController extends Notifier<DashboardState> {
       loading: true,
       offline: false,
       errorCode: () => null,
+      todayRecordsError: false,
     );
     await Future.wait(<Future<void>>[
       _loadSummary(),
       _loadLatestValues(),
+      _loadTodayRecords(),
     ]);
     state = state.copyWith(loading: false);
   }
@@ -130,6 +144,40 @@ class DashboardController extends Notifier<DashboardState> {
     } catch (_) {
       // Local reads never break the dashboard; the card shows its empty
       // state instead.
+    }
+  }
+
+  Future<void> _loadTodayRecords() async {
+    try {
+      final HealthRecordRepository? repo = await _recordsRepository();
+      if (repo == null) {
+        state = state.copyWith(todayRecordsError: true);
+        return;
+      }
+      final String owner = await _ownerKey();
+      final DateTime now = DateTime.now();
+      final DateTime startLocal = DateTime(now.year, now.month, now.day);
+      final DateTime endLocal = DateTime(now.year, now.month, now.day + 1);
+      final RecordsFilter filter = RecordsFilter(
+        startUtc: startLocal.toUtc(),
+        endUtc: endLocal.toUtc().subtract(const Duration(milliseconds: 1)),
+      );
+      final List<HealthRecordLocal> records = <HealthRecordLocal>[];
+      int offset = 0;
+      RecordsPage page;
+      do {
+        page = await repo.list(
+          ownerKey: owner,
+          filter: filter,
+          limit: 500,
+          offset: offset,
+        );
+        records.addAll(page.items);
+        offset += page.items.length;
+      } while (page.hasMore);
+      state = state.copyWith(todayRecords: records, todayRecordsError: false);
+    } catch (_) {
+      state = state.copyWith(todayRecordsError: true);
     }
   }
 

@@ -17,6 +17,7 @@ import 'package:test_p1/core/features/connected_devices/connected_devices_state.
 import 'package:test_p1/core/features/health/health_platform.dart';
 import 'package:test_p1/core/features/health/health_providers.dart';
 import 'package:test_p1/core/features/health/platform_health_bridge.dart';
+import 'package:test_p1/features/home/dashboard_controller.dart';
 
 /// Builds the initial watch brand rows for the current platform from the M1
 /// capability matrix.
@@ -235,6 +236,7 @@ class ConnectedDevicesController extends Notifier<ConnectedDevicesState> {
       if (!ref.mounted) return;
       if (result.succeeded) {
         state = state.copyWith(importing: false, importResult: () => result);
+        ref.invalidate(dashboardControllerProvider);
         await refresh();
       } else {
         state = state.copyWith(
