@@ -107,6 +107,22 @@ void unavailableTests() {
     expect(state.maxChars, 50);
     expect(state.canSend, isTrue);
   });
+
+  test('500 status moves the gate to failed', () async {
+    final FakeAdapter adapter = FakeAdapter();
+    adapter.on(
+      'GET',
+      '/ai/status',
+      (RequestOptions options) =>
+          FakeReply(statusCode: 500, json: envelope('internal_error')),
+    );
+    final ProviderContainer container = scriptedAi(adapter: adapter);
+
+    await container.read(aiChatControllerProvider.notifier).loadStatus();
+
+    final AiChatState state = container.read(aiChatControllerProvider);
+    expect(state.gate, AiGate.failed);
+  });
 }
 
 void sendTests() {

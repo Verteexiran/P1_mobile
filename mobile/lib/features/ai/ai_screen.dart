@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:test_p1/design_system/components/app_button.dart';
 import 'package:test_p1/design_system/components/app_scaffold.dart';
 import 'package:test_p1/design_system/components/empty_state.dart';
 import 'package:test_p1/design_system/tokens.dart';
@@ -71,6 +72,16 @@ class _AiScreenState extends ConsumerState<AiScreen> {
           icon: Icons.auto_awesome_outlined,
           title: l.aiUnavailableTitle,
           message: l.aiUnavailableBody,
+        ),
+        AiGate.failed => EmptyState(
+          icon: Icons.error_outline,
+          title: l.aiStatusFailedTitle,
+          message: state.offline ? l.errorNetwork : l.errorServer,
+          action: AppButton(
+            label: l.errorRetry,
+            onPressed: () =>
+                ref.read(aiChatControllerProvider.notifier).loadStatus(),
+          ),
         ),
         AiGate.ready => Column(
           children: <Widget>[

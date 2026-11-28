@@ -31,7 +31,7 @@ class AiBubble {
 }
 
 /// Lifecycle of the status gate.
-enum AiGate { loading, unavailable, ready }
+enum AiGate { loading, unavailable, ready, failed }
 
 /// Immutable UI state of the AI tab.
 class AiChatState {
@@ -125,9 +125,14 @@ class AiChatController extends Notifier<AiChatState> {
         }
       case ApiErr<AiStatusDto>(:final AppFailure failure):
         if (_isOffline(failure)) {
-          state = state.copyWith(offline: true, errorCode: () => null);
+          state = state.copyWith(
+            gate: AiGate.failed,
+            offline: true,
+            errorCode: () => null,
+          );
         } else {
           state = state.copyWith(
+            gate: AiGate.failed,
             offline: false,
             errorCode: () => failure.resolvedCode,
           );
