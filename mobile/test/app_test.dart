@@ -163,9 +163,9 @@ void main() {
     ) async {
       await pumpApp(tester);
 
-      for (int index = 0; index < 4; index++) {
+                  for (int index = 0; index < 4; index++) {
         await tester.tap(find.byKey(ValueKey<String>('nav-$index')));
-        await tester.pumpAndSettle();
+        await tester.pump(const Duration(milliseconds: 500));
         expect(find.byType(CompactIconNavBar), findsOneWidget);
       }
     });

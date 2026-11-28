@@ -1,203 +1,212 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:test_p1/design_system/components/app_scaffold.dart';
 import 'package:test_p1/design_system/components/empty_state.dart';
 import 'package:test_p1/design_system/tokens.dart';
 import 'package:test_p1/features/ai/ai_controller.dart';
 import 'package:test_p1/l10n/l10n.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class AiScreen extends ConsumerStatefulWidget {
   const AiScreen({super.key});
 
   @override
-  _AiScreenState createState() => _AiScreenState();
+  ConsumerState<AiScreen> createState() => _AiScreenState();
 }
 
 class _AiScreenState extends ConsumerState<AiScreen> {
-  late final ScrollController _scroll;
+  final ScrollController _scroll = ScrollController();
+  final TextEditingController _input = TextEditingController();
 
   @override
   void initState() {
     super.initState();
-    _scroll = ScrollController();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _scroll.jumpTo(_scroll.position.maxScrollExtent);
+      if (!mounted) return;
+      ref.read(aiChatControllerProvider.notifier).loadStatus();
     });
   }
 
   @override
   void dispose() {
     _scroll.dispose();
+    _input.dispose();
     super.dispose();
+  }
+
+  void _scrollToEnd() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!_scroll.hasClients) return;
+      _scroll.jumpTo(_scroll.position.maxScrollExtent);
+    });
+  }
+
+  Future<void> _send() async {
+    await ref.read(aiChatControllerProvider.notifier).send(_input.text);
+    if (!mounted) return;
+    if (!ref.read(aiChatControllerProvider).tooLong) {
+      _input.clear();
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    final l = context.l10n;
-    final state = ref.watch(aiChatControllerProvider);
+    final AppLocalizations l = context.l10n;
+    final AiChatState state = ref.watch(aiChatControllerProvider);
+
+    ref.listen<AiChatState>(aiChatControllerProvider, (
+      AiChatState? previous,
+      AiChatState next,
+    ) {
+      if (previous == null || next.messages.length != previous.messages.length) {
+        _scrollToEnd();
+      }
+    });
 
     return AppScaffold(
       title: l.aiTitle,
       padded: false,
       body: switch (state.gate) {
-        AiGate.loading => const _Loading(),
+        AiGate.loading => const Center(child: CircularProgressIndicator()),
         AiGate.unavailable => EmptyState(
           icon: Icons.auto_awesome_outlined,
           title: l.aiUnavailableTitle,
           message: l.aiUnavailableBody,
         ),
-        AiGate.ready => _Chat(
-          state: state,
-          scroll: _scroll,
-          onRetryStatus: () {},
+        AiGate.ready => Column(
+          children: <Widget>[
+            Expanded(
+              child: _BubbleList(messages: state.messages, scroll: _scroll),
+            ),
+            if (state.quotaExhausted)
+              _Notice(title: l.aiQuotaTitle, body: l.aiQuotaBody)
+            else if (state.offline)
+              _Notice(body: l.errorNetwork)
+            else if (state.errorCode != null)
+              _Notice(body: l.errorServer),
+            _InputBar(
+              controller: _input,
+              enabled: state.canSend,
+              onSend: () => _send(),
+            ),
+            _Disclaimer(text: l.aiDisclaimer),
+          ],
         ),
       },
     );
   }
 }
 
-class _Loading extends StatelessWidget {
-  const _Loading();
+class _BubbleList extends StatelessWidget {
+  const _BubbleList({required this.messages, required this.scroll});
+
+  final List<AiBubble> messages;
+  final ScrollController scroll;
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
+    return ListView.builder(
+      controller: scroll,
+      padding: const EdgeInsets.all(8),
+      itemCount: messages.length,
+      itemBuilder: (BuildContext context, int index) =>
+          _Bubble(bubble: messages[index]),
+    );
+  }
+}
+
+class _Bubble extends StatelessWidget {
+  const _Bubble({required this.bubble});
+
+  final AiBubble bubble;
+
+  @override
+  Widget build(BuildContext context) {
+    final bool isUser = bubble.role == AiBubbleRole.user;
+    final AppThemeTokens t = context.tokens;
+    return Align(
+      alignment: isUser ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart,
+      child: Container(
+        margin: const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
+        padding: const EdgeInsets.all(8),
+        decoration: BoxDecoration(
+          color: isUser ? t.primarySoft : t.berrySoft,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Text(bubble.text, style: AppTypeScale.body.copyWith(color: t.text)),
+      ),
+    );
+  }
+}
+
+class _Notice extends StatelessWidget {
+  const _Notice({this.title, required this.body});
+
+  final String? title;
+  final String body;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppThemeTokens t = context.tokens;
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: t.warningSoft,
+        borderRadius: BorderRadius.circular(12),
+      ),
       child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          CircularProgressIndicator(),
-          SizedBox(height: 8),
-          Text('Loading'),
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          if (title != null)
+            Text(
+              title!,
+              style: AppTypeScale.bodyMedium.copyWith(
+                color: t.text,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          Text(body, style: AppTypeScale.bodyMedium.copyWith(color: t.text)),
         ],
       ),
     );
   }
 }
 
-class _Chat extends ConsumerWidget {
-  const _Chat({
-    required this.state,
-    required this.scroll,
-    required this.onRetryStatus,
-  });
-
-  final AiChatState state;
-  final ScrollController scroll;
-  final VoidCallback onRetryStatus;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    return Column(
-      children: <Widget>[
-        Expanded(
-          child: _BubbleList(
-            state: state,
-            scroll: scroll,
-          ),
-        ),
-        _InputBar(
-          input: TextEditingController(),
-          onSend: () {},
-          enabled: state.canSend,
-        ),
-        _Disclaimer(),
-      ],
-    );
-  }
-}
-
-class _BubbleList extends ConsumerWidget {
-  const _BubbleList({
-    required this.state,
-    required this.scroll,
-  });
-
-  final AiChatState state;
-  final ScrollController scroll;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    return ListView.builder(
-      controller: scroll,
-      padding: const EdgeInsets.all(8),
-      itemCount: state.messages.length,
-      itemBuilder: (BuildContext context, int index) {
-        return _Bubble(
-          bubble: state.messages[index],
-        );
-      },
-    );
-  }
-}
-
-class _Bubble extends ConsumerWidget {
-  const _Bubble({
-    required this.bubble,
-  });
-
-  final AiBubble bubble;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final isUser = bubble.role == AiBubbleRole.user;
-    final Color bgColor = isUser
-        ? context.tokens.primarySoft
-        : context.tokens.berrySoft;
-
-    return Align(
-      alignment: isUser ? Alignment.centerRight : Alignment.centerLeft,
-      child: Container(
-        margin: const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
-        padding: const EdgeInsets.all(8),
-        decoration: BoxDecoration(
-          color: bgColor,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Text(
-          bubble.text,
-        ),
-      ),
-    );
-  }
-}
-
-class _InputBar extends ConsumerWidget {
+class _InputBar extends StatelessWidget {
   const _InputBar({
-    required this.input,
-    required this.onSend,
+    required this.controller,
     required this.enabled,
+    required this.onSend,
   });
 
-  final TextEditingController input;
-  final VoidCallback onSend;
+  final TextEditingController controller;
   final bool enabled;
+  final VoidCallback onSend;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final chatState = ref.watch(aiChatControllerProvider);
-    return Container(
-      padding: const EdgeInsetsDirectional.only(start: 8, end: 8),
-      color: enabled ? context.tokens.primary : context.tokens.disabled,
+  Widget build(BuildContext context) {
+    final AppLocalizations l = context.l10n;
+    final AppThemeTokens t = context.tokens;
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(8, 0, 8, 8),
       child: Row(
         children: <Widget>[
           Expanded(
             child: TextField(
-              controller: input,
+              controller: controller,
               enabled: enabled,
+              minLines: 1,
               maxLines: 4,
-              decoration: InputDecoration(
-                hintText: context.l10n.aiInputHint,
-                fillColor: context.tokens.surfaceSunken,
-              ),
+              decoration: InputDecoration(hintText: l.aiInputHint),
             ),
           ),
           const SizedBox(width: 8),
           Tooltip(
-            message: context.l10n.aiSend,
+            message: l.aiSend,
             child: IconButton(
               icon: const Icon(Icons.send_outlined),
-              color: enabled ? context.tokens.primary : context.tokens.disabled,
-              onPressed: chatState.canSend ? onSend : null,
+              color: enabled ? t.primary : t.disabled,
+              onPressed: enabled ? onSend : null,
             ),
           ),
         ],
@@ -207,15 +216,15 @@ class _InputBar extends ConsumerWidget {
 }
 
 class _Disclaimer extends StatelessWidget {
+  const _Disclaimer({required this.text});
+
+  final String text;
+
   @override
   Widget build(BuildContext context) {
-    final l = context.l10n;
-    return Container(
-      padding: const EdgeInsetsDirectional.only(start: 8),
-      child: Text(
-        l.aiDisclaimer,
-        style: AppTypeScale.caption,
-      ),
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(start: 8, bottom: 8),
+      child: Text(text, style: AppTypeScale.caption),
     );
   }
 }
