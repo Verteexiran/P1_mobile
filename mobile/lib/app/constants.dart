@@ -26,6 +26,10 @@ class AppRoutes {
   static const String profile = '/profile';
   static const String reports = '/reports';
 
+  /// Metrics tab (F0x): `/metrics` branch root, with `/metrics/:metricType`
+  /// child route inside the Metrics branch so the bottom bar stays visible.
+  static const String metrics = '/metrics';
+
   /// F04: the one-time onboarding flow, reached right after a first
   /// login and before the tabs.
   static const String onboarding = '/onboarding';

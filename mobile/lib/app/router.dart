@@ -18,18 +18,18 @@ import 'package:test_p1/features/auth/welcome_screen.dart';
 import 'package:test_p1/features/dev_gallery/gallery_screen.dart';
 import 'package:test_p1/features/dev_server_check/server_check_screen.dart';
 import 'package:test_p1/features/home/home_screen.dart';
-import 'package:test_p1/features/insights/insights_screen.dart';
+import 'package:test_p1/features/metrics/metric_detail_screen.dart';
+import 'package:test_p1/features/metrics/metrics_screen.dart';
 import 'package:test_p1/features/onboarding/onboarding_screen.dart';
 import 'package:test_p1/features/profile/profile_repository.dart';
 import 'package:test_p1/features/profile/profile_screen.dart';
 import 'package:test_p1/features/records/manual_entry_screen.dart';
 import 'package:test_p1/features/records/records_list_screen.dart';
-import 'package:test_p1/features/reports/presentation/reports_tab.dart';
 import 'package:test_p1/l10n/l10n.dart';
 
 /// The app router.
 ///
-/// Five tabs live in a [StatefulShellRoute] so each tab keeps its own
+/// Four tabs live in a [StatefulShellRoute] so each tab keeps its own
 /// navigation stack. The debug gallery sits outside the shell and is only
 /// added when [includeDevRoutes] is true, which is [kDebugMode] in the
 /// running app: a release build has no '/dev/gallery' route at all.
@@ -125,9 +125,18 @@ GoRouter createRouter({
           StatefulShellBranch(
             routes: <RouteBase>[
               GoRoute(
-                path: AppRoutes.insights,
+                path: AppRoutes.metrics,
                 builder: (BuildContext context, GoRouterState state) =>
-                    const InsightsScreen(),
+                    const MetricsScreen(),
+                routes: <RouteBase>[
+                  GoRoute(
+                    path: ':metricType',
+                    builder: (BuildContext context, GoRouterState state) =>
+                        MetricDetailScreen(
+                          metricType: state.pathParameters['metricType']!,
+                        ),
+                  ),
+                ],
               ),
             ],
           ),
@@ -137,15 +146,6 @@ GoRouter createRouter({
                 path: AppRoutes.ai,
                 builder: (BuildContext context, GoRouterState state) =>
                     const AiScreen(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: <RouteBase>[
-              GoRoute(
-                path: AppRoutes.reports,
-                builder: (BuildContext context, GoRouterState state) =>
-                    const ReportsTab(),
               ),
             ],
           ),

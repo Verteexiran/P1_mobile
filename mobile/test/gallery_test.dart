@@ -22,7 +22,7 @@ GoRouter releaseRouter() => createRouter(
 /// The four tab paths, in tab order.
 List<String> get tabPaths => <String>[
   AppRoutes.home,
-  AppRoutes.insights,
+  AppRoutes.metrics,
   AppRoutes.ai,
   AppRoutes.profile,
 ];
@@ -36,7 +36,7 @@ List<String> get authPaths => <String>[
 ];
 
 /// Every path the router can reach, flattened out of the shell branches,
-/// in declaration order: auth routes first, then the five tabs.
+/// in declaration order: auth routes first, then the four tabs.
 List<String> pathsOf(GoRouter router) {
   return router.configuration.routes
       .expand<RouteBase>((RouteBase route) {

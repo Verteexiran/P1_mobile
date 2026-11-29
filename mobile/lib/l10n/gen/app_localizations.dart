@@ -1466,6 +1466,36 @@ abstract class AppLocalizations {
   /// **'وزن'**
   String get metricWeight;
 
+  /// No description provided for @metricsLastRecorded.
+  ///
+  /// In fa, this message translates to:
+  /// **'آخرین ثبت'**
+  String get metricsLastRecorded;
+
+  /// No description provided for @metricsNoValue.
+  ///
+  /// In fa, this message translates to:
+  /// **'بدون ثبت'**
+  String get metricsNoValue;
+
+  /// No description provided for @metricsTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'شاخص‌ها'**
+  String get metricsTitle;
+
+  /// No description provided for @metricsHistoryTitle.
+  ///
+  /// In fa, this message translates to:
+  /// **'سابقهٔ ثبت‌ها'**
+  String get metricsHistoryTitle;
+
+  /// No description provided for @metricsHistoryEmpty.
+  ///
+  /// In fa, this message translates to:
+  /// **'هنوز مقداری ثبت نشده است'**
+  String get metricsHistoryEmpty;
+
   /// No description provided for @navAi.
   ///
   /// In fa, this message translates to:

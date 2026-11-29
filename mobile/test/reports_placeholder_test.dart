@@ -62,9 +62,9 @@ void main() {
         ),
       );
 
-      // Switch to the Report tab (index 4).
-      await tester.tap(find.byKey(const ValueKey<String>('nav-4')));
-      expect(selectedIndex, 4);
+      // Switch to the Metrics tab (index 1).
+      await tester.tap(find.byKey(const ValueKey<String>('nav-1')));
+      expect(selectedIndex, 1);
 
       // Switch back to Home (index 0).
       await tester.tap(find.byKey(const ValueKey<String>('nav-0')));

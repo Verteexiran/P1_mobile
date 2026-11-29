@@ -754,6 +754,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get metricWeight => 'وزن';
 
   @override
+  String get metricsLastRecorded => 'آخرین ثبت';
+
+  @override
+  String get metricsNoValue => 'بدون ثبت';
+
+  @override
+  String get metricsTitle => 'شاخص‌ها';
+
+  @override
+  String get metricsHistoryTitle => 'سابقهٔ ثبت‌ها';
+
+  @override
+  String get metricsHistoryEmpty => 'هنوز مقداری ثبت نشده است';
+
+  @override
   String get navAi => 'هوش مصنوعی';
 
   @override

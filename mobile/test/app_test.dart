@@ -11,6 +11,7 @@ import 'package:test_p1/design_system/tokens.dart';
 import 'package:test_p1/features/ai/ai_controller.dart';
 import 'package:test_p1/features/home/dashboard_controller.dart';
 import 'package:test_p1/features/onboarding/onboarding_store.dart';
+import 'package:test_p1/features/profile/profile_image_controller.dart';
 import 'package:test_p1/features/profile/profile_repository.dart';
 import 'package:test_p1/l10n/l10n.dart';
 
@@ -48,6 +49,9 @@ Future<void> pumpApp(WidgetTester tester) async {
         ),
         aiChatControllerProvider.overrideWith(_FakeAiChatController.new),
         dashboardControllerProvider.overrideWith(_FakeDashboardController.new),
+        profileImageStoreProvider.overrideWithValue(
+          _FakeProfileImageStore(),
+        ),
       ],
       child: const TestP1App(),
     ),
@@ -71,6 +75,23 @@ class _FakeDashboardController extends DashboardController {
   DashboardState build() => const DashboardState(loading: false);
 }
 
+/// Stores no profile image: the Profile tab's avatar controller then
+/// completes its load immediately instead of leaving a secure-storage
+/// timeout timer pending after the widget tree is disposed.
+class _FakeProfileImageStore implements ProfileImageStore {
+  @override
+  Future<String?> readPath(int userId) async => null;
+
+  @override
+  Future<String> save(int userId, String sourcePath) async => sourcePath;
+
+  @override
+  Future<void> remove(int userId) async {}
+
+  @override
+  Future<void> removeFile(String path) async {}
+}
+
 void main() {
   group('app foundation', () {
     testWidgets('renders Farsi text right-to-left', (
@@ -87,7 +108,7 @@ void main() {
       expect(AppConfig.locale.countryCode, 'IR');
     });
 
-    testWidgets('bottom navigation has the five Farsi tabs', (
+    testWidgets('bottom navigation has the four Farsi tabs', (
       WidgetTester tester,
     ) async {
       await pumpApp(tester);
@@ -95,8 +116,8 @@ void main() {
       final BuildContext context = tester.element(
         find.byType(CompactIconNavBar).first,
       );
-      expect(AppShell.destinations, hasLength(5));
-      for (int index = 0; index < 5; index++) {
+      expect(AppShell.destinations, hasLength(4));
+      for (int index = 0; index < 4; index++) {
         final String label = AppShell.labelFor(context, index);
         expect(label, isNotEmpty);
         // Scoped to the bar: the Home label also appears as an app bar
@@ -125,21 +146,20 @@ void main() {
         ),
         <String>[
           AppRoutes.home,
-          AppRoutes.insights,
+          AppRoutes.metrics,
           AppRoutes.ai,
-          AppRoutes.reports,
           AppRoutes.profile,
         ],
       );
     });
 
-    testWidgets('all five bottom-nav icons are distinct', (
+    testWidgets('all four bottom-nav icons are distinct', (
       WidgetTester tester,
     ) async {
       await pumpApp(tester);
 
       const destinations = AppShell.destinations;
-      expect(destinations, hasLength(5));
+      expect(destinations, hasLength(4));
 
       // Every tab shows an inactive icon and a filled active variant.
       // None of them may coincide, so Report (document) can never be
