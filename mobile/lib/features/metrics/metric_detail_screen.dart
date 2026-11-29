@@ -1,16 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:test_p1/core/features/analytics/analytics_dtos.dart';
+import 'package:test_p1/core/utils/jalali_dates.dart';
+import 'package:test_p1/core/utils/persian_numbers.dart';
 import 'package:test_p1/design_system/components/app_card.dart';
 import 'package:test_p1/design_system/components/app_scaffold.dart';
+import 'package:test_p1/design_system/components/empty_state.dart';
 import 'package:test_p1/design_system/components/friendly_error.dart';
 import 'package:test_p1/design_system/tokens.dart';
 import 'package:test_p1/features/insights/insight_trend_controller.dart';
 import 'package:test_p1/features/insights/insights_trend_chart.dart';
+import 'package:test_p1/features/records/data/health_record_local.dart';
+import 'package:test_p1/features/records/data/health_record_repository.dart';
+import 'package:test_p1/features/records/data/records_owner.dart';
+import 'package:test_p1/features/records/data/records_providers.dart';
 import 'package:test_p1/l10n/l10n.dart';
 
 /// Detail screen for one metric, reached at /metrics/:metricType.
-/// The trend card is wired now; the history list is added in the next step.
+/// Range selector and trend card on top, full history of this metric below.
 class MetricDetailScreen extends ConsumerStatefulWidget {
   const MetricDetailScreen({super.key, required this.metricType});
 
@@ -22,10 +29,12 @@ class MetricDetailScreen extends ConsumerStatefulWidget {
 
 class _MetricDetailScreenState extends ConsumerState<MetricDetailScreen> {
   InsightRange _range = InsightRange.days30;
+  late Future<List<HealthRecordLocal>> _history;
 
   @override
   void initState() {
     super.initState();
+    _history = _loadHistory();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _load(_range);
@@ -42,6 +51,31 @@ class _MetricDetailScreenState extends ConsumerState<MetricDetailScreen> {
     if (range == _range) return;
     setState(() => _range = range);
     _load(range);
+  }
+
+  /// All records of this metric for the local owner, newest first.
+  Future<List<HealthRecordLocal>> _loadHistory() async {
+    final HealthRecordRepository repo =
+        await ref.read(healthRecordRepositoryProvider);
+    final String owner =
+        (await ref.read(recordsOwnerStoreProvider).readOwner()) ?? 'local';
+    final RecordsPage page = await repo.list(
+      ownerKey: owner,
+      filter: RecordsFilter(metricType: widget.metricType),
+      limit: 1000,
+    );
+    final List<HealthRecordLocal> items = <HealthRecordLocal>[...page.items];
+    items.sort(
+      (HealthRecordLocal a, HealthRecordLocal b) =>
+          b.measuredAtUtc.compareTo(a.measuredAtUtc),
+    );
+    return items;
+  }
+
+  void _retryHistory() {
+    setState(() {
+      _history = _loadHistory();
+    });
   }
 
   @override
@@ -70,7 +104,42 @@ class _MetricDetailScreenState extends ConsumerState<MetricDetailScreen> {
           const SizedBox(height: AppSpacing.lg),
           Text(l.metricsHistoryTitle, style: AppTypeScale.bodySmall),
           const SizedBox(height: AppSpacing.sm),
-          // History list goes here in the next step.
+          FutureBuilder<List<HealthRecordLocal>>(
+            future: _history,
+            builder: (BuildContext context,
+                AsyncSnapshot<List<HealthRecordLocal>> snapshot) {
+              if (snapshot.connectionState != ConnectionState.done) {
+                return const Padding(
+                  padding: EdgeInsets.symmetric(vertical: AppSpacing.lg),
+                  child: Center(child: CircularProgressIndicator()),
+                );
+              }
+              if (snapshot.hasError) {
+                return FriendlyError(
+                  title: l.errorTitle,
+                  message: l.errorBody,
+                  onRetry: _retryHistory,
+                  retryLabel: l.errorRetry,
+                );
+              }
+              final List<HealthRecordLocal> items =
+                  snapshot.data ?? const <HealthRecordLocal>[];
+              if (items.isEmpty) {
+                return EmptyState(
+                  icon: Icons.favorite_outline,
+                  title: l.metricsHistoryTitle,
+                  message: l.metricsHistoryEmpty,
+                );
+              }
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  for (final HealthRecordLocal record in items)
+                    _HistoryRow(record: record),
+                ],
+              );
+            },
+          ),
         ],
       ),
     );
@@ -119,6 +188,20 @@ String _trendWord(AppLocalizations l, TrendResult t) {
   if (change > 0) return l.insightsTrendUp;
   if (change < 0) return l.insightsTrendDown;
   return l.insightsTrendFlat;
+}
+
+/// Value with unit, in Persian digits. Blood pressure shows systolic/diastolic.
+String _valueText(HealthRecordLocal r) {
+  final double? primary = r.valueNum;
+  if (primary == null) return r.valueText ?? '';
+  String fmt(double x) =>
+      PersianNumbers.format(x, fractionDigits: x % 1 == 0 ? 0 : 1);
+  final double? secondary = r.valueNumSecondary;
+  final String body = (r.metricType == 'blood_pressure' && secondary != null)
+      ? '${fmt(primary)}/${fmt(secondary)}'
+      : fmt(primary);
+  final String unit = r.unit ?? '';
+  return unit.isEmpty ? body : '$body $unit';
 }
 
 class _RangeSelector extends StatelessWidget {
@@ -213,7 +296,8 @@ class _TrendCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppThemeTokens t = context.tokens;
     // A series from another metric must never be drawn for this one.
-    final MetricSeries? s = state.metricType == metricType ? state.series : null;
+    final MetricSeries? s =
+        state.metricType == metricType ? state.series : null;
 
     final Widget body;
     if (state.loading) {
@@ -263,5 +347,40 @@ class _TrendCard extends StatelessWidget {
     }
 
     return AppCard(child: body);
+  }
+}
+
+class _HistoryRow extends StatelessWidget {
+  const _HistoryRow({required this.record});
+
+  final HealthRecordLocal record;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppThemeTokens t = context.tokens;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+      child: AppCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Text(
+              _valueText(record),
+              style: AppTypeScale.bodyMedium.copyWith(
+                color: t.text,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              PersianNumbers.toPersian(
+                JalaliDates.dateTime(record.measuredAtUtc),
+              ),
+              style: AppTypeScale.caption.copyWith(color: t.textSubtle),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
