@@ -10,6 +10,7 @@ import 'package:test_p1/design_system/components/friendly_error.dart';
 import 'package:test_p1/design_system/tokens.dart';
 import 'package:test_p1/features/insights/insight_trend_controller.dart';
 import 'package:test_p1/features/insights/insights_trend_chart.dart';
+import 'package:test_p1/features/profile/profile_controller.dart';
 import 'package:test_p1/features/records/data/health_record_local.dart';
 import 'package:test_p1/features/records/data/health_record_repository.dart';
 import 'package:test_p1/features/records/data/records_owner.dart';
@@ -53,12 +54,13 @@ class _MetricDetailScreenState extends ConsumerState<MetricDetailScreen> {
     _load(range);
   }
 
-  /// All records of this metric for the local owner, newest first.
+  /// All records of this metric for the signed-in owner, newest first.
+  /// Owner resolution mirrors RecordsListController._ownerKey exactly, so
+  /// both screens always read the same rows.
   Future<List<HealthRecordLocal>> _loadHistory() async {
     final HealthRecordRepository repo =
         await ref.read(healthRecordRepositoryProvider);
-    final String owner =
-        (await ref.read(recordsOwnerStoreProvider).readOwner()) ?? 'local';
+    final String owner = await _resolveOwnerKey();
     final RecordsPage page = await repo.list(
       ownerKey: owner,
       filter: RecordsFilter(metricType: widget.metricType),
@@ -70,6 +72,16 @@ class _MetricDetailScreenState extends ConsumerState<MetricDetailScreen> {
           b.measuredAtUtc.compareTo(a.measuredAtUtc),
     );
     return items;
+  }
+
+  Future<String> _resolveOwnerKey() async {
+    final RecordsOwnerStore store = ref.read(recordsOwnerStoreProvider);
+    final String? stored = await store.readOwner();
+    if (stored != null && stored.isNotEmpty) return stored;
+    final profile = ref.read(profileControllerProvider).profile;
+    final String fallback = profile == null ? 'local' : 'user-${profile.userId}';
+    await store.setOwner(fallback);
+    return fallback;
   }
 
   void _retryHistory() {
