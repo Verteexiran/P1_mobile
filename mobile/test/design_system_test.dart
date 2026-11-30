@@ -197,10 +197,10 @@ void main() {
       expect(retried, isTrue);
     });
 
-    test('uses gentle coral, never a harsh red', () {
-      expect(AppColors.error, const Color(0xFFF87171));
+    test('errors use the coral token, never a harsh red', () {
+      expect(AppColors.error, const Color(0xFFE8A090));
       expect(AppColors.error, isNot(const Color(0xFFFF0000)));
-      expect(AppColors.errorSoft, const Color(0xFF3B1D22));
+      expect(AppColors.errorSoft, const Color(0xFF3A2A28));
     });
   });
 
@@ -273,24 +273,24 @@ void main() {
   });
 
   group('theme tokens', () {
-    test('keep the dark Skylearn palette', () {
-      expect(AppColors.background, const Color(0xFF0B1220));
-      expect(AppColors.surface, const Color(0xFF111A2E));
-      expect(AppColors.surfaceElevated, const Color(0xFF1A2540));
-      expect(AppColors.surfaceSunken, const Color(0xFF0F172A));
-      expect(AppColors.outline, const Color(0xFF243049));
-      expect(AppColors.outlineStrong, const Color(0xFF475569));
-      expect(AppColors.text, const Color(0xFFF1F5F9));
-      expect(AppColors.textMuted, const Color(0xFFCBD5E1));
-      expect(AppColors.textSubtle, const Color(0xFF94A3B8));
-      expect(AppColors.disabled, const Color(0xFF475569));
-      expect(AppColors.primary, const Color(0xFF60A5FA));
-      expect(AppColors.primaryPressed, const Color(0xFF3B82F6));
-      expect(AppColors.primarySoft, const Color(0xFF1E3A5F));
-      expect(AppColors.success, const Color(0xFF22C55E));
-      expect(AppColors.successSoft, const Color(0xFF123524));
-      expect(AppColors.berry, const Color(0xFFA855F7));
-      expect(AppColors.berrySoft, const Color(0xFF2E1A47));
+    test('keep the Emerald Noir palette', () {
+      expect(AppColors.background, const Color(0xFF081C14));
+      expect(AppColors.surface, const Color(0xFF12372C));
+      expect(AppColors.surfaceElevated, const Color(0xFF0E2A22));
+      expect(AppColors.surfaceSunken, const Color(0xFF0E2A22));
+      expect(AppColors.outline, const Color(0xFF1F4A3C));
+      expect(AppColors.outlineStrong, const Color(0xFF3A7A64));
+      expect(AppColors.text, const Color(0xFFFFFFFF));
+      expect(AppColors.textMuted, const Color(0xFFA9C7B8));
+      expect(AppColors.textSubtle, const Color(0xFF7FA894));
+      expect(AppColors.disabled, const Color(0xFF4F7565));
+      expect(AppColors.primary, const Color(0xFFBCEFD3));
+      expect(AppColors.primaryPressed, const Color(0xFFA5DFC0));
+      expect(AppColors.primarySoft, const Color(0xFF1A4638));
+      expect(AppColors.success, const Color(0xFF7FD6A8));
+      expect(AppColors.successSoft, const Color(0xFF123D30));
+      expect(AppColors.berry, const Color(0xFF8172D2));
+      expect(AppColors.berrySoft, const Color(0xFF2A2750));
     });
 
     test('never reach a text size below the 14 px floor', () {
