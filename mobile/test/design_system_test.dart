@@ -293,7 +293,7 @@ void main() {
       expect(AppColors.berrySoft, const Color(0xFF2A2750));
     });
 
-    test('never reach a text size below the 14 px floor', () {
+    test('never reach a text size below the 13 px floor', () {
       final List<TextStyle> styles = <TextStyle>[
         AppTypeScale.h1,
         AppTypeScale.h2,
@@ -305,7 +305,7 @@ void main() {
         AppTypeScale.caption,
       ];
       for (final TextStyle style in styles) {
-        expect(style.fontSize, greaterThanOrEqualTo(14), reason: '$style');
+        expect(style.fontSize, greaterThanOrEqualTo(13), reason: '$style');
       }
     });
 

@@ -339,6 +339,14 @@ class AppTypeScale {
 
   static const String fontFamily = 'Vazirmatn';
 
+  /// Display: 40/52 w700 hero number.
+  static const TextStyle display = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 40,
+    height: 52 / 40,
+    fontWeight: FontWeight.w700,
+  );
+
   /// Display: 32 sp, bold.
   static const TextStyle h1 = TextStyle(
     fontFamily: fontFamily,
@@ -347,19 +355,19 @@ class AppTypeScale {
     fontWeight: FontWeight.w700,
   );
 
-  /// Main heading: 28 sp, bold.
+  /// Main heading: 28/40 w700 screen title.
   static const TextStyle h2 = TextStyle(
     fontFamily: fontFamily,
     fontSize: 28,
-    height: 36 / 28,
+    height: 40 / 28,
     fontWeight: FontWeight.w700,
   );
 
-  /// Section heading: 22 sp, bold.
+  /// Section heading: 22/32 w700 greeting, headings.
   static const TextStyle h3 = TextStyle(
     fontFamily: fontFamily,
     fontSize: 22,
-    height: 28 / 22,
+    height: 32 / 22,
     fontWeight: FontWeight.w700,
   );
 
@@ -371,45 +379,43 @@ class AppTypeScale {
     fontWeight: FontWeight.w500,
   );
 
-  /// Body: 16 sp, regular.
+  /// Body: 16/26 w400.
   static const TextStyle body = TextStyle(
     fontFamily: fontFamily,
     fontSize: 16,
-    height: 24 / 16,
+    height: 26 / 16,
     fontWeight: FontWeight.w400,
-    letterSpacing: 0.18,
   );
 
-  /// Secondary body: 14 sp, regular.
+  /// Secondary body: 14/22 w400.
   static const TextStyle bodyMedium = TextStyle(
     fontFamily: fontFamily,
     fontSize: 14,
-    height: 20 / 14,
+    height: 22 / 14,
     fontWeight: FontWeight.w400,
-    letterSpacing: 0.18,
   );
 
-  /// Caption: 12 sp, regular.
+  /// Caption: 14 sp, regular.
   static const TextStyle small = TextStyle(
     fontFamily: fontFamily,
     fontSize: 14,
-    height: 16 / 14,
+    height: 22 / 14,
     fontWeight: FontWeight.w400,
   );
 
-  /// Caption: 12 sp, regular.
-  /// Alias for [small], provided for backward compatibility.
+  /// Caption: 13/20 w400 dates, helpers.
   static const TextStyle caption = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 14,
-    height: 16 / 14,
+    fontSize: 13,
+    height: 20 / 13,
     fontWeight: FontWeight.w400,
   );
 
+  /// smallMedium: 16/24 w500 row titles, buttons, segments.
   static const TextStyle smallMedium = TextStyle(
     fontFamily: fontFamily,
     fontSize: 16,
-    height: 20 / 16,
+    height: 24 / 16,
     fontWeight: FontWeight.w500,
   );
 
