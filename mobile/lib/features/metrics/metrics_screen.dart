@@ -1,5 +1,5 @@
-/// Metrics overview: a two-column grid with the latest local value of every
-/// visible metric. Tapping a tile opens that metric's detail route.
+/// Metrics overview: one row per visible metric in a single list group.
+/// Tapping a row opens that metric's detail route.
 library;
 
 import 'package:flutter/material.dart';
@@ -10,16 +10,16 @@ import 'package:test_p1/app/constants.dart';
 import 'package:test_p1/core/constants/visible_metrics.dart';
 import 'package:test_p1/core/utils/jalali_dates.dart';
 import 'package:test_p1/core/utils/persian_numbers.dart';
-import 'package:test_p1/design_system/components/app_card.dart';
-import 'package:test_p1/design_system/components/app_page_body.dart';
+import 'package:test_p1/design_system/components/app_list.dart';
 import 'package:test_p1/design_system/components/app_scaffold.dart';
 import 'package:test_p1/design_system/components/friendly_error.dart';
+import 'package:test_p1/design_system/components/value_text.dart';
 import 'package:test_p1/design_system/tokens.dart';
 import 'package:test_p1/features/metrics/metrics_controller.dart';
 import 'package:test_p1/features/records/data/health_record_local.dart';
 import 'package:test_p1/l10n/l10n.dart';
 
-/// Overview screen of the Metrics tab: one tile per visible metric.
+/// Overview screen of the Metrics tab: one row per visible metric.
 class MetricsScreen extends ConsumerWidget {
   const MetricsScreen({super.key});
 
@@ -41,21 +41,10 @@ class MetricsScreen extends ConsumerWidget {
     final MetricsState state = ref.watch(metricsControllerProvider);
 
     if (state.loading) {
-      return AppScaffold(
+      return const AppScaffold(
         showAppBar: false,
         padded: false,
-        body: AppPageBody(
-          child: Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                const CircularProgressIndicator(),
-                const SizedBox(height: AppSpacing.md),
-                Text(l.dashLoading, style: AppTypeScale.bodyMedium),
-              ],
-            ),
-          ),
-        ),
+        body: Center(child: CircularProgressIndicator()),
       );
     }
 
@@ -63,16 +52,14 @@ class MetricsScreen extends ConsumerWidget {
       return AppScaffold(
         showAppBar: false,
         padded: false,
-        body: AppPageBody(
-          child: Center(
-            child: FriendlyError(
-              title: l.errorTitle,
-              message: l.errorBody,
-              retryLabel: l.errorRetry,
-              onRetry: () => ref
-                  .read(metricsControllerProvider.notifier)
-                  .refresh(),
-            ),
+        body: Center(
+          child: FriendlyError(
+            title: l.errorTitle,
+            message: l.errorBody,
+            retryLabel: l.errorRetry,
+            onRetry: () => ref
+                .read(metricsControllerProvider.notifier)
+                .refresh(),
           ),
         ),
       );
@@ -80,76 +67,58 @@ class MetricsScreen extends ConsumerWidget {
 
     return AppScaffold(
       title: l.metricsTitle,
-      body: AppPageBody(
-        child: GridView.count(
-          crossAxisCount: 2,
-          mainAxisSpacing: AppSpacing.lg,
-          crossAxisSpacing: AppSpacing.lg,
-          childAspectRatio: 0.9,
-          children: <Widget>[
-            for (final String key in kVisibleMetrics)
-              _MetricTile(metricKey: key, record: state.values[key]),
-          ],
+      padded: false,
+      body: ListView(
+        padding: const EdgeInsets.only(
+          left: AppSpacing.pageHorizontal,
+          right: AppSpacing.pageHorizontal,
+          top: AppSpacing.sm,
+          bottom: AppSpacing.xxl,
         ),
+        children: <Widget>[
+          AppListGroup(
+            children: <Widget>[
+              for (final String key in kVisibleMetrics)
+                _metricRow(context, l, key, state.values[key]),
+            ],
+          ),
+        ],
       ),
     );
   }
-}
-/// One metric tile: icon, Farsi label, latest value + unit, last-recorded
-/// date in subtle text. Tapping drills down to `/metrics/<metricType>`.
-class _MetricTile extends StatelessWidget {
-  const _MetricTile({required this.metricKey, this.record});
 
-  final String metricKey;
-  final HealthRecordLocal? record;
+  AppListRow _metricRow(
+    BuildContext context,
+    AppLocalizations l,
+    String key,
+    HealthRecordLocal? record,
+  ) {
+    final AppThemeTokens tokens = context.tokens;
 
-  @override
-  Widget build(BuildContext context) {
-    final AppLocalizations l = context.l10n;
-    final bool hasValue = record != null;
-
-    return AppCard(
-      key: ValueKey<String>('metrics-$metricKey'),
+    return AppListRow(
+      key: ValueKey<String>('metrics-$key'),
       onTap: () {
-        context.push('${AppRoutes.metrics}/$metricKey');
+        context.push('${AppRoutes.metrics}/$key');
       },
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          Icon(
-            MetricsScreen._metricIcons[metricKey] ?? Icons.show_chart,
-            size: 40,
-            color: context.tokens.primary,
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          Text(
-            _metricLabel(l, metricKey),
-            style: AppTypeScale.bodyMedium.copyWith(
-              color: context.tokens.text,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            hasValue
-                ? '${_valueText(record!)}${_unitText(record!)}'
-                : l.metricsNoValue,
-            style: AppTypeScale.metricValue.copyWith(
-              color: context.tokens.text,
-            ),
-          ),
-          if (hasValue) ...<Widget>[
-            const SizedBox(height: AppSpacing.xs),
-            Text(
-              '${l.metricsLastRecorded} ${JalaliDates.date(record!.measuredAtUtc)}',
-              style: AppTypeScale.caption.copyWith(
-                color: context.tokens.textSubtle,
-              ),
-            ),
-          ],
-        ],
+      leading: Icon(
+        _metricIcons[key] ?? Icons.show_chart,
+        size: 22,
+        color: tokens.textMuted,
       ),
+      title: _metricLabel(l, key),
+      subtitle: record != null
+          ? '${l.metricsLastRecorded} ${JalaliDates.date(record.measuredAtUtc)}'
+          : null,
+      trailing: record != null
+          ? ValueWithUnit(
+              value: _valueText(record),
+              unit: _unitText(record),
+            )
+          : Text(
+              l.metricsNoValue,
+              style: AppTypeScale.small.copyWith(color: tokens.textSubtle),
+            ),
+      showChevron: true,
     );
   }
 }
