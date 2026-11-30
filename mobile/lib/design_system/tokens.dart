@@ -428,6 +428,30 @@ class AppTypeScale {
     height: 22 / 16,
     fontWeight: FontWeight.w500,
   );
+
+  /// Number: 20/28 w700 row values.
+  static const TextStyle number = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 20,
+    height: 28 / 20,
+    fontWeight: FontWeight.w700,
+  );
+
+  /// Label: 13/20 w500 section labels.
+  static const TextStyle label = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 13,
+    height: 20 / 13,
+    fontWeight: FontWeight.w500,
+  );
+
+  /// Unit: 13/20 w400 units.
+  static const TextStyle unit = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 13,
+    height: 20 / 13,
+    fontWeight: FontWeight.w400,
+  );
 }
 
 /// Sizes that are not part of a scale.
