@@ -26,6 +26,8 @@ class WelcomeScreen extends StatelessWidget {
             const SizedBox(height: AppSpacing.section),
             Image.asset(
               'assets/branding/logo-foreground.png',
+                color: context.tokens.primary,
+                colorBlendMode: BlendMode.srcIn,
               width: 120,
               height: 120,
             ),

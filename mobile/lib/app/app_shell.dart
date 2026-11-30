@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:test_p1/app/compact_icon_nav_bar.dart';
 import 'package:test_p1/app/constants.dart';
+import 'package:test_p1/design_system/tokens.dart';
 import 'package:test_p1/l10n/l10n.dart';
 
 /// The four bottom-navigation destinations, in order.
@@ -66,6 +67,7 @@ class AppShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: context.tokens.background,
       body: child,
       bottomNavigationBar: CompactIconNavBar(
         items: <CompactIconNavBarItem>[

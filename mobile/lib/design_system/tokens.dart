@@ -230,33 +230,35 @@ extension ThemeTokensX on BuildContext {
   }
 }
 
-/// Spacing scale, base unit 4.
-/// Deprecated: Use [context.tokens] instead.
-/// This class remains only for backward compatibility.
+/// Legacy palette, kept so existing references compile. Every value now
+/// matches the Emerald Noir palette in [tempoTokens]. New code must use
+/// context.tokens instead.
 class AppColors {
-  static const Color background = Color(0xFF0B1220);
-  static const Color surface = Color(0xFF111A2E);
-  static const Color surfaceElevated = Color(0xFF1A2540);
-  static const Color surfaceSunken = Color(0xFF0F172A);
-  static const Color outline = Color(0xFF243049);
-  static const Color outlineStrong = Color(0xFF475569);
-  static const Color text = Color(0xFFF1F5F9);
-  static const Color textMuted = Color(0xFFCBD5E1);
-  static const Color textSubtle = Color(0xFF94A3B8);
-  static const Color disabled = Color(0xFF475569);
-  static const Color primary = Color(0xFF60A5FA);
-  static const Color primaryPressed = Color(0xFF3B82F6);
-  static const Color primarySoft = Color(0xFF1E3A5F);
-  static const Color success = Color(0xFF22C55E);
-  static const Color successSoft = Color(0xFF123524);
-  static const Color warning = Color(0xFFF59E0B);
-  static const Color warningSoft = Color(0xFF3A2A10);
-  static const Color danger = Color(0xFFEF4444);
-  static const Color dangerSoft = Color(0xFF3B1D22);
-  static const Color error = Color(0xFFF87171);
-  static const Color errorSoft = Color(0xFF3B1D22);
-  static const Color berry = Color(0xFFA855F7);
-  static const Color berrySoft = Color(0xFF2E1A47);
+  const AppColors._();
+
+  static const Color background = Color(0xFF081C14);
+  static const Color surface = Color(0xFF12372C);
+  static const Color surfaceElevated = Color(0xFF0E2A22);
+  static const Color surfaceSunken = Color(0xFF0E2A22);
+  static const Color outline = Color(0xFF1F4A3C);
+  static const Color outlineStrong = Color(0xFF3A7A64);
+  static const Color text = Color(0xFFFFFFFF);
+  static const Color textMuted = Color(0xFFA9C7B8);
+  static const Color textSubtle = Color(0xFF7FA894);
+  static const Color disabled = Color(0xFF4F7565);
+  static const Color primary = Color(0xFFBCEFD3);
+  static const Color primaryPressed = Color(0xFFA5DFC0);
+  static const Color primarySoft = Color(0xFF1A4638);
+  static const Color success = Color(0xFF7FD6A8);
+  static const Color successSoft = Color(0xFF123D30);
+  static const Color warning = Color(0xFFE8C27A);
+  static const Color warningSoft = Color(0xFF3A3220);
+  static const Color danger = Color(0xFFE8A090);
+  static const Color dangerSoft = Color(0xFF3A2A28);
+  static const Color error = Color(0xFFE8A090);
+  static const Color errorSoft = Color(0xFF3A2A28);
+  static const Color berry = Color(0xFF8172D2);
+  static const Color berrySoft = Color(0xFF2A2750);
 }
 
 class AppSpacing {

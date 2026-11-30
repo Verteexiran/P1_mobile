@@ -19,3 +19,15 @@ UI RULES
 VERIFY
 - Run commands from E:\1\Test-P1\mobile. Baseline: `flutter analyze` currently reports exactly 1 info (library_private_types_in_public_api in ai_screen.dart). Your changes must not add any issue.
 - Final reply format: (1) files changed/created, (2) last 15 lines of flutter analyze, (3) anything skipped, uncertain or assumed.
+
+DESIGN
+- Before any UI work read docs/design/DESIGN.md and obey it. If a task conflicts with it, stop and report.
+- Build UI only from design_system components (AppListGroup, AppListRow, AppSectionLabel, AppSegmented, ValueWithUnit, LtrText, StatusDot, AppCard, AppButton). Do not invent new shared widgets.
+- No repeating or looping animations (they hang pumpAndSettle in tests).
+
+WORKING RULES
+- Change only the files named under SCOPE. If something else seems to need changing, stop and report it; do not edit it.
+- Open a file and copy exact names before using any class, method, field or l10n key. Never guess a name.
+- Keep every file you write under 250 lines unless the task says otherwise.
+- Read-only git (status, diff, log) is allowed; no other git commands.
+- You are done only when flutter analyze is clean AND flutter test passes. Paste the last lines of both. If either fails and you cannot fix it inside SCOPE, stop and say so. Never claim completion otherwise.

@@ -150,6 +150,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with WidgetsBindingObse
               const SizedBox(height: 48),
               Image.asset(
                 'assets/branding/logo-foreground.png',
+                  color: context.tokens.primary,
+                   colorBlendMode: BlendMode.srcIn,
                 width: 120,
                 height: 120,
               ),
