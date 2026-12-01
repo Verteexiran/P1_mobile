@@ -50,3 +50,5 @@ app.*.map.json
 *_out.txt
 *_count.txt
 analyze*.txt
+
+test_output*.txt
