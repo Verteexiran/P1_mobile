@@ -51,7 +51,10 @@ class AppListGroup extends StatelessWidget {
     }
     return Material(
       color: tokens.surface,
-      borderRadius: BorderRadius.circular(AppRadii.card),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadii.card),
+        side: BorderSide(color: tokens.outline, width: AppSizes.borderWidth),
+      ),
       clipBehavior: Clip.antiAlias,
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -69,16 +72,19 @@ class AppListRow extends StatelessWidget {
     this.leading,
     required this.title,
     this.subtitle,
+    this.subtitleWidget,
     this.trailing,
     this.showChevron = false,
-  });
+  }) : assert(subtitle == null || subtitleWidget == null,
+      'subtitle and subtitleWidget cannot both be set');
 
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
   final Widget? leading;
   final String title;
   final String? subtitle;
   final Widget? trailing;
   final bool showChevron;
+  final Widget? subtitleWidget;
 
   @override
   Widget build(BuildContext context) {
@@ -98,7 +104,10 @@ class AppListRow extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text(title, style: AppTypeScale.smallMedium.copyWith(color: tokens.text)),
-                    if (subtitle != null) ...<Widget>[
+                    if (subtitleWidget != null) ...<Widget>[
+                      const SizedBox(height: AppSpacing.xs),
+                      subtitleWidget!,
+                    ] else if (subtitle != null) ...<Widget>[
                       const SizedBox(height: AppSpacing.xs),
                       Text(subtitle!, style: AppTypeScale.caption.copyWith(color: tokens.textSubtle)),
                     ],
