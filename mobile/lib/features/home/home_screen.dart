@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:test_p1/app/constants.dart';
+import 'package:test_p1/core/utils/jalali_dates.dart';
 import 'package:test_p1/design_system/components/app_page_body.dart';
 import 'package:test_p1/design_system/components/app_scaffold.dart';
 import 'package:test_p1/design_system/components/friendly_error.dart';
@@ -147,45 +147,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with WidgetsBindingObse
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-              const SizedBox(height: 48),
-              Image.asset(
-                'assets/branding/logo-foreground.png',
-                  color: context.tokens.primary,
-                   colorBlendMode: BlendMode.srcIn,
-                width: 120,
-                height: 120,
-              ),
-              const Text(
-                AppConfig.appName,
-                textAlign: TextAlign.center,
-                style: AppTypeScale.h2,
-              ),
-              const SizedBox(height: AppSpacing.lg),
               Text(
-                l.homeTitle,
-                textAlign: TextAlign.center,
-                style: AppTypeScale.h3,
+                name == null || name.isEmpty ? greeting : '$greeting\u060C $name',
+                textAlign: TextAlign.start,
+                style: AppTypeScale.h3.copyWith(color: context.tokens.text),
               ),
-              const SizedBox(height: AppSpacing.sm),
+              const SizedBox(height: AppSpacing.xs),
               Text(
-                l.homeSubtitle,
-                textAlign: TextAlign.center,
-                style: AppTypeScale.bodyMedium,
-              ),
-              const SizedBox(height: AppSpacing.xl),
-              Text(
-                '${_now.day}/${_now.month}/${_now.year}',
-                textAlign: TextAlign.end,
-                style: AppTypeScale.bodyMedium.copyWith(
-                  color: context.tokens.textMuted,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.md),
-              Text(
-                name == null || name.isEmpty ? greeting : '$greeting، $name',
-                style: AppTypeScale.h1.copyWith(
-                  fontSize: 32,
-                  color: context.tokens.text,
+                JalaliDates.date(_now),
+                textAlign: TextAlign.start,
+                style: AppTypeScale.caption.copyWith(
+                  color: context.tokens.textSubtle,
                 ),
               ),
               const SizedBox(height: AppSpacing.xl),
