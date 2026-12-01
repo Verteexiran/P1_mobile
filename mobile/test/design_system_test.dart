@@ -144,7 +144,7 @@ void main() {
       final Container track = tester.widget<Container>(
         find.byKey(const ValueKey<String>('progress-track')),
       );
-      expect(track.color, const Color(0xFF0E2A22));
+      expect(track.color, const Color(0xFF0A1D16));
     });
 
     testWidgets('clamps a value above the total', (WidgetTester tester) async {
