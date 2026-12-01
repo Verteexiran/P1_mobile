@@ -187,23 +187,23 @@ class AppThemeTokens extends ThemeExtension<AppThemeTokens> {
 /// callers and tests keep compiling.
 AppThemeTokens tempoTokens() {
   return const AppThemeTokens(
-    background: Color(0xFF081C14),
-    surface: Color(0xFF12372C),
-    surfaceElevated: Color(0xFF0E2A22),
-    surfaceSunken: Color(0xFF0E2A22),
-    surfaceSecondary: Color(0xFF0E2A22),
-    outline: Color(0xFF1F4A3C),
-    outlineStrong: Color(0xFF3A7A64),
+    background: Color(0xFF06130E),
+    surface: Color(0xFF0D261E),
+    surfaceElevated: Color(0xFF0A1D16),
+    surfaceSunken: Color(0xFF0A1D16),
+    surfaceSecondary: Color(0xFF0A1D16),
+    outline: Color(0xFF1F3F34),
+    outlineStrong: Color(0xFF2E5B4A),
     text: Color(0xFFFFFFFF),
     textMuted: Color(0xFFA9C7B8),
     textSubtle: Color(0xFF7FA894),
     disabled: Color(0xFF4F7565),
     primary: Color(0xFFBCEFD3),
     primaryPressed: Color(0xFFA5DFC0),
-    primarySoft: Color(0xFF1A4638),
-    onPrimary: Color(0xFF081C14),
+    primarySoft: Color(0xFF14392D),
+    onPrimary: Color(0xFF06130E),
     success: Color(0xFF7FD6A8),
-    successSoft: Color(0xFF123D30),
+    successSoft: Color(0xFF0F3328),
     warning: Color(0xFFE8C27A),
     warningSoft: Color(0xFF3A3220),
     danger: Color(0xFFE8A090),
@@ -236,21 +236,21 @@ extension ThemeTokensX on BuildContext {
 class AppColors {
   const AppColors._();
 
-  static const Color background = Color(0xFF081C14);
-  static const Color surface = Color(0xFF12372C);
-  static const Color surfaceElevated = Color(0xFF0E2A22);
-  static const Color surfaceSunken = Color(0xFF0E2A22);
-  static const Color outline = Color(0xFF1F4A3C);
-  static const Color outlineStrong = Color(0xFF3A7A64);
+  static const Color background = Color(0xFF06130E);
+  static const Color surface = Color(0xFF0D261E);
+  static const Color surfaceElevated = Color(0xFF0A1D16);
+  static const Color surfaceSunken = Color(0xFF0A1D16);
+  static const Color outline = Color(0xFF1F3F34);
+  static const Color outlineStrong = Color(0xFF2E5B4A);
   static const Color text = Color(0xFFFFFFFF);
   static const Color textMuted = Color(0xFFA9C7B8);
   static const Color textSubtle = Color(0xFF7FA894);
   static const Color disabled = Color(0xFF4F7565);
   static const Color primary = Color(0xFFBCEFD3);
   static const Color primaryPressed = Color(0xFFA5DFC0);
-  static const Color primarySoft = Color(0xFF1A4638);
+  static const Color primarySoft = Color(0xFF14392D);
   static const Color success = Color(0xFF7FD6A8);
-  static const Color successSoft = Color(0xFF123D30);
+  static const Color successSoft = Color(0xFF0F3328);
   static const Color warning = Color(0xFFE8C27A);
   static const Color warningSoft = Color(0xFF3A3220);
   static const Color danger = Color(0xFFE8A090);

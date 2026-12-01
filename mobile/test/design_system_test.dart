@@ -107,7 +107,7 @@ void main() {
       );
       final Border border = decoration.border! as Border;
       expect(border.top.width, AppSizes.borderWidth);
-      expect(border.top.color, const Color(0xFF1F4A3C));
+      expect(border.top.color, const Color(0xFF1F3F34));
     });
   });
 
@@ -268,27 +268,27 @@ void main() {
 
       expect(find.text('خانه'), findsOneWidget);
       final Scaffold scaffold = tester.widget<Scaffold>(find.byType(Scaffold));
-      expect(scaffold.backgroundColor, const Color(0xFF081C14));
+      expect(scaffold.backgroundColor, const Color(0xFF06130E));
     });
   });
 
   group('theme tokens', () {
     test('keep the Emerald Noir palette', () {
-      expect(AppColors.background, const Color(0xFF081C14));
-      expect(AppColors.surface, const Color(0xFF12372C));
-      expect(AppColors.surfaceElevated, const Color(0xFF0E2A22));
-      expect(AppColors.surfaceSunken, const Color(0xFF0E2A22));
-      expect(AppColors.outline, const Color(0xFF1F4A3C));
-      expect(AppColors.outlineStrong, const Color(0xFF3A7A64));
+      expect(AppColors.background, const Color(0xFF06130E));
+      expect(AppColors.surface, const Color(0xFF0D261E));
+      expect(AppColors.surfaceElevated, const Color(0xFF0A1D16));
+      expect(AppColors.surfaceSunken, const Color(0xFF0A1D16));
+      expect(AppColors.outline, const Color(0xFF1F3F34));
+      expect(AppColors.outlineStrong, const Color(0xFF2E5B4A));
       expect(AppColors.text, const Color(0xFFFFFFFF));
       expect(AppColors.textMuted, const Color(0xFFA9C7B8));
       expect(AppColors.textSubtle, const Color(0xFF7FA894));
       expect(AppColors.disabled, const Color(0xFF4F7565));
       expect(AppColors.primary, const Color(0xFFBCEFD3));
       expect(AppColors.primaryPressed, const Color(0xFFA5DFC0));
-      expect(AppColors.primarySoft, const Color(0xFF1A4638));
+      expect(AppColors.primarySoft, const Color(0xFF14392D));
       expect(AppColors.success, const Color(0xFF7FD6A8));
-      expect(AppColors.successSoft, const Color(0xFF123D30));
+      expect(AppColors.successSoft, const Color(0xFF0F3328));
       expect(AppColors.berry, const Color(0xFF8172D2));
       expect(AppColors.berrySoft, const Color(0xFF2A2750));
     });
