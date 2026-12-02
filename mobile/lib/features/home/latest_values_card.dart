@@ -1,9 +1,9 @@
-/// Minimal latest values section for the Home dashboard.
+/// Latest values section for the Home dashboard.
 ///
-/// Calm, compact and offline-first: a start-aligned H4 title with normal top
-/// padding, a centered 3-per-row [Wrap] of full-ring gauge tiles, then one
-/// small disclaimer caption. Tapping a tile opens the details bottom sheet.
-/// Status logic stays in [MetricRanges]; this file is presentation only.
+/// One section label and one [AppListGroup]. Each row shows an outlined
+/// icon, the metric name, a status dot with its word, and the value with its
+/// unit. Tapping a row opens the details bottom sheet. Status logic stays in
+/// [MetricRanges]; this file is presentation only.
 library;
 
 import 'package:flutter/material.dart';
@@ -11,7 +11,8 @@ import 'package:flutter/material.dart';
 import 'package:test_p1/core/utils/jalali_dates.dart';
 import 'package:test_p1/core/utils/persian_numbers.dart';
 import 'package:test_p1/design_system/components/app_button.dart';
-import 'package:test_p1/design_system/components/health_gauge.dart';
+import 'package:test_p1/design_system/components/app_list.dart';
+import 'package:test_p1/design_system/components/value_text.dart';
 import 'package:test_p1/design_system/tokens.dart';
 import 'package:test_p1/features/home/domain/metric_ranges.dart';
 import 'package:test_p1/features/records/data/health_record_local.dart';
@@ -29,79 +30,77 @@ class LatestValuesCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = context.l10n;
-    return Padding(
-      padding: const EdgeInsetsDirectional.only(top: AppSpacing.lg),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: Text(
-              l.dashLatestTitle,
-              style: AppTypeScale.h4.copyWith(color: context.tokens.text),
-            ),
+    final AppThemeTokens tokens = context.tokens;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        AppSectionLabel(label: l.dashLatestTitle),
+        if (values.isEmpty)
+          Text(
+            l.dashLatestEmpty,
+            style: AppTypeScale.bodyMedium.copyWith(color: tokens.textMuted),
+          )
+        else ...<Widget>[
+          AppListGroup(
+            children: <Widget>[
+              for (final HealthRecordLocal row in values) _row(context, l, row),
+            ],
           ),
-          const SizedBox(height: AppSpacing.lg),
-          if (values.isEmpty)
-            Text(l.dashLatestEmpty, style: AppTypeScale.small)
-          else ...<Widget>[
-            LayoutBuilder(
-              builder: (BuildContext context, BoxConstraints constraints) {
-                const double gap = AppSpacing.lg;
-                final double tileWidth = ((constraints.maxWidth - gap * 2) / 3)
-                    .floorToDouble();
-                return Wrap(
-                  spacing: gap,
-                  runSpacing: AppSpacing.xl,
-                  alignment: WrapAlignment.center,
-                  children: <Widget>[
-                    for (final HealthRecordLocal row in values)
-                      SizedBox(
-                        width: tileWidth,
-                        child: _gauge(context, l, row),
-                      ),
-                  ],
-                );
-              },
-            ),
-            const SizedBox(height: AppSpacing.lg),
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: Text(
-                l.gaugeDisclaimer,
-                style: AppTypeScale.caption.copyWith(
-                  color: context.tokens.textSubtle,
-                ),
-              ),
-            ),
-          ],
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            l.gaugeDisclaimer,
+            style: AppTypeScale.caption.copyWith(color: tokens.textSubtle),
+          ),
         ],
-      ),
+      ],
     );
   }
 
-  /// One minimal tile: classification and display unit only.
-  Widget _gauge(
-    BuildContext context,
-    AppLocalizations l,
-    HealthRecordLocal row,
-  ) {
+  Widget _row(BuildContext context, AppLocalizations l, HealthRecordLocal row) {
+    final AppThemeTokens tokens = context.tokens;
     final MetricEvaluation ev = MetricRanges.evaluate(
       row.metricType,
       row.valueNum,
       row.valueNumSecondary,
       row.unit,
     );
-    return HealthGauge(
-      metricKey: row.metricType,
-      label: _metricLabel(l, row.metricType),
-      valueText: _valueText(row),
-      unit: _displayUnit(row),
-      status: ev.status,
-      bandLabel: ev.status == MetricStatus.none
-          ? ''
-          : _statusLabel(l, ev.status),
-      onTap: (_) => _openDetails(context, l, row, ev),
+    final Color dot = switch (ev.status) {
+      MetricStatus.normal => tokens.primary,
+      MetricStatus.attention || MetricStatus.danger => tokens.warning,
+      MetricStatus.none => tokens.textSubtle,
+    };
+    return AppListRow(
+      onTap: () => _openDetails(context, l, row, ev),
+      leading: Icon(
+        _metricIcon(row.metricType),
+        size: 24,
+        color: tokens.textMuted,
+      ),
+      title: _metricLabel(l, row.metricType),
+      subtitleWidget: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          StatusDot(color: dot),
+          const SizedBox(width: AppSpacing.sm),
+          Flexible(
+            child: Text(
+              _statusLabel(l, ev.status),
+              style: AppTypeScale.caption.copyWith(color: tokens.textSubtle),
+            ),
+          ),
+        ],
+      ),
+      trailing: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 150),
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerEnd,
+          child: ValueWithUnit(
+            value: _valueText(row),
+            unit: _displayUnit(row) ?? '',
+          ),
+        ),
+      ),
     );
   }
 
@@ -196,6 +195,21 @@ class LatestValuesCard extends StatelessWidget {
   }
 }
 
+/// Outlined icon per metric key.
+IconData _metricIcon(String key) {
+  return switch (key) {
+    'heart_rate' => Icons.favorite_border,
+    'blood_pressure' => Icons.monitor_heart_outlined,
+    'glucose' => Icons.bloodtype_outlined,
+    'weight' => Icons.monitor_weight_outlined,
+    'spo2' => Icons.air,
+    'temperature' => Icons.thermostat,
+    'steps' => Icons.directions_walk,
+    'sleep' => Icons.bedtime_outlined,
+    _ => Icons.show_chart,
+  };
+}
+
 /// Farsi label for a known metric key; unknown keys pass through.
 String _metricLabel(AppLocalizations l, String key) {
   return switch (key) {
@@ -211,7 +225,7 @@ String _metricLabel(AppLocalizations l, String key) {
   };
 }
 
-/// Farsi status word for the sheet and semantics.
+/// Farsi status word for rows and the sheet.
 String _statusLabel(AppLocalizations l, MetricStatus status) {
   return switch (status) {
     MetricStatus.normal => l.gaugeNormal,
@@ -221,14 +235,14 @@ String _statusLabel(AppLocalizations l, MetricStatus status) {
   };
 }
 
-/// Display unit: temperature shows "°C", others pass through verbatim.
+/// Display unit: temperature shows the degree sign, others pass through.
 String? _displayUnit(HealthRecordLocal row) {
   final String raw = (row.unit ?? '').trim();
   if (raw.isEmpty) return null;
   if (row.metricType == 'sleep') return null;
   if (row.metricType == 'temperature') {
-    final String norm = raw.toLowerCase().replaceAll('°', '').trim();
-    if (norm == 'c' || norm == 'celsius' || norm == 'degc') return '°C';
+    final String norm = raw.toLowerCase().replaceAll('\u00B0', '').trim();
+    if (norm == 'c' || norm == 'celsius' || norm == 'degc') return '\u00B0C';
     return raw;
   }
   return raw;
@@ -241,7 +255,9 @@ String _valueText(HealthRecordLocal row) {
     final int total = row.valueNum!.round();
     final int h = total ~/ 60;
     final int m = total % 60;
-    return '${PersianNumbers.toPersian(h.toString())} ساعت و ${PersianNumbers.toPersian(m.toString())} دقیقه';
+    final String hours = PersianNumbers.toPersian(h.toString());
+    final String minutes = PersianNumbers.toPersian(m.toString());
+    return '$hours \u0633\u0627\u0639\u062A \u0648 $minutes \u062F\u0642\u06CC\u0642\u0647';
   }
   final String primary = _num(row.valueNum!);
   if (row.metricType == 'blood_pressure' && row.valueNumSecondary != null) {

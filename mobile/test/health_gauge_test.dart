@@ -6,6 +6,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:test_p1/core/utils/jalali_dates.dart';
+import 'package:test_p1/design_system/components/app_list.dart';
 import 'package:test_p1/design_system/components/health_gauge.dart';
 import 'package:test_p1/design_system/theme.dart';
 import 'package:test_p1/design_system/tokens.dart';
@@ -348,7 +349,7 @@ void main() {
   });
   group('three-per-row layout', () {
     for (final int count in <int>[1, 2, 3, 4, 5, 7]) {
-      testWidgets('$count tiles: no overflow, wrap stays centered', (
+      testWidgets('$count rows: no overflow in one group', (
         WidgetTester tester,
       ) async {
         await tester.pumpWidget(
@@ -358,44 +359,102 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
-        expect(find.byType(HealthGauge), findsNWidgets(count));
-        final Wrap wrap = tester.widget<Wrap>(
-          find.descendant(
-            of: find.byType(LatestValuesCard),
-            matching: find.byType(Wrap),
-          ),
-        );
-        expect(wrap.alignment, WrapAlignment.center);
-        expect(wrap.spacing, AppSpacing.lg);
+        expect(find.byType(AppListGroup), findsOneWidget);
+        expect(find.byType(AppListRow), findsNWidgets(count));
       });
     }
 
-    testWidgets('5 metrics land as 3 tiles then a centered row of 2', (
+    testWidgets('5 metrics render as 5 rows in order', (
       WidgetTester tester,
     ) async {
+      late AppLocalizations l;
       await tester.pumpWidget(
         _wrapScroll(
-          SizedBox(width: 360, child: LatestValuesCard(values: _rows(5))),
+          Builder(
+            builder: (BuildContext context) {
+              l = context.l10n;
+              return SizedBox(
+                width: 360,
+                child: LatestValuesCard(values: _rows(5)),
+              );
+            },
+          ),
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.byType(HealthGauge), findsNWidgets(5));
+      expect(find.byType(AppListRow), findsNWidgets(5));
+      // Rows render top-to-bottom in input-record order.
       final List<Rect> rects = find
-          .byType(HealthGauge)
+          .byType(AppListRow)
           .evaluate()
           .map<Rect>((Element e) {
             final RenderBox box = e.renderObject! as RenderBox;
             return box.localToGlobal(Offset.zero) & box.size;
           })
           .toList(growable: false);
-      final double firstTop = rects.first.top;
-      final int secondRow = rects
-          .where((Rect r) => r.top > firstTop + 4)
-          .length;
-      expect(secondRow, 2);
+      for (int i = 1; i < rects.length; i++) {
+        expect(rects[i].top, greaterThan(rects[i - 1].top - 4));
+      }
+      // Metric names match the first 5 input records, in order.
+      expect(find.text(l.metricHeartRate), findsOneWidget);
+      expect(find.text(l.metricBloodPressure), findsOneWidget);
+      expect(find.text(l.metricGlucose), findsOneWidget);
+      expect(find.text(l.metricWeight), findsOneWidget);
+      expect(find.text(l.metricSpo2), findsOneWidget);
     });
 
-    testWidgets('section is H4 title plus one disclaimer only', (
+    testWidgets('row status dot is primary for normal, warning for out of range', (
+      WidgetTester tester,
+    ) async {
+      late AppThemeTokens t;
+      await tester.pumpWidget(
+        _wrap(
+          Builder(
+            builder: (BuildContext context) {
+              t = context.tokens;
+              return SizedBox(
+                width: 360,
+                child: LatestValuesCard(
+                  values: <HealthRecordLocal>[
+                    _row(metric: 'heart_rate', value: 72, unit: 'bpm'),
+                    _row(metric: 'glucose', value: 8, unit: 'mg/dL'),
+                  ],
+                ),
+              );
+            },
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(StatusDot), findsNWidgets(2));
+      expect(
+        tester.widget<StatusDot>(find.byType(StatusDot).first).color,
+        t.primary,
+      );
+      expect(
+        tester.widget<StatusDot>(find.byType(StatusDot).last).color,
+        t.warning,
+      );
+      // Never danger or error.
+      expect(
+        tester.widget<StatusDot>(find.byType(StatusDot).first).color,
+        isNot(t.danger),
+      );
+      expect(
+        tester.widget<StatusDot>(find.byType(StatusDot).first).color,
+        isNot(t.error),
+      );
+      expect(
+        tester.widget<StatusDot>(find.byType(StatusDot).last).color,
+        isNot(t.danger),
+      );
+      expect(
+        tester.widget<StatusDot>(find.byType(StatusDot).last).color,
+        isNot(t.error),
+      );
+    });
+
+    testWidgets('section is title plus one disclaimer only, no gauge', (
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(_wrap(LatestValuesCard(values: _rows(2))));
@@ -407,7 +466,8 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(find.byType(HealthGauge), findsNWidgets(2));
+      expect(find.byType(HealthGauge), findsNothing);
+      expect(find.byType(AppListGroup), findsOneWidget);
       // Legacy heavy layout pieces are gone.
       expect(find.textContaining('دقیقه'), findsNothing);
       expect(find.textContaining('ساعت'), findsNothing);
@@ -462,13 +522,13 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('مشاهده روند'), findsNothing);
 
-      await tester.tap(find.text('ضربان قلب'));
+      await tester.tap(find.byType(AppListRow).first);
       await tester.pumpAndSettle();
 
-      // Tile label plus sheet heading.
+      // Row title plus sheet heading.
       expect(find.text('ضربان قلب'), findsNWidgets(2));
       expect(find.text('۷۲ bpm'), findsOneWidget);
-      expect(find.text('طبیعی'), findsOneWidget);
+      expect(find.text('طبیعی'), findsNWidgets(2));
       expect(
         find.text(JalaliDates.dateTime(DateTime.utc(2026, 1, 10, 8))),
         findsOneWidget,
@@ -521,15 +581,15 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.text('قند خون'));
+      await tester.tap(find.byType(AppListRow).first);
       await tester.pumpAndSettle();
       expect(find.text('مقدار را بررسی کنید'), findsOneWidget);
-      expect(find.text('خارج از محدوده مرجع'), findsOneWidget);
+      expect(find.text('خارج از محدوده مرجع'), findsNWidgets(2));
     });
   });
 
   group('no overflow at 360 dp', () {
-    testWidgets('7 tiles at 1.3x text scale render without overflow', (
+    testWidgets('7 rows at 1.3x text scale render without overflow', (
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(
@@ -540,7 +600,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
-      expect(find.byType(HealthGauge), findsNWidgets(7));
+      expect(find.byType(AppListRow), findsNWidgets(7));
     });
 
     testWidgets('title row and disclaimer do not overflow at 1.5x', (
