@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import 'package:test_p1/core/utils/jalali_dates.dart';
 import 'package:test_p1/app/constants.dart';
+import 'package:test_p1/design_system/components/app_list.dart';
 import 'package:test_p1/design_system/components/app_page_body.dart';
 import 'package:test_p1/design_system/components/app_scaffold.dart';
 import 'package:test_p1/design_system/components/friendly_error.dart';
@@ -101,13 +102,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with WidgetsBindingObse
         padded: false,
         body: AppPageBody(
           child: Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                const CircularProgressIndicator(),
-                const SizedBox(height: AppSpacing.md),
-                Text(l.dashLoading, style: AppTypeScale.bodyMedium),
-              ],
+            child: Text(
+              l.dashLoading,
+              style: AppTypeScale.bodyMedium.copyWith(color: context.tokens.textMuted),
             ),
           ),
         ),
@@ -177,41 +174,28 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with WidgetsBindingObse
               LatestValuesCard(
                 values: dashboard.latestValues,
               ),
-              const SizedBox(height: AppSpacing.xl),
-              const _AiSection(),
-              const SizedBox(height: AppSpacing.xl),
-              const SyncStatusCard(),
+              const SizedBox(height: AppSpacing.xxl),
+              AppListGroup(
+                children: <Widget>[
+                  AppListRow(
+                    onTap: () => GoRouter.of(context).go(AppRoutes.ai),
+                    leading: Icon(
+                      Icons.auto_awesome_outlined,
+                      size: 24,
+                      color: context.tokens.textMuted,
+                    ),
+                    title: l.homeAskAi,
+                    subtitle: l.homeAiQuestion,
+                    showChevron: true,
+                  ),
+                  const SyncStatusCard(),
+                ],
+              ),
               const SizedBox(height: AppSpacing.xl),
             ],
           ),
         ),
       ),
-    );
-  }
-}
-
-/// A simple AI entry point section on the Home screen.
-class _AiSection extends StatelessWidget {
-  const _AiSection();
-
-  @override
-  Widget build(BuildContext context) {
-    final AppLocalizations l = context.l10n;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        Text(
-          l.homeAskAi,
-          style: AppTypeScale.h4.copyWith(color: context.tokens.text),
-        ),
-        const SizedBox(height: AppSpacing.sm),
-        Text(
-          l.homeAiQuestion,
-          style: AppTypeScale.bodyMedium.copyWith(
-            color: context.tokens.textMuted,
-          ),
-        ),
-      ],
     );
   }
 }
