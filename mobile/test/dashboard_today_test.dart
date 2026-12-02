@@ -5,12 +5,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:test_p1/app/constants.dart';
 import 'package:test_p1/core/features/analytics/analytics_dtos.dart';
+import 'package:test_p1/design_system/theme.dart';
 import 'package:test_p1/core/features/analytics/analytics_providers.dart';
 import 'package:test_p1/core/features/analytics/analytics_repository.dart';
 import 'package:test_p1/core/network/api_client.dart';
 import 'package:test_p1/core/network/token_store.dart';
 import 'package:test_p1/features/home/dashboard_controller.dart';
 import 'package:test_p1/features/home/home_screen.dart';
+import 'package:test_p1/features/home/today_at_glance_card.dart';
+import 'package:test_p1/features/records/data/health_record_local.dart';
 import 'package:test_p1/features/records/data/health_record_repository.dart';
 import 'package:test_p1/features/records/data/records_owner.dart';
 import 'package:test_p1/features/records/data/records_providers.dart';
@@ -129,6 +132,77 @@ void main() {
     expect(find.text('شب بخیر'), findsNWidgets(2));
     expect(find.text('صبح بخیر'), findsNWidgets(2));
     expect(find.text('عصر بخیر'), findsNWidgets(2));
+  });
+
+  testWidgets('today card shows the hero number for 0 and 3 records', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: AppConfig.locale,
+        supportedLocales: const <Locale>[AppConfig.locale],
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        theme: buildAppTheme(isDarkMode: false),
+        home: Directionality(
+          textDirection: TextDirection.rtl,
+          child: Column(
+            children: <Widget>[
+              TodayAtGlanceCard(
+                records: const <HealthRecordLocal>[],
+                loading: false,
+                error: false,
+                onRetry: () {},
+                onAdd: () {},
+              ),
+              TodayAtGlanceCard(
+                records: <HealthRecordLocal>[
+                  HealthRecordLocal(
+                    ownerKey: 't',
+                    clientRecordId: 'r1',
+                    metricType: 'weight',
+                    valueNum: 68.5,
+                    unit: 'kg',
+                    measuredAtUtc: DateTime.now().toUtc(),
+                    createdAtUtc: DateTime.now().toUtc(),
+                    updatedAtUtc: DateTime.now().toUtc(),
+                  ),
+                  HealthRecordLocal(
+                    ownerKey: 't',
+                    clientRecordId: 'r2',
+                    metricType: 'heart_rate',
+                    valueNum: 72,
+                    unit: 'bpm',
+                    measuredAtUtc: DateTime.now().toUtc(),
+                    createdAtUtc: DateTime.now().toUtc(),
+                    updatedAtUtc: DateTime.now().toUtc(),
+                  ),
+                  HealthRecordLocal(
+                    ownerKey: 't',
+                    clientRecordId: 'r3',
+                    metricType: 'glucose',
+                    valueNum: 98,
+                    unit: 'mg/dL',
+                    measuredAtUtc: DateTime.now().toUtc(),
+                    createdAtUtc: DateTime.now().toUtc(),
+                    updatedAtUtc: DateTime.now().toUtc(),
+                  ),
+                ],
+                loading: false,
+                error: false,
+                onRetry: () {},
+                onAdd: () {},
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // 0 records: hero shows Persian 0 in display style.
+    expect(find.text('۰'), findsOneWidget);
+    // 3 records: hero shows Persian 3 in display style.
+    expect(find.text('۳'), findsOneWidget);
   });
 }
 

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:test_p1/core/utils/persian_numbers.dart';
+import 'package:test_p1/design_system/components/app_card.dart';
 import 'package:test_p1/design_system/tokens.dart';
 import 'package:test_p1/features/records/data/health_record_local.dart';
 import 'package:test_p1/l10n/l10n.dart';
@@ -24,15 +25,10 @@ class TodayAtGlanceCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = context.l10n;
-    const Color paleSage = Color(0xFFE2EFEB);
-    final Color forest = context.tokens.primary;
+    final AppThemeTokens tokens = context.tokens;
 
-    return Container(
-      padding: const EdgeInsets.all(AppSpacing.xl),
-      decoration: BoxDecoration(
-        color: forest,
-        borderRadius: BorderRadius.circular(AppRadii.largeCard),
-      ),
+    return AppCard(
+      padding: const EdgeInsets.all(AppSpacing.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
@@ -41,19 +37,25 @@ class TodayAtGlanceCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   l.homeTodayHeading,
-                  style: AppTypeScale.h4.copyWith(color: Colors.white),
+                  style: AppTypeScale.label.copyWith(color: tokens.textMuted),
                 ),
               ),
-              Material(
-                color: context.tokens.accentGold,
-                shape: const CircleBorder(),
+              const SizedBox(width: AppSpacing.sm),
+              Semantics(
+                label: l.homeRecordManual,
+                button: true,
                 child: InkWell(
                   onTap: onAdd,
-                  customBorder: const CircleBorder(),
-                  child: const SizedBox(
-                    width: 40,
-                    height: 40,
-                    child: Icon(Icons.add, color: Color(0xFF172923), size: 22),
+                  borderRadius: BorderRadius.circular(AppRadii.pill),
+                  child: Container(
+                    width: 56,
+                    height: 56,
+                    decoration: BoxDecoration(
+                      color: tokens.primary,
+                      shape: BoxShape.circle,
+                    ),
+                    alignment: Alignment.center,
+                    child: Icon(Icons.add, color: tokens.onPrimary, size: 22),
                   ),
                 ),
               ),
@@ -61,22 +63,25 @@ class TodayAtGlanceCard extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.md),
           Text(
-            l.homeTodaySummary(
-              PersianNumbers.toPersian(records.length.toString()),
-            ),
-            style: AppTypeScale.bodyMedium.copyWith(color: paleSage),
+            PersianNumbers.toPersian(records.length.toString()),
+            style: AppTypeScale.display.copyWith(color: tokens.text),
           ),
           const SizedBox(height: AppSpacing.md),
+          if (records.isEmpty && !loading && !error)
+            Text(
+              l.homeTodayEmpty,
+              style: AppTypeScale.bodyMedium.copyWith(color: tokens.textMuted),
+            ),
           if (loading && records.isEmpty)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: AppSpacing.md),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
               child: Center(
                 child: SizedBox(
                   width: 22,
                   height: 22,
                   child: CircularProgressIndicator(
                     strokeWidth: 2,
-                    color: Color(0xFFE2EFEB),
+                    color: tokens.textMuted,
                   ),
                 ),
               ),
@@ -87,7 +92,7 @@ class TodayAtGlanceCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     l.homeTodayError,
-                    style: AppTypeScale.small.copyWith(color: paleSage),
+                    style: AppTypeScale.small.copyWith(color: tokens.textMuted),
                   ),
                 ),
                 TextButton(
@@ -95,17 +100,14 @@ class TodayAtGlanceCard extends StatelessWidget {
                   child: Text(
                     l.errorRetry,
                     style: AppTypeScale.smallMedium.copyWith(
-                      color: context.tokens.accentGold,
+                      color: tokens.primary,
                     ),
                   ),
                 ),
               ],
             )
           else if (records.isEmpty)
-            Text(
-              l.homeTodayEmpty,
-              style: AppTypeScale.small.copyWith(color: paleSage),
-            )
+            const SizedBox.shrink()
           else
             Column(
               children: <Widget>[
@@ -117,7 +119,7 @@ class TodayAtGlanceCard extends StatelessWidget {
                       ),
                       child: Divider(
                         height: 1,
-                        color: Colors.white.withValues(alpha: 0.16),
+                        color: tokens.outline,
                       ),
                     ),
                   _RecordRow(record: records[i], l: l),
@@ -138,6 +140,7 @@ class _RecordRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppThemeTokens tokens = context.tokens;
     final String value = _valueText(record);
     final DateTime localTime = record.measuredAtUtc.toLocal();
     final String time = PersianNumbers.toPersian(
@@ -153,7 +156,7 @@ class _RecordRow extends StatelessWidget {
             width: 7,
             height: 7,
             decoration: BoxDecoration(
-              color: context.tokens.accentGold,
+              color: context.tokens.textMuted,
               shape: BoxShape.circle,
             ),
           ),
@@ -165,12 +168,12 @@ class _RecordRow extends StatelessWidget {
             children: <Widget>[
               Text(
                 _metricLabel(record.metricType),
-                style: AppTypeScale.bodyMedium.copyWith(color: Colors.white),
+                style: AppTypeScale.bodyMedium.copyWith(color: tokens.text),
               ),
               const SizedBox(height: 2),
               Text(
                 '${_sourceLabel(record.sourceKey)} · ${_syncLabel(record.syncState)}',
-                style: AppTypeScale.caption.copyWith(color: paleSageColor),
+                style: AppTypeScale.caption.copyWith(color: tokens.textSubtle),
               ),
             ],
           ),
@@ -183,14 +186,12 @@ class _RecordRow extends StatelessWidget {
               Text(
                 value,
                 textAlign: TextAlign.end,
-                style: AppTypeScale.bodyMedium.copyWith(
-                  color: context.tokens.accentGold,
-                ),
+                style: AppTypeScale.bodyMedium.copyWith(color: tokens.text),
               ),
               const SizedBox(height: 2),
               Text(
                 time,
-                style: AppTypeScale.caption.copyWith(color: paleSageColor),
+                style: AppTypeScale.caption.copyWith(color: tokens.textSubtle),
               ),
             ],
           ),
@@ -198,8 +199,6 @@ class _RecordRow extends StatelessWidget {
       ],
     );
   }
-
-  Color get paleSageColor => const Color(0xFFE2EFEB);
 
   String _metricLabel(String key) => switch (key) {
     'heart_rate' => l.metricHeartRate,

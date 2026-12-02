@@ -2,8 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:test_p1/core/utils/jalali_dates.dart';
+import 'package:test_p1/app/constants.dart';
 import 'package:test_p1/design_system/components/app_page_body.dart';
 import 'package:test_p1/design_system/components/app_scaffold.dart';
 import 'package:test_p1/design_system/components/friendly_error.dart';
@@ -147,10 +149,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with WidgetsBindingObse
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
+              const SizedBox(height: AppSpacing.lg),
               Text(
                 name == null || name.isEmpty ? greeting : '$greeting\u060C $name',
                 textAlign: TextAlign.start,
-                style: AppTypeScale.h3.copyWith(color: context.tokens.text),
+                style: AppTypeScale.h2.copyWith(color: context.tokens.text),
               ),
               const SizedBox(height: AppSpacing.xs),
               Text(
@@ -168,7 +171,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with WidgetsBindingObse
                 onRetry: () => unawaited(
                   ref.read(dashboardControllerProvider.notifier).refresh(),
                 ),
-                onAdd: () {},
+                onAdd: () => GoRouter.of(context).go(AppRoutes.recordsNew),
               ),
               const SizedBox(height: AppSpacing.xl),
               LatestValuesCard(
