@@ -24,7 +24,6 @@ import 'package:test_p1/features/profile/profile_controller.dart';
 import 'package:test_p1/features/profile/profile_edit_screen.dart';
 import 'package:test_p1/features/profile/profile_avatar.dart';
 import 'package:test_p1/features/profile/profile_image_controller.dart';
-import 'package:test_p1/features/profile/theme_toggle_button.dart';
 import 'package:test_p1/l10n/l10n.dart';
 
 /// The Profile tab: reads `GET /profile`, shows the contract's fields
@@ -271,8 +270,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
     return AppScaffold(
       title: l10n.profileTitle,
-      // RTL: `actions` lands top-left, the spec'd toggle spot.
-      actions: const <Widget>[ThemeToggleButton()],
+      // RTL: `actions` lands top-left.
+      actions: const <Widget>[],
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
