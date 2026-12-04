@@ -1,17 +1,14 @@
-/// Minimal gauge tests: full-ring colors, fixed 84 dp ring, minimal
-/// tiles only, centered 3-per-row wrap, bottom-sheet details, status
-/// semantics, and no overflow at 360 dp with large text scale.
+/// Home latest-values tests: one list group, status dots, bottom-sheet
+/// details, and no overflow at 360 dp with large text scale.
 library;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:test_p1/core/utils/jalali_dates.dart';
 import 'package:test_p1/design_system/components/app_list.dart';
-import 'package:test_p1/design_system/components/health_gauge.dart';
 import 'package:test_p1/design_system/theme.dart';
 import 'package:test_p1/design_system/tokens.dart';
 import 'package:test_p1/features/home/latest_values_card.dart';
-import 'package:test_p1/features/home/metric_bands.dart';
 import 'package:test_p1/features/records/data/health_record_local.dart';
 import 'package:test_p1/l10n/l10n.dart';
 
@@ -97,256 +94,7 @@ List<HealthRecordLocal> _rows(int count) {
   );
 }
 
-/// No-op tap target for the semantics test.
-void _noopTap(String metricKey) {}
-
 void main() {
-  group('ring geometry', () {
-    test('fixed full circle: 84 dp, 6 dp stroke, 18 dp badge', () {
-      expect(HealthGaugeGeometry.diameter, 84);
-      expect(HealthGaugeGeometry.stroke, 6);
-      expect(HealthGaugeGeometry.badgeSize, 18);
-      expect(HealthGaugeGeometry.badgeIconSize, 12);
-      expect(HealthGaugeGeometry.colorDuration.inMilliseconds, 240);
-    });
-
-    test('legacy dark-palette band colors stay pinned', () {
-      expect(
-        HealthGaugeBandStyle.colorOf(MetricBand.normal),
-        const Color(0xFF7FD6A8),
-      );
-      expect(
-        HealthGaugeBandStyle.colorOf(MetricBand.caution),
-        const Color(0xFFE8C27A),
-      );
-      expect(
-        HealthGaugeBandStyle.colorOf(MetricBand.danger),
-        const Color(0xFFE8A090),
-      );
-      expect(
-        HealthGaugeBandStyle.colorOf(MetricBand.unknown),
-        const Color(0xFF7FA894),
-      );
-    });
-  });
-
-  group('ring color per status in light and dark', () {
-    for (final bool dark in <bool>[false, true]) {
-      testWidgets(dark ? 'dark tokens' : 'light tokens', (
-        WidgetTester tester,
-      ) async {
-        await tester.pumpWidget(
-          _wrap(
-            Builder(
-              builder: (BuildContext context) {
-                final AppThemeTokens t = context.tokens;
-                expect(
-                  HealthGaugeBandStyle.colorOfStatus(
-                    context,
-                    MetricStatus.normal,
-                  ),
-                  t.success,
-                );
-                expect(
-                  HealthGaugeBandStyle.colorOfStatus(
-                    context,
-                    MetricStatus.attention,
-                  ),
-                  t.warning,
-                );
-                expect(
-                  HealthGaugeBandStyle.colorOfStatus(
-                    context,
-                    MetricStatus.danger,
-                  ),
-                  t.error,
-                );
-                expect(
-                  HealthGaugeBandStyle.colorOfStatus(
-                    context,
-                    MetricStatus.none,
-                  ),
-                  t.outlineStrong,
-                );
-                return const SizedBox.shrink();
-              },
-            ),
-            dark: dark,
-          ),
-        );
-      });
-    }
-
-    test('badge icons per status; none has no badge', () {
-      expect(
-        HealthGaugeBandStyle.iconOfStatus(MetricStatus.normal),
-        Icons.check,
-      );
-      expect(
-        HealthGaugeBandStyle.iconOfStatus(MetricStatus.attention),
-        Icons.priority_high,
-      );
-      expect(
-        HealthGaugeBandStyle.iconOfStatus(MetricStatus.danger),
-        Icons.error_outline,
-      );
-      expect(HealthGaugeBandStyle.iconOfStatus(MetricStatus.none), isNull);
-      expect(HealthGaugeBandStyle.iconOf(MetricBand.unknown), isNull);
-    });
-
-    testWidgets('ring is one full circle; no partial-arc painter', (
-      WidgetTester tester,
-    ) async {
-      await tester.pumpWidget(
-        _wrap(
-          const HealthGauge(
-            metricKey: 'heart_rate',
-            label: 'x',
-            valueText: 'y',
-            status: MetricStatus.normal,
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
-      final AnimatedContainer ring = tester.widget<AnimatedContainer>(
-        find.byType(AnimatedContainer),
-      );
-      final BoxDecoration decor = ring.decoration! as BoxDecoration;
-      expect(decor.shape, BoxShape.circle);
-      expect((decor.border! as Border).top.width, HealthGaugeGeometry.stroke);
-      expect(
-        find.descendant(
-          of: find.byType(AnimatedContainer),
-          matching: find.byType(CustomPaint),
-        ),
-        findsNothing,
-      );
-    });
-  });
-  group('minimal tile content', () {
-    testWidgets('tile shows ring value unit badge name and nothing else', (
-      WidgetTester tester,
-    ) async {
-      await tester.pumpWidget(
-        _wrap(
-          const HealthGauge(
-            metricKey: 'heart_rate',
-            label: 'ضربان قلب',
-            valueText: '۷۲',
-            unit: 'bpm',
-            status: MetricStatus.normal,
-            bandLabel: 'طبیعی',
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
-      expect(find.text('۷۲'), findsOneWidget);
-      expect(find.text('bpm'), findsOneWidget);
-      expect(find.byIcon(Icons.check), findsOneWidget);
-      expect(find.text('ضربان قلب'), findsOneWidget);
-      expect(find.byType(AnimatedContainer), findsOneWidget);
-      expect(
-        find.descendant(
-          of: find.byType(AnimatedContainer),
-          matching: find.byType(CustomPaint),
-        ),
-        findsNothing,
-      );
-      // The old pill/hint/date presentation is gone.
-      expect(find.textContaining('ثبت'), findsNothing);
-      expect(find.byType(LinearProgressIndicator), findsNothing);
-    });
-
-    testWidgets('no-range tile has no badge icon at all', (
-      WidgetTester tester,
-    ) async {
-      await tester.pumpWidget(
-        _wrap(
-          const HealthGauge(
-            metricKey: 'weight',
-            label: 'وزن',
-            valueText: '۷۰',
-            unit: 'kg',
-            status: MetricStatus.none,
-            bandLabel: 'بدون محدوده',
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
-      expect(find.byIcon(Icons.check), findsNothing);
-      expect(find.byIcon(Icons.priority_high), findsNothing);
-      expect(find.byIcon(Icons.error_outline), findsNothing);
-      expect(find.byType(AnimatedContainer), findsOneWidget);
-    });
-
-    testWidgets('danger tile colors the ring from the error token', (
-      WidgetTester tester,
-    ) async {
-      late Color ringColor;
-      await tester.pumpWidget(
-        _wrap(
-          Builder(
-            builder: (BuildContext context) {
-              ringColor = HealthGaugeBandStyle.colorOfStatus(
-                context,
-                MetricStatus.danger,
-              );
-              expect(ringColor, context.tokens.error);
-              return const HealthGauge(
-                metricKey: 'glucose',
-                label: 'قند خون',
-                valueText: '۸',
-                unit: 'mg/dL',
-                status: MetricStatus.danger,
-                bandLabel: 'خارج از محدوده مرجع',
-              );
-            },
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
-      final AnimatedContainer ring = tester.widget<AnimatedContainer>(
-        find.byType(AnimatedContainer),
-      );
-      final BoxDecoration decor = ring.decoration! as BoxDecoration;
-      expect(decor.shape, BoxShape.circle);
-      expect((decor.border! as Border).top.color, ringColor);
-      expect(find.byIcon(Icons.error_outline), findsOneWidget);
-    });
-
-    testWidgets('semantics label carries name value unit status word', (
-      WidgetTester tester,
-    ) async {
-      await tester.pumpWidget(
-        _wrap(
-          const HealthGauge(
-            metricKey: 'heart_rate',
-            label: 'ضربان قلب',
-            valueText: '۷۲',
-            unit: 'bpm',
-            status: MetricStatus.normal,
-            bandLabel: 'طبیعی',
-            onTap: _noopTap,
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
-      final Semantics semantics = tester.widget<Semantics>(
-        find
-            .descendant(
-              of: find.byType(HealthGauge),
-              matching: find.byType(Semantics),
-            )
-            .first,
-      );
-      final String label = semantics.properties.label ?? '';
-      expect(label, contains('ضربان قلب'));
-      expect(label, contains('۷۲'));
-      expect(label, contains('bpm'));
-      expect(label, contains('طبیعی'));
-      expect(semantics.properties.button, isTrue);
-    });
-  });
   group('three-per-row layout', () {
     for (final int count in <int>[1, 2, 3, 4, 5, 7]) {
       testWidgets('$count rows: no overflow in one group', (
@@ -466,7 +214,7 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(find.byType(HealthGauge), findsNothing);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
       expect(find.byType(AppListGroup), findsOneWidget);
       // Legacy heavy layout pieces are gone.
       expect(find.textContaining('دقیقه'), findsNothing);
@@ -481,7 +229,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text('هنوز مقداری ثبت نشده است.'), findsOneWidget);
-      expect(find.byType(HealthGauge), findsNothing);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
     });
 
     testWidgets('temperature unit shows degree-C, never bare C', (
