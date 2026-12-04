@@ -24,6 +24,7 @@ import 'package:test_p1/features/profile/profile_controller.dart';
 import 'package:test_p1/features/profile/profile_edit_screen.dart';
 import 'package:test_p1/features/profile/profile_avatar.dart';
 import 'package:test_p1/features/profile/profile_image_controller.dart';
+import 'package:test_p1/features/profile/profile_identity.dart';
 import 'package:test_p1/l10n/l10n.dart';
 
 /// The Profile tab: reads `GET /profile`, shows the contract's fields
@@ -541,80 +542,32 @@ class _ProfileHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(AppSpacing.xl),
-      decoration: BoxDecoration(
-        color: context.tokens.primary,
-        borderRadius: BorderRadius.circular(AppRadii.largeCard),
-      ),
-      child: Column(
-        children: <Widget>[
-          Semantics(
-            button: true,
-            label: context.l10n.profileImageChoose,
-            child: InkWell(
-              onTap: onPhotoTap,
-              customBorder: const CircleBorder(),
-              child: Stack(
-                clipBehavior: Clip.none,
-                children: <Widget>[
-                  ProfileAvatar(
-                    userId: profile.userId,
-                    name: profile.name,
-                    size: 100,
-                  ),
-                  PositionedDirectional(
-                    bottom: 0,
-                    end: -2,
-                    child: Container(
-                      width: 32,
-                      height: 32,
-                      decoration: BoxDecoration(
-                        color: context.tokens.accentGold,
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: context.tokens.primary,
-                          width: 2,
-                        ),
-                      ),
-                      child: savingPhoto
-                          ? const Padding(
-                              padding: EdgeInsets.all(7),
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: Color(0xFF172923),
-                              ),
-                            )
-                          : const Icon(
-                              Icons.edit_outlined,
-                              size: 17,
-                              color: Color(0xFF172923),
-                            ),
-                    ),
-                  ),
-                ],
-              ),
+    final AppThemeTokens tokens = context.tokens;
+    final String name = profile.name?.trim().isNotEmpty == true
+        ? profile.name!.trim()
+        : context.l10n.profileNotSet;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Opacity(
+          opacity: savingPhoto ? 0.5 : 1,
+          child: ProfileIdentity(
+            name: name,
+            photoLabel: context.l10n.profileImageChoose,
+            onPhotoTap: savingPhoto ? () {} : onPhotoTap,
+            avatar: ProfileAvatar(
+              userId: profile.userId,
+              name: profile.name,
+              size: 72,
             ),
           ),
-          const SizedBox(height: AppSpacing.md),
-          Text(
-            profile.name?.trim().isNotEmpty == true
-                ? profile.name!.trim()
-                : context.l10n.profileNotSet,
-            textAlign: TextAlign.center,
-            style: AppTypeScale.h3.copyWith(color: Colors.white),
-          ),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            context.l10n.profileImageLocalOnly,
-            textAlign: TextAlign.center,
-            style: AppTypeScale.caption.copyWith(
-              color: Colors.white.withValues(alpha: 0.84),
-            ),
-          ),
-        ],
-      ),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        Text(
+          context.l10n.profileImageLocalOnly,
+          style: AppTypeScale.caption.copyWith(color: tokens.textSubtle),
+        ),
+      ],
     );
   }
 }
