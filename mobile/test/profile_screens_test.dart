@@ -12,6 +12,7 @@ import 'package:test_p1/core/network/providers.dart';
 import 'package:test_p1/core/network/token_store.dart';
 import 'package:test_p1/core/utils/jalali_dates.dart';
 import 'package:test_p1/design_system/components/app_button.dart';
+import 'package:test_p1/design_system/components/app_list.dart';
 import 'package:test_p1/design_system/components/app_text_field.dart';
 import 'package:test_p1/design_system/components/friendly_error.dart';
 import 'package:test_p1/features/auth/auth_repository.dart';
@@ -287,12 +288,12 @@ void main() {
       expect(find.text('۷۰.۵ kg'), findsOneWidget);
       expect(find.text('salar@example.com'), findsOneWidget);
       expect(find.text(JalaliDates.fromIso(updatedAt)), findsOneWidget);
-      expect(find.widgetWithText(AppButton, l10n.profileEdit), findsOneWidget);
+      expect(find.widgetWithText(AppListRow, l10n.profileEdit), findsOneWidget);
       expect(
-        find.widgetWithText(AppButton, l10n.profileChangePassword),
+        find.widgetWithText(AppListRow, l10n.profileChangePassword),
         findsOneWidget,
       );
-      expect(find.widgetWithText(AppButton, l10n.authLogout), findsOneWidget);
+      expect(find.widgetWithText(AppListRow, l10n.authLogout), findsOneWidget);
     });
 
     testWidgets('signing out clears the tokens even when the API fails', (
@@ -318,7 +319,7 @@ void main() {
           .element(find.byType(ProfileScreen))
           .l10n;
 
-      await tapVisible(tester, find.widgetWithText(AppButton, l10n.authLogout));
+      await tapVisible(tester, find.widgetWithText(AppListRow, l10n.authLogout));
       expect(find.text(l10n.profileLogoutTitle), findsOneWidget);
 
       await tapVisible(

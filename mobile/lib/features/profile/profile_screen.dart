@@ -11,20 +11,20 @@ import 'package:test_p1/core/utils/jalali_dates.dart';
 import 'package:test_p1/core/utils/persian_numbers.dart';
 import 'package:test_p1/design_system/components/app_button.dart';
 import 'package:test_p1/design_system/components/app_card.dart';
+import 'package:test_p1/design_system/components/app_list.dart';
 import 'package:test_p1/design_system/components/app_scaffold.dart';
 import 'package:test_p1/design_system/components/empty_state.dart';
 import 'package:test_p1/design_system/components/friendly_error.dart';
-import 'package:test_p1/design_system/components/status_pill.dart';
 import 'package:test_p1/design_system/tokens.dart';
 import 'package:test_p1/features/auth/session_controller.dart';
-import 'package:test_p1/features/profile/change_password_screen.dart';
 import 'package:test_p1/features/home/sync_status_card.dart';
+import 'package:test_p1/features/profile/change_password_screen.dart';
 import 'package:test_p1/features/profile/connected_devices_screen.dart';
+import 'package:test_p1/features/profile/profile_avatar.dart';
 import 'package:test_p1/features/profile/profile_controller.dart';
 import 'package:test_p1/features/profile/profile_edit_screen.dart';
-import 'package:test_p1/features/profile/profile_avatar.dart';
-import 'package:test_p1/features/profile/profile_image_controller.dart';
 import 'package:test_p1/features/profile/profile_identity.dart';
+import 'package:test_p1/features/profile/profile_image_controller.dart';
 import 'package:test_p1/l10n/l10n.dart';
 
 /// The Profile tab: reads `GET /profile`, shows the contract's fields
@@ -260,6 +260,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = context.l10n;
+    final AppThemeTokens tokens = context.tokens;
     final ProfileState status = ref.watch(profileControllerProvider);
     final ConnectedDevicesState devices = ref.watch(
       connectedDevicesControllerProvider,
@@ -270,20 +271,28 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final ProfileDto? profile = status.profile;
 
     return AppScaffold(
-      title: l10n.profileTitle,
-      // RTL: `actions` lands top-left.
-      actions: const <Widget>[],
+      showAppBar: false,
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
+            const SizedBox(height: AppSpacing.lg),
+            Text(
+              l10n.profileTitle,
+              style: AppTypeScale.h2.copyWith(color: tokens.text),
+            ),
+            const SizedBox(height: AppSpacing.lg),
             if (profile == null &&
                 (status.status == ProfileStatus.initial ||
                     status.status == ProfileStatus.loading))
-              const Center(
-                child: Padding(
-                  padding: EdgeInsets.all(AppSpacing.xl),
-                  child: CircularProgressIndicator(),
+              Padding(
+                padding: const EdgeInsets.all(AppSpacing.xl),
+                child: Text(
+                  l10n.dashLoading,
+                  textAlign: TextAlign.center,
+                  style: AppTypeScale.bodyMedium.copyWith(
+                    color: tokens.textMuted,
+                  ),
                 ),
               )
             else if (profile == null && status.failure != null)
@@ -314,9 +323,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 Text(
                   _imageErrorMessage(l10n, imageState.error!),
                   textAlign: TextAlign.center,
-                  style: AppTypeScale.caption.copyWith(
-                    color: context.tokens.error,
-                  ),
+                  style: AppTypeScale.caption.copyWith(color: tokens.error),
                 ),
               ],
               const SizedBox(height: AppSpacing.lg),
@@ -362,58 +369,76 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 ),
               ),
               const SizedBox(height: AppSpacing.xl),
-              AppButton(
-                label: l10n.profileEdit,
-                icon: Icons.edit_outlined,
-                onPressed: () => _openEdit(profile),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              AppButton(
-                label: l10n.profileChangePassword,
-                icon: Icons.lock_outline,
-                variant: AppButtonVariant.secondary,
-                onPressed: _openChangePassword,
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              AppCard(
-                onTap: _openConnectedDevices,
-                child: Row(
-                  children: <Widget>[
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: <Widget>[
-                          Text(
-                            l10n.connectedDevicesTitle,
-                            style: AppTypeScale.bodyMedium.copyWith(
-                              color: context.tokens.text,
-                            ),
-                          ),
-                          const SizedBox(height: AppSpacing.xs),
-                          Text(
-                            _connectedStatusLabel(l10n, devices.phoneStatus),
-                            style: AppTypeScale.small.copyWith(
-                              color: context.tokens.textMuted,
-                            ),
-                          ),
-                        ],
-                      ),
+              AppListGroup(
+                children: <Widget>[
+                  AppListRow(
+                    onTap: () => _openEdit(profile),
+                    leading: Icon(
+                      Icons.edit_outlined,
+                      size: 24,
+                      color: tokens.textMuted,
                     ),
-                    const SizedBox(width: AppSpacing.md),
-                    _connectedStatusPill(l10n, devices.phoneStatus),
-                  ],
-                ),
+                    title: l10n.profileEdit,
+                    showChevron: true,
+                  ),
+                  AppListRow(
+                    onTap: _openChangePassword,
+                    leading: Icon(
+                      Icons.lock_outline,
+                      size: 24,
+                      color: tokens.textMuted,
+                    ),
+                    title: l10n.profileChangePassword,
+                    showChevron: true,
+                  ),
+                ],
               ),
-              const SyncStatusCard(),
-              const SizedBox(height: AppSpacing.sm),
-              const SizedBox(height: AppSpacing.sm),
-              AppButton(
-                label: l10n.authLogout,
-                icon: Icons.logout,
-                variant: AppButtonVariant.text,
-                onPressed: _confirmSignOut,
+              const SizedBox(height: AppSpacing.xl),
+              AppListGroup(
+                children: <Widget>[
+                  AppListRow(
+                    onTap: _openConnectedDevices,
+                    leading: Icon(
+                      Icons.link_outlined,
+                      size: 24,
+                      color: tokens.textMuted,
+                    ),
+                    title: l10n.connectedDevicesTitle,
+                    subtitleWidget: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        StatusDot(color: _deviceDotColor(tokens, devices.phoneStatus)),
+                        const SizedBox(width: AppSpacing.sm),
+                        Flexible(
+                          child: Text(
+                            _connectedStatusLabel(l10n, devices.phoneStatus),
+                            style: AppTypeScale.caption.copyWith(
+                              color: tokens.textSubtle,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    showChevron: true,
+                  ),
+                  const SyncStatusCard(),
+                ],
               ),
+              const SizedBox(height: AppSpacing.xl),
+              AppListGroup(
+                children: <Widget>[
+                  AppListRow(
+                    onTap: _confirmSignOut,
+                    leading: Icon(
+                      Icons.logout,
+                      size: 24,
+                      color: tokens.textMuted,
+                    ),
+                    title: l10n.authLogout,
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.xl),
             ],
           ],
         ),
@@ -485,7 +510,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     _ => value,
   };
 
-  /// Farsi status label for the connected devices card (icon + word, never
+  /// Farsi status word for the connected devices row (dot + word, never
   /// color alone).
   String _connectedStatusLabel(AppLocalizations l10n, PhoneStatus status) =>
       switch (status) {
@@ -495,36 +520,15 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         PhoneStatus.unavailable => l10n.connectedStatusUnavailable,
       };
 
-  /// Status pill for the connected devices card: icon + Farsi word.
-  Widget _connectedStatusPill(AppLocalizations l10n, PhoneStatus status) {
-    final config = switch (status) {
-      PhoneStatus.connected => (
-        label: l10n.connectedStatusConnected,
-        icon: Icons.check_circle_outlined,
-        tone: StatusTone.success,
-      ),
-      PhoneStatus.notConnected => (
-        label: l10n.connectedStatusNotConnected,
-        icon: Icons.link_off_outlined,
-        tone: StatusTone.neutral,
-      ),
-      PhoneStatus.needsPermission => (
-        label: l10n.connectedStatusNeedsPermission,
-        icon: Icons.error_outline,
-        tone: StatusTone.primary,
-      ),
-      PhoneStatus.unavailable => (
-        label: l10n.connectedStatusUnavailable,
-        icon: Icons.block_outlined,
-        tone: StatusTone.gentleError,
-      ),
-    };
-    return StatusPill(
-      label: config.label,
-      icon: config.icon,
-      tone: config.tone,
-    );
-  }
+  /// Calm status dot: primary = connected, warning = needs attention,
+  /// subtle = simply not connected. Never danger or error colors.
+  Color _deviceDotColor(AppThemeTokens tokens, PhoneStatus status) =>
+      switch (status) {
+        PhoneStatus.connected => tokens.primary,
+        PhoneStatus.notConnected => tokens.textSubtle,
+        PhoneStatus.needsPermission => tokens.warning,
+        PhoneStatus.unavailable => tokens.warning,
+      };
 }
 
 enum _ProfilePhotoAction { choose, remove }
